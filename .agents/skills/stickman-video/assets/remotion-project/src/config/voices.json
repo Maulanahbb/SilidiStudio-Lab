@@ -1,0 +1,77 @@
+{
+  "gemini": {
+    "modelId": "gemini-2.5-flash-preview-tts",
+    "availableVoices": [
+      "Puck",
+      "Charon",
+      "Fenrir",
+      "Kore",
+      "Aoede"
+    ],
+    "defaultStyle": {
+      "id": "Bacakan teks berikut dalam bahasa Indonesia dengan gaya narator edukasi YouTube Shorts yang santai, ekspresif, ritme dinamis, dan artikulasi jelas. Hanya ucapkan teks di dalam tanda kutip:",
+      "en": "Read the following text in English in the style of a casual, expressive, dynamically paced, and clearly articulated YouTube Shorts educational narrator. Only speak the text inside the quotation marks:"
+    },
+    "voices": {
+      "id": {
+        "narrator": "Puck",
+        "characters": {
+          "guru": "Charon",
+          "murid": "Aoede",
+          "karakter_a": "Fenrir",
+          "karakter_b": "Kore"
+        }
+      },
+      "en": {
+        "narrator": "Puck",
+        "characters": {
+          "mentor": "Charon",
+          "student": "Aoede",
+          "karakter_a": "Fenrir",
+          "karakter_b": "Kore"
+        }
+      }
+    }
+  },
+  "edge-tts": {
+    "modelId": "edge-tts",
+    "presets": {
+      "id-ID-ArdiNeural": {
+        "rate": "+16%",
+        "pitch": "-2Hz"
+      },
+      "id-ID-GadisNeural": {
+        "rate": "+14%",
+        "pitch": "+0Hz"
+      },
+      "en-US-GuyNeural": {
+        "rate": "+10%",
+        "pitch": "+0Hz"
+      },
+      "en-US-JennyNeural": {
+        "rate": "+10%",
+        "pitch": "+0Hz"
+      }
+    },
+    "voices": {
+      "id": {
+        "narrator": "id-ID-ArdiNeural",
+        "characters": {
+          "guru": "id-ID-ArdiNeural",
+          "murid": "id-ID-GadisNeural",
+          "karakter_a": "id-ID-ArdiNeural",
+          "karakter_b": "id-ID-GadisNeural"
+        }
+      },
+      "en": {
+        "narrator": "en-US-GuyNeural",
+        "characters": {
+          "mentor": "en-US-GuyNeural",
+          "student": "en-US-JennyNeural",
+          "karakter_a": "en-US-GuyNeural",
+          "karakter_b": "en-US-JennyNeural"
+        }
+      }
+    }
+  }
+}
