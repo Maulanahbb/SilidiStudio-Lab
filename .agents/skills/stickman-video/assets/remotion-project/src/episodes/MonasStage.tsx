@@ -5,7 +5,7 @@ import {Character25D} from "../components/three/Character25D";
 import {GlbAssetLoader} from "../components/three/DioramaProps3D";
 import {Particles3D} from "../components/three/Particles3D";
 import {PostEffects3D} from "../components/three/PostEffects3D";
-import {UrbanWorld,Podium,Shaft,Foundation,Gallery,Flag,DimensionLabel,Beam,Box,paintTexture,clamp01,smooth,lerp,type Vec3} from "./MonasWorld";
+import {UrbanWorld,Podium,Shaft,Foundation,Gallery,Flag,DimensionLabel,Beam,paintTexture,clamp01,smooth,lerp,type Vec3} from "./MonasWorld";
 import type {EpisodeStageProps} from "./types";
 import type {Particle3DEmitter} from "../types/scene";
 

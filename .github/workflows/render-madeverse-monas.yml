@@ -5,6 +5,7 @@ on:
     branches: [lab/madeverse-monas-01]
     paths:
       - '.github/workflows/render-madeverse-monas.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/episodes/Monas*.tsx'
   workflow_dispatch:
 
 permissions:
