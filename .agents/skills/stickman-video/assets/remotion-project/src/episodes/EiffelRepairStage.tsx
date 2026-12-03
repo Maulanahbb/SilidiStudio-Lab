@@ -2,7 +2,7 @@ import React,{useMemo,useRef,useLayoutEffect} from "react";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {Box,Beam,paintTexture} from "./MonasWorld";
-import {MEMBERS,pose,cameraState,platformProgress,ease,legAngle,type V} from "./EiffelRepairModel";
+import {MEMBERS,pose,cameraState,panelPose,jackPose,type V} from "./EiffelRepairModel";
 import type {EpisodeStageProps} from "./types";
 const SIGNS:[number,number][]=[[-1,-1],[1,-1],[1,1],[-1,1]];
 const Camera:React.FC<{f:number}>=({f})=>{
@@ -14,13 +14,23 @@ const Structure:React.FC<{f:number}>=({f})=>{
  const ref=useRef<THREE.InstancedMesh>(null);
  useLayoutEffect(()=>{const m=ref.current;if(!m)return;const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);
  for(let i=0;i<MEMBERS.length;i++){const item=MEMBERS[i],s=pose(item,f),d=s.b.clone().sub(s.a),len=d.length(),trim=Math.min(.014,len*.07);
-  if(s.visible){o.position.copy(s.a.clone().add(s.b).multiplyScalar(.5));o.quaternion.setFromUnitVectors(up,d.normalize());o.scale.set(item.w,Math.max(.001,len-2*trim),item.d);}
+  if(s.visible&&s.opacity>=.99999){o.position.copy(s.a.clone().add(s.b).multiplyScalar(.5));o.quaternion.setFromUnitVectors(up,d.normalize());o.scale.set(item.w,Math.max(.001,len-2*trim),item.d);}
   else {o.position.set(0,-80,0);o.quaternion.identity();o.scale.set(.001,.001,.001);}
   o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,new THREE.Color(item.color));
  }
  m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;
  },[f]);
- return <instancedMesh ref={ref} args={[undefined,undefined,MEMBERS.length]} frustumCulled={false}><boxGeometry args={[1,1,1]}/><meshStandardMaterial roughness={.84} metalness={.09} color="#fff"/></instancedMesh>;
+ const incoming=MEMBERS.flatMap(m=>{
+  const opacity=pose(m,f).opacity;
+  if(opacity<=.00001||opacity>=.99999)return [];
+  const s=pose(m,f),d=s.b.clone().sub(s.a),len=d.length(),trim=Math.min(.014,len*.07),mid=s.a.clone().add(s.b).multiplyScalar(.5);
+  const rotation=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+  return [{m,opacity,mid,rotation,len:Math.max(.001,len-2*trim)}];
+ });
+ return <group>
+  <instancedMesh ref={ref} args={[undefined,undefined,MEMBERS.length]} frustumCulled={false}><boxGeometry args={[1,1,1]}/><meshStandardMaterial roughness={.84} metalness={.09} color="#fff"/></instancedMesh>
+  {incoming.map(({m,opacity,mid,rotation,len})=><mesh key={m.id} position={mid} quaternion={rotation} scale={[m.w,len,m.d]}><boxGeometry args={[1,1,1]}/><meshStandardMaterial color={m.color} roughness={.84} metalness={.09} transparent opacity={opacity} depthWrite={false}/></mesh>)}
+ </group>;
 };
 const Footings:React.FC=()=> <group>
  {SIGNS.map(([sx,sz])=><group key={sx+"_"+sz}>
@@ -31,14 +41,11 @@ const Footings:React.FC=()=> <group>
  </group>)}
  </group>;
 const Panels:React.FC<{f:number;level:1|2}>=({f,level})=>{
- const r=level===1?3.51:1.38,y=level===1?5.925:11.725;
- return <group>{SIGNS.map(([sx,sz],i)=>{const u=platformProgress(f,level,i);return <group key={i} visible={u>.0001} position={[0,.60*(1-u),0]}><Box p={[sx*r/2,y,sz*r/2]} s={[r-.018,.085,r-.018]} c={level===1?"#b69b79":"#b2a189"} rough={.9}/></group>;})}</group>;
+ return <group>{SIGNS.map((_,i)=>{const s=panelPose(f,level,i);return <mesh key={i} visible={s.opacity>.00001} position={s.p}><boxGeometry args={s.s}/><meshStandardMaterial color={level===1?"#b69b79":"#b2a189"} roughness={.9} transparent={s.opacity<.99999} opacity={s.opacity} depthWrite={s.opacity>=.99999}/></mesh>;})}</group>;
 };
 const Jack:React.FC<{f:number;sx:number}>=({f,sx})=>{
- const amount=ease((f-336)/70),slide=(1-ease((f-297)/35))*.8+ease((f-644)/45)*1.5;
- const x=sx*(6.52+slide),z=5,y=.27;
- const lift=.10+.24*(1-legAngle(f)/.025)*amount;
- return <group visible={f>=297&&f<690} position={[x,y,z]}>
+ const {x,y,z,lift,visible}=jackPose(f,sx);
+ return <group visible={visible} position={[x,y,z]}>
   <Box p={[0,.065,0]} s={[.48,.13,.54]} c="#796c59"/>
   <mesh position={[0,.28,0]}><cylinderGeometry args={[.17,.20,.35,16]}/><meshStandardMaterial color="#7b654e" metalness={.24} roughness={.6}/></mesh>
   <mesh position={[0,.45+lift/2,0]}><cylinderGeometry args={[.077,.077,.16+lift,16]}/><meshStandardMaterial color="#b5b5a4" metalness={.38} roughness={.5}/></mesh>

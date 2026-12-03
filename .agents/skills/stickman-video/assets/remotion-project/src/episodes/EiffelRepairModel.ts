@@ -24,8 +24,8 @@ function node(sx:number,sz:number,k:number,j:number):V{const [x,z]=SIGNS[j];retu
 for(let bay=0;bay<levels.length-1;bay++){
  const start=bay<5?bay*62:726+(bay-5)*55;
  for(let li=0;li<4;li++){
-  const [sx,sz]=SIGNS[li],t=start+li*6,end=t+(bay<5?40:35),group="leg-"+li+"-bay-"+bay;
-  const side:V=[sx*.36,.58,sz*.36];
+  const [sx,sz]=SIGNS[li],t=start+li*2,end=t+(bay<5?52:47),group="leg-"+li+"-bay-"+bay;
+  const side:V=[sx*.55,.93,sz*.55];
   for(let j=0;j<4;j++){
    const k=(j+1)%4,A=node(sx,sz,bay,j),B=node(sx,sz,bay+1,j),C=node(sx,sz,bay+1,k),D=node(sx,sz,bay,k);
    add(group,A,B,.095,t,end,side,steel,.115,[sx,sz]);
@@ -49,8 +49,8 @@ for(const [sx,sz] of SIGNS){
 // First platform: perimeter beams, then perpendicular joists on a different elevation.
 function deck(y:number,r:number,start:number,span:number,tag:string){
  const q=(i:number,yy:number):V=>[SIGNS[i][0]*r,yy,SIGNS[i][1]*r];
- for(let i=0;i<4;i++)add(tag+"-perimeter",q(i,y),q((i+1)%4,y),.15,start+i*5,start+i*5+25,[0,.55,0],steel,.19);
- for(let i=0;i<5;i++){const z=-r+.30+i*(2*r-.60)/4;add(tag+"-joist",[-r+.07,y+.14,z],[r-.07,y+.14,z],.105,start+span*.35+i*4,start+span*.35+i*4+21,[0,.43,0],dark,.13);}
+ for(let i=0;i<4;i++)add(tag+"-perimeter",q(i,y),q((i+1)%4,y),.15,start+i*7,start+i*7+38,[0,.84,0],steel,.19);
+ for(let i=0;i<5;i++){const z=-r+.30+i*(2*r-.60)/4;add(tag+"-joist",[-r+.07,y+.14,z],[r-.07,y+.14,z],.105,start+span*.62+i*4,start+span*.62+i*4+32,[0,.65,0],dark,.13);}
 }
 deck(5.70,3.60,505,105,"deck1");
 deck(11.50,1.47,1010,45,"deck2");
@@ -62,24 +62,38 @@ for(let side=0;side<4;side++){
 export const MEMBERS=members;
 export function legAngle(frame:number){return .025*(1-ease((frame-365)/125));}
 export function pose(m:Member,frame:number){
- const u=ease((frame-m.start)/Math.max(1,m.end-m.start));
+ const u=clamp((frame-m.start)/Math.max(1,m.end-m.start));
+ // C2 approach/align/settle: lateral alignment finishes before the vertical landing.
+ // Staged rigid module fades in while stationary, then accelerates/decelerates without overshoot.
+ const xz=1-ease(u/.67),y=1-ease((u-.24)/.76);
+ const opacity=ease((frame-m.start+10)/10);
  const a=vv(m.a),b=vv(m.b);
  if(m.leg){
   const [sx,sz]=m.leg,axis=new THREE.Vector3(sz,0,-sx).normalize(),pivot=new THREE.Vector3(sx*5,.30,sz*5);
   const q=new THREE.Quaternion().setFromAxisAngle(axis,legAngle(frame));
   a.sub(pivot).applyQuaternion(q).add(pivot);b.sub(pivot).applyQuaternion(q).add(pivot);
  }
- const delta=vv(m.side).multiplyScalar(1-u);a.add(delta);b.add(delta);
- return {a,b,visible:frame>=m.start,settled:frame>=m.end};
+ const delta=new THREE.Vector3(m.side[0]*xz,m.side[1]*y,m.side[2]*xz);
+ a.add(delta);b.add(delta);
+ return {a,b,opacity,visible:opacity>.00001,settled:frame>=m.end};
 }
 export function activeHeight(f:number){
  const ends=levels.slice(1).map((h,i)=>({h,start:i<5?i*62:726+(i-5)*55,end:(i<5?i*62:726+(i-5)*55)+58}));
  let h=.30;for(const x of ends)h=lerp(h,x.h,ease((f-x.start)/Math.max(1,x.end-x.start)));
  return h;
 }
-export function platformProgress(f:number,level:1|2,i:number){
- const start=level===1?595:1048;
- return ease((f-start-i*(level===1?9:1.2))/(level===1?26:7));
+export function panelPose(f:number,level:1|2,i:number){
+ const start=(level===1?630:1048)+i*(level===1?12:1.2);
+ const dur=level===1?43:7;
+ const u=clamp((f-start)/dur);
+ const r=level===1?3.51:1.38,y=level===1?5.925:11.725,[sx,sz]=SIGNS[i];
+ const side=.27*(1-ease(u/.65)),lift=.92*(1-ease((u-.22)/.78));
+ return {p:[sx*(r/2+side),y+lift,sz*(r/2+side)] as V,s:[r-.018,.085,r-.018] as V,opacity:ease((f-start+9)/9),settled:u===1};
+}
+export function jackPose(f:number,sx:number){
+ const amount=ease((f-336)/70),slide=(1-ease((f-297)/35))*.8+ease((f-644)/45)*1.5;
+ const lift=.10+.24*(1-legAngle(f)/.025)*amount,x=sx*(6.52+slide);
+ return {x,y:.27,z:5,lift,visible:f>=297&&f<690};
 }
 type Shot={id:string;family:string;start:number;end:number;p:V[];q:V[];fov:[number,number]};
 const shot=(id:string,family:string,i:number,p:V[],q:V[],fov:[number,number]):Shot=>({id,family,start:CUTS[i],end:CUTS[i+1],p,q,fov});
