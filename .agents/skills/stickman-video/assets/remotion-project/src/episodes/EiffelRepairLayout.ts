@@ -2,14 +2,14 @@
 // Offline planner uses a stable slot/anchor until it is unsafe. Never route through another
 // member's projected envelope; short terminal contact with the target itself is intentional.
 import * as THREE from "three";
-import {MEMBERS,pose,cameraState,panelPose,jackPose,type V} from "./EiffelRepairModel";
-export const PILOT_FRAMES=726;
+import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,TOTAL,type V} from "./EiffelRepairModel";
+export const PILOT_FRAMES=TOTAL;
 const W=1080,H=1920,C=12,NX=Math.ceil(W/C),NY=Math.ceil(H/C),PAD=5;
 type P={x:number;y:number;z:number;visible:boolean};
 type XY=[number,number];
 type Rect={x:number;y:number;w:number;h:number};
 type Anchor={id:string;key:string;p:P};
-type Style="ring"|"elbow"|"bracket"|"reticle"|"angle"|"rail"|"datum";
+type Style="ring"|"elbow"|"bracket"|"reticle"|"angle"|"rail"|"datum"|"scale"|"date";
 export type Layout={key:string;style:Style;mode:"line"|"text";main:string;sub:string;rect:Rect;path:XY[];anchor?:XY;alpha:number;lineAlpha:number;target?:string;slot:string;dock:"left"|"right";route?:number};
 type Ob={id:string;a:V;b:V;radius:number};
 type SceneContext={key:string;main:string;sub:string;style:Style;prefix:string[];fallback:string[]};
@@ -20,7 +20,17 @@ const context=(f:number):SceneContext=>{
  if(f<425)return {key:"jack",main:"DONGKRAK",sub:"Mengoreksi sudut kaki",style:"reticle",prefix:["jack-1"],fallback:["jack-"]};
  if(f<505)return {key:"align",main:"PENYELARASAN",sub:"Sudut kaki disesuaikan",style:"angle",prefix:["leg-2-bay-4","leg-3-bay-4"],fallback:["leg-"]};
  if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Empat kaki disatukan",style:"rail",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
- return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel turun perlahan",style:"datum",prefix:["panel-"],fallback:["deck1-joist","deck1-perimeter"]};
+ if(f<726)return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel turun perlahan",style:"datum",prefix:["panel-1-"],fallback:["deck1-joist","deck1-perimeter"]};
+ if(f<825)return {key:"rise",main:"RANGKA NAIK",sub:"Pemasangan berlapis",style:"elbow",prefix:["leg-2-bay-5","leg-2-bay-6"],fallback:["leg-3-bay-5","leg-3-bay-6"]};
+ if(f<915)return {key:"hoist",main:"CRANE UAP",sub:"Bergerak mengikuti rel",style:"reticle",prefix:["hoist-mast","hoist-base","hoist-boom"],fallback:["hoist-rail","hoist-load","hoist-cable"]};
+ if(f<1004)return {key:"rise-join",main:"SAMBUNGAN BAJA",sub:"Modul dikunci berurutan",style:"bracket",prefix:["leg-3-bay-7","leg-3-bay-8","leg-3-bay-9"],fallback:["leg-0-bay-7","leg-0-bay-8","leg-0-bay-9"]};
+ if(f<1148)return {key:"deck-two",main:"LANTAI KEDUA",sub:"Balok lalu panel lantai",style:"datum",prefix:["panel-2-"],fallback:["deck2-perimeter","deck2-joist"]};
+ if(f<1248)return {key:"upper",main:"RANGKA ATAS",sub:"Empat sisi menyatu",style:"rail",prefix:["upper-bay-0","upper-bay-1","upper-bay-2","upper-bay-3"],fallback:["upper-bay-"]};
+ if(f<1377)return {key:"taper",main:"MENYEMPIT",sub:"Profil menghadapi angin",style:"angle",prefix:["upper-bay-4","upper-bay-5","upper-bay-6","upper-bay-7"],fallback:["upper-bay-"]};
+ if(f<1498)return {key:"upper-last",main:"MODUL TERAKHIR",sub:"Menuju puncak menara",style:"elbow",prefix:["upper-bay-8","upper-bay-9","upper-bay-10","upper-bay-11"],fallback:["upper-bay-"]};
+ if(f<1570)return {key:"cap",main:"PUNCAK",sub:"Bagian akhir dirangkai",style:"ring",prefix:["summit-cap","summit-spire"],fallback:["gallery-deck","gallery-rail"]};
+ if(f<1660)return {key:"scale",main:"300 m",sub:"Tinggi rancangan awal",style:"scale",prefix:["summit-spire","summit-cap"],fallback:[]};
+ return {key:"finish",main:"MARET 1889",sub:"Perakitan selesai",style:"date",prefix:["summit-cap","summit-spire"],fallback:["upper-bay-11"]};
 };
 const dist=(a:XY,b:XY)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const bound=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -31,6 +41,8 @@ class Screen{
  depth:Float32Array;
  ids:string[]=[];
  anchors:Anchor[]=[];
+ anchorByKey=new Map<string,Anchor>();
+ idIndex=new Map<string,number>();
  constructor(f:number){
   const s=cameraState(f);
   this.camera=new THREE.PerspectiveCamera(s.fov,W/H,.08,180);
@@ -46,8 +58,30 @@ class Screen{
   for(const sx of [-1,1])for(const sz of [-1,1]){
    this.box("foot-"+sx+"-"+sz,[sx*5,.17,sz*5],[2.68,.34,2.68],[sx*5,.34,sz*5+1.23]);
   }
-  for(let i=0;i<4;i++){const s=panelPose(f,1,i);if(s.opacity>.035)this.box("panel-"+i,s.p,s.s,[s.p[0],s.p[1]+s.s[1]/2,s.p[2]+(s.p[2]>0?s.s[2]/2:-s.s[2]/2)]);}
+  for(const level of [1,2] as const)for(let i=0;i<4;i++){
+   const s=panelPose(f,level,i);
+   if(s.opacity>.035)this.box("panel-"+level+"-"+i,s.p,s.s,[s.p[0],s.p[1]+s.s[1]/2,s.p[2]+(s.p[2]>0?s.s[2]/2:-s.s[2]/2)]);
+  }
+  const g=galleryPose(f);
+  if(g.opacity>.035)this.box("gallery-deck",g.p,g.s,[g.p[0]+g.s[0]/2,g.p[1]+g.s[1]/2,g.p[2]]);
+  const h=hoistPose(f);
+  if(h.alpha>.035){
+   for(const z of [-.14,.14]){
+    const shift=(q:V):V=>[q[0],q[1],q[2]+z];
+    this.bar({id:"hoist-rail-"+z,a:shift(h.railA),b:shift(h.railB),radius:.033});
+   }
+   this.bar({id:"hoist-mount",a:h.attach,b:h.base,radius:.082});
+   this.box("hoist-base",h.base,[.72,.24,.64],[h.x+.36,h.y+.24,h.z]);
+   this.box("hoist-drum",[h.x,h.y+.45,h.z],[.35,.40,.40],[h.x+.175,h.y+.45,h.z]);
+   this.bar({id:"hoist-mast",a:[h.x,h.y+.24,h.z],b:h.mastTop,radius:.073});
+   this.bar({id:"hoist-boom",a:h.mastTop,b:h.tip,radius:.069});
+   this.bar({id:"hoist-brace",a:[h.x,h.y+.25,h.z],b:h.tip,radius:.040});
+   this.bar({id:"hoist-cable",a:h.tip,b:h.loadTop,radius:.018});
+   this.box("hoist-load",h.load,[.25,.96,.28],[h.load[0],h.load[1]+.48,h.load[2]+.14]);
+  }
   for(const sx of [-1,1]){const j=jackPose(f,sx);if(j.visible)this.box("jack-"+sx,[j.x,j.y+.44,j.z],[.88,.88+j.lift,.86],[j.x,j.y+.56+j.lift+.045,j.z]);}
+  for(const a of this.anchors)this.anchorByKey.set(a.key,a);
+  this.ids.forEach((id,i)=>this.idIndex.set(id,i));
  }
  project(v:V):P{
   const p=new THREE.Vector3(...v),depth=-p.clone().applyMatrix4(this.camera.matrixWorldInverse).z,q=p.project(this.camera);
@@ -96,14 +130,14 @@ class Screen{
  }
  visible(a:Anchor){
   if(!a.p.visible)return false;
-  const owner=this.ownerAt(a.p.x,a.p.y),idx=this.ids.indexOf(a.id);
+  const owner=this.ownerAt(a.p.x,a.p.y),idx=(this.idIndex.get(a.id)??-3);
   if(owner===idx)return true;
   if(owner<0)return owner===-1;
   const z=this.depth[Math.floor(a.p.y/C)*NX+Math.floor(a.p.x/C)];
   return a.p.z<=z+.075;
  }
  routeClear(path:XY[],target:string,r:Rect){
-  const own=this.ids.indexOf(target);let walked=0,exited=false;
+  const own=(this.idIndex.get(target)??-3);let walked=0,exited=false;
   const limit=target.startsWith("jack-")?145:target.startsWith("foot-")||target.startsWith("panel-")?86:50;
   for(let i=1;i<path.length;i++){
    const a=path[i-1],b=path[i],l=dist(a,b),n=Math.max(1,Math.ceil(l/4));
@@ -120,10 +154,10 @@ class Screen{
 }
 type Slot={id:string;rect:Rect};
 type Track={slot:Slot;target:string;anchorKey:string;dock:"left"|"right";route:number;count:number;cost:number};
-const RANGES=[0,118,240,336,425,505,640,PILOT_FRAMES];
+const RANGES=[0,118,240,336,425,505,640,726,825,915,1004,1148,1248,1377,1498,1570,1660,1773];
 const MIN_LINE=24,FADE=6;
 function slots(c:SceneContext):Slot[]{
- const width=Math.max(230,c.main.length*24,c.sub.length*15),height=100;
+ const width=Math.max(230,c.main.length*(c.style==='scale'?39:c.style==='date'?28:24),c.sub.length*15),height=c.style==='scale'?125:c.style==='date'?112:100;
  const xs=[["L",60],["R",W-120-width],["C",(W-width)/2]] as [string,number][];
  return xs.flatMap(([k,x])=>[208,332,478,634,800,968,1134,1300,1470,1600].map(y=>({id:k+"-"+y,rect:{x,y,w:width,h:height}}))).filter(s=>s.rect.x>=48&&s.rect.x+s.rect.w<=W-95);
 }
@@ -142,7 +176,7 @@ function route(a:XY,r:Rect,dock:"left"|"right",n:number):XY[]{
 const preferredRoutes=(style:Style):number[]=>style==="elbow"||style==="bracket"?[1,3,2,0,4]:style==="rail"||style==="datum"?[3,1,4,0,2]:style==="angle"?[4,0,3,1,2]:[0,4,1,3,2];
 function anchorOK(a:Anchor,c:SceneContext){return [...c.prefix,...c.fallback].some(q=>a.id.startsWith(q));}
 function candidate(screen:Screen,c:SceneContext,t:Track){
- const a=screen.anchors.find(a=>a.key===t.anchorKey);
+ const a=screen.anchorByKey.get(t.anchorKey);
  if(!a||!anchorOK(a,c)||!screen.visible(a)||!screen.clearRect(t.slot.rect))return null;
  const q:XY=[a.p.x,a.p.y],path=route(q,t.slot.rect,t.dock,t.route);
  const len=length(path);
@@ -230,7 +264,7 @@ export function makePlan(){
  }
  const hidden=frames.filter(x=>!x).length,anchored=frames.filter(x=>x?.mode==="line").length,text=PILOT_FRAMES-hidden-anchored;
  const minSpan=spans.length?Math.min(...spans.map(r=>r.end-r.start+1)):0;
- const styleCounts=Object.fromEntries(segments.map(s=>[s.style,s.line]));
+ const styleCounts:Record<string,number>={};for(const s of segments)styleCounts[s.style]=(styleCounts[s.style]??0)+s.line;
  let maxAnchorStep=0,maxRouteVertexStep=0;
  for(let f=1;f<PILOT_FRAMES;f++){
   const a=frames[f-1],b=frames[f];
@@ -240,5 +274,5 @@ export function makePlan(){
   }
  }
  if(unsafe||maxAnchorError>1e-6||maxDockError>1e-6||minSpan<MIN_LINE)throw Error("Invalid annotation continuity or unsafe proxy route");
- return {frames,stats:{hidden,anchored,text,minimum_line_run:minSpan,track_spans:spans.length,styles_with_line:segments.filter(s=>s.line>0).length,style_counts:styleCounts,unsafe_proxy_routes:unsafe,max_anchor_error_px:maxAnchorError,max_dock_error_px:maxDockError,max_anchor_step_px:maxAnchorStep,max_route_vertex_step_px:maxRouteVertexStep,segments,spans}};
+ return {frames,stats:{hidden,anchored,text,minimum_line_run:minSpan,track_spans:spans.length,styles_with_line:Object.values(styleCounts).filter(n=>n>0).length,style_counts:styleCounts,unsafe_proxy_routes:unsafe,max_anchor_error_px:maxAnchorError,max_dock_error_px:maxDockError,max_anchor_step_px:maxAnchorStep,max_route_vertex_step_px:maxRouteVertexStep,segments,spans}};
 }

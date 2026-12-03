@@ -2,7 +2,7 @@ import React,{useMemo,useRef,useLayoutEffect} from "react";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {Box,Beam,paintTexture} from "./MonasWorld";
-import {MEMBERS,pose,cameraState,panelPose,jackPose,type V} from "./EiffelRepairModel";
+import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,type V} from "./EiffelRepairModel";
 import type {EpisodeStageProps} from "./types";
 const SIGNS:[number,number][]=[[-1,-1],[1,-1],[1,1],[-1,1]];
 const Camera:React.FC<{f:number}>=({f})=>{
@@ -55,6 +55,33 @@ const Jack:React.FC<{f:number;sx:number}>=({f,sx})=>{
   <Beam a={[sx*.43,.23,.42]} b={[sx*.65,.65-.08*Math.sin(f*.2),.42]} r={.028} c="#6d5741"/>
  </group>;
 };
+const GalleryDeck:React.FC<{f:number}>=({f})=>{
+ const s=galleryPose(f);
+ return <mesh visible={s.opacity>.00001} position={s.p}><boxGeometry args={s.s}/><meshStandardMaterial color="#ae9474" roughness={.83} opacity={s.opacity} transparent={s.opacity<.99999} depthWrite={s.opacity>=.99999}/></mesh>;
+};
+const HoistBar:React.FC<{a:V;b:V;r:number;color:string;alpha:number}>=({a,b,r,color,alpha})=>{
+ const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=B.clone().sub(A),len=d.length();
+ if(len<.002)return null;
+ const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
+ return <mesh position={A.add(B).multiplyScalar(.5)} quaternion={q}><cylinderGeometry args={[r,r,len,8]}/><meshStandardMaterial color={color} roughness={.82} metalness={.12} opacity={alpha} transparent={alpha<.99999} depthWrite={alpha>=.99999}/></mesh>;
+};
+const MountedHoist:React.FC<{f:number}>=({f})=>{
+ const s=hoistPose(f),a=s.alpha;
+ if(a<=.00001)return null;
+ const shift=(q:V,d:number):V=>[q[0],q[1],q[2]+d];
+ const mat={roughness:.82,metalness:.12,opacity:a,transparent:a<.99999,depthWrite:a>=.99999};
+ return <group>
+  {[-.14,.14].map((z,i)=><HoistBar key={i} a={shift(s.railA,z)} b={shift(s.railB,z)} r={.033} color="#6d6659" alpha={a}/>)}
+  <HoistBar a={s.attach} b={s.base} r={.082} color="#665947" alpha={a}/>
+  <mesh position={s.base}><boxGeometry args={[.72,.24,.64]}/><meshStandardMaterial {...mat} color="#806447"/></mesh>
+  <mesh position={[s.x,s.y+.45,s.z]} rotation={[0,0,Math.PI/2]}><cylinderGeometry args={[.20,.20,.35,14]}/><meshStandardMaterial {...mat} color="#5b5850"/></mesh>
+  <HoistBar a={[s.x,s.y+.24,s.z]} b={s.mastTop} r={.073} color="#916d47" alpha={a}/>
+  <HoistBar a={s.mastTop} b={s.tip} r={.069} color="#9c754c" alpha={a}/>
+  <HoistBar a={[s.x,s.y+.25,s.z]} b={s.tip} r={.040} color="#705c46" alpha={a}/>
+  <HoistBar a={s.tip} b={s.loadTop} r={.018} color="#4a4740" alpha={a}/>
+  <mesh position={s.load}><boxGeometry args={[.25,.96,.28]}/><meshStandardMaterial {...mat} color="#906d4d"/></mesh>
+ </group>;
+};
 const Background:React.FC=()=>{
  const soil=useMemo(()=>paintTexture("soil"),[]);
  return <>
@@ -84,7 +111,7 @@ export const EiffelRepairStage:React.FC<EpisodeStageProps>=({globalFrame:f})=>{
  return <>
  <Camera f={f}/>
  <Background/>
- <group position={key}><Footings/><Structure f={f}/><Panels f={f} level={1}/><Panels f={f} level={2}/><Jack f={f} sx={1}/><Jack f={f} sx={-1}/></group>
+ <group position={key}><Footings/><Structure f={f}/><Panels f={f} level={1}/><Panels f={f} level={2}/><GalleryDeck f={f}/><MountedHoist f={f}/><Jack f={f} sx={1}/><Jack f={f} sx={-1}/></group>
  {/* No dynamic EffectComposer, temporal blur, changing shadows, or moving background layers. */}
  </>;
 };

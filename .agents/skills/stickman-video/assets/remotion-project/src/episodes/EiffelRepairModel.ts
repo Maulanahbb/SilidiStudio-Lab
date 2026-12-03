@@ -2,9 +2,9 @@
 import * as THREE from "three";
 export type V=[number,number,number];
 export type Member={id:string;group:string;a:V;b:V;w:number;d:number;color:string;start:number;end:number;side:V;leg?:[number,number]};
-export const TOTAL=1059;
-export const CUTS=[0,118,240,336,425,640,726,885,1059];
-export const SEGMENTS=[[0,335],[336,725],[726,1058]];
+export const TOTAL=1773;
+export const CUTS=[0,118,240,336,425,640,726,825,915,1004,1148,1248,1377,1498,1570,1660,1773];
+export const SEGMENTS=[[0,335],[336,725],[726,1058],[1059,1376],[1377,1772]];
 export const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 export const ease=(x:number)=>{const t=clamp(x);return t*t*t*(10+t*(-15+6*t));};
 const lerp=(a:number,b:number,u:number)=>a+(b-a)*u;
@@ -53,11 +53,44 @@ function deck(y:number,r:number,start:number,span:number,tag:string){
  for(let i=0;i<5;i++){const z=-r+.30+i*(2*r-.60)/4;add(tag+"-joist",[-r+.07,y+.14,z],[r-.07,y+.14,z],.105,start+span*.62+i*4,start+span*.62+i*4+32,[0,.65,0],dark,.13);}
 }
 deck(5.70,3.60,505,105,"deck1");
-deck(11.50,1.47,1010,45,"deck2");
+deck(11.50,1.47,1000,55,"deck2");
 // Single curved arch beam in 16 sections per side, no duplicate rails or crossing diagonals.
 for(let side=0;side<4;side++){
  const point=(j:number):V=>{const u=j/16,x=lerp(-3.92,3.92,u),y=1.36+4.02*Math.sin(Math.PI*u),z=4.65-1.22*Math.sin(Math.PI*u);return side===0?[x,y,z]:side===1?[-z,y,x]:side===2?[-x,y,-z]:[z,y,-x];};
  for(let j=0;j<16;j++)add("arch-"+side,point(j),point(j+1),.076,603+j*3+side*2,603+j*3+side*2+18,[0,.26,0],light,.10);
+}
+// Schematic continuation above the second deck. Preserve the V2 lower modules.
+const upperY=[11.77,13.0,14.3,15.6,17.0,18.5,20.0,21.5,23.0,24.5,26.0,27.6,29.2];
+const upperR=[1.44,1.27,1.15,.99,.89,.78,.66,.56,.47,.40,.34,.285,.235];
+const upperStart=(i:number)=>1148+i*29;
+const upperNode=(k:number,j:number):V=>[SIGNS[j][0]*upperR[k],upperY[k],SIGNS[j][1]*upperR[k]];
+for(let k=0;k<upperY.length-1;k++){
+ const t=upperStart(k),end=t+28,g="upper-bay-"+k;
+ for(let j=0;j<4;j++){
+  const n=(j+1)%4,A=upperNode(k,j),B=upperNode(k+1,j),C=upperNode(k+1,n),D=upperNode(k,n);
+  const side:V=[0,.54,0];
+  add(g,A,B,Math.max(.050,.091-k*.0035),t,end,side,steel,.083);
+  add(g,B,C,Math.max(.036,.060-k*.002),t,end,side,light,.055);
+  add(g,(k+j)%2===0?A:D,(k+j)%2===0?C:B,Math.max(.032,.045-k*.001),t,end,side,dark);
+  if(k===0)add(g,A,D,.065,t,end,side,steel);
+ }
+}
+// Upper gallery perimeter and guard rail: distinct elevations, intended joints only.
+for(let j=0;j<4;j++){
+ const n=(j+1)%4;
+ const at=(i:number,y:number,r:number):V=>[SIGNS[i][0]*r,y,SIGNS[i][1]*r];
+ add("gallery-rail",at(j,27.75,.445),at(j,28.01,.445),.037,1510+j*2,1538+j*2,[0,.28,0],steel);
+ add("gallery-rail",at(j,28.01,.445),at(n,28.01,.445),.034,1518+j*2,1546+j*2,[0,.28,0],light);
+ add("gallery-bracket",at(j,27.40,.29),at(j,27.64,.445),.042,1469+j*2,1497+j*2,[0,.24,0],dark);
+}
+// Historic design height (30 world units at illustrative 10 m/unit), without modern antenna.
+for(let j=0;j<4;j++){
+ const n=(j+1)%4;
+ const lo:V=[SIGNS[j][0]*.235,29.2,SIGNS[j][1]*.235],hi:V=[SIGNS[j][0]*.15,29.65,SIGNS[j][1]*.15];
+ const next:V=[SIGNS[n][0]*.15,29.65,SIGNS[n][1]*.15];
+ add("summit-cap",lo,hi,.050,1498,1532,[0,.45,0],steel,.055);
+ add("summit-cap",hi,next,.041,1506,1538,[0,.36,0],light);
+ add("summit-spire",hi,[0,30.0,0],.042,1538,1568,[0,.30,0],dark);
 }
 export const MEMBERS=members;
 export function legAngle(frame:number){return .025*(1-ease((frame-365)/125));}
@@ -66,7 +99,7 @@ export function pose(m:Member,frame:number){
  // C2 approach/align/settle: lateral alignment finishes before the vertical landing.
  // Staged rigid module fades in while stationary, then accelerates/decelerates without overshoot.
  const xz=1-ease(u/.67),y=1-ease((u-.24)/.76);
- const opacity=ease((frame-m.start+10)/10);
+ let opacity=ease((frame-m.start+10)/10);
  const a=vv(m.a),b=vv(m.b);
  if(m.leg){
   const [sx,sz]=m.leg,axis=new THREE.Vector3(sz,0,-sx).normalize(),pivot=new THREE.Vector3(sx*5,.30,sz*5);
@@ -75,20 +108,52 @@ export function pose(m:Member,frame:number){
  }
  const delta=new THREE.Vector3(m.side[0]*xz,m.side[1]*y,m.side[2]*xz);
  a.add(delta);b.add(delta);
+ // Deliberate illustrative dismantling of temporary timber after permanent deck support.
+ // Fade upper bays first; don't reset the permanent assembly or change member lengths.
+ if(m.group.startsWith("support-")){
+  const bay=Number(m.group.slice(m.group.lastIndexOf("-")+1));
+  const retire=1150+(4-bay)*12;
+  opacity*=1-ease((frame-retire)/42);
+ }
  return {a,b,opacity,visible:opacity>.00001,settled:frame>=m.end};
 }
 export function activeHeight(f:number){
  const ends=levels.slice(1).map((h,i)=>({h,start:i<5?i*62:726+(i-5)*55,end:(i<5?i*62:726+(i-5)*55)+58}));
  let h=.30;for(const x of ends)h=lerp(h,x.h,ease((f-x.start)/Math.max(1,x.end-x.start)));
+ h=lerp(h,11.77,ease((f-1090)/53));
+ for(let k=0;k<upperY.length-1;k++)h=lerp(h,upperY[k+1],ease((f-upperStart(k))/28));
+ h=lerp(h,29.65,ease((f-1498)/40));
+ h=lerp(h,30,ease((f-1538)/30));
  return h;
 }
 export function panelPose(f:number,level:1|2,i:number){
- const start=(level===1?630:1048)+i*(level===1?12:1.2);
- const dur=level===1?43:7;
+ const start=(level===1?630:1090)+i*(level===1?12:7);
+ const dur=level===1?43:32;
  const u=clamp((f-start)/dur);
  const r=level===1?3.51:1.38,y=level===1?5.925:11.725,[sx,sz]=SIGNS[i];
  const side=.27*(1-ease(u/.65)),lift=.92*(1-ease((u-.22)/.78));
  return {p:[sx*(r/2+side),y+lift,sz*(r/2+side)] as V,s:[r-.018,.085,r-.018] as V,opacity:ease((f-start+9)/9),settled:u===1};
+}
+export function galleryPose(f:number){
+ return {p:[0,27.69+.48*(1-ease((f-1480)/35)),0] as V,s:[.93,.08,.93] as V,opacity:ease((f-1470)/10),settled:f>=1515};
+}
+function railAt(y:number):V{
+ let i=1;while(i<levels.length-1&&y>levels[i])i++;
+ const u=clamp((y-levels[i-1])/(levels[i]-levels[i-1]));
+ const c=lerp(centers[i-1],centers[i],u),r=lerp(halves[i-1],halves[i],u);
+ return [c+r+.19,y,c];
+}
+// Illustrative mounted steam hoist following the outer guide of the front leg.
+// Geometry, labels and animation use the same coordinates.
+export function hoistPose(f:number){
+ const alpha=ease((f-726)/18)*(1-ease((f-1110)/35));
+ const y=5.76+4.66*ease((f-745)/248)*(1-ease((f-1007)/105));
+ const railA=railAt(5.70),railB=railAt(Math.min(11.48,Math.max(y+.18,activeHeight(f))));
+ const attach=railAt(y),x=attach[0]+.52,z=attach[2];
+ const base:V=[x,y+.12,z],mastTop:V=[x,y+1.42,z],tip:V=[x+1.62,y+1.32,z];
+ const loadY=y-1.28+.70*ease((f-825)/90)-.30*ease((f-920)/85);
+ const loadTop:V=[tip[0],loadY+.48,z],load:V=[tip[0],loadY,z];
+ return {alpha,y,x,z,railA,railB,attach,base,mastTop,tip,loadTop,load};
 }
 export function jackPose(f:number,sx:number){
  const amount=ease((f-336)/70),slide=(1-ease((f-297)/35))*.8+ease((f-644)/45)*1.5;
@@ -101,11 +166,19 @@ export const SHOTS=[
  shot("site-plan","top-down",0,[[10,18,19],[5,18,15],[1,17,14]],[[0,1.0,0],[0,1.5,0],[0,2,0]],[53,50]),
  shot("follow-bay","truck",1,[[13,3.8,13],[11.7,4.9,11.8],[10.8,6.1,11.3]],[[4.2,2.4,4.2],[3.8,3.3,3.8],[3.4,4.1,3.4]],[46,45]),
  shot("four-legs","tilt",2,[[0,1.0,22],[0,1.3,21.5],[0,1.4,21]],[[0,2.1,0],[0,3.2,0],[0,4.0,0]],[48,47]),
- shot("jack-detail","macro-dolly",3,[[9.7,1.7,8.4],[9.0,1.5,8.0],[8.5,1.3,7.65]],[[6.52,.78,5],[6.52,.85,5],[6.52,.9,5]],[39,36]),
+ shot("jack-detail","contextual-macro",3,[[13.7,4.8,13],[13.3,4.3,12.6],[12.9,4.0,12.2]],[[6.1,1.40,5.0],[6.1,1.30,5.0],[6.12,1.22,5.0]],[48,46]),
  shot("join-hold","locked-reconstruction",4,[[0,8.4,23],[0,8.5,23],[0,8.5,23]],[[0,3.9,0],[0,4.1,0],[0,4.2,0]],[47,47]),
  shot("deck-edge","lateral-track",5,[[-10,7.6,16],[-6,7.6,16],[-2,7.6,16]],[[0,5.6,0],[0,5.8,0],[0,5.8,0]],[44,44]),
- shot("climb","vertical-crane",6,[[12,5.3,18],[12,8,18],[11.7,11.2,18]],[[0,5.6,0],[0,7.8,0],[0,9.6,0]],[48,46]),
- shot("second-reveal","pullback",7,[[13,10.8,22],[16,14.6,28],[19,17.5,34]],[[0,6.5,0],[0,6.5,0],[0,6.5,0]],[45,45])
+ shot("climb","vertical-crane",6,[[12,5.3,18],[12,7.6,18],[11.7,9.2,18]],[[0,5.7,0],[0,6.7,0],[0,8,0]],[48,46]),
+ shot("steam-hoist","follow-action",7,[[12.7,9.3,11.8],[12.5,10.8,11.4],[12.1,12.0,10.9]],[[4.2,7.4,2.4],[3.9,8.1,2.3],[3.7,9.0,2.1]],[48,47]),
+ shot("steel-bays","side-truck",8,[[-14,9.5,20],[-12.5,11.3,19],[-10.6,12.6,18]],[[0,8.5,0],[0,9.5,0],[0,10.6,0]],[48,46]),
+ shot("second-deck","assembly-hold",9,[[0,16.8,21],[0,16.9,21],[0,16.9,21]],[[0,11.35,0],[0,11.45,0],[0,11.5,0]],[45,45]),
+ shot("upper-frame","diagonal-dolly",10,[[11,14.5,22],[10,17,21],[8.7,20.4,20]],[[0,13,0],[0,15,0],[0,18,0]],[47,46]),
+ shot("taper","profile-rise",11,[[24,16,8],[25,20,8],[27,23,8]],[[0,13,0],[0,15,0],[0,18.4,0]],[52,51]),
+ shot("summit-construction","ascending-reveal",12,[[10,23,18],[8,27,16],[7,30.3,15]],[[0,21,0],[0,24.4,0],[0,27.8,0]],[47,45]),
+ shot("cap-detail","precision-dolly",13,[[6,31.3,11],[5.2,31.0,10.4],[4.6,30.7,10]],[[0,28.6,0],[0,29.0,0],[0,29.35,0]],[44,42]),
+ shot("tower-scale","long-pullback",14,[[15,22.5,35],[17,20.4,40],[19,19.0,45]],[[0,16.0,0],[0,15.3,0],[0,14.7,0]],[48,49]),
+ shot("final-hero","wide-finale",15,[[24,19,43],[21,18,46],[18,17.5,47]],[[0,14.7,0],[0,14.6,0],[0,14.5,0]],[49,49])
 ];
 const curves=SHOTS.map(s=>({p:new THREE.CatmullRomCurve3(s.p.map(vv),false,"centripetal"),q:new THREE.CatmullRomCurve3(s.q.map(vv),false,"centripetal")}));
 export function cameraState(f:number){
