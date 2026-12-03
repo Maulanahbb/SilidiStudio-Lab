@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "EIFFEL 02 — Empat Kaki, Satu Titik Temu",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 96,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_eiffel_duo",
+    "bgm": {
+      "track": "eiffel_score",
+      "volume": 0.11
+    }
+  },
+  "scenes": [
+    {
+      "id": "eiffel_b_01_hero",
+      "speaker": "narrator",
+      "text": "Coba bayangin empat kaki besi raksasa yang miring ke dalam. Di atas tanah Paris, semuanya harus bertemu tanpa ada satu lubang sambungan yang meleset. Gimana insinyurnya melakukan itu?",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "bertemu",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "hero",
+          "anchorWord": "bertemu",
+          "label": "hero"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_02_foundation",
+      "speaker": "narrator",
+      "text": "Rahasia pertama ada di bawah tanah. Empat kaki berdiri di atas fondasi terpisah. Di dekat Sungai Seine, kotak kedap air memungkinkan pekerjaan berlangsung di bawah permukaan air.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10.8,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "air",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "foundation",
+          "anchorWord": "air",
+          "label": "foundation"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_03_factory",
+      "speaker": "narrator",
+      "text": "Rahasia berikutnya adalah persiapan. Besi dipotong dan lubang sambungannya dibuat di bengkel. Bagian yang sudah dipersiapkan dibawa ke lokasi. Itulah sebabnya pemasangan bisa berlangsung cepat.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "bengkel",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "factory",
+          "anchorWord": "bengkel",
+          "label": "factory"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_04_legs",
+      "speaker": "narrator",
+      "text": "Tapi ada masalah. Selama empat kaki belum terhubung, balok-balok yang miring membutuhkan bantuan perancah kayu. Penopang sementara menjaga posisi sebelum lantai pertama dirangkai.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "perancah",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "legs",
+          "anchorWord": "perancah",
+          "label": "legs"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_05_join",
+      "speaker": "narrator",
+      "text": "Sebuah selisih kecil di dasar bisa menyulitkan pertemuan bagian atas. Jadi, insinyur menggunakan dongkrak hidrolik pada dua kaki dan kotak pasir untuk membantu penyetelan. Posisi disesuaikan dengan teliti.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "hidrolik",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "join",
+          "anchorWord": "hidrolik",
+          "label": "join"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_06_rivet",
+      "speaker": "narrator",
+      "text": "Ketika bagian sudah tepat, paku keling menguncinya. Paku yang panas dibentuk di tempat, lalu mendingin dan menyusut. Jutaan sambungan membuat rangka-rangka kecil menjadi satu struktur besar.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10.4,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "menyusut",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "rivet",
+          "anchorWord": "menyusut",
+          "label": "rivet"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_07_rise",
+      "speaker": "narrator",
+      "text": "Begitu lantai pertama menyatu, pekerjaan berlanjut ke atas. Crane uap bergerak mengikuti rel yang kelak digunakan untuk lift. Bagian baru diangkat, disambung, dan menara makin tinggi.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10.4,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "crane",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "rise",
+          "anchorWord": "crane",
+          "label": "rise"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_08_wind",
+      "speaker": "narrator",
+      "text": "Perhatikan juga bentuknya. Bagian bawah menara sangat lebar, lalu menyempit ke arah puncak. Bentuk lengkung kaki dirancang agar struktur mampu menghadapi gaya angin dengan efisien.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_fast",
+          "anchorWord": "angin",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "wind",
+          "anchorWord": "angin",
+          "label": "wind"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_b_09_final",
+      "speaker": "narrator",
+      "text": "Pada Maret tahun seribu delapan ratus delapan puluh sembilan, semuanya selesai. Pelajarannya bukan cuma soal besi yang kuat, tapi juga ketepatan, urutan perakitan, dan cara membuat setiap bagian bekerja bersama.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 12,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "epic_reveal_brass",
+          "anchorWord": "bersama",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "final",
+          "anchorWord": "bersama",
+          "label": "final"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

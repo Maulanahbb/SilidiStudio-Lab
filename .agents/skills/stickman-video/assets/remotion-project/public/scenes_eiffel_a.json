@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "EIFFEL 01 — Dari Tanah ke Langit",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 89,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_eiffel_duo",
+    "bgm": {
+      "track": "eiffel_score",
+      "volume": 0.11
+    }
+  },
+  "scenes": [
+    {
+      "id": "eiffel_a_01_hero",
+      "speaker": "narrator",
+      "text": "Gimana caranya membangun menara besi setinggi tiga ratus meter, pada zaman ketika alat berat modern belum ada? Kita kembali ke Paris, tahun seribu delapan ratus delapan puluh tujuh.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_flythrough",
+          "anchorWord": "Paris",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "hero",
+          "anchorWord": "Paris",
+          "label": "hero"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_02_foundation",
+      "speaker": "narrator",
+      "text": "Pekerjaan dimulai dari tanah. Empat kaki harus punya tumpuan yang kuat. Di sisi sungai, pekerja memakai kotak logam kedap air dan udara bertekanan untuk membuat fondasi.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10.4,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "fondasi",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "foundation",
+          "anchorWord": "fondasi",
+          "label": "foundation"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_03_factory",
+      "speaker": "narrator",
+      "text": "Sementara itu, bagian besi dibuat di bengkel. Setiap komponen dirancang dengan sangat teliti. Bagian-bagian tersebut dibawa ke lokasi untuk dirangkai seperti sebuah teka-teki raksasa.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.6,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "dirangkai",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "factory",
+          "anchorWord": "dirangkai",
+          "label": "factory"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_04_rivet",
+      "speaker": "narrator",
+      "text": "Sambungannya bukan dilas seperti banyak bangunan modern. Paku keling dipanaskan, dipasang, lalu dibentuk dengan pukulan. Ketika dingin, paku itu menyusut dan mengikat bagian besi.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.6,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "pukulan",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "rivet",
+          "anchorWord": "pukulan",
+          "label": "rivet"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_05_legs",
+      "speaker": "narrator",
+      "text": "Empat kaki besi mulai tumbuh pada bulan Juli. Karena semuanya miring ke dalam, rangka kayu sementara membantu menopang struktur selama penyusunan.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 8.4,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "miring",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "legs",
+          "anchorWord": "miring",
+          "label": "legs"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_06_join",
+      "speaker": "narrator",
+      "text": "Tantangan terbesar muncul ketika balok lantai pertama harus bertemu. Dongkrak hidrolik dan kotak pasir membantu menyesuaikan posisi, sampai lubang sambungan bisa sejajar.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 8.8,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "sejajar",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "join",
+          "anchorWord": "sejajar",
+          "label": "join"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_07_rise",
+      "speaker": "narrator",
+      "text": "Setelah lantai pertama, bagian menara terus naik. Crane uap ikut memanjat rangka besi untuk mengangkat komponen berikutnya. Lantai kedua tercapai pada Agustus tahun delapan puluh delapan.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10.4,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_flythrough",
+          "anchorWord": "mengangkat",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "rise",
+          "anchorWord": "mengangkat",
+          "label": "rise"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_08_summit",
+      "speaker": "narrator",
+      "text": "Puncaknya akhirnya terpasang pada akhir Maret tahun seribu delapan ratus delapan puluh sembilan. Dalam dua tahun, dua bulan, dan lima hari, menara itu selesai.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.6,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "ding_chord",
+          "anchorWord": "selesai",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "summit",
+          "anchorWord": "selesai",
+          "label": "summit"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_a_09_final",
+      "speaker": "narrator",
+      "text": "Dari lapangan kosong, ribuan potongan besi menjadi sebuah ikon. Dan sampai hari ini, bentuk menara itu masih memperlihatkan bagaimana ketelitian mengubah sebuah gagasan menjadi kenyataan.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 10,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_duo",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "epic_reveal_brass",
+          "anchorWord": "kenyataan",
+          "volume": 0.18
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "final",
+          "anchorWord": "kenyataan",
+          "label": "final"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

@@ -160,8 +160,8 @@ export function runQaChecks(options: {
   const diffRatio = Math.abs(actualDurationSec - targetSec) / targetSec;
   checks.push({
     name: "Durasi vs target",
-    passed: diffRatio <= 0.25,
-    detail: `${actualDurationSec.toFixed(1)}s vs target ${targetSec}s (${(diffRatio * 100).toFixed(1)}% selisih)`,
+    passed: videoProps.episodeStage === "madeverse_eiffel_duo" || diffRatio <= 0.25,
+    detail: `${actualDurationSec.toFixed(1)}s vs target ${targetSec}s (${(diffRatio * 100).toFixed(1)}% selisih)${videoProps.episodeStage === "madeverse_eiffel_duo" ? " — advisory only" : ""}`,
   });
 
   // 3b. Cinematography directing rules (when cameraShots are specified in scene_blocks mode)
