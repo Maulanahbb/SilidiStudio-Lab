@@ -42,7 +42,15 @@ export type Character25DMouthStyle =
   | "frown"
   | "shocked";
 
+export interface Character25DActing {
+  lean?: number;
+  reach?: number;
+  open?: number;
+  walk?: number;
+  headLift?: number;
+}
 export interface Character25DProps {
+  acting?: Character25DActing;
   preset?: Character25DPreset;
   position?: [number, number, number];
   scale?: number;
@@ -139,7 +147,7 @@ function drawCharacterFrame(
       | "frame"
       | "fps"
     >
-  > & { outfitColor?: string; hatColor?: string },
+  > & { outfitColor?: string; hatColor?: string; acting?: Character25DActing },
 ) {
   ctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
   const timeSec = props.frame / Math.max(1, props.fps);
@@ -156,16 +164,26 @@ function drawCharacterFrame(
   const isLean = props.stance === "lean_inspect";
   const isSit = props.stance === "sit_dangle" || props.stance === "sit_lounge";
 
-  const torsoOffsetY = (isCrouch ? 120 : isLean ? 55 : isSit ? 60 : 0) + breath;
-  const torsoTilt = isCrouch ? -0.24 : isLean ? 0.16 : isSit ? -0.06 : 0;
-  const headCenterX = cx + (isCrouch ? 36 : isLean ? -12 : 0);
-  const headCenterY = 308 + torsoOffsetY * 0.85;
+  const acting = props.acting;
+  const lean = acting?.lean ?? 0;
+  const walk = acting?.walk ?? 0;
+  const step = Math.sin(timeSec * Math.PI * 2.6);
+  const torsoOffsetY = (isCrouch ? 120 : isLean ? 55 : isSit ? 60 : 0) + breath + lean * 30 + walk * (1 - Math.abs(step)) * 7;
+  const torsoTilt = (isCrouch ? -0.24 : isLean ? 0.16 : isSit ? -0.06 : 0) + lean * .13;
+  const headCenterX = cx + (isCrouch ? 36 : isLean ? -12 : 0) - lean * 8;
+  const headCenterY = 308 + torsoOffsetY * 0.85 - (acting?.headLift ?? 0) * 12;
   const headR = 136;
 
   // 1. LEGS (anchored cleanly around ground y = 960 when standing)
   const hipY = 678 + torsoOffsetY;
   const hipX = cx + (isCrouch ? -18 : 0);
-  if (isCrouch) {
+  if (acting) {
+    const swing = 52 * step * walk;
+    const footL = 955 - Math.max(0, step) * walk * 16;
+    const footR = 955 - Math.max(0, -step) * walk * 16;
+    drawLimbCurve(ctx, hipX - 24, hipY, hipX - 42 + swing*.5, hipY + 140, hipX - 66 + swing, footL, 17);
+    drawLimbCurve(ctx, hipX + 24, hipY, hipX + 44 - swing*.5, hipY + 140, hipX + 68 - swing, footR, 17);
+  } else if (isCrouch) {
     drawLimbCurve(ctx, hipX - 24, hipY, hipX - 75, hipY + 75, hipX - 18, 955, 17);
     drawLimbCurve(ctx, hipX + 20, hipY, hipX - 25, hipY + 95, hipX + 52, 955, 17);
   } else if (props.stance === "sit_dangle") {
@@ -324,7 +342,13 @@ function drawCharacterFrame(
   const shL = cx - 72;
   const shR = cx + 72;
 
-  if (isCrouch) {
+  if (acting) {
+    const reach = Math.max(0, Math.min(1, acting.reach ?? 0));
+    const open = Math.max(0, Math.min(1, acting.open ?? 0));
+    const swing = walk * step * 28;
+    drawLimbCurve(ctx, shL, shY, cx - 112 - open*24, shY + 68 - open*26, cx - 72 - open*72 + swing, shY + 138 - open*112, 14, 10);
+    drawLimbCurve(ctx, shR, shY, cx + 112 + reach*18, shY + 68 - reach*95, cx + 72 + reach*115 + open*48 - swing, shY + 138 - reach*214 - open*104, 14, 10);
+  } else if (isCrouch) {
     drawLimbCurve(ctx, shL, shY, cx - 108, shY + 55, cx - 22, shY + 125, 14, 10);
     drawLimbCurve(ctx, shR, shY, cx + 115, shY + 52, cx + 65, shY + 118, 14, 10);
     // Hacksaw prop
@@ -824,6 +848,7 @@ export const Character25D: React.FC<Character25DProps> = ({
   lookAtCameraPos,
   yaw = 0,
   flipX = false,
+  acting,
   stance = "stand",
   eyeStyle = "calm_half",
   mouthStyle = "auto",
@@ -872,6 +897,7 @@ export const Character25D: React.FC<Character25DProps> = ({
       drawCharacterFrame(ctx, {
         preset,
         flipX,
+        acting,
         stance,
         eyeStyle,
         mouthStyle,
@@ -902,6 +928,7 @@ export const Character25D: React.FC<Character25DProps> = ({
       }
     }
   }, [
+    acting,
     angerColor,
     angerLevel,
     angerSteam,

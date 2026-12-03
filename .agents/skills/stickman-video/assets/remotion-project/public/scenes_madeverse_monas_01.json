@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "MADEVERSE - Gimana Monas Dibangun",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 46,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "karaoke",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [
+      "Monas",
+      "meter",
+      "tiang",
+      "cawan",
+      "marmer",
+      "emas",
+      "kemerdekaan",
+      "Indonesia"
+    ],
+    "scene_pad_sec": 0.2,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_monas_01",
+    "bgm": {
+      "track": "monas_cinematic_bed",
+      "volume": 0.16
+    }
+  },
+  "scenes": [
+    {
+      "id": "monas_s01",
+      "speaker": "narrator",
+      "text": "Monas menjulang seratus tiga puluh dua meter. Tapi gimana cara monumen ini dibangun?",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 5.7,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_flythrough",
+          "anchorWord": "menjulang",
+          "volume": 0.36
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "tower",
+          "anchorWord": "menjulang",
+          "label": "132"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s02",
+      "speaker": "narrator",
+      "text": "Pada tujuh belas Agustus seribu sembilan ratus enam puluh satu, tiang pertama dipancang.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5.8,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "dipancang",
+          "volume": 0.58
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "pile",
+          "anchorWord": "dipancang",
+          "label": "1961"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s03",
+      "speaker": "narrator",
+      "text": "Fondasi dan dasar monumen disiapkan. Dari sana, pelataran berbentuk cawan mulai terlihat.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5.3,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "cawan",
+          "volume": 0.35
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "base",
+          "anchorWord": "cawan",
+          "label": "cawan"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s04",
+      "speaker": "narrator",
+      "text": "Batang tugu menjulang, dilapisi marmer, hingga pelataran pandang di ketinggian seratus lima belas meter.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5.7,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "menjulang",
+          "volume": 0.36
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "shaft",
+          "anchorWord": "menjulang",
+          "label": "115"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s05",
+      "speaker": "narrator",
+      "text": "Di bagian bawahnya, ada museum sejarah. Tingginya delapan meter.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 4.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "page_turn_soft",
+          "anchorWord": "museum",
+          "volume": 0.26
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "museum",
+          "anchorWord": "museum",
+          "label": "museum"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s06",
+      "speaker": "narrator",
+      "text": "Lidah api berlapis emas menjadi mahkota, simbol semangat perjuangan yang tak pernah padam.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5.6,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "ding_chord",
+          "anchorWord": "mahkota",
+          "volume": 0.35
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "gold",
+          "anchorWord": "mahkota",
+          "label": "Lidah api"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s07",
+      "speaker": "narrator",
+      "text": "Tinggi cawan tujuh belas meter, museum delapan, dan cawan berukuran empat puluh lima kali empat puluh lima meter. Itulah angka kemerdekaan.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 8,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_fast",
+          "anchorWord": "cawan",
+          "volume": 0.24
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "measure",
+          "anchorWord": "cawan",
+          "label": "kemerdekaan"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_s08",
+      "speaker": "narrator",
+      "text": "Monas dibuka untuk umum pada dua belas Juli seribu sembilan ratus tujuh puluh lima. Dari tanah lapang, lahirlah simbol Indonesia.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 8,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "epic_reveal_brass",
+          "anchorWord": "Indonesia",
+          "volume": 0.42
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "reveal",
+          "anchorWord": "Indonesia",
+          "label": "1975"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}
