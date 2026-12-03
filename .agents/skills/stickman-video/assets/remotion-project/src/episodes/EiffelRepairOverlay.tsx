@@ -3,26 +3,56 @@ import {AbsoluteFill,useCurrentFrame} from "remotion";
 import type {Layout} from "./EiffelRepairLayout";
 import planJson from "../generated/eiffel-v2-layout.json";
 const plan=planJson as unknown as (Layout|null)[];
-const accent="#a9eee6";
+const accent="#b9f5e9",ink="#213b3e",white="#fffaf0";
+const Pin:React.FC<{p:Layout}>=({p})=>{
+ if(!p.anchor)return null;const [x,y]=p.anchor;
+ const common={stroke:accent,strokeWidth:3.2,fill:"none",strokeLinecap:"round" as const,strokeLinejoin:"round" as const};
+ switch(p.style){
+ case "ring":return <g><circle cx={x} cy={y} r={12} {...common}/><circle cx={x} cy={y} r={3.2} fill={accent}/></g>;
+ case "reticle":return <g><path d={`M ${x} ${y-12} L ${x+12} ${y} ${x} ${y+12} ${x-12} ${y} Z`} {...common}/><circle cx={x} cy={y} r={3} fill={accent}/></g>;
+ case "bracket":return <path d={`M${x-6} ${y-10}h-6v20h6 M${x+6} ${y-10}h6v20h-6`} {...common}/>;
+ case "angle":return <g><path d={`M${x-10} ${y+9}L${x} ${y}L${x+10} ${y+9}`} {...common}/><circle cx={x} cy={y} r={3.1} fill={accent}/></g>;
+ case "datum":return <g><path d={`M${x} ${y} l-9 13h18Z`} {...common}/><circle cx={x} cy={y} r={3} fill={accent}/></g>;
+ case "rail":return <g><path d={`M${x-9} ${y-7}h18m-18 14h18`} {...common}/><circle cx={x} cy={y} r={3.2} fill={accent}/></g>;
+ default:return <circle cx={x} cy={y} r={5} fill={accent} stroke={ink} strokeWidth={2}/>;
+ }
+};
+const Label:React.FC<{p:Layout}>=({p})=>{
+ const {x,y,w,h}=p.rect,reverse=p.dock==="right"&&p.mode==="line",tx=reverse?x+w:x;
+ const align=reverse?"end":"start";
+ const main=p.style==="ring"?42:p.style==="reticle"?36:34;
+ const underline=y+h-7,direction=reverse?-1:1;
+ return <g fontFamily="Arial, sans-serif" textAnchor={align} opacity={p.alpha}>
+  <text x={tx} y={y+30} fontSize={main} fontWeight={850} fill={white} stroke={ink} strokeWidth={3.6} paintOrder="stroke">{p.main}</text>
+  <text x={tx} y={y+65} fontSize={26} fontWeight={600} fill="#e5f3ef" stroke={ink} strokeWidth={3.2} paintOrder="stroke">{p.sub}</text>
+  {/* Stable typography and a continuous accent rail, no blocking fill. The
+      leader docks to the exact endpoint of this line when present. */}
+  <path d={`M ${tx} ${underline} h ${direction*Math.min(w, p.style==="rail"?150:p.style==="datum"?110:76)}`} fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round"/>
+  <path d={`M ${tx} ${underline} h ${direction*Math.min(w, p.style==="rail"?150:p.style==="datum"?110:76)}`} fill="none" stroke={accent} strokeWidth={3.4} strokeLinecap="round"/>
+  {p.style==="bracket"&&<path d={`M${tx} ${underline-8}v8`} stroke={accent} strokeWidth={3.5}/>}
+  {p.style==="datum"&&<path d={`M${tx+direction*104} ${underline-6}v12`} stroke={accent} strokeWidth={3}/>}
+ </g>;
+};
 export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
  const f=useCurrentFrame()+from,p=plan[f];
+ // Keep alignment stable even during a leader fade. Text-only fallback keeps
+ // the same slot and dock side from the nearest valid run in this beat.
+ const prev=p&&p.mode==="text"?plan.slice(0,f).reverse().find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
+ const next=p&&p.mode==="text"?plan.slice(f+1).find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
+ const label=p&&p.mode==="text"&&(prev||next)?{...p,dock:(prev||next)!.dock,mode:"line" as const}:p;
  return <AbsoluteFill style={{pointerEvents:"none"}}>
   <svg width="100%" height="100%" viewBox="0 0 1080 1920">
-   <g fontFamily="Arial, sans-serif" fontWeight={750} stroke="#253b3b" strokeWidth={3} paintOrder="stroke">
-    <text x={66} y={115} fontSize={25} fill="#fffdf3" letterSpacing={1.5}>MADEVERSE / EIFFEL</text>
+   <g fontFamily="Arial,sans-serif" fontWeight={750} stroke={ink} strokeWidth={3} paintOrder="stroke">
+    <text x={66} y={115} fontSize={25} fill={white} letterSpacing={1.5}>MADEVERSE / EIFFEL</text>
     <text x={66} y={151} fontSize={20} fill="#dbebe6">{f<336?"01 / EMPAT KAKI":"02 / PENYATUAN"}</text>
     <text x={66} y={1745} fontSize={19} fill="#f4f1e5" letterSpacing={1}>REKONSTRUKSI ILUSTRATIF</text>
    </g>
-   {p&&<g opacity={p.alpha}>
-    {p.anchor&&p.mode!=="text"&&<>
-      <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke="#203c3d" strokeWidth={4.4} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={accent} strokeWidth={2.1} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-      {p.mode==="ring"?<circle cx={p.anchor[0]} cy={p.anchor[1]} r={10} fill="none" stroke={accent} strokeWidth={2.4}/>:p.mode==="bracket"?<path d={`M${p.anchor[0]-9} ${p.anchor[1]-6}v12m18 -12v12`} stroke={accent} strokeWidth={2.4} fill="none"/>:<circle cx={p.anchor[0]} cy={p.anchor[1]} r={4.1} fill={accent} stroke="#214043" strokeWidth={1.6}/>}
-    </>}
-    <text x={p.rect.x} y={p.rect.y+32} fontSize={34} fontWeight={850} fontFamily="Arial, sans-serif" fill="#fffaf0" stroke="#253b3b" strokeWidth={3.1} paintOrder="stroke">{p.main}</text>
-    <text x={p.rect.x} y={p.rect.y+65} fontSize={25} fontWeight={600} fontFamily="Arial, sans-serif" fill="#e5f3ef" stroke="#253b3b" strokeWidth={3} paintOrder="stroke">{p.sub}</text>
-    {p.mode==="text"&&<path d={`M${p.rect.x} ${p.rect.y+76}h66`} stroke={accent} strokeWidth={2.4}/>}
+   {p&&p.mode==="line"&&p.anchor&&<g opacity={Math.min(p.alpha,p.lineAlpha)}>
+    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={ink} strokeWidth={6.6} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={accent} strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <Pin p={p}/>
    </g>}
+   {label&&<Label p={label}/>}
   </svg>
  </AbsoluteFill>;
 };

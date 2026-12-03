@@ -4,22 +4,23 @@
 import * as THREE from "three";
 import {MEMBERS,pose,cameraState,panelPose,jackPose,type V} from "./EiffelRepairModel";
 export const PILOT_FRAMES=726;
-const W=1080,H=1920,C=16,NX=Math.ceil(W/C),NY=Math.ceil(H/C),PAD=7;
+const W=1080,H=1920,C=12,NX=Math.ceil(W/C),NY=Math.ceil(H/C),PAD=5;
 type P={x:number;y:number;z:number;visible:boolean};
 type XY=[number,number];
 type Rect={x:number;y:number;w:number;h:number};
-type Anchor={id:string;p:P};
-export type Layout={key:string;mode:"line"|"ring"|"bracket"|"text";main:string;sub:string;rect:Rect;path:XY[];anchor?:XY;alpha:number;target?:string;slot:string};
+type Anchor={id:string;key:string;p:P};
+type Style="ring"|"elbow"|"bracket"|"reticle"|"angle"|"rail"|"datum";
+export type Layout={key:string;style:Style;mode:"line"|"text";main:string;sub:string;rect:Rect;path:XY[];anchor?:XY;alpha:number;lineAlpha:number;target?:string;slot:string;dock:"left"|"right";route?:number};
 type Ob={id:string;a:V;b:V;radius:number};
-type SceneContext={key:string;main:string;sub:string;style:"line"|"ring"|"bracket";prefix:string[];fallback:string[]};
+type SceneContext={key:string;main:string;sub:string;style:Style;prefix:string[];fallback:string[]};
 const context=(f:number):SceneContext=>{
- if(f<118)return {key:"foundation",main:"4 TUMPUAN",sub:"Fondasi kaki terpisah",style:"ring",prefix:["foot-"],fallback:["leg-"]};
- if(f<240)return {key:"assembly",main:"MODUL RANGKA",sub:"Didekatkan lalu dipasang",style:"line",prefix:["leg-2-bay-2","leg-2-bay-1","leg-2-bay-3"],fallback:["leg-"]};
+ if(f<118)return {key:"foundation",main:"4 TUMPUAN",sub:"Fondasi kaki terpisah",style:"ring",prefix:["foot-"],fallback:[]};
+ if(f<240)return {key:"assembly",main:"MODUL RANGKA",sub:"Didekatkan lalu dipasang",style:"elbow",prefix:["leg-2-bay-2","leg-2-bay-1","leg-2-bay-3"],fallback:["leg-"]};
  if(f<336)return {key:"scaffold",main:"PERANCAH",sub:"Penyangga sementara",style:"bracket",prefix:["support-1-1","support--1-1"],fallback:["support-"]};
- if(f<425)return {key:"jack",main:"DONGKRAK",sub:"Mengoreksi sudut kaki",style:"ring",prefix:["jack-1"],fallback:["leg-2-"]};
- if(f<505)return {key:"align",main:"PENYELARASAN",sub:"Sudut kaki disesuaikan",style:"line",prefix:["leg-2-bay-4","leg-3-bay-4"],fallback:["leg-"]};
- if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Empat kaki disatukan",style:"line",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
- return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel turun perlahan",style:"bracket",prefix:["panel-"],fallback:["deck1-joist","deck1-perimeter"]};
+ if(f<425)return {key:"jack",main:"DONGKRAK",sub:"Mengoreksi sudut kaki",style:"reticle",prefix:["jack-1"],fallback:["jack-"]};
+ if(f<505)return {key:"align",main:"PENYELARASAN",sub:"Sudut kaki disesuaikan",style:"angle",prefix:["leg-2-bay-4","leg-3-bay-4"],fallback:["leg-"]};
+ if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Empat kaki disatukan",style:"rail",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
+ return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel turun perlahan",style:"datum",prefix:["panel-"],fallback:["deck1-joist","deck1-perimeter"]};
 };
 const dist=(a:XY,b:XY)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const bound=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -68,9 +69,12 @@ class Screen{
    const t=l2<.001?0:bound(((x-a.x)*dx+(y-a.y)*dy)/l2,0,1);
    if(Math.hypot(x-a.x-dx*t,y-a.y-dy*t)<=r)this.set(ix,iy,idx,a.z+(b.z-a.z)*t);
   });
-  // Midpoint of actual member, not an estimated point in empty space.
-  const mid:V=[(m.a[0]+m.b[0])/2,(m.a[1]+m.b[1])/2,(m.a[2]+m.b[2])/2];
-  this.anchors.push({id:m.id,p:this.project(mid)});
+  // Rigid feature points: fixed fractional locations on the same physical member.
+  // Avoid endpoints at shared structural nodes, where the selected member is ambiguous.
+  for(const t of [.18,.5,.82]){
+   const q:V=[m.a[0]+(m.b[0]-m.a[0])*t,m.a[1]+(m.b[1]-m.a[1])*t,m.a[2]+(m.b[2]-m.a[2])*t];
+   this.anchors.push({id:m.id,key:m.id+"@"+t,p:this.project(q)});
+  }
  }
  box(id:string,p:V,s:V,anchor:V){
   const corners:P[]=[];
@@ -78,7 +82,10 @@ class Screen{
   if(corners.some(q=>q.z<=.09))return;
   const idx=this.ids.push(id)-1,depth=Math.min(...corners.map(q=>q.z));
   this.raster(Math.min(...corners.map(q=>q.x))-PAD,Math.min(...corners.map(q=>q.y))-PAD,Math.max(...corners.map(q=>q.x))+PAD,Math.max(...corners.map(q=>q.y))+PAD,(_,__,ix,iy)=>this.set(ix,iy,idx,depth));
-  this.anchors.push({id,p:this.project(anchor)});
+  this.anchors.push({id,key:id+"@main",p:this.project(anchor)});
+  // Footing and panel corners are real points on their bounding surfaces; jack target
+  // stays on the piston head, not arbitrary corners of its conservative proxy.
+  if(!id.startsWith("jack-"))corners.forEach((q,i)=>this.anchors.push({id,key:id+"@corner"+i,p:q}));
  }
  ownerAt(x:number,y:number){
   if(x<0||x>=W||y<0||y>=H)return -2;
@@ -95,74 +102,143 @@ class Screen{
   const z=this.depth[Math.floor(a.p.y/C)*NX+Math.floor(a.p.x/C)];
   return a.p.z<=z+.075;
  }
- routeClear(path:XY[],target:string){
-  const own=this.ids.indexOf(target);let walked=0;
+ routeClear(path:XY[],target:string,r:Rect){
+  const own=this.ids.indexOf(target);let walked=0,exited=false;
+  const limit=target.startsWith("jack-")?145:target.startsWith("foot-")||target.startsWith("panel-")?86:50;
   for(let i=1;i<path.length;i++){
-   const a=path[i-1],b=path[i],l=dist(a,b),n=Math.max(1,Math.ceil(l/5));
-   for(let k=0;k<=n;k++){const t=k/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,owner=this.ownerAt(x,y);
-    // Only the first few pixels may touch the selected member.
-    if(owner!==-1&&!(owner===own&&walked+l*t<=48))return false;
-   }walked+=l;
+   const a=path[i-1],b=path[i],l=dist(a,b),n=Math.max(1,Math.ceil(l/4));
+   for(let k=0;k<=n;k++){
+    const t=k/n,x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t,owner=this.ownerAt(x,y);
+    if(x>r.x+2&&x<r.x+r.w-2&&y>r.y-5&&y<r.y+r.h-13)return false;
+    if(owner===-1)exited=true;
+    else if(owner!==own||exited||walked+l*t>limit)return false;
+   }
+   walked+=l;
   }
   return true;
  }
 }
-function slots(c:SceneContext){
- const width=Math.min(490,Math.max(220,c.main.length*23,c.sub.length*15)),height=82;
- const xs=[{key:"L",x:66},{key:"R",x:W-154-width},{key:"C",x:(W-width)/2-24}];
- return xs.flatMap(a=>[220,360,520,720,920,1120,1320,1500].map(y=>({slot:a.key+"-"+y,rect:{x:a.x,y,w:width,h:height},side:a.key}))).filter(a=>a.rect.x>=52&&a.rect.x+a.rect.w<=W-110);
+type Slot={id:string;rect:Rect};
+type Track={slot:Slot;target:string;anchorKey:string;dock:"left"|"right";route:number;count:number;cost:number};
+const RANGES=[0,118,240,336,425,505,640,PILOT_FRAMES];
+const MIN_LINE=24,FADE=6;
+function slots(c:SceneContext):Slot[]{
+ const width=Math.max(230,c.main.length*24,c.sub.length*15),height=100;
+ const xs=[["L",60],["R",W-120-width],["C",(W-width)/2]] as [string,number][];
+ return xs.flatMap(([k,x])=>[208,332,478,634,800,968,1134,1300,1470,1600].map(y=>({id:k+"-"+y,rect:{x,y,w:width,h:height}}))).filter(s=>s.rect.x>=48&&s.rect.x+s.rect.w<=W-95);
 }
-function routeOptions(a:XY,r:Rect):XY[][]{
- const y=r.y+r.h-7;
- const end:XY=[a[0]<r.x+r.w/2?r.x-8:r.x+r.w+8,y];
- // label is outside the scene silhouette, so the path terminates beside the text.
- return [[a,end],[a,[end[0],a[1]],end],[a,[a[0],end[1]],end],[a,[a[0]+(end[0]-a[0])*.55,a[1]],[a[0]+(end[0]-a[0])*.55,end[1]],end]];
+const length=(p:XY[])=>p.slice(1).reduce((n,b,i)=>n+dist(p[i],b),0);
+function route(a:XY,r:Rect,dock:"left"|"right",n:number):XY[]{
+ const end:XY=[dock==="left"?r.x:r.x+r.w,r.y+r.h-7],stem:XY=[end[0]+(dock==="left"?-24:24),end[1]];
+ const elbow:XY=[stem[0],a[1]];
+ const midX=a[0]+(stem[0]-a[0])*.57,midY=a[1]+(stem[1]-a[1])*.62;
+ // Same topology for the entire track. Last segment docks exactly on label baseline.
+ if(n===0)return [a,stem,end];
+ if(n===1)return [a,elbow,stem,end];
+ if(n===2)return [a,[a[0],midY],[stem[0],midY],stem,end];
+ if(n===3)return [a,[midX,a[1]],[midX,stem[1]],stem,end];
+ return [a,[a[0]+(stem[0]-a[0])*.42,stem[1]],stem,end];
 }
-function planFrame(f:number,previous:Layout|null):Layout|null{
- const c=context(f),screen=new Screen(f),available=slots(c).filter(s=>screen.clearRect(s.rect));
- if(!available.length)return null;
- const primary=screen.anchors.filter(a=>c.prefix.some(s=>a.id.startsWith(s))&&screen.visible(a));
- const fallback=screen.anchors.filter(a=>c.fallback.some(s=>a.id.startsWith(s))&&screen.visible(a));
- const anchors=[...primary,...fallback];
- // Stable shot-local anchor + label slot. If blocked, choose another valid arrangement.
- if(previous?.key===c.key&&previous.target){
-  const a=anchors.find(a=>a.id===previous.target),s=available.find(s=>s.slot===previous.slot);
-  if(a&&s){const paths=routeOptions([a.p.x,a.p.y],s.rect);const path=paths.find(p=>screen.routeClear(p,a.id));
-   if(path)return {...previous,rect:s.rect,path,anchor:[a.p.x,a.p.y],alpha:1};}
- }
- let best:{score:number;layout:Layout}|null=null;
- // Prioritize the exact object class, then choose a visible, short, non-blocking route.
- for(const a of anchors.sort((x,y)=>{
-  const preferred=(q:Anchor)=>c.prefix.some(s=>q.id.startsWith(s))?0:1;
-  return preferred(x)-preferred(y)||Math.abs(y.p.x-W/2)-Math.abs(x.p.x-W/2);
- }).slice(0,64)){
-  const point:XY=[a.p.x,a.p.y];
-  for(const s of available){
-   for(const path of routeOptions(point,s.rect)){
-    const length=path.slice(1).reduce((n,b,i)=>n+dist(path[i],b),0);
-    if(length>680||!screen.routeClear(path,a.id))continue;
-    const score=length+(path.length-2)*15+(c.prefix.some(k=>a.id.startsWith(k))?0:260)+(s.side==="C"?35:0);
-    if(!best||score<best.score)best={score,layout:{key:c.key,mode:c.style,main:c.main,sub:c.sub,rect:s.rect,path,anchor:point,alpha:1,target:a.id,slot:s.slot}};
+const preferredRoutes=(style:Style):number[]=>style==="elbow"||style==="bracket"?[1,3,2,0,4]:style==="rail"||style==="datum"?[3,1,4,0,2]:style==="angle"?[4,0,3,1,2]:[0,4,1,3,2];
+function anchorOK(a:Anchor,c:SceneContext){return [...c.prefix,...c.fallback].some(q=>a.id.startsWith(q));}
+function candidate(screen:Screen,c:SceneContext,t:Track){
+ const a=screen.anchors.find(a=>a.key===t.anchorKey);
+ if(!a||!anchorOK(a,c)||!screen.visible(a)||!screen.clearRect(t.slot.rect))return null;
+ const q:XY=[a.p.x,a.p.y],path=route(q,t.slot.rect,t.dock,t.route);
+ const len=length(path);
+ if(len<30||len>960||!screen.routeClear(path,a.id,t.slot.rect))return null;
+ return {path,anchor:q,target:a.id};
+}
+function runs<T>(a:(T|null)[],min:number){
+ const out:{start:number;end:number}[]=[];
+ for(let i=0;i<a.length;){if(!a[i]){i++;continue;}let j=i+1;while(j<a.length&&a[j])j++;if(j-i>=min)out.push({start:i,end:j});i=j;}
+ return out;
+}
+function choose(c:SceneContext,screens:Screen[]){
+ const sl=slots(c).map(s=>({s,valid:screens.map(x=>x.clearRect(s.rect))})).map(v=>({...v,coverage:v.valid.filter(Boolean).length}));
+ const maxCov=Math.max(...sl.map(s=>s.coverage));
+ // Keep a single safe editorial label slot per beat; rank line coverage within
+ // slots that remain clear. Do not trade away legibility just for a pointer.
+ const candidates=sl.filter(v=>v.coverage>=maxCov-3&&v.coverage>0).sort((a,b)=>b.coverage-a.coverage).slice(0,16);
+ if(!candidates.length)return {slot:null,tracks:[] as {t:Track;frames:ReturnType<typeof candidate>[];runs:{start:number;end:number}[];score:number}[]};
+ const proposed=new Map<string,Track>();
+ const ordered=preferredRoutes(c.style);
+ const add=(s:Slot,a:Anchor,dock:"left"|"right",n:number,cost:number)=>{
+  const key=s.id+"|"+a.key+"|"+dock+"|"+n;
+  const old=proposed.get(key);
+  if(old){old.count++;old.cost+=cost;}else proposed.set(key,{slot:s,target:a.id,anchorKey:a.key,dock,route:n,count:1,cost});
+ };
+ // Sample only to nominate tracks. Every retained path is revalidated on every frame.
+ for(let f=0;f<screens.length;f+=6){
+  const sc=screens[f],anchors=sc.anchors.filter(a=>anchorOK(a,c)&&sc.visible(a));
+  for(const {s,valid} of candidates){
+   if(!valid[f])continue;
+   const r=s.rect;
+   const closest=anchors.map(a=>{
+    const dock:"left"|"right"=a.p.x<r.x+r.w/2?"left":"right";
+    const end:XY=[dock==="left"?r.x:r.x+r.w,r.y+r.h-7];
+    return {a,dock,score:dist([a.p.x,a.p.y],end)+(c.prefix.some(q=>a.id.startsWith(q))?0:180)};
+   }).sort((a,b)=>a.score-b.score).slice(0,28);
+   for(const {a,dock} of closest)for(const n of ordered){
+    const path=route([a.p.x,a.p.y],r,dock,n),len=length(path);
+    if(len<30||len>960||!sc.routeClear(path,a.id,r))continue;
+    add(s,a,dock,n,len+ordered.indexOf(n)*18+(c.prefix.some(q=>a.id.startsWith(q))?0:180));
    }
   }
  }
- if(best)return best.layout;
- // Honest fallback: plain text in unoccupied space, never point at the wrong object.
- const s=available.find(s=>s.slot===previous?.slot)||available[0];
- return {key:c.key,mode:"text",main:c.main,sub:c.sub,rect:s.rect,path:[],alpha:1,slot:s.slot};
+ const nominated=[...proposed.values()].sort((a,b)=>b.count-a.count||a.cost/a.count-b.cost/b.count).slice(0,50);
+ const tracks=nominated.map(t=>{
+  const frames=screens.map(s=>candidate(s,c,t)),rr=runs(frames,MIN_LINE),coverage=rr.reduce((n,r)=>n+r.end-r.start,0),longest=Math.max(0,...rr.map(r=>r.end-r.start));
+  const score=coverage*2+longest*2-rr.length*12-t.cost/t.count*.035;
+  return {t,frames,runs:rr,score};
+ }).filter(t=>t.runs.length>0).sort((a,b)=>b.score-a.score);
+ const best=tracks[0];
+ return {slot:best?best.t.slot:candidates[0].s,tracks:best?tracks.filter(x=>x.t.slot.id===best.t.slot.id&&x.t.dock===best.t.dock):[]};
 }
 export function makePlan(){
- const frames:(Layout|null)[]=[];let previous:Layout|null=null;
- for(let f=0;f<PILOT_FRAMES;f++){const p=planFrame(f,previous);frames.push(p);previous=p;}
- // Offline fade of runs with stable identity. No abrupt jumps between label positions.
- const signature=(p:Layout|null)=>p? p.key+"|"+p.mode+"|"+p.slot+"|"+(p.target??""):"";
- for(let i=0;i<frames.length;){
-  let end=i+1;while(end<frames.length&&signature(frames[end])===signature(frames[i]))end++;
-  const len=end-i;
-  for(let f=i;f<end;f++){const p=frames[f];if(!p)continue;
-   if(len<12)frames[f]=null;else p.alpha=Math.min(1,(f-i+1)/6,(end-f)/6);
-  }i=end;
+ const frames:(Layout|null)[]=Array(PILOT_FRAMES).fill(null);
+ const spans:{key:string;start:number;end:number;target:string;style:Style;slot:string;route:number}[]=[];
+ const segments:{key:string;style:Style;label:number;line:number;length:number}[]=[];
+ let maxDockError=0,maxAnchorError=0,unsafe=0;
+ for(let k=1;k<RANGES.length;k++){
+  const start=RANGES[k-1],end=RANGES[k],c=context(start),screens=Array.from({length:end-start},(_,i)=>new Screen(start+i));
+  const {slot,tracks}=choose(c,screens);if(!slot){segments.push({key:c.key,style:c.style,label:0,line:0,length:end-start});continue;}
+  // Fixed label placement, with deliberate contextual typography even when a safe
+  // leader is unavailable. A leader NEVER teleports or reuses an invalid path.
+  const safe=screens.map(sc=>sc.clearRect(slot.rect)?true:null);
+  for(const r of runs(safe,8))for(let f=r.start;f<r.end;f++){
+   frames[start+f]={key:c.key,style:c.style,mode:"text",main:c.main,sub:c.sub,rect:slot.rect,path:[],alpha:Math.min(1,(f-r.start+1)/FADE,(r.end-f)/FADE),lineAlpha:0,slot:slot.id,dock:"left"};
+  }
+  // Prefer one persistent route. Only a long disjoint run may use an alternate
+  // same-context anchor; reserve a quiet gap rather than flickering between lines.
+  const occupied=Array(end-start).fill(false) as boolean[];
+  for(const track of tracks.slice(0,3)){
+   const viable=track.frames.map((q,i)=>q&&frames[start+i]&&!occupied[i]&&!occupied[Math.max(0,i-1)]&&!occupied[Math.min(occupied.length-1,i+1)]?q:null);
+   for(const r of runs(viable,MIN_LINE)){
+    for(let i=r.start;i<r.end;i++){
+     const v=viable[i]!,prior=frames[start+i]!;
+     const endPt=v.path[v.path.length-1],dockPt:XY=[track.t.dock==="left"?slot.rect.x:slot.rect.x+slot.rect.w,slot.rect.y+slot.rect.h-7];
+     maxDockError=Math.max(maxDockError,dist(endPt,dockPt));maxAnchorError=Math.max(maxAnchorError,dist(v.path[0],v.anchor));
+     if(!screens[i].routeClear(v.path,v.target,slot.rect))unsafe++;
+     frames[start+i]={...prior,mode:"line",path:v.path,anchor:v.anchor,target:v.target,dock:track.t.dock,route:track.t.route,lineAlpha:Math.min(1,(i-r.start+1)/FADE,(r.end-i)/FADE)};
+     occupied[i]=true;
+    }
+    spans.push({key:c.key,start:start+r.start,end:start+r.end-1,target:track.t.anchorKey,style:c.style,slot:slot.id,route:track.t.route});
+   }
+  }
+  segments.push({key:c.key,style:c.style,label:frames.slice(start,end).filter(Boolean).length,line:occupied.filter(Boolean).length,length:end-start});
  }
- const stats=frames.reduce((s,p)=>{if(!p){s.hidden++;return s;}if(p.mode==="text")s.text++;else s.anchored++;return s;},{hidden:0,text:0,anchored:0});
- return {frames,stats};
+ const hidden=frames.filter(x=>!x).length,anchored=frames.filter(x=>x?.mode==="line").length,text=PILOT_FRAMES-hidden-anchored;
+ const minSpan=spans.length?Math.min(...spans.map(r=>r.end-r.start+1)):0;
+ const styleCounts=Object.fromEntries(segments.map(s=>[s.style,s.line]));
+ let maxAnchorStep=0,maxRouteVertexStep=0;
+ for(let f=1;f<PILOT_FRAMES;f++){
+  const a=frames[f-1],b=frames[f];
+  if(a?.anchor&&b?.anchor&&a.key===b.key&&a.target===b.target&&a.route===b.route&&a.slot===b.slot&&a.dock===b.dock){
+   maxAnchorStep=Math.max(maxAnchorStep,dist(a.anchor,b.anchor));
+   a.path.forEach((q,i)=>{if(b.path[i])maxRouteVertexStep=Math.max(maxRouteVertexStep,dist(q,b.path[i]));});
+  }
+ }
+ if(unsafe||maxAnchorError>1e-6||maxDockError>1e-6||minSpan<MIN_LINE)throw Error("Invalid annotation continuity or unsafe proxy route");
+ return {frames,stats:{hidden,anchored,text,minimum_line_run:minSpan,track_spans:spans.length,styles_with_line:segments.filter(s=>s.line>0).length,style_counts:styleCounts,unsafe_proxy_routes:unsafe,max_anchor_error_px:maxAnchorError,max_dock_error_px:maxDockError,max_anchor_step_px:maxAnchorStep,max_route_vertex_step_px:maxRouteVertexStep,segments,spans}};
 }
