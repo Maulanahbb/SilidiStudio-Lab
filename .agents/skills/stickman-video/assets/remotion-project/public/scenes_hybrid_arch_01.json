@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Rahasia Batu Pengunci",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 21,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "karaoke",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [
+      "batu",
+      "kayu",
+      "pengunci",
+      "tekanan",
+      "stabil"
+    ],
+    "scene_pad_sec": 0.22,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "hybrid_arch_01",
+    "bgm": {
+      "track": "bgm_uplifting_soft",
+      "volume": 0.07
+    }
+  },
+  "scenes": [
+    {
+      "id": "arch_s01",
+      "speaker": "narrator",
+      "text": "Kenapa batu ini tidak jatuh? Sebelum lengkungan terkunci, batu masih butuh penyangga.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 5.3,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "hybrid_arch_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_fast",
+          "anchorWord": "penyangga",
+          "volume": 0.55
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "arch_support",
+          "anchorWord": "penyangga",
+          "label": "arch_support"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "arch_s02",
+      "speaker": "narrator",
+      "text": "Pekerja memasang rangka kayu sementara, lalu menyusun batu dari kedua sisi.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "hybrid_arch_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "batu",
+          "volume": 0.55
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "symmetrical_build",
+          "anchorWord": "batu",
+          "label": "symmetrical_build"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "arch_s03",
+      "speaker": "narrator",
+      "text": "Batu pengunci menutup puncaknya. Beban diteruskan sebagai tekanan menuju kedua penyangga.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "hybrid_arch_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "pengunci",
+          "volume": 0.55
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "keystone",
+          "anchorWord": "pengunci",
+          "label": "keystone"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "arch_s04",
+      "speaker": "narrator",
+      "text": "Setelah struktur stabil, rangka dilepas. Lengkungan tetap berdiri dan menyalurkan beban ke samping.",
+      "emotion_tags": [
+        "excited"
+      ],
+      "duration_hint_sec": 5.8,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "hybrid_arch_01",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "whoosh_flythrough",
+          "anchorWord": "dilepas",
+          "volume": 0.55
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "support_removal",
+          "anchorWord": "dilepas",
+          "label": "support_removal"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

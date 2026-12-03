@@ -1,0 +1,7 @@
+# Hybrid Arch 01 — independent cloud test
+
+Original MADEVERSE-style educational pilot, topic selected as a test (not a reconstruction of a named bridge). Four scenes, eight camera beats, 30 fps portrait, 0.5-scale preview. Uses Continuous3DWorld, Character25D with explicit yaw/gaze, World360 sky, PostEffects3D, original procedural stone wedges, wooden centering, river, foreground workers and load arrows. No imported third-party media or channel branding. Generic construction visualization, not a structural simulation or real construction instruction.
+
+Reference for the historical construction principle: Peter Cross-Rudkin, Centres for Large Span Masonry Arch Bridges in Britain to 1833 (University of Cambridge archive), https://www.arct.cam.ac.uk/system/files/documents/vol-1-887-902-cross-rudkin.pdf ; temporary timber centering supports archstones before the completed arch is self-supporting. The design simplifies masonry, support removal and curing; narration explicitly conditions removal on structural stability.
+
+TTS: espeak-ng Indonesian offline voice, deliberately low-cost synthetic preview, not production-grade. Estimated word timings, not ASR. No API keys. Existing repository remains unlicensed; test via public fork only, do not commercialize/publish or claim rights to upstream code/assets. GitHub artifact is potentially publicly accessible and expires after one day. Main and AI-HQ-Test unchanged. QA requires actual visual and audio review; technical checks alone cannot approve the pilot.
