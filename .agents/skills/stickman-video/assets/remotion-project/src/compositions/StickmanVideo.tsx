@@ -5,6 +5,7 @@ import { CaptionOverlay } from "../components/Caption";
 import { Continuous3DWorld } from "../components/three/Continuous3DWorld";
 import { MonasInfoOverlay } from "../episodes/MonasInfoOverlay";
 import { EiffelOverlay } from "../episodes/EiffelOverlay";
+import { EiffelRepairOverlay } from "../episodes/EiffelRepairOverlay";
 import { getSkinConfig } from "../skins";
 import type { VideoProps } from "../types/scene";
 import { AUDIO_OFFSET_FRAMES, SceneView } from "./Scene";
@@ -115,7 +116,7 @@ export const StickmanVideo: React.FC<VideoProps> = ({
                     </Sequence>
                   );
                 })}
-                {episodeStage === "madeverse_eiffel_duo" ? <EiffelOverlay scene={scene} /> : episodeStage === "madeverse_monas_triptych" ? <MonasInfoOverlay scene={scene} /> : captionStyle !== "none" ? <Sequence from={AUDIO_OFFSET_FRAMES}>
+                {episodeStage === "madeverse_eiffel_repair" ? <EiffelRepairOverlay from={from} /> : episodeStage === "madeverse_eiffel_duo" ? <EiffelOverlay scene={scene} /> : episodeStage === "madeverse_monas_triptych" ? <MonasInfoOverlay scene={scene} /> : captionStyle !== "none" ? <Sequence from={AUDIO_OFFSET_FRAMES}>
                   <CaptionOverlay
                     words={scene.words}
                     mode={captionStyle}
