@@ -128,7 +128,7 @@ export const DimensionLabel:React.FC<{text:string;p:Vec3;width?:number;c?:string
  const tex=useMemo(()=>{const cv=document.createElement("canvas");cv.width=512;cv.height=160;const ctx=cv.getContext("2d")!;ctx.clearRect(0,0,512,160);ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(6,12,500,136,21);ctx.fill();ctx.strokeStyle="#78e1d7";ctx.lineWidth=5;ctx.stroke();ctx.fillStyle="#ffffff";ctx.textAlign="center";ctx.textBaseline="middle";ctx.font="bold 78px Arial";ctx.fillText(text,256,84);const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;},[text,c]);
  return <sprite position={p} scale={[width,width*.3125,1]}><spriteMaterial map={tex} transparent depthTest={false} depthWrite={false}/></sprite>;
 };
-export const Foundation:React.FC<{t:number;impact:number;soil:THREE.Texture}>=({t,impact,soil})=>{
+export const Foundation:React.FC<{t:number;impact:number;soil:THREE.Texture;showLabel?:boolean}>=({t,impact,soil,showLabel=true})=>{
  const hit= Math.exp(-Math.pow((t-impact)/.055,2));
  const pileY=lerp(-.65,-1.35,smooth((t-impact+.10)/.18));
  return <group>
@@ -144,10 +144,10 @@ export const Foundation:React.FC<{t:number;impact:number;soil:THREE.Texture}>=({
   <mesh position={[0,2.85-hit*.80+pileY*.12,0]} castShadow><cylinderGeometry args={[.25,.28,.58,12]}/><meshStandardMaterial color="#c8a05e" metalness={.38} roughness={.45}/></mesh>
   <Beam a={[0,4.68,0]} b={[0,3.12-hit*.80+pileY*.12,0]} r={.025} c="#344149"/>
  </group>
- <DimensionLabel text="ILUSTRASI" p={[0,1.8,5.28]} width={2.1}/>
+ {showLabel&&<DimensionLabel text="ILUSTRASI" p={[0,1.8,5.28]} width={2.1}/>}
  </group>;
 };
-export const Gallery:React.FC=()=> <group>
+export const Gallery:React.FC<{showLabel?:boolean}>=({showLabel=true})=> <group>
  <Box p={[0,.46,0]} s={[11.5,.86,10.8]} c="#cdbca2"/>
  <Box p={[0,.92,0]} s={[10.5,.12,9.2]} c="#a9a18d"/>
  <Box p={[0,1.79,-4.52]} s={[10.5,1.74,.2]} c="#e3d6bd"/>
@@ -159,5 +159,5 @@ export const Gallery:React.FC=()=> <group>
  <Box p={[0,1.51,0]} s={[.78,.11,.57]} c="#d2b381"/>
  </group>))}
  <Box p={[0,2.44,-4.35]} s={[9.9,.10,.18]} c="#f0ca7e"/>
- <DimensionLabel text="MUSEUM" p={[0,2.3,-4.24]} width={2.5}/>
+ {showLabel&&<DimensionLabel text="MUSEUM" p={[0,2.3,-4.24]} width={2.5}/>}
  </group>;

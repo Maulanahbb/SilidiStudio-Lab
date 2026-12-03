@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "MONAS — Kode 17 8 45",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 49,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_monas_triptych",
+    "bgm": {
+      "track": "monas_cinematic_bed",
+      "volume": 0.1
+    }
+  },
+  "scenes": [
+    {
+      "id": "monas_c_01_hero",
+      "speaker": "narrator",
+      "text": "Pernah sadar? Ukuran bangunan Monas menyimpan tanggal lahir Indonesia. Kita telusuri dari awal pembangunannya.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 5.384615384615384,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "Indonesia",
+          "volume": 0.23
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "hero",
+          "anchorWord": "Indonesia",
+          "label": "17 • 8 • 45"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_02_foundation",
+      "speaker": "narrator",
+      "text": "Tiang pertamanya dipancang pada tujuh belas Agustus tahun enam puluh satu. Tepat pada peringatan kemerdekaan Indonesia.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 6.153846153846153,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "dipancang",
+          "volume": 0.23
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "foundation",
+          "anchorWord": "dipancang",
+          "label": "17 AGUSTUS 1961"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_03_base",
+      "speaker": "narrator",
+      "text": "Ketika bagian cawan terbentuk, angka pertama terlihat. Tinggi pelataran cawan dari tanah adalah tujuh belas meter.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 6.153846153846153,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "cawan",
+          "volume": 0.16
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "base",
+          "anchorWord": "cawan",
+          "label": "17 METER"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_04_gallery",
+      "speaker": "narrator",
+      "text": "Di bawahnya terdapat ruang museum sejarah. Tinggi ruang ini delapan meter. Inilah angka kedua.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 5.384615384615384,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "page_turn_soft",
+          "anchorWord": "delapan",
+          "volume": 0.16
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "gallery",
+          "anchorWord": "delapan",
+          "label": "8 METER"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_05_measure",
+      "speaker": "narrator",
+      "text": "Lalu perhatikan ukuran pelataran cawan. Empat puluh lima kali empat puluh lima meter. Angka terakhir melengkapi tanggal kemerdekaan.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 6.9230769230769225,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "stamp_thud",
+          "anchorWord": "empat",
+          "volume": 0.23
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "measure",
+          "anchorWord": "empat",
+          "label": "45 × 45 m"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_06_rise",
+      "speaker": "narrator",
+      "text": "Di tengah cawan, tugu berlapis marmer dibangun menjulang. Pelataran pandang berada seratus lima belas meter di atas tanah.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 6.9230769230769225,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "tower_build_layer",
+          "anchorWord": "marmer",
+          "volume": 0.16
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "rise",
+          "anchorWord": "marmer",
+          "label": "BATANG TUGU"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_07_flame",
+      "speaker": "narrator",
+      "text": "Lidah api berlapis emas menyempurnakan monumen. Bukan sekadar hiasan, melainkan lambang semangat perjuangan Indonesia.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 5.384615384615384,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "ding_chord",
+          "anchorWord": "emas",
+          "volume": 0.16
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "flame",
+          "anchorWord": "emas",
+          "label": "LIDAH API"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "monas_c_08_final",
+      "speaker": "narrator",
+      "text": "Saat Monas berdiri utuh, bentuk dan ukurannya menjadi pengingat. Tujuh belas Agustus, seribu sembilan ratus empat puluh lima.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 6.9230769230769225,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_monas_triptych",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [
+        {
+          "name": "epic_reveal_brass",
+          "anchorWord": "pengingat",
+          "volume": 0.19
+        }
+      ],
+      "vfx": [],
+      "visualCues": [
+        {
+          "visual": "final",
+          "anchorWord": "pengingat",
+          "label": "17 AGUSTUS 1945"
+        }
+      ],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import { CaptionOverlay } from "../components/Caption";
 import { Continuous3DWorld } from "../components/three/Continuous3DWorld";
+import { MonasInfoOverlay } from "../episodes/MonasInfoOverlay";
 import { getSkinConfig } from "../skins";
 import type { VideoProps } from "../types/scene";
 import { AUDIO_OFFSET_FRAMES, SceneView } from "./Scene";
@@ -113,7 +114,7 @@ export const StickmanVideo: React.FC<VideoProps> = ({
                     </Sequence>
                   );
                 })}
-                <Sequence from={AUDIO_OFFSET_FRAMES}>
+                {episodeStage === "madeverse_monas_triptych" ? <MonasInfoOverlay scene={scene} /> : captionStyle !== "none" ? <Sequence from={AUDIO_OFFSET_FRAMES}>
                   <CaptionOverlay
                     words={scene.words}
                     mode={captionStyle}
@@ -123,7 +124,7 @@ export const StickmanVideo: React.FC<VideoProps> = ({
                     emphasisWords={emphasisWords}
                     bottomOffset={effVariant === "clean_outline" ? "19%" : "11%"}
                   />
-                </Sequence>
+                </Sequence> : null}
               </Sequence>
             );
           })}

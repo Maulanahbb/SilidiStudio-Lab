@@ -4,6 +4,7 @@ import { FullWorldTourStage } from "./FullWorldTourStage";
 import { HybridArchStage } from "./HybridArchStage";
 import { HybridArchV2Stage } from "./HybridArchV2Stage";
 import { MonasStage } from "./MonasStage";
+import { MonasTriptychStage } from "./MonasTriptychStage";
 import type { EpisodeStageProps } from "./types";
 
 const EPISODE_STAGES: Record<string, React.FC<EpisodeStageProps>> = {
@@ -12,6 +13,7 @@ const EPISODE_STAGES: Record<string, React.FC<EpisodeStageProps>> = {
   hybrid_arch_01: HybridArchStage,
   hybrid_arch_02: HybridArchV2Stage,
   madeverse_monas_01: MonasStage,
+  madeverse_monas_triptych: MonasTriptychStage,
 };
 
 export function getEpisodeStageComponent(stageId?: string): React.FC<EpisodeStageProps> | null {
