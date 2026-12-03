@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { continueRender, delayRender, interpolate, spring, staticFile } from "remotion";
+import { cancelRender, continueRender, delayRender, interpolate, spring, staticFile } from "remotion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { BuiltVisualCue } from "../../types/scene";
@@ -9,6 +9,7 @@ import { WorldAtmosphere3D } from "./WorldAtmosphere3D";
 
 export const GlbAssetLoader: React.FC<{
   publicPath: string;
+  required?: boolean;
   position?: [number, number, number];
   rotation?: [number, number, number];
   scale?: number;
@@ -19,6 +20,7 @@ export const GlbAssetLoader: React.FC<{
   outlineThickness?: number;
 }> = ({
   publicPath,
+  required = false,
   position = [0, 0, 0],
   rotation = [0, 0, 0],
   scale = 1,
@@ -87,15 +89,16 @@ export const GlbAssetLoader: React.FC<{
         continueRender(handle);
       },
       undefined,
-      () => {
+      (err) => {
         if (!active) return;
+        if (required) { cancelRender(new Error('Required GLB failed: ' + publicPath + ' ' + String(err))); return; }
         continueRender(handle);
       },
     );
     return () => {
       active = false;
     };
-  }, [anchorBottom, handle, normalizeHeight, outlineColor, outlineThickness, publicPath, toonOutline]);
+  }, [anchorBottom, handle, normalizeHeight, outlineColor, outlineThickness, publicPath, required, toonOutline]);
 
   if (!sceneObj) return null;
   return <primitive object={sceneObj} position={position} rotation={rotation} scale={scale} />;

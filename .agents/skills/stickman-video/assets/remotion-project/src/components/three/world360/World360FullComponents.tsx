@@ -104,6 +104,7 @@ function buildTerrainGeometry(
   segD: number,
   centerZ: number,
   isOuterSkirt: boolean,
+  heightSampler: (x: number, z: number) => number = sampleTerrainHeight,
 ): THREE.BufferGeometry {
   const geo = new THREE.PlaneGeometry(width, depth, segW, segD);
   geo.rotateX(-Math.PI / 2);
@@ -113,7 +114,7 @@ function buildTerrainGeometry(
     const x = pos.getX(i);
     const z = pos.getZ(i) + centerZ;
     pos.setZ(i, z);
-    let y = sampleTerrainHeight(x, z);
+    let y = heightSampler(x, z);
     if (isOuterSkirt && Math.abs(x) < 106 && z > -90 && z < 110) {
       // Push outer skirt cleanly beneath the entire inner high-res footprint (224x210 around z=10)
       y -= 4.5;
@@ -164,11 +165,11 @@ function buildTerrainGeometry(
 /**
  * Seamless 300x300m Dual-LOD volumetric canyon & horizon terrain (zero flat backdrop planes).
  */
-export const TerrainHeightfield360: React.FC = () => {
+export const TerrainHeightfield360: React.FC<{heightSampler?: (x: number, z: number) => number}> = ({heightSampler = sampleTerrainHeight}) => {
   const sandTex = useMemo(() => getDesertSandTexture(), []);
   const { bumpMap: strataBump } = useMemo(() => getCanyonStrataTextures(), []);
-  const innerGeo = useMemo(() => buildTerrainGeometry(224, 210, 168, 180, 10, false), []);
-  const outerGeo = useMemo(() => buildTerrainGeometry(420, 420, 96, 96, 10, true), []);
+  const innerGeo = useMemo(() => buildTerrainGeometry(224, 210, 168, 180, 10, false, heightSampler), [heightSampler]);
+  const outerGeo = useMemo(() => buildTerrainGeometry(420, 420, 96, 96, 10, true, heightSampler), [heightSampler]);
 
   useEffect(() => {
     return () => {
