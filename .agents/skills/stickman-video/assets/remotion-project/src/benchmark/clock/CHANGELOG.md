@@ -1,0 +1,3 @@
+# Experimental candidate 2 — 5 December 2026
+
+Prior artifact 15877564175: native 300-frame silent benchmark, full decode passed; rear-facing heads, rigid limbs, simple set and missing narration were observed in contact sheet. Candidate adds original volumetric illustrated actor with independent gaze, new reach and reaction poses, adjusted camera arcs, corrected hour hand, richer warehouse, pinned Supertonic 3 voice helper and verified model hashes, measured cue timings with ASR/estimated flags, original ambience/foley, audio probe, loudness and automatic artifact upload. User approved routine Actions and artifact upload; no paid runner, no baseline V5 change, no reference assets copied. Candidate is unvalidated until CI and human review. Full episode remains pending.

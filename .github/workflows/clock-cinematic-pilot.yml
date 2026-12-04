@@ -33,6 +33,19 @@ jobs:
           fi
           ffprobe -version
           ffmpeg -version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned voice runtime
+        run: python -m pip install 'supertonic==1.3.1' huggingface_hub numpy soundfile faster-whisper
+      - name: Synthesize measured narration and original sound stems
+        env:
+          OMP_NUM_THREADS: '2'
+        run: |
+          mkdir -p pilot-out
+          python src/benchmark/clock/synthesize_cues.py --cues src/benchmark/clock/voice-cues.json --out pilot-out/voice
+          python src/benchmark/clock/prepare_audio.py pilot-out/voice public/clock-pilot-audio
+          cp public/clock-pilot-audio/mix.wav pilot-out/voice/mix.wav
       - name: Install locked dependencies
         run: npm ci --no-audit --no-fund
       - name: Deterministic camera and arm tests
@@ -42,23 +55,28 @@ jobs:
       - name: Native still and motion benchmark
         run: |
           mkdir -p pilot-out
-          npx --no-install remotion still src/benchmark/clock/index.tsx ClockCinematicPilot pilot-out/clock-still.png --frame=35 --gl=swangle
-          npx --no-install remotion render src/benchmark/clock/index.tsx ClockCinematicPilot pilot-out/clock-silent-preview.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p
+          npx --no-install remotion still src/benchmark/clock/index.tsx ClockCinematicPilot pilot-out/clock-still.png --frame=35 --gl=swangle --props=pilot-out/voice/props.json
+          npx --no-install remotion render src/benchmark/clock/index.tsx ClockCinematicPilot pilot-out/clock-render.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --props=pilot-out/voice/props.json
       - name: Verify native dimensions, duration, decode
         run: |
-          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames,pix_fmt -of json pilot-out/clock-silent-preview.mp4 > pilot-out/probe.json
+          ffmpeg -v error -y -i pilot-out/clock-render.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart pilot-out/clock-pilot-v2.mp4
+          rm pilot-out/clock-render.mp4
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames,pix_fmt -of json pilot-out/clock-pilot-v2.mp4 > pilot-out/probe.json
           cat pilot-out/probe.json
-          node -e 'const s=require("./pilot-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==300)throw Error("Incorrect native output")'
-          ffmpeg -v error -xerror -i pilot-out/clock-silent-preview.mp4 -f null -
-          ffmpeg -hide_banner -i pilot-out/clock-silent-preview.mp4 -vf "blackdetect=d=0.033:pix_th=0.10:pic_th=0.98" -an -f null - 2> pilot-out/blackdetect.log
-          sha256sum pilot-out/clock-silent-preview.mp4 > pilot-out/checksum.txt
-          ffmpeg -v error -i pilot-out/clock-silent-preview.mp4 -vf "fps=1,scale=216:384,tile=5x2" -frames:v 1 pilot-out/contact-sheet.jpg
-          echo 'Native silent benchmark only. Human review and audio pending.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Optional approved artifact storage
-        if: success() && vars.CLOCK_BENCHMARK_ARTIFACT == '1'
+          node -e 'const s=require("./pilot-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==require("./pilot-out/voice/voice_report.json").frames)throw Error("Incorrect native output")'
+          ffmpeg -v error -xerror -i pilot-out/clock-pilot-v2.mp4 -f null -
+          ffmpeg -hide_banner -i pilot-out/clock-pilot-v2.mp4 -vf "blackdetect=d=0.033:pix_th=0.10:pic_th=0.98" -an -f null - 2> pilot-out/blackdetect.log
+          sha256sum pilot-out/clock-pilot-v2.mp4 > pilot-out/checksum.txt
+          ffmpeg -v error -i pilot-out/clock-pilot-v2.mp4 -vf "fps=1,scale=216:384,tile=5x2" -frames:v 1 pilot-out/contact-sheet.jpg
+          ffprobe -v error -select_streams a:0 -show_entries stream=codec_name,sample_rate,channels,duration -of json pilot-out/clock-pilot-v2.mp4 > pilot-out/audio-probe.json
+          node -e 'if(!require("./pilot-out/audio-probe.json").streams.length)throw Error("Missing narration")'
+          ffmpeg -hide_banner -i pilot-out/clock-pilot-v2.mp4 -af loudnorm=I=-14:TP=-2:LRA=7:print_format=json -vn -f null - 2> pilot-out/loudness.log
+          echo 'Native narrated benchmark; artistic, ASR and listening review pending.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload benchmark and QA artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: clock-cinematic-silent-pilot
+          name: clock-cinematic-pilot-v2
           path: .agents/skills/stickman-video/assets/remotion-project/pilot-out/
-          retention-days: 1
-          if-no-files-found: error
+          retention-days: 7
+          if-no-files-found: warn

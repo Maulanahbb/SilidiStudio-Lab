@@ -4,10 +4,9 @@ import {ThreeCanvas} from "@remotion/three";
 import {Audio} from "@remotion/media";
 import {AbsoluteFill,staticFile,useCurrentFrame,useVideoConfig} from "remotion";
 import * as THREE from "three";
-import {Stickman3D} from "../../components/three/Stickman3D";
+import {ClockActor} from "./ClockActor";
 import {PostEffects3D} from "../../components/three/PostEffects3D";
-import {POSES,type JointPose} from "../../lib/poses";
-import {armIK,ease,frameState,lerp,poseAt,validateTimeline,worldTour,type CameraPose,type PilotProps,type Vec} from "./director";
+import {ease,frameState,lerp,poseAt,validateTimeline,worldTour,type CameraPose,type PilotProps,type Vec} from "./director";
 
 const Ink="#292628";
 const Box:React.FC<{p:Vec;s:Vec;c:string;metal?:number;rotation?:Vec;map?:THREE.Texture}>=({p,s,c,metal=0,rotation=[0,0,0],map})=>
@@ -65,6 +64,12 @@ const Warehouse:React.FC=()=>{
   <Sign p={[2.55,1.18,.285]} size={[.30,.088]} text="4:45 PM" bg="#18272e" fg="#a4f9ba"/>
   <Box p={[2.97,1.12,-.16]} s={[.40,.19,.48]} c="#c99e65"/><Box p={[2.97,1.22,-.16]} s={[.12,.015,.48]} c="#f0d2a3"/>
   {[-1,1].map(i=><Box key={i} p={[i*2.8,4.65,-2.4]} s={[.12,.23,8.4]} c="#4a5b63" metal={.2}/>)}
+  {[-4,-1,2,5].map(z=><group key={z}><Box p={[0,4.75,z]} s={[13.7,.14,.18]} c="#4a5962" metal={.2}/><Box p={[0,4.6,z]} s={[2.6,.045,.34]} c="#f4ebc7"/></group>)}
+  <Box p={[-4,1.55,-6.55]} s={[2.8,3.0,.16]} c="#9babb0"/>{Array.from({length:12},(_,i)=><Box key={i} p={[-4,.19+i*.235,-6.45]} s={[2.7,.035,.035]} c="#586970"/>)}
+  <Sign p={[-4,3.35,-6.43]} size={[1.5,.35]} text="LOADING 02" bg="#e4d9c1"/>
+  {[-3.6,-2.6,3.7,4.7].map((x,i)=><group key={x}><Box p={[x,.085,-4.2]} s={[.84,.16,.9]} c="#745132"/><Box p={[x,.45,-4.2]} s={[.78,.57,.72]} c={i%2?"#ad8555":"#c4a06c"}/><Box p={[x,.745,-4.2]} s={[.14,.012,.72]} c="#e9c694"/><Sign p={[x,.45,-3.835]} size={[.24,.115]} text={"LOT "+(31+i)}/></group>)}
+  <Box p={[4.6,1.1,-6.48]} s={[1.2,2.2,.12]} c="#425866"/><Box p={[4.6,1.48,-6.40]} s={[.83,.76,.026]} c="#a7c4d4"/><Sign p={[4.6,2.42,-6.39]} size={[1.2,.3]} text="OFFICE"/>
+  <Box p={[0,4.94,-4.2]} s={[13.9,.10,5.5]} c="#c9d1d0"/><Box p={[0,4.94,4.2]} s={[13.9,.10,5.5]} c="#c9d1d0"/>
  </group>;
 };
 const Clock:React.FC<{angle:number}>=({angle})=><group position={[0,1.78,.14]}>
@@ -72,7 +77,7 @@ const Clock:React.FC<{angle:number}>=({angle})=><group position={[0,1.78,.14]}>
  <Disc p={[0,0,.04]} r={.218} depth={.022} c="#faf6e9"/>
  {Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return <Box key={i} p={[.187*Math.sin(a),.187*Math.cos(a),.059]} s={[i%3===0?.015:.008,i%3===0?.034:.019,.007]} c={Ink} rotation={[0,0,-a]}/>;})}
  <Box p={[.15*Math.sin(angle)/2,.15*Math.cos(angle)/2,.071]} s={[.012,.15,.012]} c="#b33730" rotation={[0,0,-angle]}/>
- <Box p={[.056*Math.sin(2.53),.056*Math.cos(2.53),.075]} s={[.02,.112,.014]} c={Ink} rotation={[0,0,-2.53]}/>
+ <Box p={[.056*Math.sin(lerp(4.75,5,(angle-1.5*Math.PI)/(.5*Math.PI))*Math.PI/6),.056*Math.cos(lerp(4.75,5,(angle-1.5*Math.PI)/(.5*Math.PI))*Math.PI/6),.075]} s={[.02,.112,.014]} c={Ink} rotation={[0,0,-lerp(4.75,5,(angle-1.5*Math.PI)/(.5*Math.PI))*Math.PI/6]}/>
  <Disc p={[0,0,.084]} r={.020} depth={.012} c="#b33730"/>
 </group>;
 const Camera:React.FC<{pose:CameraPose}>=({pose})=>{
@@ -81,29 +86,22 @@ const Camera:React.FC<{pose:CameraPose}>=({pose})=>{
  if(camera instanceof THREE.PerspectiveCamera){camera.fov=pose.fov;camera.near=.05;camera.far=70;camera.focus=pose.focus;camera.updateProjectionMatrix();}},[camera,pose]);
  return null;
 };
-function blend(a:JointPose,b:JointPose,t:number):JointPose{
- const out={...a};for(const k of Object.keys(a) as (keyof JointPose)[])out[k]=lerp(a[k],b[k],ease(t));return out;
-}
 const Scene:React.FC<{frame:number;total:number;index:number;progress:number;tour:boolean}>=({frame,total,index,progress,tour})=>{
  const p=tour?worldTour(frame/Math.max(1,total-1)):poseAt(index,progress);
- const adjust=index===0?ease((progress-.24)/.60):1;
+ const adjust=index===0?ease((progress-.24)/.58):1;
  const angle=(1.5+.5*adjust)*Math.PI;
- const reachWeight=index===0?ease(progress/.22)*(1-ease((progress-.87)/.13)):0;
- const ik=armIK(.53+.15*Math.sin(angle),1.78+.15*Math.cos(angle)-1.64);
- const stand={...POSES.standing};
- const reaching={...stand,rightShoulder:ik.shoulder,rightElbow:ik.elbow,torsoTilt:0,headTilt:7};
- const reaction=blend(stand,POSES.shocked,index===4?progress:0);
- const worker=index===0?blend(stand,reaching,reachWeight):reaction;
- const foreman=blend(stand,POSES.pointing,index===2||index===3?Math.sin(Math.PI*progress):0);
+ const reachWeight=index===0?ease(progress/.24)*(1-ease((progress-.84)/.16)):0;
+ const tip:Vec=[.15*Math.sin(angle),1.78+.15*Math.cos(angle),.233];
+ const workerGaze:Vec=index===0?[lerp(-.3,.02,reachWeight),1.78,.65]:index===4?[1.35,1.52,1.10]:[-.32,1.53,1.2];
  const warm=index===4?ease(progress):0;
  return <>
   <Camera pose={p}/><color attach="background" args={["#9fc3d5"]}/><fog attach="fog" args={["#bdccd0",18,42]}/>
-  <hemisphereLight intensity={1.3} color="#dbeeff" groundColor="#81735b"/>
+  <hemisphereLight intensity={1.6} color="#e3efff" groundColor="#a28c68"/>
   <ambientLight intensity={.18}/>
-  <directionalLight position={[-3.5,7,5.4]} intensity={2.25} color={warm>.5?"#ffe0ae":"#fff5df"} castShadow shadow-mapSize-width={1024} shadow-mapSize-height={1024} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-camera-near={.3} shadow-camera-far={25} shadow-bias={-.0003} shadow-normalBias={.018}/>
+  <directionalLight position={[-3.5,7,5.4]} intensity={2.85} color={warm>.5?"#ffe0ae":"#fff5df"} castShadow shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-8} shadow-camera-right={8} shadow-camera-top={8} shadow-camera-bottom={-8} shadow-camera-near={.3} shadow-camera-far={25} shadow-bias={-.0003} shadow-normalBias={.018}/>
   <Warehouse/><Clock angle={angle}/>
-  <Stickman3D pose={worker} position={[-.53,0,.10]} yaw3d={0} scale={1} hat="none" handProp="none" headColor="#fffdf4" limbColor="#292628" hairStyle="side_part" hairColor="#40352d" outfitColor="#dae0df" neckwear="tie" neckwearColor="#b66c35" toonOutline vestButtons expression={index===4?"surprised":"thinking"} mouthStyle={index===4?"shocked":"smug"} activeAction={index===4?"shocked":"idle"} eyeLook={[0,-.15]} frame={frame}/>
-  <Stickman3D pose={foreman} position={[1.45,0,.82]} yaw3d={Math.PI} hat="peaked_cap" handProp="none" headColor="#fffdf4" hairStyle="side_part" outfitColor="#306b63" neckwear="none" toonOutline vestButtons expression="neutral" activeAction="idle" frame={frame}/>
+  <ClockActor role="worker" position={[-.54,0,.12]} frame={frame} gaze={workerGaze} mood={index===4?"surprise":index===0?"sly":"calm"} reach={tip} reachWeight={reachWeight} reaction={index===4?ease(progress):0}/>
+  <ClockActor role="foreman" position={[1.45,0,.60]} frame={frame} gaze={[-.35,1.45,1.55]} mood={index>=2?"stern":"calm"} reach={[2.25,1.13,.35]} reachWeight={index===2?Math.sin(Math.PI*progress)*.85:0}/>
   {index>=3&&[0,1,2].map(i=><group key={i} position={[2.47+i*.038,1.038+i*.004,.29-i*.06]} rotation={[-Math.PI/2,0,i*.13]}><Sign p={[0,0,0]} size={[.21,.13]} text="4:45" bg="#fff6df" fg="#2d3438"/></group>)}
   <PostEffects3D config={{bloom:true,bloomIntensity:.12,bloomThreshold:1.2,vignette:false,motionBlur:false}} radialBlurStrength={0}/>
  </>;
@@ -114,11 +112,11 @@ export const ClockPilot:React.FC<PilotProps>=(props)=>{
  const words=cue.text.split(" "),k=Math.min(words.length-1,Math.floor(s.progress*words.length/2)*2);
  const measured=cue.captions?.find(c=>s.local>=c.from&&s.local<c.to);
  return <AbsoluteFill style={{backgroundColor:"#29353c"}}>
-  <ThreeCanvas width={width} height={height} shadows dpr={1} gl={{antialias:true,preserveDrawingBuffer:true,toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.1}}>
+  <ThreeCanvas width={width} height={height} shadows dpr={1} gl={{antialias:true,preserveDrawingBuffer:true,toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.2}}>
    <Scene frame={frame} total={total} index={s.index} progress={s.progress} tour={props.mode==="tour"}/>
   </ThreeCanvas>
   {props.mode==="story"&&<AbsoluteFill style={{pointerEvents:"none",justifyContent:"flex-end",alignItems:"center",paddingBottom:height*.19}}>
-   <div style={{fontFamily:"Arial, sans-serif",fontSize:65,fontWeight:900,color:"#fff",WebkitTextStroke:"7px #161719",paintOrder:"stroke fill",textAlign:"center",maxWidth:width*.84}}>{measured?.text??words.slice(k,k+2).join(" ")}</div>
+   <div style={{fontFamily:"Arial, sans-serif",fontSize:77,fontWeight:900,color:"#fff",WebkitTextStroke:"8px #161719",paintOrder:"stroke fill",textAlign:"center",maxWidth:width*.84}}>{cue.captions?(measured?.text??""):words.slice(k,k+2).join(" ")}</div>
   </AbsoluteFill>}
   {props.mode==="story"&&props.audioPath&&<Audio src={staticFile(props.audioPath)} volume={1}/>}
  </AbsoluteFill>;

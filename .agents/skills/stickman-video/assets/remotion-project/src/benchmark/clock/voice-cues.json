@@ -1,0 +1,31 @@
+{
+  "language": "en",
+  "voice": "M1",
+  "cues": [
+    {
+      "key": "reach",
+      "world": "warehouse",
+      "text": "Every day, he secretly moved the clock forward."
+    },
+    {
+      "key": "dial",
+      "world": "warehouse",
+      "text": "Then he left as soon as it struck five."
+    },
+    {
+      "key": "observer",
+      "world": "warehouse",
+      "text": "But his supervisor had another clock."
+    },
+    {
+      "key": "receipt",
+      "world": "warehouse",
+      "text": "The scanner recorded the real time."
+    },
+    {
+      "key": "reaction",
+      "world": "warehouse",
+      "text": "Every receipt documented his trick."
+    }
+  ]
+}

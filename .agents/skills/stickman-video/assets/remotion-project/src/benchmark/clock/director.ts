@@ -12,11 +12,11 @@ export const CUES = [
   {id:"reaction",text:"Every receipt documented his trick.",frames:62},
 ] as const;
 export const SHOTS: Shot[] = [
- {id:"reach", controls:[[-2.9,1.55,3.2],[-2.55,1.6,2.85],[-1.7,1.75,2.45],[-1.15,1.82,2.25]],targets:[[-.32,1.55,.08],[-.25,1.72,.11]],fovs:[43,39],caption:"Reach / object contact"},
+ {id:"reach", controls:[[.95,1.65,3.35],[.68,1.63,3.0],[.40,1.64,2.68],[.17,1.65,2.5]],targets:[[-.34,1.28,.15],[-.34,1.47,.15]],fovs:[45,42],caption:"Reach / object contact"},
  {id:"dial", controls:[[.47,1.97,1.70],[.3,1.94,1.63],[.14,1.85,1.55],[-.10,1.83,1.48]],targets:[[0,1.78,.21],[0,1.78,.21]],fovs:[28,23],caption:"Macro evidence"},
- {id:"observer", controls:[[4.6,3.4,4.7],[4.3,3.2,4.3],[3.8,2.7,3.6],[3.4,2.35,3.1]],targets:[[1.1,1.15,.15],[2.05,1.50,.35]],fovs:[44,40],caption:"Elevated reveal"},
+ {id:"observer", controls:[[-.3,2.48,4.55],[-.14,2.34,4.3],[.24,2.05,3.95],[.55,1.92,3.7]],targets:[[1.04,1.23,.20],[1.37,1.28,.30]],fovs:[49,45],caption:"Elevated reveal"},
  {id:"receipt", controls:[[2.78,2.12,2.3],[2.72,2.00,2.1],[2.61,1.87,1.82],[2.48,1.68,1.62]],targets:[[2.55,1.18,.26],[2.55,1.18,.26]],fovs:[35,28],caption:"Scanner and receipt"},
- {id:"reaction", controls:[[3.9,1.85,3.6],[2.8,1.8,3.8],[1.25,1.65,3.5],[.35,1.63,3.15]],targets:[[1.05,1.45,.40],[.1,1.57,.35]],fovs:[48,43],caption:"Reaction / reverse arc"},
+ {id:"reaction", controls:[[.60,1.72,3.50],[.30,1.68,3.25],[-.30,1.63,2.9],[-.65,1.65,2.55]],targets:[[.28,1.25,.25],[-.54,1.47,.15]],fovs:[49,43],caption:"Reaction / reverse arc"},
 ];
 // Declared static collision proxy volumes; dynamic character occlusion requires visual review.
 export const COLLIDERS: Box3[] = [
