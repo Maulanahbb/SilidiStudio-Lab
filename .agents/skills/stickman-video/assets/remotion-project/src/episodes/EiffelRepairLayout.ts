@@ -15,22 +15,19 @@ type Ob={id:string;a:V;b:V;radius:number};
 type SceneContext={key:string;main:string;sub:string;style:Style;prefix:string[];fallback:string[]};
 const context=(f:number):SceneContext=>{
  if(f<118)return {key:"foundation",main:"4 TUMPUAN",sub:"Fondasi kaki terpisah",style:"ring",prefix:["foot-"],fallback:[]};
- if(f<240)return {key:"assembly",main:"MODUL RANGKA",sub:"Didekatkan lalu dipasang",style:"elbow",prefix:["leg-2-bay-2","leg-2-bay-1","leg-2-bay-3"],fallback:["leg-"]};
- if(f<336)return {key:"scaffold",main:"PERANCAH",sub:"Penyangga sementara",style:"bracket",prefix:["support-1-1","support--1-1"],fallback:["support-"]};
- if(f<425)return {key:"jack",main:"DONGKRAK",sub:"Mengoreksi sudut kaki",style:"reticle",prefix:["jack-1"],fallback:["jack-"]};
- if(f<505)return {key:"align",main:"PENYELARASAN",sub:"Sudut kaki disesuaikan",style:"angle",prefix:["leg-2-bay-4","leg-3-bay-4"],fallback:["leg-"]};
- if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Empat kaki disatukan",style:"rail",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
- if(f<726)return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel turun perlahan",style:"datum",prefix:["panel-1-"],fallback:["deck1-joist","deck1-perimeter"]};
- if(f<825)return {key:"rise",main:"RANGKA NAIK",sub:"Pemasangan berlapis",style:"elbow",prefix:["leg-2-bay-5","leg-2-bay-6"],fallback:["leg-3-bay-5","leg-3-bay-6"]};
- if(f<915)return {key:"hoist",main:"CRANE UAP",sub:"Bergerak mengikuti rel",style:"reticle",prefix:["hoist-mast","hoist-base","hoist-boom"],fallback:["hoist-rail","hoist-load","hoist-cable"]};
- if(f<1004)return {key:"rise-join",main:"SAMBUNGAN BAJA",sub:"Modul dikunci berurutan",style:"bracket",prefix:["leg-3-bay-7","leg-3-bay-8","leg-3-bay-9"],fallback:["leg-0-bay-7","leg-0-bay-8","leg-0-bay-9"]};
+ if(f<240)return {key:"assembly",main:"MODUL RANGKA",sub:"Dirakit hingga terpasang",style:"elbow",prefix:["leg-2-bay-2","leg-2-bay-3"],fallback:["leg-"]};
+ if(f<336)return {key:"scaffold",main:"PERANCAH KAYU",sub:"Penyangga sementara",style:"bracket",prefix:["support-1-1"],fallback:["support-"]};
+ if(f<505)return {key:"jack",main:"DONGKRAK HIDROLIK",sub:"Menyetel posisi kaki",style:"reticle",prefix:["jack-1"],fallback:["jack-"]};
+ if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Keempat kaki menyatu",style:"rail",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
+ if(f<726)return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel hingga terpasang",style:"datum",prefix:["panel-1-"],fallback:["deck1-joist","deck1-perimeter"]};
+ if(f<850)return {key:"rise",main:"RANGKA NAIK",sub:"Pemasangan bertahap",style:"elbow",prefix:["leg-2-bay-5","leg-2-bay-6"],fallback:["leg-3-bay-5","leg-3-bay-6"]};
+ if(f<1004)return {key:"hoist",main:"DEREK UAP",sub:"Mengikuti rel calon lift",style:"reticle",prefix:["hoist-mast","hoist-base","hoist-boom"],fallback:["hoist-rail","hoist-load","hoist-cable"]};
  if(f<1148)return {key:"deck-two",main:"LANTAI KEDUA",sub:"Balok lalu panel lantai",style:"datum",prefix:["panel-2-"],fallback:["deck2-perimeter","deck2-joist"]};
- if(f<1248)return {key:"upper",main:"RANGKA ATAS",sub:"Empat sisi menyatu",style:"rail",prefix:["upper-bay-0","upper-bay-1","upper-bay-2","upper-bay-3"],fallback:["upper-bay-"]};
- if(f<1377)return {key:"taper",main:"MENYEMPIT",sub:"Profil menghadapi angin",style:"angle",prefix:["upper-bay-4","upper-bay-5","upper-bay-6","upper-bay-7"],fallback:["upper-bay-"]};
- if(f<1498)return {key:"upper-last",main:"MODUL TERAKHIR",sub:"Menuju puncak menara",style:"elbow",prefix:["upper-bay-8","upper-bay-9","upper-bay-10","upper-bay-11"],fallback:["upper-bay-"]};
- if(f<1570)return {key:"cap",main:"PUNCAK",sub:"Bagian akhir dirangkai",style:"ring",prefix:["summit-cap","summit-spire"],fallback:["gallery-deck","gallery-rail"]};
- if(f<1660)return {key:"scale",main:"300 m",sub:"Tinggi rancangan awal",style:"scale",prefix:["summit-spire","summit-cap"],fallback:[]};
- return {key:"finish",main:"MARET 1889",sub:"Perakitan selesai",style:"date",prefix:["summit-cap","summit-spire"],fallback:["upper-bay-11"]};
+ if(f<1266)return {key:"upper",main:"RANGKA ATAS",sub:"Modul besi menyatu",style:"rail",prefix:["upper-bay-0","upper-bay-1","upper-bay-2","upper-bay-3"],fallback:["upper-bay-"]};
+ if(f<1382)return {key:"taper",main:"MENYEMPIT",sub:"Profil menara ramping",style:"angle",prefix:["upper-bay-4","upper-bay-5","upper-bay-6","upper-bay-7"],fallback:["upper-bay-"]};
+ if(f<1498)return {key:"upper-last",main:"SAMBUNGAN BESI",sub:"Menuju puncak menara",style:"bracket",prefix:["upper-bay-8","upper-bay-9","upper-bay-10","upper-bay-11"],fallback:["upper-bay-"]};
+ if(f<1632)return {key:"cap",main:"PUNCAK",sub:"Bagian akhir dirangkai",style:"ring",prefix:["summit-cap","summit-spire"],fallback:["gallery-deck","gallery-rail"]};
+ return {key:"finish",main:"MARET 1889",sub:"Rangka menara selesai",style:"date",prefix:["summit-cap","summit-spire"],fallback:["upper-bay-11"]};
 };
 const dist=(a:XY,b:XY)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const bound=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -154,7 +151,7 @@ class Screen{
 }
 type Slot={id:string;rect:Rect};
 type Track={slot:Slot;target:string;anchorKey:string;dock:"left"|"right";route:number;count:number;cost:number};
-const RANGES=[0,118,240,336,425,505,640,726,825,915,1004,1148,1248,1377,1498,1570,1660,1773];
+const RANGES=[0,118,240,336,505,640,726,850,1004,1148,1266,1382,1498,1632,1773];
 const MIN_LINE=24,FADE=6;
 function slots(c:SceneContext):Slot[]{
  const width=Math.max(230,c.main.length*(c.style==='scale'?39:c.style==='date'?28:24),c.sub.length*15),height=c.style==='scale'?125:c.style==='date'?112:100;

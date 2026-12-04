@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "EIFFEL — Bagaimana Empat Kaki Besi Bisa Menyatu?",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 59.1,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_eiffel_repair"
+  },
+  "scenes": [
+    {
+      "id": "eiffel_editorial_01",
+      "speaker": "narrator",
+      "text": "Empat kaki besi yang miring harus bertemu tepat di udara. Bagaimana Menara Eiffel dibangun? Perakitan dimulai dari empat tumpuan, dengan bantuan perancah kayu.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_editorial_02",
+      "speaker": "narrator",
+      "text": "Sedikit saja sudutnya meleset, lubang sambungan tak akan bertemu. Dongkrak hidrolik membantu menyetel posisi dua kaki. Balok pengikat kemudian menyatukan keempatnya.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 13,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_editorial_03",
+      "speaker": "narrator",
+      "text": "Setelah lantai pertama terbentuk, derek uap naik mengikuti rel yang kelak dipakai untuk lift. Komponen besi diangkat dan dipasang bertahap hingga mencapai lantai kedua.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 14.066666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_editorial_04",
+      "speaker": "narrator",
+      "text": "Semakin tinggi, bentuk rangkanya semakin ramping. Bagian-bagian besi telah disiapkan di bengkel, kemudian disatukan dengan paku keling.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.666666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_editorial_05",
+      "speaker": "narrator",
+      "text": "Pada Maret seribu delapan ratus delapan puluh sembilan, rangka menara selesai. Rahasianya bukan besi semata, melainkan presisi setiap sambungan.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.166666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

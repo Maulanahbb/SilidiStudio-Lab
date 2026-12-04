@@ -44,7 +44,7 @@ const Panels:React.FC<{f:number;level:1|2}>=({f,level})=>{
  return <group>{SIGNS.map((_,i)=>{const s=panelPose(f,level,i);return <mesh key={i} visible={s.opacity>.00001} position={s.p}><boxGeometry args={s.s}/><meshStandardMaterial color={level===1?"#b69b79":"#b2a189"} roughness={.9} transparent={s.opacity<.99999} opacity={s.opacity} depthWrite={s.opacity>=.99999}/></mesh>;})}</group>;
 };
 const Jack:React.FC<{f:number;sx:number}>=({f,sx})=>{
- const {x,y,z,lift,visible}=jackPose(f,sx);
+ const {x,y,z,lift,pump,visible}=jackPose(f,sx);
  return <group visible={visible} position={[x,y,z]}>
   <Box p={[0,.065,0]} s={[.48,.13,.54]} c="#796c59"/>
   <mesh position={[0,.28,0]}><cylinderGeometry args={[.17,.20,.35,16]}/><meshStandardMaterial color="#7b654e" metalness={.24} roughness={.6}/></mesh>
@@ -52,7 +52,7 @@ const Jack:React.FC<{f:number;sx:number}>=({f,sx})=>{
   <Box p={[0,.56+lift,0]} s={[.27,.09,.32]} c="#63574a"/>
   <Beam a={[0,.22,.17]} b={[sx*.38,.17,.40]} r={.024} c="#5a544a"/>
   <Box p={[sx*.43,.12,.42]} s={[.28,.23,.31]} c="#91724d"/>
-  <Beam a={[sx*.43,.23,.42]} b={[sx*.65,.65-.08*Math.sin(f*.2),.42]} r={.028} c="#6d5741"/>
+  <Beam a={[sx*.43,.23,.42]} b={[sx*.65,.65-pump,.42]} r={.028} c="#6d5741"/>
  </group>;
 };
 const GalleryDeck:React.FC<{f:number}>=({f})=>{

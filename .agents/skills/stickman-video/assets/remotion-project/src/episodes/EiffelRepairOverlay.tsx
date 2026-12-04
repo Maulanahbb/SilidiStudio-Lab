@@ -47,7 +47,7 @@ export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
   <svg width="100%" height="100%" viewBox="0 0 1080 1920">
    <g fontFamily="Arial,sans-serif" fontWeight={750} stroke={ink} strokeWidth={3} paintOrder="stroke">
     <text x={66} y={115} fontSize={25} fill={white} letterSpacing={1.5}>MADEVERSE / EIFFEL</text>
-    <text x={66} y={151} fontSize={20} fill="#dbebe6">{f<336?"01 / EMPAT KAKI":f<726?"02 / PENYATUAN":f<1059?"03 / PENGANGKATAN":f<1377?"04 / PROFIL MENARA":"05 / PENYELESAIAN"}</text>
+    <text x={66} y={151} fontSize={20} fill="#dbebe6">{f<336?"01 / EMPAT KAKI":f<726?"02 / PENYATUAN":f<1148?"03 / PENGANGKATAN":f<1498?"04 / RANGKA ATAS":"05 / PENYELESAIAN"}</text>
     <text x={66} y={1745} fontSize={19} fill="#f4f1e5" letterSpacing={1}>REKONSTRUKSI ILUSTRATIF</text>
    </g>
    {p&&p.mode==="line"&&p.anchor&&<g opacity={Math.min(p.alpha,p.lineAlpha)}>
