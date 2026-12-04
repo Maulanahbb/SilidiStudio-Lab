@@ -4,11 +4,19 @@ import type {Layout} from "./EiffelRepairLayout";
 import planJson from "../generated/eiffel-v2-layout.json";
 import {DIRECTOR,FPS_FACTOR,CUTS,ease} from "./EiffelRepairModel";
 const plan=planJson as unknown as (Layout|null)[];
-const accent="#8fe8d5",ink="#223d40",white="#fffaf0";
+const accent="#FFD34E",ink="#152027",white="#FFF8E8",amber="#FFD34E";
 const Pin:React.FC<{p:Layout}>=({p})=>{
- if(!p.anchor)return null;
- const [x,y]=p.anchor;
- return <g><circle cx={x} cy={y} r={5.2} fill={ink}/><circle cx={x} cy={y} r={3.0} fill={accent}/>{p.style==="reticle"&&<circle cx={x} cy={y} r={9} stroke={accent} strokeWidth={1.6} fill="none"/>}</g>;
+ if(!p.anchor||p.path.length<2)return null;
+ const [x,y]=p.anchor,q=p.path[1],angle=Math.atan2(q[1]-y,q[0]-x)*180/Math.PI;
+ const marker=p.style==="mechanism"||p.style==="reticle"?"reticle":p.style==="bracket"?"bracket":p.style==="flow"||p.style==="angle"?"arrow":p.style==="datum"||p.style==="rail"?"diamond":p.style==="sequence"?"square":"ring";
+ return <g transform={`translate(${x},${y})`} stroke={accent} fill="none" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+  {marker==="ring"&&<><circle r={7.5} stroke={ink} strokeWidth={5}/><circle r={7.5}/><circle r={2.5} fill={amber} stroke="none"/></>}
+  {marker==="reticle"&&<><circle r={8} stroke={ink} strokeWidth={5}/><circle r={8}/><path d="M-5 0H5M0 -5V5"/></>}
+  {marker==="bracket"&&<><path d="M-8 -3V-8H-3 M3 -8H8V-3 M8 3V8H3 M-3 8H-8V3" stroke={ink} strokeWidth={5}/><path d="M-8 -3V-8H-3 M3 -8H8V-3 M8 3V8H3 M-3 8H-8V3"/><circle r={2} fill={accent}/></>}
+  {marker==="arrow"&&<g transform={`rotate(${angle})`}><path d="M9 -5L0 0L9 5" stroke={ink} strokeWidth={5}/><path d="M9 -5L0 0L9 5"/></g>}
+  {marker==="diamond"&&<><path d="M0 -6L6 0L0 6L-6 0Z" fill={ink} stroke={ink} strokeWidth={5}/><path d="M0 -6L6 0L0 6L-6 0Z"/></>}
+  {marker==="square"&&<><rect x={-5} y={-5} width={10} height={10} fill={ink} stroke={ink} strokeWidth={5}/><rect x={-5} y={-5} width={10} height={10}/></>}
+ </g>;
 };
 // Motion graphics are contained entirely in the planner's verified safe label
 // rectangle. They explain principles, never masquerade as surveyed dimensions.
@@ -54,22 +62,26 @@ const MicroDiagram:React.FC<{p:Layout;t:number}>=({p,t})=>{
  if(p.style==="bracket"||p.style==="ring")return <g transform={`translate(${x},${y+4})`}><path d="M0 0h16v19h-16m70-19H54v19h16 M21 10H49" {...stroke}/><circle cx={35} cy={10} r={4+2*u} fill={accent}/></g>;
  return null;
 };
+// Readable industrial callout, fully contained by the planner's safe rectangle.
 const Label:React.FC<{p:Layout;phase:number}>=({p,phase})=>{
- const {x,y,w,h}=p.rect,reverse=p.dock==="right",tx=reverse?w:0;
- const main=p.style==="metric"?64:p.style==="ring"?42:34,mainY=p.style==="metric"?53:34,subY=p.style==="metric"?83:69;
- // No dark cards, subtitle bars or disconnected dummy leaders. Content appears
- // with a subtle vertical reveal within its own safe bounding region.
- const slide=5*(1-ease(phase));
+ const {x,y,w,h}=p.rect,right=p.dock==="right",tx=right?w-14:14,metric=p.style==="metric",u=ease(phase);
+ const main=Math.min(metric?60:35,(w-30)/Math.max(1,p.main.length*.65));
+ const sub=Math.min(24,(w-30)/Math.max(1,p.sub.length*.53));
+ const stageTag=p.style==="metric"?"DATA HISTORIS":p.style==="mechanism"?"MEKANISME":p.style==="fact"?"FAKTA TEKNIK":p.style==="sequence"?"PERAKITAN":p.style==="flow"?"GERAK STRUKTUR":"DETAIL KONSTRUKSI";
  return <g transform={`translate(${x},${y})`} opacity={p.alpha} fontFamily="Arial,sans-serif">
-  <defs><clipPath id="eiffel-safe-label"><rect x={0} y={0} width={w} height={h}/></clipPath></defs>
+  <defs><clipPath id="eiffel-safe-label"><rect x={1} y={1} width={w-2} height={h-2} rx={6}/></clipPath></defs>
   <g clipPath="url(#eiffel-safe-label)">
-   <g transform={`translate(0,${slide})`} textAnchor={reverse?"end":"start"}>
-    <text x={tx+(reverse?-5:5)} y={mainY} fontSize={main} fill={white} fontWeight={850} stroke={ink} strokeWidth={3.1} paintOrder="stroke">{p.main}</text>
-    <text x={tx+(reverse?-5:5)} y={subY} fontSize={25} fill="#e7f4ed" fontWeight={650} stroke={ink} strokeWidth={2.7} paintOrder="stroke">{p.sub}</text>
+   <rect x={1} y={1} width={w-2} height={h-2} rx={6} fill="#152027" fillOpacity={.92} stroke="#65737A" strokeOpacity={.60} strokeWidth={1.5}/>
+   <rect x={right?w-5:1} y={10} width={4} height={h-20} rx={1.6} fill={accent}/>
+   <text x={tx} y={21} fill={accent} fontSize={14} fontWeight={750} letterSpacing={1.05} textAnchor={right?"end":"start"}>{stageTag}</text>
+   <g transform={`translate(0,${4*(1-u)})`} textAnchor={right?"end":"start"}>
+    <text x={tx} y={metric?76:55} fontSize={main} fill={white} fontWeight={850}>{p.main}</text>
+    <text x={tx} y={metric?101:83} fontSize={sub} fill="#DCE4E6" fontWeight={600}>{p.sub}</text>
    </g>
-   <g transform={`translate(${reverse?Math.max(0,w-220):0},0)`}><MicroDiagram p={p} t={phase}/></g>
+   {!metric&&<g transform={`translate(${right?Math.max(4,w-224):3},1)`} opacity={.58+.42*u}><MicroDiagram p={p} t={phase}/></g>}
+   <rect x={right?w-14-(w-28)*u:14} y={h-5} width={(w-28)*u} height={2.3} rx={1} fill={accent} opacity={.82}/>
   </g>
-  {p.mode==="line"&&<path d={`M${tx} ${h-7}h${(reverse?-1:1)*Math.min(w,58)}`} stroke={accent} strokeWidth={2.7} fill="none" strokeLinecap="round" opacity={p.lineAlpha}/>}
+  {p.mode==="line"&&<g opacity={p.lineAlpha}><path d={`M${right?w:0} ${h-7}h${right?-15:15}`} stroke={accent} strokeWidth={3.4} fill="none" strokeLinecap="round"/><circle cx={right?w-14:14} cy={h-7} r={2.2} fill={accent}/></g>}
  </g>;
 };
 export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
@@ -83,8 +95,8 @@ export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
     <text x={66} y={1745} fontSize={18} fill="#f4f1e5" letterSpacing={1}>REKONSTRUKSI ILUSTRATIF</text>
    </g>
    {p&&p.mode==="line"&&p.anchor&&<g opacity={Math.min(p.alpha,p.lineAlpha)}>
-    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={ink} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={accent} strokeWidth={2.7} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={ink} strokeWidth={6.0} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeOpacity={.90} strokeDasharray={p.style==="flow"?"14 6":p.style==="reticle"?"7 5":p.style==="mechanism"?"10 4":undefined}/>
+    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={accent} strokeWidth={3.4} fill="none" strokeLinecap="round" strokeLinejoin="round" strokeDasharray={p.style==="flow"?"14 6":p.style==="reticle"?"7 5":p.style==="mechanism"?"10 4":undefined}/>
     <Pin p={p}/>
    </g>}
    {p&&<Label p={p} phase={phase}/>}
