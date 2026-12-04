@@ -1,0 +1,3 @@
+# Workflow 01 — title-question hook correction
+User correction Dec 4: all three A/B/C videos should use the title-question language of MADEVERSE_50_Ide_Konten, while continuing to exclude the separate Brand DNA workflow. Content bank #02: Bagaimana Menara Eiffel Dibangun dengan Teknologi Tahun 1800-an?
+Only opening scene 01 is rewritten and freshly synthesized in M1 Indonesian. Numeric years are spelled for speech. Scenes 02–05 retain original text, fitted audio and timeline. Same visual checkpoints from run 47288876875, no new image rendering. All three receive identical new audio. Original source and results preserved. No additional paid API, no publishing. Audio timing/ASR and final full decode still required.

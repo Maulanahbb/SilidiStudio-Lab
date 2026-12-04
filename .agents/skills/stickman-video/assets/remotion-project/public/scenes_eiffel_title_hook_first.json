@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Bagaimana Menara Eiffel Dibangun dengan Teknologi Tahun 1800-an?",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 59.1,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_eiffel_repair"
+  },
+  "scenes": [
+    {
+      "id": "eiffel_curiosity_hook_01",
+      "speaker": "narrator",
+      "text": "Bagaimana Menara Eiffel dibangun dengan teknologi tahun seribu delapan ratusan? Padahal keempat kakinya berdiri miring dan harus bertemu tepat di udara. Perancah kayu menahan rangka sementara.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}
