@@ -192,9 +192,11 @@ type Track={slot:Slot;target:string;anchorKey:string;dock:"left"|"right";route:n
 const RANGES=[0,118,240,336,505,640,726,850,1004,1148,1266,1382,1498,1632,1773].map(x=>x*FPS_FACTOR);
 const MIN_LINE=30*FPS_FACTOR,FADE=5*FPS_FACTOR;
 function slots(c:SceneContext):Slot[]{
- const width=Math.max(260,c.main.length*(c.style==="metric"?46:24)+22,c.sub.length*15+22),height=c.style==="metric"?130:146;
- const xs=[["L",54],["R",W-115-width],["C",(W-width)/2]] as [string,number][];
- return xs.flatMap(([k,x])=>[212,350,500,650,800,950,1100,1250,1400,1570].map(y=>({id:k+"-"+y,rect:{x,y,w:width,h:height}}))).filter(s=>s.rect.x>=48&&s.rect.x+s.rect.w<=W-95&&s.rect.y+s.rect.h<1735);
+ // Compact panels with dedicated insets. Their entire opaque footprint is audited.
+ const width=Math.max(272,c.main.length*(c.style==="metric"?43:21)+36,c.sub.length*13.7+36),height=c.style==="metric"?136:146;
+ const free=W-115-width-54;
+ const xs=[["L",54],["LM",54+free*.25],["C",54+free*.5],["RM",54+free*.75],["R",54+free]] as [string,number][];
+ return xs.flatMap(([k,x])=>[212,330,460,590,720,850,980,1110,1240,1370,1500,1570].map(y=>({id:k+"-"+y,rect:{x,y,w:width,h:height}}))).filter(s=>s.rect.x>=48&&s.rect.x+s.rect.w<=W-95&&s.rect.y+s.rect.h<1735);
 }
 const length=(p:XY[])=>p.slice(1).reduce((n,b,i)=>n+dist(p[i],b),0);
 function route(a:XY,r:Rect,dock:"left"|"right",n:number):XY[]{
@@ -208,14 +210,14 @@ function route(a:XY,r:Rect,dock:"left"|"right",n:number):XY[]{
  if(n===3)return [a,[midX,a[1]],[midX,stem[1]],stem,end];
  return [a,[a[0]+(stem[0]-a[0])*.42,stem[1]],stem,end];
 }
-const preferredRoutes=(style:Style):number[]=>style==="elbow"||style==="bracket"?[1,3,2,0,4]:style==="rail"||style==="datum"?[3,1,4,0,2]:style==="angle"?[4,0,3,1,2]:[0,4,1,3,2];
+const preferredRoutes=(style:Style):number[]=>style==="ring"?[0,4,1,3,2]:style==="bracket"?[1,3,2,0,4]:style==="datum"||style==="rail"?[3,1,4,0,2]:style==="angle"||style==="flow"?[4,0,3,1,2]:style==="reticle"||style==="mechanism"?[2,1,3,4,0]:[1,4,3,0,2];
 function anchorOK(a:Anchor,c:SceneContext){return [...c.prefix,...c.fallback].some(q=>a.id.startsWith(q));}
 function candidate(screen:Screen,c:SceneContext,t:Track){
  const a=screen.anchorByKey.get(t.anchorKey);
  if(!a||!anchorOK(a,c)||!screen.visible(a)||!screen.clearRect(t.slot.rect))return null;
  const q:XY=[a.p.x,a.p.y],path=route(q,t.slot.rect,t.dock,t.route);
  const len=length(path);
- if(len<30||len>600||!screen.routeClear(path,a.id,t.slot.rect))return null;
+ if(len<30||len>550||!screen.routeClear(path,a.id,t.slot.rect))return null;
  return {path,anchor:q,target:a.id,anchorWorld:a.world,featureKey:a.key,surface:a.surface};
 }
 function runs<T>(a:(T|null)[],min:number){
@@ -228,7 +230,7 @@ function choose(c:SceneContext,screens:Screen[]){
  const maxCov=Math.max(...sl.map(s=>s.coverage));
  // Keep a single safe editorial label slot per beat; rank line coverage within
  // slots that remain clear. Do not trade away legibility just for a pointer.
- const candidates=sl.filter(v=>v.coverage>=maxCov-3&&v.coverage>0).sort((a,b)=>b.coverage-a.coverage).slice(0,16);
+ const candidates=sl.filter(v=>v.coverage>=maxCov-3&&v.coverage>0).sort((a,b)=>b.coverage-a.coverage).slice(0,22);
  if(!candidates.length)return {slot:null,tracks:[] as {t:Track;frames:ReturnType<typeof candidate>[];runs:{start:number;end:number}[];score:number}[]};
  const proposed=new Map<string,Track>();
  const ordered=preferredRoutes(c.style);
@@ -250,7 +252,7 @@ function choose(c:SceneContext,screens:Screen[]){
    }).sort((a,b)=>a.score-b.score).slice(0,28);
    for(const {a,dock} of closest)for(const n of ordered){
     const path=route([a.p.x,a.p.y],r,dock,n),len=length(path);
-    if(len<30||len>600||!sc.routeClear(path,a.id,r))continue;
+    if(len<30||len>550||!sc.routeClear(path,a.id,r))continue;
     add(s,a,dock,n,len+ordered.indexOf(n)*18+(c.prefix.some(q=>a.id.startsWith(q))?0:180));
    }
   }
@@ -258,7 +260,7 @@ function choose(c:SceneContext,screens:Screen[]){
  const nominated=[...proposed.values()].sort((a,b)=>b.count-a.count||a.cost/a.count-b.cost/b.count).slice(0,50);
  const tracks=nominated.map(t=>{
   const frames=screens.map(s=>candidate(s,c,t)),rr=runs(frames,MIN_LINE),coverage=rr.reduce((n,r)=>n+r.end-r.start,0),longest=Math.max(0,...rr.map(r=>r.end-r.start));
-  const score=longest*4+coverage-rr.length*25-t.cost/t.count*.12;
+  const score=longest*4+coverage-rr.length*25-t.cost/t.count*.20;
   return {t,frames,runs:rr,score};
  }).filter(t=>t.runs.length>0).sort((a,b)=>b.score-a.score);
  const best=tracks[0];
