@@ -1,35 +1,69 @@
 import React,{useMemo,useRef,useLayoutEffect} from "react";
 import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
-import {Box,Beam,paintTexture} from "./MonasWorld";
-import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,type V} from "./EiffelRepairModel";
+import {Box,Beam} from "./MonasWorld";
+import {EiffelDetailWorld} from "./EiffelDetailWorld";
+import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,FPS_FACTOR,type V} from "./EiffelRepairModel";
 import type {EpisodeStageProps} from "./types";
 const SIGNS:[number,number][]=[[-1,-1],[1,-1],[1,1],[-1,1]];
 const Camera:React.FC<{f:number}>=({f})=>{
  const {camera}=useThree();const s=cameraState(f);
- useLayoutEffect(()=>{camera.position.set(...s.p);camera.lookAt(...s.q);if(camera instanceof THREE.PerspectiveCamera){camera.fov=s.fov;camera.near=.08;camera.far=180;camera.updateProjectionMatrix();}camera.updateMatrixWorld(true);},[camera,s]);
+ useLayoutEffect(()=>{camera.position.set(...s.p);camera.lookAt(...s.q);if(camera instanceof THREE.PerspectiveCamera){camera.fov=s.fov;camera.near=.08;camera.far=260;camera.updateProjectionMatrix();}camera.updateMatrixWorld(true);},[camera,s]);
  return null;
 };
+// Reusable true geometric sections (not a sharpen filter): I-section webs/flanges,
+// chamfered rectangular braces, and matching incoming/settled material.
+function sectionGeometry(profile:boolean){
+ const outline=profile?[[-.5,-.5],[.5,-.5],[.5,-.32],[.15,-.32],[.15,.32],[.5,.32],[.5,.5],[-.5,.5],[-.5,.32],[-.15,.32],[-.15,-.32],[-.5,-.32]]:[[-.43,-.5],[.43,-.5],[.5,-.43],[.5,.43],[.43,.5],[-.43,.5],[-.5,.43],[-.5,-.43]];
+ const shape=new THREE.Shape();outline.forEach(([x,y],i)=>i===0?shape.moveTo(x,y):shape.lineTo(x,y));shape.closePath();
+ const g=new THREE.ExtrudeGeometry(shape,{depth:1,bevelEnabled:false,steps:1,curveSegments:1});
+ g.rotateX(-Math.PI/2);g.translate(0,-.5,0);g.computeBoundingSphere();return g;
+}
+const profileFor=(m:typeof MEMBERS[number])=>m.w>=.075&&!m.group.startsWith("support-");
+const PROFILE=MEMBERS.filter(profileFor),BRACES=MEMBERS.filter(m=>!profileFor(m));
+const ironRivets=PROFILE.length*4;
 const Structure:React.FC<{f:number}>=({f})=>{
- const ref=useRef<THREE.InstancedMesh>(null);
- useLayoutEffect(()=>{const m=ref.current;if(!m)return;const o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);
- for(let i=0;i<MEMBERS.length;i++){const item=MEMBERS[i],s=pose(item,f),d=s.b.clone().sub(s.a),len=d.length(),trim=Math.min(.014,len*.07);
-  if(s.visible&&s.opacity>=.99999){o.position.copy(s.a.clone().add(s.b).multiplyScalar(.5));o.quaternion.setFromUnitVectors(up,d.normalize());o.scale.set(item.w,Math.max(.001,len-2*trim),item.d);}
-  else {o.position.set(0,-80,0);o.quaternion.identity();o.scale.set(.001,.001,.001);}
-  o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,new THREE.Color(item.color));
- }
- m.instanceMatrix.needsUpdate=true;if(m.instanceColor)m.instanceColor.needsUpdate=true;
- },[f]);
- const incoming=MEMBERS.flatMap(m=>{
-  const opacity=pose(m,f).opacity;
-  if(opacity<=.00001||opacity>=.99999)return [];
-  const s=pose(m,f),d=s.b.clone().sub(s.a),len=d.length(),trim=Math.min(.014,len*.07),mid=s.a.clone().add(s.b).multiplyScalar(.5);
-  const rotation=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());
-  return [{m,opacity,mid,rotation,len:Math.max(.001,len-2*trim)}];
- });
+ const prof=useRef<THREE.InstancedMesh>(null),brace=useRef<THREE.InstancedMesh>(null),rivets=useRef<THREE.InstancedMesh>(null);
+ const profile=useMemo(()=>sectionGeometry(true),[]),solid=useMemo(()=>sectionGeometry(false),[]);
+ const head=useMemo(()=>new THREE.SphereGeometry(1,8,6),[]);
+ const states=useMemo(()=>MEMBERS.map(m=>{
+  const s=pose(m,f),d=s.b.clone().sub(s.a),len=d.length(),trim=Math.min(.006,len*.04);
+  return {m,s,mid:s.a.clone().add(s.b).multiplyScalar(.5),rotation:new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize()),len:Math.max(.001,len-2*trim)};
+ }),[f]);
+ const byId=useMemo(()=>new Map(states.map(s=>[s.m.id,s])),[states]);
+ useLayoutEffect(()=>{
+  const o=new THREE.Object3D();
+  const hide=()=>{o.position.set(0,-80,0);o.quaternion.identity();o.scale.setScalar(.0001);};
+  for(const [mesh,list] of [[prof.current,PROFILE],[brace.current,BRACES]] as [THREE.InstancedMesh|null,typeof MEMBERS][]){
+   if(!mesh)continue;
+   list.forEach((m,i)=>{
+    const v=byId.get(m.id)!;
+    if(v.s.visible&&v.s.opacity>=.99999){o.position.copy(v.mid);o.quaternion.copy(v.rotation);o.scale.set(m.w,v.len,m.d);}else hide();
+    o.updateMatrix();mesh.setMatrixAt(i,o.matrix);mesh.setColorAt(i,new THREE.Color(m.color));
+   });
+   mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+  }
+  const r=rivets.current;if(!r)return;
+  let i=0;
+  for(const m of PROFILE){
+   const v=byId.get(m.id)!;
+   for(const ysign of [-1,1])for(const zsign of [-1,1]){
+    if(v.s.opacity>.00001){
+     const y=ysign*Math.max(0,v.len/2-Math.min(.085,v.len*.22));
+     const q=new THREE.Vector3(0,y,zsign*m.d*.49).applyQuaternion(v.rotation).add(v.mid);
+     const radius=Math.min(.025,m.w*.23)*v.s.opacity;
+     o.position.copy(q);o.quaternion.copy(v.rotation);o.scale.set(radius,radius,radius*.56);
+    }else hide();
+    o.updateMatrix();r.setMatrixAt(i++,o.matrix);
+   }
+  }
+  r.instanceMatrix.needsUpdate=true;
+ },[byId]);
  return <group>
-  <instancedMesh ref={ref} args={[undefined,undefined,MEMBERS.length]} frustumCulled={false}><boxGeometry args={[1,1,1]}/><meshStandardMaterial roughness={.84} metalness={.09} color="#fff"/></instancedMesh>
-  {incoming.map(({m,opacity,mid,rotation,len})=><mesh key={m.id} position={mid} quaternion={rotation} scale={[m.w,len,m.d]}><boxGeometry args={[1,1,1]}/><meshStandardMaterial color={m.color} roughness={.84} metalness={.09} transparent opacity={opacity} depthWrite={false}/></mesh>)}
+  <instancedMesh ref={prof} args={[profile,undefined,PROFILE.length]} frustumCulled={false}><meshStandardMaterial roughness={.59} metalness={.24} color="#fff"/></instancedMesh>
+  <instancedMesh ref={brace} args={[solid,undefined,BRACES.length]} frustumCulled={false}><meshStandardMaterial roughness={.72} metalness={.12} color="#fff"/></instancedMesh>
+  <instancedMesh ref={rivets} args={[head,undefined,ironRivets]} frustumCulled={false}><meshStandardMaterial color="#4f4036" roughness={.49} metalness={.30}/></instancedMesh>
+  {states.filter(v=>v.s.opacity>.00001&&v.s.opacity<.99999).map(v=><mesh key={v.m.id} geometry={profileFor(v.m)?profile:solid} position={v.mid} quaternion={v.rotation} scale={[v.m.w,v.len,v.m.d]}><meshStandardMaterial color={v.m.color} roughness={profileFor(v.m)?.59:.72} metalness={profileFor(v.m)?.24:.12} transparent opacity={v.s.opacity} depthWrite={false}/></mesh>)}
  </group>;
 };
 const Footings:React.FC=()=> <group>
@@ -82,35 +116,11 @@ const MountedHoist:React.FC<{f:number}>=({f})=>{
   <mesh position={s.load}><boxGeometry args={[.25,.96,.28]}/><meshStandardMaterial {...mat} color="#906d4d"/></mesh>
  </group>;
 };
-const Background:React.FC=()=>{
- const soil=useMemo(()=>paintTexture("soil"),[]);
- return <>
-  <color attach="background" args={["#c7dce1"]}/>
-  <fog attach="fog" args={["#d4dfdc",60,150]}/>
-  <hemisphereLight args={["#eaf5ff","#a99479",1.8]}/>
-  <directionalLight position={[-21,33,19]} color="#ffe6c6" intensity={2.6}/>
-  <directionalLight position={[20,15,-16]} color="#bfd9e2" intensity={.65}/>
-  <Box p={[0,-.21,0]} s={[150,.40,150]} c="#aaa38d" shadow={false}/>
-  <Box p={[0,.012,0]} s={[28,.045,37]} c="#a18b6d" map={soil} shadow={false}/>
-  <Box p={[0,-.015,-29]} s={[120,.06,12]} c="#779da5" rough={.9} shadow={false}/>
-  <Box p={[0,.055,-22.9]} s={[120,.08,.46]} c="#d5c3a4" shadow={false}/>
-  {[-1,1].map(s=><React.Fragment key={s}>
-   <Box p={[s*18,.012,0]} s={[7.6,.055,42]} c="#9ba77a" shadow={false}/>
-   {Array.from({length:8},(_,i)=><group key={i} position={[s*15.6,0,-17+i*4.9]}><Box p={[0,.53,0]} s={[.12,1.06,.12]} c="#776b52" shadow={false}/><mesh position={[0,1.49,0]} scale={[.67,.91,.66]}><icosahedronGeometry args={[1,1]}/><meshStandardMaterial color={i%2?"#78915e":"#6f8757"} roughness={1}/></mesh></group>)}
-  </React.Fragment>)}
-  {Array.from({length:19},(_,i)=>{const x=(i-9)*5.8,h=2.6+(i%5)*.45;return <group key={i} position={[x,0,-39]}>
-   <Box p={[0,h/2,0]} s={[5.3,h,4.4]} c={i%2?"#d3c2ac":"#c5b9a7"} shadow={false}/>
-   <Box p={[0,h+.21,0]} s={[5.5,.42,4.55]} c="#778482" shadow={false}/>
-   {Array.from({length:3},(_,r)=>Array.from({length:4},(_,c)=><Box key={r+"-"+c} p={[(c-1.5)*1.15,.50+r*(h-.7)/3,2.22]} s={[.43,.54,.018]} c="#7c9092" shadow={false}/>))}
-  </group>})}
-  {[-1,1].map(s=><group key={s} position={[s*9.7,0,-4.4]}>{Array.from({length:5},(_,i)=><Box key={i} p={[(i%2)*.38,.11+Math.floor(i/2)*.18,(i%2)*.37]} s={[.27,.16,1.80]} c="#806650" shadow={false}/>)}<Box p={[0,.11,2.1]} s={[1.3,.20,.74]} c="#8a795e" shadow={false}/></group>)}
- </>;
-};
-export const EiffelRepairStage:React.FC<EpisodeStageProps>=({globalFrame:f})=>{
- const key:V=[0,0,0];
+export const EiffelRepairStage:React.FC<EpisodeStageProps>=({globalFrame})=>{
+ const f=globalFrame/FPS_FACTOR,key:V=[0,0,0];
  return <>
  <Camera f={f}/>
- <Background/>
+ <EiffelDetailWorld/>
  <group position={key}><Footings/><Structure f={f}/><Panels f={f} level={1}/><Panels f={f} level={2}/><GalleryDeck f={f}/><MountedHoist f={f}/><Jack f={f} sx={1}/><Jack f={f} sx={-1}/></group>
  {/* No dynamic EffectComposer, temporal blur, changing shadows, or moving background layers. */}
  </>;

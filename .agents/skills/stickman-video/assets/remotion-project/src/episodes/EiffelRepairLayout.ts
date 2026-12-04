@@ -2,8 +2,8 @@
 // Offline planner uses a stable slot/anchor until it is unsafe. Never route through another
 // member's projected envelope; short terminal contact with the target itself is intentional.
 import * as THREE from "three";
-import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,TOTAL,type V} from "./EiffelRepairModel";
-export const PILOT_FRAMES=TOTAL;
+import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,TOTAL,FPS_FACTOR,type V} from "./EiffelRepairModel";
+export const PILOT_FRAMES=TOTAL*FPS_FACTOR;
 const W=1080,H=1920,C=12,NX=Math.ceil(W/C),NY=Math.ceil(H/C),PAD=5;
 type P={x:number;y:number;z:number;visible:boolean};
 type XY=[number,number];
@@ -42,7 +42,7 @@ class Screen{
  idIndex=new Map<string,number>();
  constructor(f:number){
   const s=cameraState(f);
-  this.camera=new THREE.PerspectiveCamera(s.fov,W/H,.08,180);
+  this.camera=new THREE.PerspectiveCamera(s.fov,W/H,.08,260);
   this.camera.position.set(...s.p);this.camera.lookAt(...s.q);this.camera.updateMatrixWorld(true);this.camera.updateProjectionMatrix();
   this.focal=H/(2*Math.tan(s.fov*Math.PI/360));
   this.owner=new Int32Array(NX*NY);this.owner.fill(-1);
@@ -50,7 +50,7 @@ class Screen{
   for(const m of MEMBERS){
    const q=pose(m,f);
    if(!q.visible||q.opacity<.035)continue;
-   this.bar({id:m.id,a:[q.a.x,q.a.y,q.a.z],b:[q.b.x,q.b.y,q.b.z],radius:Math.hypot(m.w,m.d)/2});
+   this.bar({id:m.id,a:[q.a.x,q.a.y,q.a.z],b:[q.b.x,q.b.y,q.b.z],radius:Math.hypot(m.w,m.d)/2+.028});
   }
   for(const sx of [-1,1])for(const sz of [-1,1]){
    this.box("foot-"+sx+"-"+sz,[sx*5,.17,sz*5],[2.68,.34,2.68],[sx*5,.34,sz*5+1.23]);
@@ -151,8 +151,8 @@ class Screen{
 }
 type Slot={id:string;rect:Rect};
 type Track={slot:Slot;target:string;anchorKey:string;dock:"left"|"right";route:number;count:number;cost:number};
-const RANGES=[0,118,240,336,505,640,726,850,1004,1148,1266,1382,1498,1632,1773];
-const MIN_LINE=24,FADE=6;
+const RANGES=[0,118,240,336,505,640,726,850,1004,1148,1266,1382,1498,1632,1773].map(x=>x*FPS_FACTOR);
+const MIN_LINE=24*FPS_FACTOR,FADE=6*FPS_FACTOR;
 function slots(c:SceneContext):Slot[]{
  const width=Math.max(230,c.main.length*(c.style==='scale'?39:c.style==='date'?28:24),c.sub.length*15),height=c.style==='scale'?125:c.style==='date'?112:100;
  const xs=[["L",60],["R",W-120-width],["C",(W-width)/2]] as [string,number][];
@@ -200,7 +200,7 @@ function choose(c:SceneContext,screens:Screen[]){
   if(old){old.count++;old.cost+=cost;}else proposed.set(key,{slot:s,target:a.id,anchorKey:a.key,dock,route:n,count:1,cost});
  };
  // Sample only to nominate tracks. Every retained path is revalidated on every frame.
- for(let f=0;f<screens.length;f+=6){
+ for(let f=0;f<screens.length;f+=6*FPS_FACTOR){
   const sc=screens[f],anchors=sc.anchors.filter(a=>anchorOK(a,c)&&sc.visible(a));
   for(const {s,valid} of candidates){
    if(!valid[f])continue;
@@ -232,12 +232,12 @@ export function makePlan(){
  const segments:{key:string;style:Style;label:number;line:number;length:number}[]=[];
  let maxDockError=0,maxAnchorError=0,unsafe=0;
  for(let k=1;k<RANGES.length;k++){
-  const start=RANGES[k-1],end=RANGES[k],c=context(start),screens=Array.from({length:end-start},(_,i)=>new Screen(start+i));
+  const start=RANGES[k-1],end=RANGES[k],c=context(start/FPS_FACTOR),screens=Array.from({length:end-start},(_,i)=>new Screen((start+i)/FPS_FACTOR));
   const {slot,tracks}=choose(c,screens);if(!slot){segments.push({key:c.key,style:c.style,label:0,line:0,length:end-start});continue;}
   // Fixed label placement, with deliberate contextual typography even when a safe
   // leader is unavailable. A leader NEVER teleports or reuses an invalid path.
   const safe=screens.map(sc=>sc.clearRect(slot.rect)?true:null);
-  for(const r of runs(safe,8))for(let f=r.start;f<r.end;f++){
+  for(const r of runs(safe,8*FPS_FACTOR))for(let f=r.start;f<r.end;f++){
    frames[start+f]={key:c.key,style:c.style,mode:"text",main:c.main,sub:c.sub,rect:slot.rect,path:[],alpha:Math.min(1,(f-r.start+1)/FADE,(r.end-f)/FADE),lineAlpha:0,slot:slot.id,dock:"left"};
   }
   // Prefer one persistent route. Only a long disjoint run may use an alternate

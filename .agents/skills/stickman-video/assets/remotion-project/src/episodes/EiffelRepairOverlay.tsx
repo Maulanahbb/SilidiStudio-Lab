@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill,useCurrentFrame} from "remotion";
 import type {Layout} from "./EiffelRepairLayout";
+import {FPS_FACTOR} from "./EiffelRepairModel";
 import planJson from "../generated/eiffel-v2-layout.json";
 const plan=planJson as unknown as (Layout|null)[];
 const accent="#b9f5e9",ink="#213b3e",white="#fffaf0";
@@ -37,11 +38,11 @@ const Label:React.FC<{p:Layout}>=({p})=>{
  </g>;
 };
 export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
- const f=useCurrentFrame()+from,p=plan[f];
+ const native=useCurrentFrame()+from,f=native/FPS_FACTOR,p=plan[native];
  // Keep alignment stable even during a leader fade. Text-only fallback keeps
  // the same slot and dock side from the nearest valid run in this beat.
- const prev=p&&p.mode==="text"?plan.slice(0,f).reverse().find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
- const next=p&&p.mode==="text"?plan.slice(f+1).find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
+ const prev=p&&p.mode==="text"?plan.slice(0,native).reverse().find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
+ const next=p&&p.mode==="text"?plan.slice(native+1).find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
  const label=p&&p.mode==="text"&&(prev||next)?{...p,dock:(prev||next)!.dock,mode:"line" as const}:p;
  return <AbsoluteFill style={{pointerEvents:"none"}}>
   <svg width="100%" height="100%" viewBox="0 0 1080 1920">

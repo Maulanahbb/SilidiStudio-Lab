@@ -53,12 +53,12 @@ export const Continuous3DWorld: React.FC<Continuous3DWorldProps> = ({
         width={width}
         height={height}
         shadows
-        dpr={[1, 2]}
+        dpr={episodeStage === "madeverse_eiffel_repair" ? 1 : [1, 2]}
         gl={{
           antialias: true,
           preserveDrawingBuffer: true,
           toneMapping: THREE.ACESFilmicToneMapping,
-          toneMappingExposure: 1.06,
+          toneMappingExposure: episodeStage === "madeverse_eiffel_repair" ? .96 : 1.06,
         }}
       >
         <StageComp
