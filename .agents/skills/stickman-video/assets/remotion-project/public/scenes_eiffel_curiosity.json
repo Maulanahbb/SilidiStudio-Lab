@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Eiffel — Bagaimana Empat Kaki Besi Bisa Bertemu?",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 59.1,
+    "fps": 30,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_eiffel_repair"
+  },
+  "scenes": [
+    {
+      "id": "eiffel_curiosity_01",
+      "speaker": "narrator",
+      "text": "Empat kaki Menara Eiffel berdiri miring. Kalau sudutnya meleset, bagaimana ujung besinya bisa bertemu? Para pekerja merakit kaki satu per satu, ditahan sementara oleh perancah kayu.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_curiosity_02",
+      "speaker": "narrator",
+      "text": "Namun perancah saja tidak cukup. Dongkrak hidrolik membantu menyetel posisi kaki, sehingga balok pengikat dapat dipasang dengan ketelitian satu milimeter. Keempat kaki akhirnya menyatu, membentuk lantai pertama.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 13,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_curiosity_03",
+      "speaker": "narrator",
+      "text": "Sekarang muncul masalah baru: bagaimana mengangkat besi semakin tinggi? Mereka memasang derek uap pada menara itu sendiri. Dereknya ikut naik lewat rel calon lift, membawa komponen berikutnya hingga lantai kedua terbentuk.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 14.066666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_curiosity_04",
+      "speaker": "narrator",
+      "text": "Tapi bagaimana ribuan potongan besi bisa pas? Sebelum sampai di lokasi, setiap bagian sudah digambar, dipotong, dibor, dan dirakit sebagian di bengkel. Rangka pun semakin ramping menuju puncak.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.666666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_curiosity_05",
+      "speaker": "narrator",
+      "text": "Paku keling panas mengerut saat dingin, mempererat sambungan. Lebih dari delapan belas ribu bagian besi menyatu. Jadi menara ini berdiri berkat presisi, bukan kebetulan.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.166666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

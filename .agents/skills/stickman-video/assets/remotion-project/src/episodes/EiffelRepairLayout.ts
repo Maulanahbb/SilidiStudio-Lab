@@ -8,26 +8,27 @@ const W=1080,H=1920,C=12,NX=Math.ceil(W/C),NY=Math.ceil(H/C),PAD=5;
 type P={x:number;y:number;z:number;visible:boolean};
 type XY=[number,number];
 type Rect={x:number;y:number;w:number;h:number};
-type Anchor={id:string;key:string;p:P};
-type Style="ring"|"elbow"|"bracket"|"reticle"|"angle"|"rail"|"datum"|"scale"|"date";
-export type Layout={key:string;style:Style;mode:"line"|"text";main:string;sub:string;rect:Rect;path:XY[];anchor?:XY;alpha:number;lineAlpha:number;target?:string;slot:string;dock:"left"|"right";route?:number};
-type Ob={id:string;a:V;b:V;radius:number};
+type Anchor={id:string;key:string;p:P;world:V;surface:string};
+type Style="ring"|"elbow"|"bracket"|"reticle"|"angle"|"rail"|"datum"|"scale"|"date"|"sequence"|"metric"|"mechanism"|"flow"|"fact";
+export type Layout={key:string;style:Style;mode:"line"|"text";main:string;sub:string;rect:Rect;path:XY[];anchor?:XY;anchorWorld?:V;featureKey?:string;surface?:string;alpha:number;lineAlpha:number;target?:string;slot:string;dock:"left"|"right";route?:number};
+type Ob={id:string;a:V;b:V;radius:number;w?:number;d?:number;profile?:boolean};
 type SceneContext={key:string;main:string;sub:string;style:Style;prefix:string[];fallback:string[]};
+// Semantic editorial context: historical facts deliberately have no pointer.
 const context=(f:number):SceneContext=>{
- if(f<118)return {key:"foundation",main:"4 TUMPUAN",sub:"Fondasi kaki terpisah",style:"ring",prefix:["foot-"],fallback:[]};
- if(f<240)return {key:"assembly",main:"MODUL RANGKA",sub:"Dirakit hingga terpasang",style:"elbow",prefix:["leg-2-bay-2","leg-2-bay-3"],fallback:["leg-"]};
- if(f<336)return {key:"scaffold",main:"PERANCAH KAYU",sub:"Penyangga sementara",style:"bracket",prefix:["support-1-1"],fallback:["support-"]};
- if(f<505)return {key:"jack",main:"DONGKRAK HIDROLIK",sub:"Menyetel posisi kaki",style:"reticle",prefix:["jack-1"],fallback:["jack-"]};
- if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Keempat kaki menyatu",style:"rail",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
- if(f<726)return {key:"deck",main:"LANTAI PERTAMA",sub:"Panel hingga terpasang",style:"datum",prefix:["panel-1-"],fallback:["deck1-joist","deck1-perimeter"]};
- if(f<850)return {key:"rise",main:"RANGKA NAIK",sub:"Pemasangan bertahap",style:"elbow",prefix:["leg-2-bay-5","leg-2-bay-6"],fallback:["leg-3-bay-5","leg-3-bay-6"]};
- if(f<1004)return {key:"hoist",main:"DEREK UAP",sub:"Mengikuti rel calon lift",style:"reticle",prefix:["hoist-mast","hoist-base","hoist-boom"],fallback:["hoist-rail","hoist-load","hoist-cable"]};
- if(f<1148)return {key:"deck-two",main:"LANTAI KEDUA",sub:"Balok lalu panel lantai",style:"datum",prefix:["panel-2-"],fallback:["deck2-perimeter","deck2-joist"]};
- if(f<1266)return {key:"upper",main:"RANGKA ATAS",sub:"Modul besi menyatu",style:"rail",prefix:["upper-bay-0","upper-bay-1","upper-bay-2","upper-bay-3"],fallback:["upper-bay-"]};
- if(f<1382)return {key:"taper",main:"MENYEMPIT",sub:"Profil menara ramping",style:"angle",prefix:["upper-bay-4","upper-bay-5","upper-bay-6","upper-bay-7"],fallback:["upper-bay-"]};
- if(f<1498)return {key:"upper-last",main:"SAMBUNGAN BESI",sub:"Menuju puncak menara",style:"bracket",prefix:["upper-bay-8","upper-bay-9","upper-bay-10","upper-bay-11"],fallback:["upper-bay-"]};
- if(f<1632)return {key:"cap",main:"PUNCAK",sub:"Bagian akhir dirangkai",style:"ring",prefix:["summit-cap","summit-spire"],fallback:["gallery-deck","gallery-rail"]};
- return {key:"finish",main:"MARET 1889",sub:"Rangka menara selesai",style:"date",prefix:["summit-cap","summit-spire"],fallback:["upper-bay-11"]};
+ if(f<118)return {key:"foundation",main:"4 KAKI",sub:"Tumpuan terpisah",style:"ring",prefix:["foot-"],fallback:[]};
+ if(f<240)return {key:"assembly",main:"MODUL BESI",sub:"Dirakit bertahap",style:"sequence",prefix:["leg-2-bay-2","leg-2-bay-3","leg-1-bay-2","leg-3-bay-2","leg-1-bay-3","leg-3-bay-3"],fallback:["leg-0-bay-2","leg-0-bay-3"]};
+ if(f<336)return {key:"scaffold",main:"PERANCAH KAYU",sub:"Penyangga sementara",style:"bracket",prefix:["support-"],fallback:[]};
+ if(f<505)return {key:"jack",main:"DONGKRAK",sub:"Setel posisi kaki",style:"mechanism",prefix:["jack-"],fallback:[]};
+ if(f<640)return {key:"join",main:"1 mm",sub:"Ketelitian penyetelan",style:"metric",prefix:[],fallback:[]};
+ if(f<726)return {key:"deck",main:"LANTAI PERTAMA",sub:"Empat kaki menyatu",style:"datum",prefix:["panel-1-"],fallback:["deck1-perimeter","deck1-joist"]};
+ if(f<850)return {key:"rise",main:"RANGKA NAIK",sub:"Modul besi",style:"flow",prefix:["leg-2-bay-5","leg-2-bay-6","leg-1-bay-5","leg-1-bay-6"],fallback:["leg-0-bay-5","leg-3-bay-5","leg-0-bay-6","leg-3-bay-6"]};
+ if(f<1004)return {key:"hoist",main:"DEREK UAP",sub:"Di rel calon lift",style:"reticle",prefix:["hoist-mast","hoist-base","hoist-boom"],fallback:["hoist-rail","hoist-drum"]};
+ if(f<1148)return {key:"deck-two",main:"LANTAI KEDUA",sub:"Balok lalu panel",style:"datum",prefix:["panel-2-"],fallback:["deck2-perimeter","deck2-joist"]};
+ if(f<1266)return {key:"prefab",main:"PREFABRIKASI",sub:"Disiapkan di bengkel",style:"fact",prefix:[],fallback:[]};
+ if(f<1382)return {key:"taper",main:"PROFIL RAMPING",sub:"Menyempit ke atas",style:"angle",prefix:["upper-bay-4","upper-bay-5","upper-bay-6","upper-bay-7"],fallback:[]};
+ if(f<1498)return {key:"upper-last",main:"SAMBUNGAN BESI",sub:"Menuju puncak",style:"sequence",prefix:["upper-bay-8","upper-bay-9","upper-bay-10","upper-bay-11"],fallback:[]};
+ if(f<1632)return {key:"rivet",main:"PAKU KELING",sub:"Mengerut saat dingin",style:"mechanism",prefix:[],fallback:[]};
+ return {key:"finish",main:"18.038",sub:"Bagian besi",style:"metric",prefix:[],fallback:[]};
 };
 const dist=(a:XY,b:XY)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const bound=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -50,10 +51,11 @@ class Screen{
   for(const m of MEMBERS){
    const q=pose(m,f);
    if(!q.visible||q.opacity<.035)continue;
-   this.bar({id:m.id,a:[q.a.x,q.a.y,q.a.z],b:[q.b.x,q.b.y,q.b.z],radius:Math.hypot(m.w,m.d)/2+.028});
+   this.bar({id:m.id,a:[q.a.x,q.a.y,q.a.z],b:[q.b.x,q.b.y,q.b.z],radius:Math.hypot(m.w,m.d)/2+.028,w:m.w,d:m.d,profile:m.w>=.075&&!m.group.startsWith('support-')});
   }
   for(const sx of [-1,1])for(const sz of [-1,1]){
-   this.box("foot-"+sx+"-"+sz,[sx*5,.17,sz*5],[2.68,.34,2.68],[sx*5,.34,sz*5+1.23]);
+   this.box("foot-"+sx+"-"+sz,[sx*5,.17,sz*5],[2.68,.34,2.68],[sx*5,.30,sz*5],false);
+   for(const edge of [-1,1]){this.feature("foot-"+sx+"-"+sz,"plate-z"+edge,[sx*5,.30,sz*5+edge*1.18],[0,1,0],"footing top plate");this.feature("foot-"+sx+"-"+sz,"plate-x"+edge,[sx*5+edge*1.18,.30,sz*5],[0,1,0],"footing top plate");}
   }
   for(const level of [1,2] as const)for(let i=0;i<4;i++){
    const s=panelPose(f,level,i);
@@ -76,7 +78,12 @@ class Screen{
    this.bar({id:"hoist-cable",a:h.tip,b:h.loadTop,radius:.018});
    this.box("hoist-load",h.load,[.25,.96,.28],[h.load[0],h.load[1]+.48,h.load[2]+.14]);
   }
-  for(const sx of [-1,1]){const j=jackPose(f,sx);if(j.visible)this.box("jack-"+sx,[j.x,j.y+.44,j.z],[.88,.88+j.lift,.86],[j.x,j.y+.56+j.lift+.045,j.z]);}
+  for(const sx of [-1,1]){const j=jackPose(f,sx);if(j.visible){
+   const id="jack-"+sx;this.box(id,[j.x,j.y+.44,j.z],[1.24,.88+j.lift,.86],[j.x,j.y+.605+j.lift,j.z],false);
+   this.feature(id,"piston-head",[j.x,j.y+.605+j.lift,j.z],[0,1,0],"jack piston cap");
+   this.feature(id,"piston-front",[j.x,j.y+.56+j.lift,j.z+.16],[0,0,1],"jack piston cap");
+   this.feature(id,"piston-back",[j.x,j.y+.56+j.lift,j.z-.16],[0,0,-1],"jack piston cap");
+  }}
   for(const a of this.anchors)this.anchorByKey.set(a.key,a);
   this.ids.forEach((id,i)=>this.idIndex.set(id,i));
  }
@@ -92,6 +99,13 @@ class Screen{
   for(let iy=bound(Math.floor(y0/C),0,NY-1);iy<=bound(Math.floor(y1/C),0,NY-1);iy++)
    for(let ix=bound(Math.floor(x0/C),0,NX-1);ix<=bound(Math.floor(x1/C),0,NX-1);ix++)fn((ix+.5)*C,(iy+.5)*C,ix,iy);
  }
+ feature(id:string,key:string,v:V,normal:V,surface:string){
+  const q=new THREE.Vector3(...v),n=new THREE.Vector3(...normal).normalize();
+  // A real front-facing feature on a rendered section, not an empty centre point.
+  if(n.dot(this.camera.position.clone().sub(q).normalize())<.055)return;
+  const p=this.project(v);if(!p.visible)return;
+  this.anchors.push({id,key:id+"@"+key,p,world:v,surface});
+ }
  bar(m:Ob){
   const a=this.project(m.a),b=this.project(m.b);if(a.z<=.09||b.z<=.09)return;
   const r=bound(this.focal*m.radius/Math.min(a.z,b.z),2,100)+PAD+C*.71;
@@ -100,23 +114,48 @@ class Screen{
    const t=l2<.001?0:bound(((x-a.x)*dx+(y-a.y)*dy)/l2,0,1);
    if(Math.hypot(x-a.x-dx*t,y-a.y-dy*t)<=r)this.set(ix,iy,idx,a.z+(b.z-a.z)*t);
   });
-  // Rigid feature points: fixed fractional locations on the same physical member.
-  // Avoid endpoints at shared structural nodes, where the selected member is ambiguous.
-  for(const t of [.18,.5,.82]){
-   const q:V=[m.a[0]+(m.b[0]-m.a[0])*t,m.a[1]+(m.b[1]-m.a[1])*t,m.a[2]+(m.b[2]-m.a[2])*t];
-   this.anchors.push({id:m.id,key:m.id+"@"+t,p:this.project(q)});
+  const A=new THREE.Vector3(...m.a),B=new THREE.Vector3(...m.b),axis=B.clone().sub(A),len=axis.length(),mid=A.clone().add(B).multiplyScalar(.5),rotation=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),axis.normalize());
+  const w=m.w,d=m.d;
+  const tuple=(p:THREE.Vector3):V=>[p.x,p.y,p.z];
+  if(w!==undefined&&d!==undefined){
+   const trim=Math.min(.006,len*.04),L=Math.max(.001,len-2*trim);
+   for(const t of [.24,.5,.76]){
+    const faces:[number,number,number,number,string][]=[
+      [0,.5,0,1,"outer-flange"],[0,-.5,0,-1,"outer-flange"],
+      [.5,m.profile?.41:0,1,0,"side-face"],[-.5,m.profile?.41:0,-1,0,"side-face"]
+    ];
+    for(let i=0;i<faces.length;i++){
+     const [x,z,nx,nz,name]=faces[i],p=new THREE.Vector3(x*w,(t-.5)*L,z*d).applyQuaternion(rotation).add(mid),normal=new THREE.Vector3(nx,0,nz).applyQuaternion(rotation);
+     this.feature(m.id,t+"-"+i,tuple(p),tuple(normal),m.profile?name:"brace-face");
+    }
+   }
+  }else{
+   for(const t of [.22,.5,.78]){
+    const center=A.clone().lerp(B,t),view=this.camera.position.clone().sub(center),n=view.addScaledVector(axis,-view.dot(axis)).normalize();
+    if(n.lengthSq()<.01)continue;
+    this.feature(m.id,"cylinder-"+t,tuple(center.clone().addScaledVector(n,m.radius)),tuple(n),"cylinder surface");
+   }
   }
  }
- box(id:string,p:V,s:V,anchor:V){
+ box(id:string,p:V,s:V,anchor:V,faceFeatures=true){
   const corners:P[]=[];
   for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])corners.push(this.project([p[0]+x*s[0]/2,p[1]+y*s[1]/2,p[2]+z*s[2]/2]));
   if(corners.some(q=>q.z<=.09))return;
   const idx=this.ids.push(id)-1,depth=Math.min(...corners.map(q=>q.z));
   this.raster(Math.min(...corners.map(q=>q.x))-PAD,Math.min(...corners.map(q=>q.y))-PAD,Math.max(...corners.map(q=>q.x))+PAD,Math.max(...corners.map(q=>q.y))+PAD,(_,__,ix,iy)=>this.set(ix,iy,idx,depth));
-  this.anchors.push({id,key:id+"@main",p:this.project(anchor)});
-  // Footing and panel corners are real points on their bounding surfaces; jack target
-  // stays on the piston head, not arbitrary corners of its conservative proxy.
-  if(!id.startsWith("jack-"))corners.forEach((q,i)=>this.anchors.push({id,key:id+"@corner"+i,p:q}));
+  if(!faceFeatures)return;
+  if(id==="hoist-drum"){
+   // Actual cylinder is horizontal: select its end face, not a box corner.
+   this.feature(id,"drum-front",anchor,[1,0,0],"drum end face");
+   this.feature(id,"drum-back",[p[0]-.175,p[1],p[2]],[-1,0,0],"drum end face");return;
+  }
+  for(let axis=0;axis<3;axis++)for(const sign of [-1,1]){
+   const normal:V=[0,0,0];normal[axis]=sign;
+   for(const shift of [-.28,0,.28]){
+    const q=[...p] as V,other=(axis+1)%3;q[axis]+=sign*s[axis]/2;q[other]+=shift*s[other];
+    this.feature(id,"face-"+axis+"-"+sign+"-"+shift,q,normal,"box surface");
+   }
+  }
  }
  ownerAt(x:number,y:number){
   if(x<0||x>=W||y<0||y>=H)return -2;
@@ -128,10 +167,8 @@ class Screen{
  visible(a:Anchor){
   if(!a.p.visible)return false;
   const owner=this.ownerAt(a.p.x,a.p.y),idx=(this.idIndex.get(a.id)??-3);
-  if(owner===idx)return true;
-  if(owner<0)return owner===-1;
-  const z=this.depth[Math.floor(a.p.y/C)*NX+Math.floor(a.p.x/C)];
-  return a.p.z<=z+.075;
+  // Conservative ownership: never accept a point belonging to another member or empty cell.
+  return owner===idx;
  }
  routeClear(path:XY[],target:string,r:Rect){
   const own=(this.idIndex.get(target)??-3);let walked=0,exited=false;
@@ -152,11 +189,11 @@ class Screen{
 type Slot={id:string;rect:Rect};
 type Track={slot:Slot;target:string;anchorKey:string;dock:"left"|"right";route:number;count:number;cost:number};
 const RANGES=[0,118,240,336,505,640,726,850,1004,1148,1266,1382,1498,1632,1773].map(x=>x*FPS_FACTOR);
-const MIN_LINE=24*FPS_FACTOR,FADE=6*FPS_FACTOR;
+const MIN_LINE=30*FPS_FACTOR,FADE=5*FPS_FACTOR;
 function slots(c:SceneContext):Slot[]{
- const width=Math.max(230,c.main.length*(c.style==='scale'?39:c.style==='date'?28:24),c.sub.length*15),height=c.style==='scale'?125:c.style==='date'?112:100;
- const xs=[["L",60],["R",W-120-width],["C",(W-width)/2]] as [string,number][];
- return xs.flatMap(([k,x])=>[208,332,478,634,800,968,1134,1300,1470,1600].map(y=>({id:k+"-"+y,rect:{x,y,w:width,h:height}}))).filter(s=>s.rect.x>=48&&s.rect.x+s.rect.w<=W-95);
+ const width=Math.max(260,c.main.length*(c.style==="metric"?46:24)+22,c.sub.length*15+22),height=c.style==="metric"?130:146;
+ const xs=[["L",54],["R",W-115-width],["C",(W-width)/2]] as [string,number][];
+ return xs.flatMap(([k,x])=>[212,350,500,650,800,950,1100,1250,1400,1570].map(y=>({id:k+"-"+y,rect:{x,y,w:width,h:height}}))).filter(s=>s.rect.x>=48&&s.rect.x+s.rect.w<=W-95&&s.rect.y+s.rect.h<1735);
 }
 const length=(p:XY[])=>p.slice(1).reduce((n,b,i)=>n+dist(p[i],b),0);
 function route(a:XY,r:Rect,dock:"left"|"right",n:number):XY[]{
@@ -177,8 +214,8 @@ function candidate(screen:Screen,c:SceneContext,t:Track){
  if(!a||!anchorOK(a,c)||!screen.visible(a)||!screen.clearRect(t.slot.rect))return null;
  const q:XY=[a.p.x,a.p.y],path=route(q,t.slot.rect,t.dock,t.route);
  const len=length(path);
- if(len<30||len>960||!screen.routeClear(path,a.id,t.slot.rect))return null;
- return {path,anchor:q,target:a.id};
+ if(len<30||len>600||!screen.routeClear(path,a.id,t.slot.rect))return null;
+ return {path,anchor:q,target:a.id,anchorWorld:a.world,featureKey:a.key,surface:a.surface};
 }
 function runs<T>(a:(T|null)[],min:number){
  const out:{start:number;end:number}[]=[];
@@ -212,7 +249,7 @@ function choose(c:SceneContext,screens:Screen[]){
    }).sort((a,b)=>a.score-b.score).slice(0,28);
    for(const {a,dock} of closest)for(const n of ordered){
     const path=route([a.p.x,a.p.y],r,dock,n),len=length(path);
-    if(len<30||len>960||!sc.routeClear(path,a.id,r))continue;
+    if(len<30||len>600||!sc.routeClear(path,a.id,r))continue;
     add(s,a,dock,n,len+ordered.indexOf(n)*18+(c.prefix.some(q=>a.id.startsWith(q))?0:180));
    }
   }
@@ -220,7 +257,7 @@ function choose(c:SceneContext,screens:Screen[]){
  const nominated=[...proposed.values()].sort((a,b)=>b.count-a.count||a.cost/a.count-b.cost/b.count).slice(0,50);
  const tracks=nominated.map(t=>{
   const frames=screens.map(s=>candidate(s,c,t)),rr=runs(frames,MIN_LINE),coverage=rr.reduce((n,r)=>n+r.end-r.start,0),longest=Math.max(0,...rr.map(r=>r.end-r.start));
-  const score=coverage*2+longest*2-rr.length*12-t.cost/t.count*.035;
+  const score=longest*4+coverage-rr.length*25-t.cost/t.count*.12;
   return {t,frames,runs:rr,score};
  }).filter(t=>t.runs.length>0).sort((a,b)=>b.score-a.score);
  const best=tracks[0];
@@ -230,7 +267,7 @@ export function makePlan(){
  const frames:(Layout|null)[]=Array(PILOT_FRAMES).fill(null);
  const spans:{key:string;start:number;end:number;target:string;style:Style;slot:string;route:number}[]=[];
  const segments:{key:string;style:Style;label:number;line:number;length:number}[]=[];
- let maxDockError=0,maxAnchorError=0,unsafe=0;
+ let maxDockError=0,maxAnchorError=0,unsafe=0,semanticErrors=0,ownerErrors=0,maxProjectionError=0,maxLength=0,routeLengthSum=0;
  for(let k=1;k<RANGES.length;k++){
   const start=RANGES[k-1],end=RANGES[k],c=context(start/FPS_FACTOR),screens=Array.from({length:end-start},(_,i)=>new Screen((start+i)/FPS_FACTOR));
   const {slot,tracks}=choose(c,screens);if(!slot){segments.push({key:c.key,style:c.style,label:0,line:0,length:end-start});continue;}
@@ -243,15 +280,24 @@ export function makePlan(){
   // Prefer one persistent route. Only a long disjoint run may use an alternate
   // same-context anchor; reserve a quiet gap rather than flickering between lines.
   const occupied=Array(end-start).fill(false) as boolean[];
-  for(const track of tracks.slice(0,3)){
+  const chosenDock=tracks[0]?.t.dock??"left";
+  for(let i=start;i<end;i++){const p=frames[i];if(p)p.dock=chosenDock;}
+  // One stable target and one uninterrupted span per shot; no line jumping between objects.
+  for(const track of tracks.slice(0,1)){
    const viable=track.frames.map((q,i)=>q&&frames[start+i]&&!occupied[i]&&!occupied[Math.max(0,i-1)]&&!occupied[Math.min(occupied.length-1,i+1)]?q:null);
-   for(const r of runs(viable,MIN_LINE)){
+   for(const r of runs(viable,MIN_LINE).sort((a,b)=>(b.end-b.start)-(a.end-a.start)).slice(0,1)){
     for(let i=r.start;i<r.end;i++){
      const v=viable[i]!,prior=frames[start+i]!;
      const endPt=v.path[v.path.length-1],dockPt:XY=[track.t.dock==="left"?slot.rect.x:slot.rect.x+slot.rect.w,slot.rect.y+slot.rect.h-7];
      maxDockError=Math.max(maxDockError,dist(endPt,dockPt));maxAnchorError=Math.max(maxAnchorError,dist(v.path[0],v.anchor));
      if(!screens[i].routeClear(v.path,v.target,slot.rect))unsafe++;
-     frames[start+i]={...prior,mode:"line",path:v.path,anchor:v.anchor,target:v.target,dock:track.t.dock,route:track.t.route,lineAlpha:Math.min(1,(i-r.start+1)/FADE,(r.end-i)/FADE)};
+     const sc=screens[i],a=sc.anchorByKey.get(v.featureKey);
+     if(!a||!anchorOK(a,c))semanticErrors++;
+     if(!a||!sc.visible(a))ownerErrors++;
+     const projection=sc.project(v.anchorWorld);
+     maxProjectionError=Math.max(maxProjectionError,dist([projection.x,projection.y],v.path[0]));
+     const l=length(v.path);maxLength=Math.max(maxLength,l);routeLengthSum+=l;
+     frames[start+i]={...prior,mode:"line",path:v.path,anchor:v.anchor,anchorWorld:v.anchorWorld,featureKey:v.featureKey,surface:v.surface,target:v.target,dock:track.t.dock,route:track.t.route,lineAlpha:Math.min(1,(i-r.start+1)/FADE,(r.end-i)/FADE)};
      occupied[i]=true;
     }
     spans.push({key:c.key,start:start+r.start,end:start+r.end-1,target:track.t.anchorKey,style:c.style,slot:slot.id,route:track.t.route});
@@ -270,6 +316,6 @@ export function makePlan(){
    a.path.forEach((q,i)=>{if(b.path[i])maxRouteVertexStep=Math.max(maxRouteVertexStep,dist(q,b.path[i]));});
   }
  }
- if(unsafe||maxAnchorError>1e-6||maxDockError>1e-6||minSpan<MIN_LINE)throw Error("Invalid annotation continuity or unsafe proxy route");
- return {frames,stats:{hidden,anchored,text,minimum_line_run:minSpan,track_spans:spans.length,styles_with_line:Object.values(styleCounts).filter(n=>n>0).length,style_counts:styleCounts,unsafe_proxy_routes:unsafe,max_anchor_error_px:maxAnchorError,max_dock_error_px:maxDockError,max_anchor_step_px:maxAnchorStep,max_route_vertex_step_px:maxRouteVertexStep,segments,spans}};
+ if(unsafe||semanticErrors||ownerErrors||maxProjectionError>1e-6||maxAnchorError>1e-6||maxDockError>1e-6||(spans.length>0&&minSpan<MIN_LINE))throw Error("Invalid annotation continuity or unsafe proxy route");
+ return {frames,stats:{hidden,anchored,text,minimum_line_run:minSpan,track_spans:spans.length,styles_with_line:Object.values(styleCounts).filter(n=>n>0).length,style_counts:styleCounts,unsafe_proxy_routes:unsafe,semantic_target_errors:semanticErrors,projected_owner_errors:ownerErrors,surface_anchor_frames:anchored,max_surface_projection_error_px:maxProjectionError,max_route_length_px:maxLength,mean_route_length_px:anchored?routeLengthSum/anchored:0,max_anchor_error_px:maxAnchorError,max_dock_error_px:maxDockError,max_anchor_step_px:maxAnchorStep,max_route_vertex_step_px:maxRouteVertexStep,segments,spans}};
 }

@@ -1,62 +1,93 @@
 import React from "react";
 import {AbsoluteFill,useCurrentFrame} from "remotion";
 import type {Layout} from "./EiffelRepairLayout";
-import {FPS_FACTOR} from "./EiffelRepairModel";
 import planJson from "../generated/eiffel-v2-layout.json";
+import {DIRECTOR,FPS_FACTOR,CUTS,ease} from "./EiffelRepairModel";
 const plan=planJson as unknown as (Layout|null)[];
-const accent="#b9f5e9",ink="#213b3e",white="#fffaf0";
+const accent="#8fe8d5",ink="#223d40",white="#fffaf0";
 const Pin:React.FC<{p:Layout}>=({p})=>{
- if(!p.anchor)return null;const [x,y]=p.anchor;
- const common={stroke:accent,strokeWidth:3.2,fill:"none",strokeLinecap:"round" as const,strokeLinejoin:"round" as const};
- switch(p.style){
- case "ring":return <g><circle cx={x} cy={y} r={12} {...common}/><circle cx={x} cy={y} r={3.2} fill={accent}/></g>;
- case "reticle":return <g><path d={`M ${x} ${y-12} L ${x+12} ${y} ${x} ${y+12} ${x-12} ${y} Z`} {...common}/><circle cx={x} cy={y} r={3} fill={accent}/></g>;
- case "bracket":return <path d={`M${x-6} ${y-10}h-6v20h6 M${x+6} ${y-10}h6v20h-6`} {...common}/>;
- case "angle":return <g><path d={`M${x-10} ${y+9}L${x} ${y}L${x+10} ${y+9}`} {...common}/><circle cx={x} cy={y} r={3.1} fill={accent}/></g>;
- case "datum":return <g><path d={`M${x} ${y} l-9 13h18Z`} {...common}/><circle cx={x} cy={y} r={3} fill={accent}/></g>;
- case "rail":return <g><path d={`M${x-9} ${y-7}h18m-18 14h18`} {...common}/><circle cx={x} cy={y} r={3.2} fill={accent}/></g>;
- case "scale":return <g><path d={`M${x-14} ${y}h28 M${x} ${y-10}v20`} {...common}/><circle cx={x} cy={y} r={3.2} fill={accent}/></g>;
- case "date":return <g><circle cx={x} cy={y} r={8} {...common}/><circle cx={x} cy={y} r={3.3} fill={accent}/></g>;
- default:return <circle cx={x} cy={y} r={5} fill={accent} stroke={ink} strokeWidth={2}/>;
- }
+ if(!p.anchor)return null;
+ const [x,y]=p.anchor;
+ return <g><circle cx={x} cy={y} r={5.2} fill={ink}/><circle cx={x} cy={y} r={3.0} fill={accent}/>{p.style==="reticle"&&<circle cx={x} cy={y} r={9} stroke={accent} strokeWidth={1.6} fill="none"/>}</g>;
 };
-const Label:React.FC<{p:Layout}>=({p})=>{
- const {x,y,w,h}=p.rect,reverse=p.dock==="right"&&p.mode==="line",tx=reverse?x+w:x;
- const align=reverse?"end":"start";
- const main=p.style==="scale"?62:p.style==="date"?46:p.style==="ring"?42:p.style==="reticle"?36:34;
- const mainY=p.style==="scale"?54:p.style==="date"?42:30,subY=p.style==="scale"?88:p.style==="date"?77:65;
- const underline=y+h-7,direction=reverse?-1:1;
- return <g fontFamily="Arial, sans-serif" textAnchor={align} opacity={p.alpha}>
-  <text x={tx} y={y+mainY} fontSize={main} fontWeight={850} fill={white} stroke={ink} strokeWidth={3.6} paintOrder="stroke">{p.main}</text>
-  <text x={tx} y={y+subY} fontSize={26} fontWeight={600} fill="#e5f3ef" stroke={ink} strokeWidth={3.2} paintOrder="stroke">{p.sub}</text>
-  {/* Stable typography and a continuous accent rail, no blocking fill. The
-      leader docks to the exact endpoint of this line when present. */}
-  <path d={`M ${tx} ${underline} h ${direction*Math.min(w, p.style==="rail"?150:p.style==="scale"?168:p.style==="datum"?110:76)}`} fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round"/>
-  <path d={`M ${tx} ${underline} h ${direction*Math.min(w, p.style==="rail"?150:p.style==="scale"?168:p.style==="datum"?110:76)}`} fill="none" stroke={accent} strokeWidth={3.4} strokeLinecap="round"/>
-  {p.style==="bracket"&&<path d={`M${tx} ${underline-8}v8`} stroke={accent} strokeWidth={3.5}/>}
-  {p.style==="datum"&&<path d={`M${tx+direction*104} ${underline-6}v12`} stroke={accent} strokeWidth={3}/>}
+// Motion graphics are contained entirely in the planner's verified safe label
+// rectangle. They explain principles, never masquerade as surveyed dimensions.
+const MicroDiagram:React.FC<{p:Layout;t:number}>=({p,t})=>{
+ const {w,h}=p.rect,advanced=DIRECTOR==="C",u=ease(t),y=h-40;
+ const width=Math.min(170,w-24),x=12,stroke={fill:"none",stroke:accent,strokeWidth:2.8,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};
+ if(p.style==="metric")return <g transform={`translate(0,${y+7})`}><text x={0} y={15} fill={accent} fontSize={16} fontWeight={750} letterSpacing={1.8}>DATA HISTORIS</text></g>;
+ if(!advanced&&!["mechanism","sequence","flow","fact","datum"].includes(p.style))return null;
+ if(p.key==="rivet")return <g transform={`translate(${x},${y})`}>
+  <rect x={24} y={0} width={42} height={9} rx={1} fill="#b5b4a0"/>
+  <rect x={24} y={13} width={42} height={9} rx={1} fill="#b5b4a0"/>
+  <path d={`M45 ${-4+3*u}V${27-3*u}`} stroke={accent} strokeWidth={6} strokeLinecap="round"/>
+  <path d={`M31 ${-4+3*u}h28 M31 ${27-3*u}h28`} stroke={accent} strokeWidth={3} strokeLinecap="round"/>
+  <path d="M10 0v22m-4-5 4 5 4-5 M80 22V0m-4 5 4-5 4 5" {...stroke}/>
+  <text x={96} y={15} fill={accent} fontSize={15} fontWeight={700}>ILUSTRASI</text>
+ </g>;
+ if(p.key==="jack")return <g transform={`translate(${x},${y})`}>
+  <rect x={16} y={9} width={38} height={18} rx={2} fill="#879a98"/>
+  <path d={`M35 10V${-2-5*u} M12 ${-2-5*u}H58`} {...stroke}/>
+  <path d="M77 23V0m-6 6 6-6 6 6" {...stroke}/><text x={94} y={15} fill={accent} fontSize={15} fontWeight={700}>ILUSTRASI</text>
+ </g>;
+ if(p.style==="sequence"||p.style==="fact")return <g transform={`translate(${x},${y})`}>
+  {[0,1,2].map((n)=><g key={n} opacity={.45+.55*ease(t*2-n*.24)}>
+   <rect x={n*48} y={2} width={34} height={22} rx={3} fill="none" stroke={accent} strokeWidth={2.2}/>
+   {p.style==="fact"?<path d={n===0?`M${n*48+7} 17l7-8 6 5 7-7`:n===1?`M${n*48+9} 7l16 12 M${n*48+9} 19l16-12`:`M${n*48+7} 7h20v12h-20Z`} {...stroke}/>:<text x={n*48+17} y={18} fontSize={14} textAnchor="middle" fill={accent} fontWeight={700}>{n+1}</text>}
+   {n<2&&<path d={`M${n*48+37} 13h7`} stroke={accent} strokeWidth={2}/>}
+  </g>)}
+ </g>;
+ if(p.style==="datum")return <g transform={`translate(${x},${y})`}>
+  <path d="M0 24H124 M8 24v-9m108 9v-9" {...stroke}/>
+  <rect x={18} y={1+12*u} width={88} height={6} rx={1} fill={accent}/>
+  <path d="M140 0v22m-5-5 5 5 5-5" {...stroke}/>
+ </g>;
+ if(p.style==="flow"||p.style==="reticle")return <g transform={`translate(${x},${y})`}>
+  <path d="M14 26V0 M48 26V0 M82 26V0" stroke="#a2b3ad" strokeWidth={1.5}/>
+  {[0,1,2].map(n=><path key={n} d={`M${14+34*n} ${24-12*u}v-10m-5 5 5-5 5 5`} {...stroke}/>)}
+  <path d={`M106 14h${Math.min(width-106,55)}`} stroke={accent} strokeWidth={2}/>
+ </g>;
+ if(p.style==="angle")return <g transform={`translate(${x},${y})`}>
+  <path d="M0 25L21 2H39L60 25 M0 25h60 M10 25L39 2 M50 25L21 2" {...stroke}/>
+  <path d="M77 13h36m-6-5 6 5-6 5" {...stroke}/>
+ </g>;
+ if(p.style==="bracket"||p.style==="ring")return <g transform={`translate(${x},${y+4})`}><path d="M0 0h16v19h-16m70-19H54v19h16 M21 10H49" {...stroke}/><circle cx={35} cy={10} r={4+2*u} fill={accent}/></g>;
+ return null;
+};
+const Label:React.FC<{p:Layout;phase:number}>=({p,phase})=>{
+ const {x,y,w,h}=p.rect,reverse=p.dock==="right",tx=reverse?w:0;
+ const main=p.style==="metric"?64:p.style==="ring"?42:34,mainY=p.style==="metric"?53:34,subY=p.style==="metric"?83:69;
+ // No dark cards, subtitle bars or disconnected dummy leaders. Content appears
+ // with a subtle vertical reveal within its own safe bounding region.
+ const slide=5*(1-ease(phase));
+ return <g transform={`translate(${x},${y})`} opacity={p.alpha} fontFamily="Arial,sans-serif">
+  <defs><clipPath id="eiffel-safe-label"><rect x={0} y={0} width={w} height={h}/></clipPath></defs>
+  <g clipPath="url(#eiffel-safe-label)">
+   <g transform={`translate(0,${slide})`} textAnchor={reverse?"end":"start"}>
+    <text x={tx+(reverse?-5:5)} y={mainY} fontSize={main} fill={white} fontWeight={850} stroke={ink} strokeWidth={3.1} paintOrder="stroke">{p.main}</text>
+    <text x={tx+(reverse?-5:5)} y={subY} fontSize={25} fill="#e7f4ed" fontWeight={650} stroke={ink} strokeWidth={2.7} paintOrder="stroke">{p.sub}</text>
+   </g>
+   <g transform={`translate(${reverse?Math.max(0,w-220):0},0)`}><MicroDiagram p={p} t={phase}/></g>
+  </g>
+  {p.mode==="line"&&<path d={`M${tx} ${h-7}h${(reverse?-1:1)*Math.min(w,58)}`} stroke={accent} strokeWidth={2.7} fill="none" strokeLinecap="round" opacity={p.lineAlpha}/>}
  </g>;
 };
 export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
- const native=useCurrentFrame()+from,f=native/FPS_FACTOR,p=plan[native];
- // Keep alignment stable even during a leader fade. Text-only fallback keeps
- // the same slot and dock side from the nearest valid run in this beat.
- const prev=p&&p.mode==="text"?plan.slice(0,native).reverse().find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
- const next=p&&p.mode==="text"?plan.slice(native+1).find(q=>q?.key===p.key&&q.slot===p.slot&&q.mode==="line"):null;
- const label=p&&p.mode==="text"&&(prev||next)?{...p,dock:(prev||next)!.dock,mode:"line" as const}:p;
+ const native=useCurrentFrame()+from,f=native/FPS_FACTOR,p=plan[native],i=Math.max(0,CUTS.findIndex((v,j)=>j<CUTS.length-1&&f>=v&&f<CUTS[j+1]));
+ const phase=Math.max(0,Math.min(1,(f-CUTS[i])/22));
  return <AbsoluteFill style={{pointerEvents:"none"}}>
   <svg width="100%" height="100%" viewBox="0 0 1080 1920">
-   <g fontFamily="Arial,sans-serif" fontWeight={750} stroke={ink} strokeWidth={3} paintOrder="stroke">
+   <g fontFamily="Arial,sans-serif" fontWeight={750} stroke={ink} strokeWidth={2.5} paintOrder="stroke">
     <text x={66} y={115} fontSize={25} fill={white} letterSpacing={1.5}>MADEVERSE / EIFFEL</text>
-    <text x={66} y={151} fontSize={20} fill="#dbebe6">{f<336?"01 / EMPAT KAKI":f<726?"02 / PENYATUAN":f<1148?"03 / PENGANGKATAN":f<1498?"04 / RANGKA ATAS":"05 / PENYELESAIAN"}</text>
-    <text x={66} y={1745} fontSize={19} fill="#f4f1e5" letterSpacing={1}>REKONSTRUKSI ILUSTRATIF</text>
+    <text x={66} y={151} fontSize={19} fill="#dcebe5">{f<336?"01 / EMPAT KAKI":f<726?"02 / PENYATUAN":f<1148?"03 / PENGANGKATAN":f<1498?"04 / RANGKA ATAS":"05 / PENYELESAIAN"}</text>
+    <text x={66} y={1745} fontSize={18} fill="#f4f1e5" letterSpacing={1}>REKONSTRUKSI ILUSTRATIF</text>
    </g>
    {p&&p.mode==="line"&&p.anchor&&<g opacity={Math.min(p.alpha,p.lineAlpha)}>
-    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={ink} strokeWidth={6.6} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={accent} strokeWidth={3.6} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={ink} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+    <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={accent} strokeWidth={2.7} fill="none" strokeLinecap="round" strokeLinejoin="round"/>
     <Pin p={p}/>
    </g>}
-   {label&&<Label p={label}/>}
+   {p&&<Label p={p} phase={phase}/>}
   </svg>
  </AbsoluteFill>;
 };

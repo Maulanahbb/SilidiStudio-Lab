@@ -293,7 +293,25 @@ function focusPoints(i:number,start:number,end:number):THREE.Vector3[]{
  if(!points.length)points.push(new THREE.Vector3(0,activeHeight(start)/2,0));
  return points;
 }
-export const SHOTS:Shot[]=recipes[DIRECTOR].map((r,i)=>{
+// Comparison: A = A+C hybrid, B = unchanged C camera grammar, C = measured advanced.
+const advanced:CameraRecipe[]=[
+ [-38,-22,49,38,49,45,"survey-to-crane"],
+ [38,20,12,18,43,41,"assembly-dolly"],
+ [-8,5,6,16,45,44,"low-rise"],
+ [47,34,26,18,39,41,"hydraulic-macro-track"],
+ [-23,-8,35,26,44,43,"joining-reveal"],
+ [17,2,51,32,46,43,"overhead-to-side"],
+ [-18,-7,8,24,43,42,"vertical-crane"],
+ [53,37,28,20,42,42,"hoist-action-track"],
+ [-14,3,55,41,45,44,"platform-overhead"],
+ [-42,-27,12,24,43,41,"upper-dolly-rise"],
+ [34,19,17,8,43,44,"profile-compression"],
+ [-26,-9,11,26,43,42,"summit-ascending-track"],
+ [43,24,23,13,38,39,"summit-macro-reveal"],
+ [-31,-10,5,13,49,49,"full-structure-pullback"]
+];
+const selectedRecipes=DIRECTOR==="A"?recipes.C.map((r,i)=>[1,3,4,7,8,12].includes(i)?recipes.A[i]:r):DIRECTOR==="B"?recipes.C:advanced;
+export const SHOTS:Shot[]=selectedRecipes.map((r,i)=>{
  const start=CUTS[i],end=CUTS[i+1],[az0,az1,el0,el1,f0,f1,family]=r;
  const points=focusPoints(i,start,end);
  const bounds=new THREE.Box3().setFromPoints(points),center=bounds.getCenter(new THREE.Vector3());
@@ -319,7 +337,8 @@ export function cameraState(f:number){
  const idx=SHOTS.findIndex(s=>f<s.end),n=idx<0?SHOTS.length-1:idx,s=SHOTS[n];
  const u=ease((f-s.start)/Math.max(.5,s.end-s.start-.5));
  const dir=direction(lerp(s.az0,s.az1,u),lerp(s.el0,s.el1,u)),q=vv(s.aim);
- const p=q.clone().addScaledVector(dir,s.dist);
+ const dolly=DIRECTOR==='C'?(n===13?1+.13*u:n%3===0?1+.105*u:1+.115*(1-u)):1;
+ const p=q.clone().addScaledVector(dir,s.dist*dolly);
  return {shot:s,index:n,p:tuple(p),q:s.aim,fov:lerp(s.fov[0],s.fov[1],u),u};
 }
 export function project(f:number,p:V,w=1080,h=1920){
