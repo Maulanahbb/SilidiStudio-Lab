@@ -1,0 +1,56 @@
+name: Clock cinematic pilot - experimental CI
+on:
+  push:
+    branches:
+      - experiment/clock-cinematic-pilot-20261205
+    paths:
+      - '.github/workflows/clock-cinematic-pilot.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/clock/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: clock-cinematic-pilot
+  cancel-in-progress: true
+jobs:
+  validate-render:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/experiment/clock-cinematic-pilot-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Deterministic camera and arm tests
+        run: npx --no-install tsx --test src/benchmark/clock/director.test.ts
+      - name: Build isolated Remotion composition
+        run: npx --no-install remotion bundle src/benchmark/clock/index.tsx
+      - name: Native still and motion benchmark
+        run: |
+          mkdir -p pilot-out
+          npx --no-install remotion still src/benchmark/clock/index.tsx ClockCinematicPilot pilot-out/clock-still.png --frame=35 --gl=swangle
+          npx --no-install remotion render src/benchmark/clock/index.tsx ClockCinematicPilot pilot-out/clock-silent-preview.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p
+      - name: Verify native dimensions, duration, decode
+        run: |
+          ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,r_frame_rate,nb_read_frames,pix_fmt -of json pilot-out/clock-silent-preview.mp4 > pilot-out/probe.json
+          cat pilot-out/probe.json
+          node -e 'const s=require("./pilot-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==300)throw Error("Incorrect native output")'
+          ffmpeg -v error -xerror -i pilot-out/clock-silent-preview.mp4 -f null -
+          ffmpeg -hide_banner -i pilot-out/clock-silent-preview.mp4 -vf "blackdetect=d=0.033:pix_th=0.10:pic_th=0.98" -an -f null - 2> pilot-out/blackdetect.log
+          sha256sum pilot-out/clock-silent-preview.mp4 > pilot-out/checksum.txt
+          ffmpeg -v error -i pilot-out/clock-silent-preview.mp4 -vf "fps=1,scale=216:384,tile=5x2" -frames:v 1 pilot-out/contact-sheet.jpg
+          echo 'Native silent benchmark only. Human review and audio pending.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Optional approved artifact storage
+        if: success() && vars.CLOCK_BENCHMARK_ARTIFACT == '1'
+        uses: actions/upload-artifact@v4
+        with:
+          name: clock-cinematic-silent-pilot
+          path: .agents/skills/stickman-video/assets/remotion-project/pilot-out/
+          retention-days: 1
+          if-no-files-found: error
