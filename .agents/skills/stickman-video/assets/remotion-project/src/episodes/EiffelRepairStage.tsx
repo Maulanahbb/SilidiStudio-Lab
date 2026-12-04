@@ -3,7 +3,7 @@ import {useThree} from "@react-three/fiber";
 import * as THREE from "three";
 import {Box,Beam} from "./MonasWorld";
 import {EiffelDetailWorld} from "./EiffelDetailWorld";
-import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,FPS_FACTOR,type V} from "./EiffelRepairModel";
+import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,FPS_FACTOR,FOUNDATION_LAYERS,type V} from "./EiffelRepairModel";
 import type {EpisodeStageProps} from "./types";
 const SIGNS:[number,number][]=[[-1,-1],[1,-1],[1,1],[-1,1]];
 const Camera:React.FC<{f:number}>=({f})=>{
@@ -66,6 +66,13 @@ const Structure:React.FC<{f:number}>=({f})=>{
   {states.filter(v=>v.s.opacity>.00001&&v.s.opacity<.99999).map(v=><mesh key={v.m.id} geometry={profileFor(v.m)?profile:solid} position={v.mid} quaternion={v.rotation} scale={[v.m.w,v.len,v.m.d]}><meshStandardMaterial color={v.m.color} roughness={profileFor(v.m)?.59:.72} metalness={profileFor(v.m)?.24:.12} transparent opacity={v.s.opacity} depthWrite={false}/></mesh>)}
  </group>;
 };
+const HiddenFoundations:React.FC=()=> <group>
+ {FOUNDATION_LAYERS.map(layer=><Box key={layer.id} p={layer.p} s={layer.s} c={layer.color} rough={layer.material==="gravel"?1:.86} shadow={false}/>)}
+ {SIGNS.flatMap(([sx,sz],k)=>Array.from({length:36},(_,i)=>{
+  const a=i%6,b=Math.floor(i/6),x=sx*5+(a-2.5)*.46,z=sz*5+(b-2.5)*.46;
+  return <mesh key={"aggregate-"+k+"-"+i} position={[x,-.855,z]} rotation={[0,(i*2.399)%6.283,.18]}><dodecahedronGeometry args={[.074+(i%3)*.015,0]}/><meshStandardMaterial color={i%3===0?"#a59a85":"#706e64"} roughness={1}/></mesh>;
+ }))}
+ </group>;
 const Footings:React.FC=()=> <group>
  {SIGNS.map(([sx,sz])=><group key={sx+"_"+sz}>
   <Box p={[sx*5,.065,sz*5]} s={[2.68,.13,2.68]} c="#877e71"/>
@@ -120,8 +127,8 @@ export const EiffelRepairStage:React.FC<EpisodeStageProps>=({globalFrame})=>{
  const f=globalFrame/FPS_FACTOR,key:V=[0,0,0];
  return <>
  <Camera f={f}/>
- <EiffelDetailWorld/>
- <group position={key}><Footings/><Structure f={f}/><Panels f={f} level={1}/><Panels f={f} level={2}/><GalleryDeck f={f}/><MountedHoist f={f}/><Jack f={f} sx={1}/><Jack f={f} sx={-1}/></group>
+ <EiffelDetailWorld cutaway={f<118}/>
+ <group position={key}>{f<118&&<HiddenFoundations/>}<Footings/><Structure f={f}/><Panels f={f} level={1}/><Panels f={f} level={2}/><GalleryDeck f={f}/><MountedHoist f={f}/><Jack f={f} sx={1}/><Jack f={f} sx={-1}/></group>
  {/* No dynamic EffectComposer, temporal blur, changing shadows, or moving background layers. */}
  </>;
 };

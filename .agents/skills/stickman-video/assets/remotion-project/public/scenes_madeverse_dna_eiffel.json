@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "Bagaimana Menara Eiffel Dibangun dengan Teknologi Tahun 1800-an?",
+    "language": "id",
+    "aspect_ratio": "9:16",
+    "target_duration_sec": 59.1,
+    "fps": 60,
+    "visual_style": "modern_explainer",
+    "skin": "rick_3d",
+    "caption_style": "none",
+    "caption_variant": "clean_outline",
+    "emphasis_words": [],
+    "scene_pad_sec": 0.25,
+    "engine_mode": "continuous_3d",
+    "episode_stage": "madeverse_eiffel_repair",
+    "brand_profile": "MADEVERSE DNA v1.0 experimental",
+    "content_bank_id": "02",
+    "episode_bank_ref": "EP.008"
+  },
+  "scenes": [
+    {
+      "id": "eiffel_dna_01",
+      "speaker": "narrator",
+      "text": "Bagaimana membangun menara besi tiga ratus meter tanpa derek modern? Rahasianya dimulai di bawah tanah. Fondasi beton bertumpu pada kerikil padat, lalu empat kaki besi dirakit.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.2,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_dna_02",
+      "speaker": "narrator",
+      "text": "Keempat kaki ini dirakit miring, dibantu perancah kayu. Agar lubang paku keling bertemu tepat, dongkrak hidrolik menyetel posisi dua kaki. Balok pengikat akhirnya menyatukan semuanya menjadi lantai pertama.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 13,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_dna_03",
+      "speaker": "narrator",
+      "text": "Tapi bagaimana besi diangkat lebih tinggi? Dereknya dipasang pada menara sendiri, bergerak naik dengan rel yang kelak digunakan lift. Modul besi terus disambungkan, lalu lantai kedua terbentuk.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 14.066666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_dna_04",
+      "speaker": "narrator",
+      "text": "Mengapa ribuan potongan besi bisa pas? Di bengkel, masing-masing sudah dihitung, digambar, dipotong, dibor, dan dirakit sebagian. Di lokasi, modul-modul itu disatukan menjadi rangka yang makin ramping.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 11.666666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    },
+    {
+      "id": "eiffel_dna_05",
+      "speaker": "narrator",
+      "text": "Paku keling panas menyusut ketika dingin, mengikat besi dengan rapat. Itulah rahasianya: menara raksasa ini bukan dibuat sekaligus, tetapi dari sambungan kecil yang presisi.",
+      "emotion_tags": [
+        "curious"
+      ],
+      "duration_hint_sec": 9.166666666666666,
+      "background": "outdoor_field",
+      "layoutStyle": "three_d",
+      "cinematicScene": "madeverse_eiffel_repair",
+      "hide_hud": true,
+      "characters": [],
+      "props": [],
+      "sfx": [],
+      "sfxEvents": [],
+      "vfx": [],
+      "visualCues": [],
+      "transition_in": "none",
+      "transition_out": "none"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 // Offline planner uses a stable slot/anchor until it is unsafe. Never route through another
 // member's projected envelope; short terminal contact with the target itself is intentional.
 import * as THREE from "three";
-import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,TOTAL,FPS_FACTOR,type V} from "./EiffelRepairModel";
+import {MEMBERS,pose,cameraState,panelPose,jackPose,hoistPose,galleryPose,TOTAL,FPS_FACTOR,FOUNDATION_LAYERS,type V} from "./EiffelRepairModel";
 export const PILOT_FRAMES=TOTAL*FPS_FACTOR;
 const W=1080,H=1920,C=12,NX=Math.ceil(W/C),NY=Math.ceil(H/C),PAD=5;
 type P={x:number;y:number;z:number;visible:boolean};
@@ -15,20 +15,20 @@ type Ob={id:string;a:V;b:V;radius:number;w?:number;d?:number;profile?:boolean};
 type SceneContext={key:string;main:string;sub:string;style:Style;prefix:string[];fallback:string[]};
 // Semantic editorial context: historical facts deliberately have no pointer.
 const context=(f:number):SceneContext=>{
- if(f<118)return {key:"foundation",main:"4 KAKI",sub:"Tumpuan terpisah",style:"ring",prefix:["foot-"],fallback:[]};
+ if(f<118)return {key:"foundation",main:"FONDASI BETON",sub:"Di atas kerikil padat",style:"fact",prefix:["foundation-concrete-"],fallback:[]};
  if(f<240)return {key:"assembly",main:"MODUL BESI",sub:"Dirakit bertahap",style:"sequence",prefix:["leg-2-bay-2","leg-2-bay-3","leg-1-bay-2","leg-3-bay-2","leg-1-bay-3","leg-3-bay-3"],fallback:["leg-0-bay-2","leg-0-bay-3"]};
  if(f<336)return {key:"scaffold",main:"PERANCAH KAYU",sub:"Penyangga sementara",style:"bracket",prefix:["support-"],fallback:[]};
  if(f<505)return {key:"jack",main:"DONGKRAK",sub:"Setel posisi kaki",style:"mechanism",prefix:["jack-"],fallback:[]};
- if(f<640)return {key:"join",main:"1 mm",sub:"Ketelitian penyetelan",style:"metric",prefix:[],fallback:[]};
+ if(f<640)return {key:"join",main:"BALOK PENGIKAT",sub:"Lubang harus bertemu",style:"rail",prefix:["deck1-perimeter"],fallback:["deck1-joist"]};
  if(f<726)return {key:"deck",main:"LANTAI PERTAMA",sub:"Empat kaki menyatu",style:"datum",prefix:["panel-1-"],fallback:["deck1-perimeter","deck1-joist"]};
  if(f<850)return {key:"rise",main:"RANGKA NAIK",sub:"Modul besi",style:"flow",prefix:["leg-2-bay-5","leg-2-bay-6","leg-1-bay-5","leg-1-bay-6"],fallback:["leg-0-bay-5","leg-3-bay-5","leg-0-bay-6","leg-3-bay-6"]};
  if(f<1004)return {key:"hoist",main:"DEREK UAP",sub:"Di rel calon lift",style:"reticle",prefix:["hoist-mast","hoist-base","hoist-boom"],fallback:["hoist-rail","hoist-drum"]};
  if(f<1148)return {key:"deck-two",main:"LANTAI KEDUA",sub:"Balok lalu panel",style:"datum",prefix:["panel-2-"],fallback:["deck2-perimeter","deck2-joist"]};
- if(f<1266)return {key:"prefab",main:"PREFABRIKASI",sub:"Disiapkan di bengkel",style:"fact",prefix:[],fallback:[]};
+ if(f<1266)return {key:"prefab",main:"PREFABRIKASI",sub:"Hitung · potong · bor",style:"fact",prefix:[],fallback:[]};
  if(f<1382)return {key:"taper",main:"PROFIL RAMPING",sub:"Menyempit ke atas",style:"angle",prefix:["upper-bay-4","upper-bay-5","upper-bay-6","upper-bay-7"],fallback:[]};
  if(f<1498)return {key:"upper-last",main:"SAMBUNGAN BESI",sub:"Menuju puncak",style:"sequence",prefix:["upper-bay-8","upper-bay-9","upper-bay-10","upper-bay-11"],fallback:[]};
  if(f<1632)return {key:"rivet",main:"PAKU KELING",sub:"Mengerut saat dingin",style:"mechanism",prefix:[],fallback:[]};
- return {key:"finish",main:"18.038",sub:"Bagian besi",style:"metric",prefix:[],fallback:[]};
+ return {key:"finish",main:"18.038",sub:"Bagian besi menyatu",style:"metric",prefix:[],fallback:[]};
 };
 const dist=(a:XY,b:XY)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const bound=(x:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,x));
@@ -53,6 +53,7 @@ class Screen{
    if(!q.visible||q.opacity<.035)continue;
    this.bar({id:m.id,a:[q.a.x,q.a.y,q.a.z],b:[q.b.x,q.b.y,q.b.z],radius:Math.hypot(m.w,m.d)/2+.028,w:m.w,d:m.d,profile:m.w>=.075&&!m.group.startsWith('support-')});
   }
+  if(f<118)for(const layer of FOUNDATION_LAYERS)this.box(layer.id,layer.p,layer.s,[layer.p[0],layer.p[1]+layer.s[1]/2,layer.p[2]]);
   for(const sx of [-1,1])for(const sz of [-1,1]){
    this.box("foot-"+sx+"-"+sz,[sx*5,.17,sz*5],[2.68,.34,2.68],[sx*5,.30,sz*5],false);
    for(const edge of [-1,1]){this.feature("foot-"+sx+"-"+sz,"plate-z"+edge,[sx*5,.30,sz*5+edge*1.18],[0,1,0],"footing top plate");this.feature("foot-"+sx+"-"+sz,"plate-x"+edge,[sx*5+edge*1.18,.30,sz*5],[0,1,0],"footing top plate");}

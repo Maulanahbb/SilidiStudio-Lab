@@ -27,7 +27,7 @@ function contactTexture(){
  r.addColorStop(0,"rgba(45,33,22,.25)");r.addColorStop(.45,"rgba(45,33,22,.16)");r.addColorStop(1,"rgba(45,33,22,0)");
  g.fillStyle=r;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
-export const EiffelDetailWorld:React.FC=()=>{
+export const EiffelDetailWorld:React.FC<{cutaway?:boolean}>=({cutaway=false})=>{
  const soil=useMemo(soilTexture,[]),contact=useMemo(contactTexture,[]);
  const city=useMemo(()=>{
   const walls:Item[]=[],roofs:Item[]=[],windows:Item[]=[],trim:Item[]=[],trunks:Item[]=[],trees:Item[]=[],supplies:Item[]=[];
@@ -68,8 +68,19 @@ export const EiffelDetailWorld:React.FC=()=>{
   <directionalLight position={[-24,37,22]} color="#fff0d7" intensity={2.8}/>
   <directionalLight position={[21,17,-25]} color="#d3e9ff" intensity={1.16}/>
   <directionalLight position={[2,14,32]} color="#fff5e6" intensity={.38}/>
-  <Box p={[0,-.22,0]} s={[180,.40,180]} c="#aaa58f" shadow={false}/>
-  <Box p={[0,.012,0]} s={[27,.045,35]} c="#b49d81" map={soil} shadow={false}/>
+  {cutaway?<group>
+   <Box p={[0,-1.25,0]} s={[180,.40,180]} c="#8d7962" shadow={false}/>
+   {[-1,1].map(s=><React.Fragment key={s}>
+    <Box p={[s*49,-.515,0]} s={[82,1.03,180]} c="#a9957c" shadow={false}/>
+    <Box p={[0,-.515,s*49]} s={[16,1.03,82]} c="#a9957c" shadow={false}/>
+    <Box p={[s*10.75,.014,0]} s={[5.50,.026,35]} c="#b49d81" map={soil} shadow={false}/>
+    <Box p={[0,.014,s*12.75]} s={[16,.026,9.50]} c="#b49d81" map={soil} shadow={false}/>
+   </React.Fragment>)}
+   <Box p={[0,-1.036,0]} s={[15.98,.025,15.98]} c="#8c7a64" map={soil} shadow={false}/>
+  </group>:<group>
+   <Box p={[0,-.22,0]} s={[180,.40,180]} c="#aaa58f" shadow={false}/>
+   <Box p={[0,.012,0]} s={[27,.045,35]} c="#b49d81" map={soil} shadow={false}/>
+  </group>}
   <Box p={[0,-.012,-29]} s={[150,.06,12]} c="#719aa8" rough={.78} shadow={false}/>
   <Box p={[0,.035,-22.95]} s={[150,.10,.56]} c="#c8bba3" shadow={false}/>
   <Box p={[0,.036,-35.15]} s={[150,.10,.56]} c="#c8bba3" shadow={false}/>
@@ -80,6 +91,6 @@ export const EiffelDetailWorld:React.FC=()=>{
   </React.Fragment>)}
   <Box p={[0,.022,26]} s={[53,.045,5.6]} c="#b1aaa0" shadow={false}/>
   <Batch items={city.walls}/><Batch items={city.roofs} kind="roof"/><Batch items={city.windows}/><Batch items={city.trim}/><Batch items={city.trunks}/><Batch items={city.trees} kind="tree"/><Batch items={city.supplies}/>
-  {[-1,1].flatMap(x=>[-1,1].map(z=><mesh key={x+"-"+z} position={[x*5,.038,z*5]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[4.0,4.0]}/><meshBasicMaterial map={contact} transparent depthWrite={false}/></mesh>))}
+  {!cutaway&&[-1,1].flatMap(x=>[-1,1].map(z=><mesh key={x+"-"+z} position={[x*5,.038,z*5]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[4.0,4.0]}/><meshBasicMaterial map={contact} transparent depthWrite={false}/></mesh>))}
  </>;
 };

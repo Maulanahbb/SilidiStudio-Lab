@@ -1,0 +1,253 @@
+name: MADEVERSE DNA D - Eiffel pilot
+on:
+  push:
+    branches: [lab/madeverse-dna-eiffel-pilot]
+    paths:
+      - '.github/workflows/render-madeverse-dna-eiffel-pilot.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/episodes/Eiffel*'
+      - '.agents/skills/stickman-video/assets/remotion-project/lab/madeverse_dna*'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-dna-eiffel-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PROJ: .agents/skills/stickman-video/assets/remotion-project
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  common:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/lab/madeverse-dna-eiffel-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Brand DNA D narration, tactile sound and subtitles
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          gh run download 47275635929 --repo "$GITHUB_REPOSITORY" --name eiffel-hd-common-input --dir previous_input
+          (cd previous_input && sha256sum -c common.sha256)
+          python -m pip install 'supertonic==1.3.1' 'onnxruntime==1.32.0' 'huggingface_hub==2.4.0' 'soundfile==0.14.0' 'numpy==2.4.6' 'faster-whisper==1.2.1'
+          cd "$PROJ"
+          python lab/eiffel_voice.py public/scenes_madeverse_dna_eiffel.json
+          python lab/eiffel_asr.py public/scenes_madeverse_dna_eiffel.json
+          python lab/madeverse_dna_eiffel_common.py "$GITHUB_WORKSPACE/previous_input" "$GITHUB_WORKSPACE/common_input"
+          cp public/scenes_madeverse_dna_eiffel.json "$GITHUB_WORKSPACE/common_input/script.json"
+          (cd "$GITHUB_WORKSPACE/common_input" && sha256sum props.json timeline.json voice-mix.m4a audio-packets.sha256 script.json mix.wav dry.wav pacing-audit.json voice_report.json voice/*.wav captions.srt music.wav ambience.wav sfx.wav > common.sha256)
+      - name: Preserve source voice diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-dna-eiffel-voice-diagnostics
+          path: |
+            .agents/skills/stickman-video/assets/remotion-project/output/audio/
+            .agents/skills/stickman-video/assets/remotion-project/output/cloud-report/
+            common_input/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-dna-eiffel-common-input
+          path: common_input/
+          retention-days: 7
+          if-no-files-found: error
+  prepare:
+    needs: common
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        variant: [B]
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore common timeline and configure director
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name madeverse-dna-eiffel-common-input --dir common_input
+          (cd common_input && sha256sum -c common.sha256)
+          mkdir -p "$PROJ/src/generated" "$PROJ/output"
+          cp common_input/props.json "$PROJ/src/generated/video-props.json"
+          printf '{"variant":"%s"}\n' "$VARIANT" > "$PROJ/src/generated/eiffel-hd-config.json"
+      - name: Native 60fps annotation planning and assembly gates
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run lint
+          npx --no-install tsx lab/eiffel_editorial_cut_audit.ts
+          npx --no-install tsx lab/eiffel_editorial_motion_audit.ts
+          npx --no-install tsx lab/eiffel_full_geometry.ts
+          npx --no-install tsx lab/eiffel_hd_native_audit.ts
+          npx --no-install tsx lab/eiffel_v3_plan.ts
+          mkdir -p "$GITHUB_WORKSPACE/director_input"
+          cp src/generated/eiffel-hd-config.json "$GITHUB_WORKSPACE/director_input/"
+          cp src/generated/eiffel-v2-layout.json "$GITHUB_WORKSPACE/director_input/annotation-plan.json"
+          cp output/*-audit.json "$GITHUB_WORKSPACE/director_input/"
+          (cd "$GITHUB_WORKSPACE/director_input" && sha256sum eiffel-hd-config.json annotation-plan.json *-audit.json > director.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-dna-eiffel-director-${{ matrix.variant }}
+          path: director_input/
+          retention-days: 7
+          if-no-files-found: error
+  chunk:
+    needs: [common, prepare]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        variant: [B]
+        clip:
+          - {part: '01', frames: '0-479', count: 480}
+          - {part: '02', frames: '480-1009', count: 530}
+          - {part: '03', frames: '1010-1451', count: 442}
+          - {part: '04', frames: '1452-2007', count: 556}
+          - {part: '05', frames: '2008-2531', count: 524}
+          - {part: '06', frames: '2532-2995', count: 464}
+          - {part: '07', frames: '2996-3545', count: 550}
+    env:
+      VARIANT: ${{ matrix.variant }}
+      PART: ${{ matrix.clip.part }}
+      FRAMES: ${{ matrix.clip.frames }}
+      EXPECTED: ${{ matrix.clip.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore immutable audio timeline and director plan
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name madeverse-dna-eiffel-common-input --dir common_input
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "madeverse-dna-eiffel-director-$VARIANT" --dir director_input
+          (cd common_input && sha256sum -c common.sha256)
+          (cd director_input && sha256sum -c director.sha256)
+          mkdir -p "$PROJ/src/generated" "$PROJ/output/checkpoint"
+          cp common_input/props.json "$PROJ/src/generated/video-props.json"
+          cp director_input/eiffel-hd-config.json "$PROJ/src/generated/"
+          cp director_input/annotation-plan.json "$PROJ/src/generated/eiffel-v2-layout.json"
+      - name: FFmpeg preflight
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+      - name: Build native 1080p60 composition
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run lint
+          npx --no-install remotion bundle src/index.ts --out-dir=dist
+      - name: Render independent native checkpoint, no upscale
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render dist StickmanVideoPortrait output/raw.mp4 --frames="$FRAMES" --scale=1 --crf=17 --gl=swangle --concurrency=1 --props=src/generated/video-props.json --overwrite 2>&1 | tee output/render.log
+          ffmpeg -v error -y -i output/raw.mp4 -map 0:v:0 -c copy "output/checkpoint/chunk-$PART.mp4"
+          f="output/checkpoint/chunk-$PART.mp4"
+          test "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$f")" = "$EXPECTED"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$f")" = "1080,1920,60/1"
+          ffmpeg -v error -xerror -i "$f" -f null -
+          cp output/render.log output/checkpoint/
+          (cd output/checkpoint && sha256sum "chunk-$PART.mp4" > "chunk-$PART.sha256")
+      - name: Preserve diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-dna-eiffel-unverified-${{ matrix.variant }}-${{ matrix.clip.part }}
+          path: |
+            .agents/skills/stickman-video/assets/remotion-project/output/raw.mp4
+            .agents/skills/stickman-video/assets/remotion-project/output/render.log
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-dna-eiffel-chunk-${{ matrix.variant }}-${{ matrix.clip.part }}
+          path: .agents/skills/stickman-video/assets/remotion-project/output/checkpoint/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: [common, prepare, chunk]
+    if: ${{ always() && needs.common.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        variant: [B]
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Assemble verified native frames and copy identical original AAC
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          mkdir -p output
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name madeverse-dna-eiffel-common-input --dir common_input
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "madeverse-dna-eiffel-director-$VARIANT" --dir director_input
+          (cd common_input && sha256sum -c common.sha256)
+          (cd director_input && sha256sum -c director.sha256)
+          for p in 01 02 03 04 05 06 07; do
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "madeverse-dna-eiffel-chunk-$VARIANT-$p" --dir "checkpoint-$p"
+            (cd "checkpoint-$p" && sha256sum -c "chunk-$p.sha256")
+            printf "file '%s/checkpoint-%s/chunk-%s.mp4'\n" "$PWD" "$p" "$p" >> output/concat.txt
+          done
+          VIDEO="output/MADEVERSE_Eiffel_D_Brand_DNA_1080p60.mp4"
+          ffmpeg -v error -y -f concat -safe 0 -i output/concat.txt -i common_input/voice-mix.m4a -i common_input/captions.srt -map 0:v:0 -map 1:a:0 -map 2:0 -c:v copy -c:a copy -c:s mov_text -metadata:s:s:0 language=ind -disposition:s:0 default -movflags +faststart "$VIDEO"
+          test "$(ffprobe -v error -select_streams s:0 -show_entries stream=codec_name -of csv=p=0 "$VIDEO")" = mov_text
+          cp common_input/captions.srt output/
+          test "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$VIDEO")" = 3546
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$VIDEO")" = "1080,1920,60/1"
+          ffmpeg -v error -xerror -i "$VIDEO" -map 0:v:0 -map 0:a:0 -f null -
+          ffmpeg -v error -i "$VIDEO" -map 0:a:0 -c copy -f hash -hash sha256 - > output/audio-packets.sha256
+          cmp output/audio-packets.sha256 common_input/audio-packets.sha256
+          ffprobe -v error -show_streams -show_format -of json "$VIDEO" > output/ffprobe.json
+          python -m pip install 'numpy==2.4.6'
+          python "$PROJ/lab/eiffel_hd_temporal.py" "$VIDEO"
+          cp common_input/timeline.json common_input/script.json common_input/voice_report.json common_input/pacing-audit.json output/
+          cp "$PROJ/lab/MADEVERSE_DNA_EIFFEL_PILOT.md" output/
+          if test -s common_input/pronunciation_asr.json; then cp common_input/pronunciation_asr.json output/; fi
+          cp director_input/*-audit.json director_input/annotation-plan.json director_input/eiffel-hd-config.json output/
+          ffmpeg -v error -y -i "$VIDEO" -vf "fps=1/2,scale=180:320,tile=6x5" -frames:v 1 output/contact-sheet.jpg
+          sha256sum "$VIDEO" > output/video.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-eiffel-dna-D
+          path: output/
+          retention-days: 7
+          if-no-files-found: error

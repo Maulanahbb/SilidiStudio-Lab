@@ -2,9 +2,9 @@ import React from "react";
 import {AbsoluteFill,useCurrentFrame} from "remotion";
 import type {Layout} from "./EiffelRepairLayout";
 import planJson from "../generated/eiffel-v2-layout.json";
-import {DIRECTOR,FPS_FACTOR,CUTS,ease} from "./EiffelRepairModel";
+import {FPS_FACTOR,CUTS,ease} from "./EiffelRepairModel";
 const plan=planJson as unknown as (Layout|null)[];
-const accent="#8fe8d5",ink="#223d40",white="#fffaf0";
+const accent="#87d7cb",ink="#182b30",white="#fff9e8",amber="#e8b86b";
 const Pin:React.FC<{p:Layout}>=({p})=>{
  if(!p.anchor)return null;
  const [x,y]=p.anchor;
@@ -13,8 +13,15 @@ const Pin:React.FC<{p:Layout}>=({p})=>{
 // Motion graphics are contained entirely in the planner's verified safe label
 // rectangle. They explain principles, never masquerade as surveyed dimensions.
 const MicroDiagram:React.FC<{p:Layout;t:number}>=({p,t})=>{
- const {w,h}=p.rect,advanced=DIRECTOR==="C",u=ease(t),y=h-40;
+ const {w,h}=p.rect,advanced=true,u=ease(t),y=h-40;
  const width=Math.min(170,w-24),x=12,stroke={fill:"none",stroke:accent,strokeWidth:2.8,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};
+ if(p.key==="foundation")return <g transform={`translate(${x},${y-1})`}>
+  <rect x={0} y={18} width={76} height={8} fill="#b1a18c"/>
+  <rect x={6} y={9} width={64} height={9} fill="#c2c8c3"/>
+  {[0,1,2,3].map(n=><rect key={n} x={10+n*16} y={1} width={11} height={8} fill="#bba38b"/>)}
+  <path d="M38 -7V1m-4-4 4 4 4-4" stroke={amber} strokeWidth={2.5} fill="none"/>
+  <text x={91} y={19} fill={accent} fontSize={15} fontWeight={700}>POTONGAN</text>
+ </g>;
  if(p.style==="metric")return <g transform={`translate(0,${y+7})`}><text x={0} y={15} fill={accent} fontSize={16} fontWeight={750} letterSpacing={1.8}>DATA HISTORIS</text></g>;
  if(!advanced&&!["mechanism","sequence","flow","fact","datum"].includes(p.style))return null;
  if(p.key==="rivet")return <g transform={`translate(${x},${y})`}>
@@ -79,8 +86,8 @@ export const EiffelRepairOverlay:React.FC<{from:number}>=({from})=>{
   <svg width="100%" height="100%" viewBox="0 0 1080 1920">
    <g fontFamily="Arial,sans-serif" fontWeight={750} stroke={ink} strokeWidth={2.5} paintOrder="stroke">
     <text x={66} y={115} fontSize={25} fill={white} letterSpacing={1.5}>MADEVERSE / EIFFEL</text>
-    <text x={66} y={151} fontSize={19} fill="#dcebe5">{f<336?"01 / EMPAT KAKI":f<726?"02 / PENYATUAN":f<1148?"03 / PENGANGKATAN":f<1498?"04 / RANGKA ATAS":"05 / PENYELESAIAN"}</text>
-    <text x={66} y={1745} fontSize={18} fill="#f4f1e5" letterSpacing={1}>REKONSTRUKSI ILUSTRATIF</text>
+    <text x={66} y={151} fontSize={19} fill="#dcebe5">{f<118?"01 / LAPISAN TERSEMBUNYI":f<336?"01 / EMPAT KAKI":f<726?"02 / PENYATUAN":f<1148?"03 / PENGANGKATAN":f<1498?"04 / RANGKA ATAS":"05 / HASIL AKHIR"}</text>
+    <text x={66} y={1745} fontSize={18} fill="#f4f1e5" letterSpacing={1}>{f<118?"POTONGAN SKEMATIS • BUKAN UKURAN ASLI":"REKONSTRUKSI ILUSTRATIF"}</text>
    </g>
    {p&&p.mode==="line"&&p.anchor&&<g opacity={Math.min(p.alpha,p.lineAlpha)}>
     <polyline points={p.path.map(q=>q.join(",")).join(" ")} stroke={ink} strokeWidth={5.5} fill="none" strokeLinecap="round" strokeLinejoin="round"/>

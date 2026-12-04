@@ -17,6 +17,17 @@ const lerp=(a:number,b:number,u:number)=>a+(b-a)*u;
 const vv=(p:V)=>new THREE.Vector3(...p);
 const tuple=(p:THREE.Vector3):V=>[p.x,p.y,p.z];
 const SIGNS:[number,number][]=[[-1,-1],[1,-1],[1,1],[-1,1]];
+// Schematic educational section, not surveyed historic foundations.
+export type FoundationLayer={id:string;p:V;s:V;color:string;material:"gravel"|"concrete"|"masonry"};
+export const FOUNDATION_LAYERS:FoundationLayer[]=SIGNS.flatMap(([sx,sz])=>{
+ const id=sx+"-"+sz,x=sx*5,z=sz*5;
+ const base:FoundationLayer[]=[
+  {id:"foundation-gravel-"+id,p:[x,-.94,z],s:[3.0,.16,3.0],color:"#857b68",material:"gravel"},
+  {id:"foundation-concrete-"+id,p:[x,-.73,z],s:[2.85,.26,2.85],color:"#b0b3ae",material:"concrete"}
+ ];
+ for(const [a,b] of SIGNS)base.push({id:"foundation-masonry-"+id+"-"+a+"-"+b,p:[x+a*.87,-.30,z+b*.87],s:[.97,.60,.97],color:"#bba38b",material:"masonry"});
+ return base;
+});
 const levels=[.30,1.36,2.43,3.50,4.60,5.68,6.82,7.98,9.15,10.32,11.48];
 const centers=[5,4.67,4.31,3.86,3.40,2.94,2.56,2.18,1.80,1.41,1.04];
 const halves=[1.18,1.09,.99,.90,.79,.70,.64,.59,.54,.51,.46];
@@ -274,7 +285,7 @@ function focusPoints(i:number,start:number,end:number):THREE.Vector3[]{
   // Include the true installed endpoints even if the member appears late.
   if(i!==13&&m.end<end){const s=pose(m,m.end);add(tuple(s.a),.10);add(tuple(s.b),.10);}
  }
- if(i===0){for(const [sx,sz] of SIGNS)addBox([sx*5,.16,sz*5],[2.70,.35,2.70]);}
+ if(i===0){for(const [sx,sz] of SIGNS)addBox([sx*5,.16,sz*5],[2.70,.35,2.70]);for(const layer of FOUNDATION_LAYERS)addBox(layer.p,layer.s);}
  if(i===3){
   // Detail A/C: positive jack and adjacent lower leg. B retains both sides.
   for(const sx of DIRECTOR==="B"?[-1,1]:[1]){
@@ -310,7 +321,8 @@ const advanced:CameraRecipe[]=[
  [43,24,23,13,38,39,"summit-macro-reveal"],
  [-31,-10,5,13,49,49,"full-structure-pullback"]
 ];
-const selectedRecipes=DIRECTOR==="A"?recipes.C.map((r,i)=>[1,3,4,7,8,12].includes(i)?recipes.A[i]:r):DIRECTOR==="B"?recipes.C:advanced;
+const brandRecipes:CameraRecipe[]=recipes.C.map((r,i)=>i===0?[-35,-19,37,30,48,46,"foundation-cutaway-survey"]:i===3?[42,29,24,19,40,42,"mechanism-explanation"]:i===7?[48,33,28,23,44,44,"follow-steam-hoist"]:i===13?[-27,-9,7,12,50,49,"complete-form-reveal"]:r);
+const selectedRecipes=DIRECTOR==="A"?recipes.A:DIRECTOR==="B"?brandRecipes:advanced;
 export const SHOTS:Shot[]=selectedRecipes.map((r,i)=>{
  const start=CUTS[i],end=CUTS[i+1],[az0,az1,el0,el1,f0,f1,family]=r;
  const points=focusPoints(i,start,end);
@@ -337,7 +349,7 @@ export function cameraState(f:number){
  const idx=SHOTS.findIndex(s=>f<s.end),n=idx<0?SHOTS.length-1:idx,s=SHOTS[n];
  const u=ease((f-s.start)/Math.max(.5,s.end-s.start-.5));
  const dir=direction(lerp(s.az0,s.az1,u),lerp(s.el0,s.el1,u)),q=vv(s.aim);
- const dolly=DIRECTOR==='C'?(n===13?1+.13*u:n%3===0?1+.105*u:1+.115*(1-u)):1;
+ const dolly=n===13?1+.10*u:n===0?1+.055*(1-u):1;
  const p=q.clone().addScaledVector(dir,s.dist*dolly);
  return {shot:s,index:n,p:tuple(p),q:s.aim,fov:lerp(s.fov[0],s.fov[1],u),u};
 }
