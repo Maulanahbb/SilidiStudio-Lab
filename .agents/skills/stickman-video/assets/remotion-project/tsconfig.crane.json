@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/crane-index.tsx",
+    "src/episodes/CraneModel.ts",
+    "src/episodes/CraneStage.tsx",
+    "src/compositions/CraneShort.tsx",
+    "lab/crane_qa.ts"
+  ],
+  "exclude": [
+    "remotion.config.ts"
+  ]
+}
