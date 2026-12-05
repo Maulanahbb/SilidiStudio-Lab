@@ -1,0 +1,38 @@
+{
+  "title": "Bagaimana Kolam Renang Dibangun dari Tanah Kosong?",
+  "episode": "EP.001",
+  "bank_id": "21",
+  "language": "id",
+  "scope": "schematic reinforced shotcrete pool, not construction instructions",
+  "profiles": {
+    "C": {
+      "name": "Advanced Director",
+      "scenes": [
+        "Bagaimana kolam renang dibangun dari tanah kosong? Sebelum air pertama masuk, ada dua hal yang harus disiapkan: bentuk kolam dan sistem yang tersembunyi di bawahnya.",
+        "Setelah tanah digali, pipa dipasang menuju pompa dan filter. Nantinya, air akan terus bersirkulasi melalui jalur ini.",
+        "Rangka baja kemudian dirakit mengikuti dasar dan dinding kolam, membantu beton menahan gaya tarik akibat tekanan air dan tanah.",
+        "Beton disemprotkan hingga membungkus rangka dan membentuk cangkang yang menyatu. Cangkang itu dirawat agar mengeras dengan baik.",
+        "Setelahnya, batu tepi dan lapisan akhir dipasang. Tanah yang tadinya kosong kini berubah menjadi wadah air yang utuh.",
+        "Saat kolam terisi, pompa mengalirkan air menuju filter, lalu mengembalikannya. Jadi, yang membuat kolam ini berfungsi bukan sekadar lubangnya, melainkan seluruh sistem di baliknya."
+      ]
+    },
+    "D": {
+      "name": "Brand DNA Director",
+      "scenes": [
+        "Bagaimana kolam renang dibangun dari tanah kosong? Yang terlihat akhirnya hanya air biru. Tapi sebelumnya, pekerja harus membangun wadah yang mampu menahan tekanan air dan tanah.",
+        "Setelah lubang terbentuk, pipa yang kelak tersembunyi dipasang. Saluran ini menghubungkan kolam dengan pompa dan filter.",
+        "Beton kuat saat ditekan, tetapi lebih lemah saat ditarik. Karena itulah rangka baja dibentuk mengikuti dasar dan dinding kolam.",
+        "Beton kemudian disemprotkan hingga membungkus rangka. Setelah dirawat selama pengerasan, terbentuk cangkang yang dirancang untuk menahan air.",
+        "Lapisan akhir dan batu tepi dipasang. Bentuknya semakin mirip kolam yang biasa kita lihat.",
+        "Air akhirnya memenuhi kolam. Pompa membawanya ke filter, lalu mengalirkannya kembali. Dari tanah kosong, sekarang tercipta sebuah sistem yang bekerja."
+      ]
+    }
+  },
+  "sources": [
+    "https://shastapools.com/blog/how-long-does-it-take-to-build-a-pool-in-arizona-a-week-by-week-timeline",
+    "https://www.fielderpools.com/resources/complete-inground-pool-construction-stages-guide/",
+    "https://shotcrete.org/pool-portal/pool-position-papers/",
+    "https://shotcrete.org/resources/",
+    "https://huggingface.co/Supertone/supertonic-3"
+  ]
+}
