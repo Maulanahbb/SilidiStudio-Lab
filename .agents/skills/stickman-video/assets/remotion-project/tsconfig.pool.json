@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/pool-index.ts",
+    "src/PoolRoot.tsx",
+    "src/episodes/PoolModel.ts",
+    "src/episodes/PoolStage.tsx",
+    "src/compositions/PoolShort.tsx",
+    "lab/pool_qa.ts"
+  ],
+  "exclude": [
+    "remotion.config.ts"
+  ]
+}

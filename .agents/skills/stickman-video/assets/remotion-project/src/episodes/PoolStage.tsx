@@ -58,7 +58,7 @@ const Earth:React.FC<{a:number;b:number}>=({a,b})=>{
  return <Batch items={items} map={map}/>;
 };
 const Reinforcement:React.FC<{a:number;b:number}>=({a,b})=>{
- const all=[...floorBars.map((m,i)=>({...m,u:stagger(a,i,floorBars.length)})),...wallBars.map((m,i)=>({...m,u:stagger(b,i,wallBars.length)}))];
+ const all=useMemo(()=>[...floorBars.map((m,i)=>({...m,u:stagger(a,i,floorBars.length)})),...wallBars.map((m,i)=>({...m,u:stagger(b,i,wallBars.length)}))],[a,b]);
  const ref=useRef<THREE.InstancedMesh>(null);
  useLayoutEffect(()=>{const r=ref.current;if(!r)return;const o=new THREE.Object3D();all.forEach((m,i)=>{const A=new THREE.Vector3(...m.a),B=new THREE.Vector3(...vlerp(m.a,m.b,m.u)),d=B.clone().sub(A),len=Math.max(.0001,d.length());o.position.copy(A.add(B).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.lengthSq()>1e-10?d.normalize():new THREE.Vector3(0,1,0));o.scale.set(.032*Math.max(.0001,m.u),len,.032*Math.max(.0001,m.u));o.updateMatrix();r.setMatrixAt(i,o.matrix);});r.instanceMatrix.needsUpdate=true;},[all]);
  return <instancedMesh ref={ref} args={[undefined,undefined,all.length]} frustumCulled={false}><cylinderGeometry args={[1,1,1,8]}/><meshStandardMaterial color={steel} roughness={.56} metalness={.38}/></instancedMesh>;

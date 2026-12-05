@@ -2,8 +2,6 @@ import React from "react";
 import { CalculateMetadataFunction, Composition, Still } from "remotion";
 import { StickmanVideo } from "./compositions/StickmanVideo";
 import { ThumbnailPoster } from "./compositions/ThumbnailPoster";
-import {PoolShort} from "./compositions/PoolShort";
-import {DEFAULT_POOL,total,type PoolProps} from "./episodes/PoolModel";
 import defaultPropsJson from "./generated/video-props.json";
 import { slugifyTitle } from "./lib/text-utils";
 import type { VideoProps } from "./types/scene";
@@ -62,16 +60,6 @@ export const RemotionRoot: React.FC = () => {
         height={1920}
         defaultProps={{ ...defaultVideoProps, aspectRatio: "9:16" }}
         calculateMetadata={calculatePortraitMetadata}
-      />
-      <Composition
-        id="MadeversePoolPortrait"
-        component={PoolShort}
-        durationInFrames={total(DEFAULT_POOL)}
-        fps={60}
-        width={1080}
-        height={1920}
-        defaultProps={DEFAULT_POOL}
-        calculateMetadata={({props}:{props:PoolProps})=>({durationInFrames:total(props),fps:60,width:1080,height:1920})}
       />
       <Still
         id="StickmanThumbnailPortrait"
