@@ -44,7 +44,7 @@ def align(wav,text):
     track=np.empty(T,np.int32)
     for t in range(T-1,-1,-1):
         track[t]=pos
-        if t:pos-=prev[t,pos]
+        if t:pos=int(pos)-int(prev[t,pos])
     secs=len(a)/16000;scale=secs/T;rows=[]
     for i,w in enumerate(original):
         state_indices=[2*j+1 for j,owner in enumerate(owners) if owner==i]
