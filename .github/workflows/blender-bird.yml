@@ -1,0 +1,52 @@
+name: Blender bird handoff pilot
+on:
+  push:
+    branches: [codex/blender-bird-hand-off]
+    paths: ['experiments/bird-blender/**', '.github/workflows/blender-bird.yml']
+permissions:
+  contents: read
+jobs:
+  frames:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        part: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get -qq update && sudo apt-get -qq install --no-install-recommends -y blender
+      - name: Render with Blender Cycles CPU
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          mkdir -p frames
+          export FIRST=$((PART*72+1)) LAST=$((PART*72+72)) OUT=frames
+          blender --version | head -2
+          blender -b -t 4 --python-exit-code 1 -P experiments/bird-blender/shot.py > blender.log 2>&1 || { tail -80 blender.log; exit 1; }
+          test "$(find frames -name '*.png' | wc -l)" = 72
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: frames/*.png
+          retention-days: 1
+  film:
+    needs: frames
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - run: |
+          sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg
+          ffmpeg -v error -framerate 30 -start_number 1 -i frames/f-%04d.png -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart Bird-Blender.mp4
+          ffmpeg -v error -xerror -i Bird-Blender.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bird-Blender-pilot
+          path: Bird-Blender.mp4
+          retention-days: 7
+
