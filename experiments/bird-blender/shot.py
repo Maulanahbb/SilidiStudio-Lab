@@ -5,7 +5,7 @@ from pathlib import Path
 from math import sin,cos,pi
 D=Path(__file__).resolve().parent
 b=bpy; b.ops.wm.read_factory_settings(use_empty=True)
-s=b.context.scene; s.render.engine='CYCLES'; s.cycles.samples=3; s.cycles.use_denoising=True
+s=b.context.scene; s.render.engine='CYCLES'; s.cycles.samples=8; s.cycles.use_denoising=False
 s.cycles.max_bounces=3
 s.render.resolution_x=540;s.render.resolution_y=960;s.render.resolution_percentage=100
 s.render.fps=30;s.frame_end=216;s.render.image_settings.file_format='PNG'
@@ -114,4 +114,5 @@ s.frame_start=int(os.environ.get('FIRST','1'));s.frame_end=int(os.environ.get('L
 b.app.handlers.frame_change_pre.append(update);s.frame_set(s.frame_start)
 s.render.filepath=str(Path(os.environ['OUT']).resolve()/'f-')
 b.ops.render.render(animation=True)
+
 
