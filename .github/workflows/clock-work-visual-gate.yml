@@ -1,0 +1,65 @@
+name: Clock Work visual gate - original rig
+on:
+  push:
+    branches: [experiment/clock-work-visual-gate-20261205]
+    paths:
+      - '.github/workflows/clock-work-visual-gate.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/clock-work/**'
+permissions:
+  contents: read
+concurrency:
+  group: clock-work-visual-gate
+  cancel-in-progress: true
+jobs:
+  render:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Provision FFmpeg and FFprobe
+        run: |
+          set -e
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          ffprobe -version
+      - name: Install exact baseline dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Render original character and city visual gate
+        run: |
+          set -e
+          mkdir -p visual-gate-out
+          npx --no-install remotion render src/benchmark/clock-work/index.tsx ClockWorkVisualGate visual-gate-out/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p
+          ffmpeg -v error -y -i visual-gate-out/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart visual-gate-out/Clock_Work_Visual_Gate_1080p.mp4
+          rm visual-gate-out/raw.mp4
+      - name: Verify native output and produce evidence
+        run: |
+          set -e
+          v=visual-gate-out/Clock_Work_Visual_Gate_1080p.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames,pix_fmt -of json "$v" > visual-gate-out/probe.json
+          cat visual-gate-out/probe.json
+          node -e 'const s=require("./visual-gate-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==300)throw Error("Native frame count or dimensions incorrect")'
+          ffmpeg -v error -xerror -i "$v" -f null -
+          ffmpeg -hide_banner -i "$v" -vf "blackdetect=d=0.033:pix_th=0.10:pic_th=0.98" -an -f null - 2> visual-gate-out/blackdetect.log
+          if grep -q 'black_start:' visual-gate-out/blackdetect.log; then echo 'Black interval detected'; exit 1; fi
+          ffmpeg -v error -i "$v" -vf "fps=1,scale=216:384,tile=5x2" -frames:v 1 visual-gate-out/contact-sheet.jpg
+          sha256sum "$v" > visual-gate-out/checksum.txt
+          echo 'Silent original-rig visual benchmark. Technical QA is not artistic approval.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve render and QA
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clock-work-visual-gate
+          path: .agents/skills/stickman-video/assets/remotion-project/visual-gate-out/
+          retention-days: 7
+          if-no-files-found: warn
