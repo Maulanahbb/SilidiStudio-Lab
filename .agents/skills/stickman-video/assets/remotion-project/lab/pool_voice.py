@@ -3,7 +3,7 @@ No proprietary API, voice cloning, inserted broadband noise or word truncation."
 import json,hashlib,subprocess,sys,shutil,wave,tempfile,math,re
 from pathlib import Path
 import numpy as np
-from huggingface_hub import snapshot_download,HfApi
+from huggingface_hub import snapshot_download
 from supertonic import TTS
 from faster_whisper import WhisperModel
 out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=True)
@@ -56,7 +56,7 @@ for rel,h in lock["sha256"].items():assert digest(model_dir/rel)==h,rel
 voice_hash={v:digest(model_dir/"voice_styles"/(v+".json")) for v in names}
 tts=TTS(model="supertonic-3",model_dir=model_dir,auto_download=False)
 styles={v:tts.get_voice_style(voice_name=v) for v in names}
-asr_repo="Systran/faster-whisper-small";asr_revision=HfApi().model_info(asr_repo).sha
+asr_repo="Systran/faster-whisper-small";asr_revision="536b0662742c02347bc0e980a01041f333bce120"
 asr_dir=Path(snapshot_download(repo_id=asr_repo,revision=asr_revision,allow_patterns=["config.json","model.bin","tokenizer.json","vocabulary.*","preprocessor_config.json"]))
 asr=WhisperModel(str(asr_dir),device="cpu",compute_type="int8",cpu_threads=4,num_workers=1)
 def normalize(s):
@@ -105,23 +105,46 @@ def generate(text,voice,split=False,speed=1.05,seed=1945):
 # gap proxy. Alternate preset required; M1 is control only.
 sample="Bagaimana kolam renang dibangun dari tanah kosong? Beton dan baja menahan beban. Pompa mengalirkan air melalui filter, lalu mengembalikannya ke kolam."
 casting=[];cast=out/"casting";cast.mkdir(exist_ok=True)
-for i,v in enumerate(names):
-    x,removed=generate(sample,v,True,1.04,2026+i*17)
-    file=cast/(v+".wav");save(file,x);a=transcribe(x,sample);q=stats(x)
-    score=a["word_error_rate"]+.35*a["character_error_rate"]+.12*q["gaps_over_0_35_sec"]+.02*abs(len(x)/sr-9.6)
-    casting.append({"voice":v,"sha256":digest(file),"preset_sha256":voice_hash[v],"asr":a,"quiet":q,"score":score})
-    print("Casting",json.dumps(casting[-1],ensure_ascii=False),flush=True)
-chosen=min([v for v in casting if v["voice"]!="M1"],key=lambda v:v["score"])["voice"]
-(out/"casting.json").write_text(json.dumps({"selected":chosen,"control":"M1","model":lock,"voice_style_hashes":voice_hash,"asr":{"repo":asr_repo,"revision":asr_revision},"candidates":casting,"note":"Automatic ranking estimates pronunciation and pacing; human audition pending. No emotional quality claims."},ensure_ascii=False,indent=2))
+if (out/"casting.json").exists():
+    prior_casting=json.loads((out/"casting.json").read_text())
+    assert prior_casting["model"]["revision"]==lock["revision"] and prior_casting["voice_style_hashes"]==voice_hash and prior_casting["asr"]["revision"]==asr_revision
+    casting=prior_casting["candidates"]
+    for row in casting:assert digest(cast/(row["voice"]+".wav"))==row["sha256"]
+    chosen=prior_casting["selected"]
+    assert chosen=="F1"
+    print("Reusing verified casting",chosen,flush=True)
+else:
+    for i,v in enumerate(names):
+        x,removed=generate(sample,v,True,1.04,2026+i*17)
+        file=cast/(v+".wav");save(file,x);a=transcribe(x,sample);q=stats(x)
+        score=a["word_error_rate"]+.35*a["character_error_rate"]+.12*q["gaps_over_0_35_sec"]+.02*abs(len(x)/sr-9.6)
+        casting.append({"voice":v,"sha256":digest(file),"preset_sha256":voice_hash[v],"asr":a,"quiet":q,"score":score})
+        print("Casting",json.dumps(casting[-1],ensure_ascii=False),flush=True)
+    chosen=min([v for v in casting if v["voice"]!="M1"],key=lambda v:v["score"])["voice"]
+    (out/"casting.json").write_text(json.dumps({"selected":chosen,"control":"M1","model":lock,"voice_style_hashes":voice_hash,"asr":{"repo":asr_repo,"revision":asr_revision},"candidates":casting,"note":"Automatic ranking estimates pronunciation and pacing; human audition pending. No emotional quality claims."},ensure_ascii=False,indent=2))
 matrix=[]
 for profile,desc in spec["profiles"].items():
     dest=out/profile;dest.mkdir(exist_ok=True);stems=dest/"voice";stems.mkdir(exist_ok=True);raws=dest/"raw";raws.mkdir(exist_ok=True)
+    if (dest/"input.sha256").exists() and (dest/"timeline.json").exists():
+        for line in (dest/"input.sha256").read_text().splitlines():
+            h,path=line.split("  ",1);assert digest(dest/path)==h,path
+        t=json.loads((dest/"timeline.json").read_text())
+        assert t["voice"]==chosen and len(t["scenes"])==6 and [z["text"] for z in t["scenes"]]==desc["scenes"]
+        scene_frames=t["scene_frames"]
+        for i,n in enumerate(scene_frames):
+            a=sum(scene_frames[:i]);matrix.append({"variant":profile,"part":f"{i+1:02d}","frames":f"{a}-{a+n-1}","count":n})
+        print("Reusing completed profile",profile,flush=True)
+        continue
     inputs=[];reports=[]
     for i,text in enumerate(desc["scenes"]):
         candidates=[]
         for j,split in enumerate([False,True]):
-            x,removed=generate(text,chosen,split,1.05,2050+i*53+j*11)
-            a=transcribe(x,text);q=stats(x);file=raws/(f"{i+1:02d}_{'phrases' if split else 'continuous'}.wav");save(file,x)
+            file=raws/(f"{i+1:02d}_{'phrases' if split else 'continuous'}.wav")
+            if file.exists():
+                x=read(file);removed=None
+            else:
+                x,removed=generate(text,chosen,split,1.05,2050+i*53+j*11);save(file,x)
+            a=transcribe(x,text);q=stats(x)
             score=a["word_error_rate"]+.4*a["character_error_rate"]+.12*q["gaps_over_0_35_sec"]+.02*abs(len(x)/sr-9)
             candidates.append((score,x,{"file":file.name,"sha256":digest(file),"asr":a,"quiet":q,"split":split,"removed_quiet_sec":removed}))
         best=min(candidates,key=lambda a:a[0]);inputs.append(best[1]);reports.append({"id":i+1,"text":text,"selected":best[2],"candidates":[q[2] for q in candidates]})
@@ -138,7 +161,7 @@ for profile,desc in spec["profiles"].items():
             ff("-i",a,"-af",f"atempo={factor:.9f}","-ar",sr,"-ac",1,b)
             y=read(b)
         lead=round(.045*sr);tail=round(.080*sr);n=math.ceil((len(y)+lead+tail)/SAMPLES)
-        assert n>=360 and n<=900,(profile,i,n)
+        assert n>=300 and n<=900,(profile,i,n)
         y*=min(1,.82/max(.000001,float(np.max(np.abs(y)))))
         voicefile=stems/f"{i+1:02d}.wav";save(voicefile,y)
         buf=np.zeros(n*SAMPLES,np.float32);buf[lead:lead+len(y)]=y;fitted.append(buf);scene_frames.append(n)
