@@ -27,14 +27,16 @@ jobs:
         run: |
           set -eux
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends blender ffmpeg
+          sudo apt-get install -y --no-install-recommends blender ffmpeg python3-numpy
           blender --version
           ffprobe -version
+          echo "PYTHONPATH=/usr/lib/python3/dist-packages" >> "$GITHUB_ENV"
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr 'import sys,numpy; print("BLENDER_NUMPY_OK",sys.version,numpy.__version__,numpy.__file__)'
       - name: Author weighted character, armature, action and shape keys
         run: |
           set -euo pipefail
           mkdir -p master-out/assets master-out/render
-          blender -b --factory-startup --python-exit-code 1 --python src/benchmark/blender-master/build_master.py -- "$PWD/master-out/assets" 2>&1 | tee master-out/assets/blender.log
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python src/benchmark/blender-master/build_master.py -- "$PWD/master-out/assets" 2>&1 | tee master-out/assets/blender.log
           test -s master-out/assets/MasterActor.blend
           test -s master-out/assets/MasterActor.glb
           test -s master-out/assets/asset-qa.json
