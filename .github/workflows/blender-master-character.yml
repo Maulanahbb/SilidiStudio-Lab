@@ -1,0 +1,84 @@
+name: Blender master actor - native rig and GLB gate
+on:
+  push:
+    branches: [experiment/blender-master-character-20261206]
+    paths:
+      - '.github/workflows/blender-master-character.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/blender-master/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blender-master-character
+  cancel-in-progress: true
+jobs:
+  asset-and-render:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/experiment/blender-master-character-20261206'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Provision actual Blender and FFmpeg
+        run: |
+          set -eux
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender ffmpeg
+          blender --version
+          ffprobe -version
+      - name: Author weighted character, armature, action and shape keys
+        run: |
+          set -euo pipefail
+          mkdir -p master-out/assets master-out/render
+          blender -b --factory-startup --python-exit-code 1 --python src/benchmark/blender-master/build_master.py -- "$PWD/master-out/assets" 2>&1 | tee master-out/assets/blender.log
+          test -s master-out/assets/MasterActor.blend
+          test -s master-out/assets/MasterActor.glb
+          test -s master-out/assets/asset-qa.json
+          mkdir -p public/models
+          cp master-out/assets/MasterActor.glb public/models/blender-master-actor.glb
+      - name: Preserve Blender source asset and export diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-master-source-and-glb
+          path: .agents/skills/stickman-video/assets/remotion-project/master-out/assets/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install baseline web runtime
+        run: npm ci --no-audit --no-fund
+      - name: Render native imported GLB using real animation mixer
+        run: |
+          set -e
+          npx --no-install remotion still src/benchmark/blender-master/index.tsx BlenderMasterGate master-out/render/front.png --frame=2 --gl=swangle
+          npx --no-install remotion still src/benchmark/blender-master/index.tsx BlenderMasterGate master-out/render/rear.png --frame=29 --gl=swangle
+          npx --no-install remotion render src/benchmark/blender-master/index.tsx BlenderMasterGate master-out/render/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p
+          ffmpeg -v error -y -i master-out/render/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart master-out/render/Blender_Master_Motion_Gate_1080p.mp4
+          rm master-out/render/raw.mp4
+      - name: Verify dimensions, frame count, decode and visible evidence
+        run: |
+          set -e
+          v=master-out/render/Blender_Master_Motion_Gate_1080p.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames,pix_fmt -of json "$v" > master-out/render/probe.json
+          node -e 'const s=require("./master-out/render/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==228)throw Error("Incorrect render")'
+          ffmpeg -v error -xerror -i "$v" -f null -
+          ffmpeg -hide_banner -i "$v" -vf "blackdetect=d=0.033:pix_th=0.1:pic_th=0.98" -an -f null - 2> master-out/render/blackdetect.log
+          if grep -q 'black_start:' master-out/render/blackdetect.log; then exit 1; fi
+          ffmpeg -v error -i "$v" -vf "fps=2,scale=180:320,tile=4x4" -frames:v 1 master-out/render/contact-sheet.jpg
+          sha256sum "$v" > master-out/render/checksum.txt
+          cp master-out/assets/asset-qa.json master-out/render/
+          echo 'Blender rig / GLB / Three.js transfer gate. Native silent benchmark only, artistic review pending.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload MP4 and QA evidence automatically
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: blender-master-motion-gate
+          path: .agents/skills/stickman-video/assets/remotion-project/master-out/render/
+          retention-days: 7
+          if-no-files-found: warn
