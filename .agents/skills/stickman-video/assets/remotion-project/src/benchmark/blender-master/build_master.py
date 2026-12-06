@@ -141,7 +141,8 @@ def flat(name,verts,mat,weight):return skin(name,verts,[tuple(range(len(verts)))
 profile=[(0,0,.674,.112,.079),(0,0,.701,.136,.101),(0,0,.78,.145,.105),(0,0,.93,.157,.097),(0,0,1.08,.171,.087),(0,0,1.155,.150,.069),(0,0,1.185,.068,.046)]
 def torso_weight(z):
     t=ease((z-.72)/.26);return {"pelvis":1-t,"spine":t}
-loft("Garment_outline",[(x,y,z,rx+.008,ry+.008) for x,y,z,rx,ry in profile],ink,torso_weight)
+# Do not enclose the shirt in an opaque larger mesh: trim only the silhouette edges.
+loft("Garment_hem",[(0,0,.674,.115,.082),(0,0,.688,.131,.095)],ink,torso_weight)
 loft("Garment_cloth",[(x,y-.004,z+.001,rx,ry) for x,y,z,rx,ry in profile],shirt,torso_weight)
 # Collar, tie, seam, cuffs and compact messenger pouch.
 flat("Collar_L",[(-.062,-.090,1.165),(-.13,-.096,1.114),(-.033,-.109,1.075),(-.005,-.101,1.142)],collar,"spine")

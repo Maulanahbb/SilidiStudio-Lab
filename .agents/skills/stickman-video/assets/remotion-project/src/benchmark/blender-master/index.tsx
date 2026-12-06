@@ -1,4 +1,4 @@
-import React,{useEffect,useLayoutEffect,useMemo,useState} from "react";
+import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from "react";
 import * as THREE from "three";
 import {GLTFLoader,type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {useThree} from "@react-three/fiber";
@@ -16,6 +16,7 @@ type Loaded={scene:THREE.Group;mixer:THREE.AnimationMixer;action:THREE.Animation
 const Actor:React.FC<{frame:number}>=({frame})=>{
  const [handle]=useState(()=>delayRender("Load and evaluate the Blender skin/animation"));
  const [asset,setAsset]=useState<Loaded|null>(null);
+ const released=useRef(false);
  useEffect(()=>{
   let alive=true;
   new GLTFLoader().load(staticFile("models/blender-master-actor.glb"),(g:GLTF)=>{
@@ -47,7 +48,7 @@ const Actor:React.FC<{frame:number}>=({frame})=>{
    const d=m.morphTargetDictionary!,v=m.morphTargetInfluences!;
    for(const [k,i] of Object.entries(d))v[i]=values[k]??0;
   }
-  asset.scene.updateMatrixWorld(true);continueRender(handle);
+  asset.scene.updateMatrixWorld(true);if(!released.current){released.current=true;continueRender(handle);}
  },[asset,frame,handle]);
  return asset?<group position={[0,.12,0]}><primitive object={asset.scene}/></group>:null;
 };
