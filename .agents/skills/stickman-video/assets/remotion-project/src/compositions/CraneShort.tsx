@@ -72,7 +72,7 @@ export const CraneShort:React.FC<CraneProps>=(p)=>{
   {a&&p.variant==="C"&&<DetailOverlay frame={f} plan={a.callouts}/>}
   <div style={{position:"absolute",left:58,right:126,top:72,display:"flex",justifyContent:"space-between",color:fg,fontWeight:800,fontSize:26,letterSpacing:2}}>MADEVERSE <span style={{color:mint,fontSize:20}}>04 / CRANE</span></div>
   <div style={{position:"absolute",left:58,right:126,top:123,display:"flex",gap:7}}>{p.sceneFrames.map((n,i)=>{const t=Math.max(0,Math.min(1,(f-r[i*2]+1)/n));return <div key={i} style={{flex:n,height:4,background:"#677d80",borderRadius:3,overflow:"hidden"}}><div style={{height:4,width:(t*100)+"%",background:mint}}/></div>;})}</div>
-  <div style={{position:"absolute",left:60,right:126,top:155,color:fg,fontSize:22,fontWeight:650,letterSpacing:1.3}}>{s.scene===0?"BAGAIMANA CRANE BISA TUMBUH?":s.scene===2?"DETAIL SISTEM PEMANJAT":"REKONSTRUKSI PROSES"}</div>
+  {!(a&&p.variant==="C"&&a.callouts[f])&&<div style={{position:"absolute",left:60,right:126,top:155,color:fg,fontSize:22,fontWeight:650,letterSpacing:1.3}}>{s.scene===0?"BAGAIMANA CRANE BISA TUMBUH?":s.scene===2?"DETAIL SISTEM PEMANJAT":"REKONSTRUKSI PROSES"}</div>}
   <div style={{position:"absolute",left:60,right:126,top:1535,opacity:alpha,overflow:"hidden",color:fg}}>
    <div style={{display:"flex",alignItems:"center",gap:12,marginBottom:10}}><div style={{height:4,width:44*Math.min(1,u),background:gold,borderRadius:3}}/><span style={{fontSize:20,color:mint,fontWeight:800,letterSpacing:2.0}}>TAHAP {String(s.scene+1).padStart(2,"0")} / 06</span></div>
    <div style={{clipPath:`inset(0 ${Math.max(0,1-u)*100}% 0 0)`,fontSize:d?48:51,lineHeight:1.08,fontWeight:900,letterSpacing:-.7}}>{(d?D:C)[s.scene]}</div>
