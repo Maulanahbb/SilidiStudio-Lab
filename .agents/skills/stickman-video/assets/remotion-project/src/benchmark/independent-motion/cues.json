@@ -1,0 +1,33 @@
+{
+  "episode_id": "dispatch-labels-01-motion-gate",
+  "content_type": "original_fiction",
+  "language": "en",
+  "voice": "M1",
+  "cues": [
+    {
+      "key": "rush",
+      "world": "dispatch",
+      "text": "This clerk rushed to sort two loose labels."
+    },
+    {
+      "key": "reach",
+      "world": "dispatch",
+      "text": "He picked them up without checking the boxes."
+    },
+    {
+      "key": "swap",
+      "world": "dispatch",
+      "text": "Then he swapped their destinations."
+    },
+    {
+      "key": "proof",
+      "world": "dispatch",
+      "text": "But the supervisor checked the serial numbers."
+    },
+    {
+      "key": "reaction",
+      "world": "dispatch",
+      "text": "The labels were wrong. The numbers weren't."
+    }
+  ]
+}

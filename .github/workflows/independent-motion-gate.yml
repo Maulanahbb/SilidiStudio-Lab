@@ -1,0 +1,92 @@
+name: Independent Animation - G2 narrative motion gate
+on:
+  push:
+    branches: [experiment/independent-motion-gate-20261208]
+    paths:
+      - '.github/workflows/independent-motion-gate.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/independent-motion/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: independent-motion-gate
+  cancel-in-progress: true
+jobs:
+  motion:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/experiment/independent-motion-gate-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Retrieve verified v0.2 native assets
+        uses: actions/download-artifact@v4
+        with:
+          name: independent-master-native-assets
+          run-id: 48025394224
+          github-token: ${{ github.token }}
+          path: .agents/skills/stickman-video/assets/remotion-project/motion-assets
+      - name: Verify immutable input hashes and stage GLBs
+        run: |
+          set -euo pipefail
+          mkdir -p motion-out/source public/independent-motion
+          cp src/benchmark/independent-motion/* motion-out/source/
+          cp motion-assets/scene-qa.json motion-out/source/
+          python - <<'PY'
+          import json,hashlib,pathlib
+          p=pathlib.Path("motion-assets")
+          assert hashlib.sha256((p/"Dispatch_Art_Comparison.glb").read_bytes()).hexdigest()=="8c9694029a8cd71bf12f1d24658557778822cdec0071092ca2b673d255f53"
+          for role in ("clerk","supervisor"):
+              q=json.loads((p/role/"asset-qa.json").read_text());assert q["morph_targets"]>=21 and q["glb_skin_joints"]>=16
+              assert hashlib.sha256((p/role/"MasterActor.glb").read_bytes()).hexdigest()==q["sha256"]
+          PY
+          cp motion-assets/Dispatch_Art_Comparison.glb public/independent-motion/dispatch-art-comparison.glb
+          cp motion-assets/clerk/MasterActor.glb public/independent-motion/clerk.glb
+          cp motion-assets/supervisor/MasterActor.glb public/independent-motion/supervisor.glb
+      - name: Provision FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          ffprobe -version
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install known working neural voice runtime
+        run: python -m pip install 'supertonic==1.3.1' huggingface_hub numpy soundfile faster-whisper
+      - name: Actual measured Supertonic 3 narration and event audio
+        env:
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          python src/benchmark/independent-motion/synthesize_cues.py --cues src/benchmark/independent-motion/cues.json --out motion-out/voice
+          python src/benchmark/independent-motion/prepare_audio.py motion-out/voice public/independent-motion
+          python -m pip freeze > motion-out/source/voice-runtime.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install verified web runtime
+        run: npm ci --no-audit --no-fund
+      - name: Native narrative motion render
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render src/benchmark/independent-motion/index.tsx DispatchMotionGate motion-out/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --props=motion-out/voice/props.json --log=verbose 2>&1 | tee motion-out/render.log
+          ffmpeg -v error -y -i motion-out/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart motion-out/Dispatch_Motion_Gate_1080p.mp4
+          rm motion-out/raw.mp4
+      - name: QA video, audio, and contact sheet
+        run: |
+          set -euo pipefail
+          python src/benchmark/independent-motion/qa_motion.py motion-out
+          ffmpeg -v error -i motion-out/Dispatch_Motion_Gate_1080p.mp4 -vf "fps=1,scale=216:384,tile=5x3" -frames:v 1 motion-out/contact-sheet.jpg
+          ffmpeg -hide_banner -i motion-out/Dispatch_Motion_Gate_1080p.mp4 -vn -af loudnorm=I=-14:TP=-2:LRA=7:print_format=json -f null - 2> motion-out/loudness.log
+      - name: Preserve motion, audio, source and QA
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-motion-gate
+          path: .agents/skills/stickman-video/assets/remotion-project/motion-out/
+          retention-days: 7
+          if-no-files-found: warn
