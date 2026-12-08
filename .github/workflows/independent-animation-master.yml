@@ -77,6 +77,7 @@ jobs:
             done
             ffmpeg -v error -y -i "independent-out/native/$name.png" -i "independent-out/web/$name.png" -filter_complex "[0:v]scale=360:640[a];[1:v]scale=360:640[b];[a][b]hstack=inputs=2" -frames:v 1 "independent-out/web/$name-AB.jpg"
           done
+          /usr/bin/python3 src/benchmark/independent-master/qa_art.py independent-out
           (cd independent-out && sha256sum native/*.png web/*.png Dispatch_Master.blend Dispatch_Art_Comparison.glb clerk/MasterActor.glb supervisor/MasterActor.glb > checksums.sha256)
           echo "G1 stills complete: native Cycles left, Three.js right. Artistic review and animated benchmark still pending." >> "$GITHUB_STEP_SUMMARY"
       - name: Upload A-B image evidence and source
@@ -88,6 +89,7 @@ jobs:
             .agents/skills/stickman-video/assets/remotion-project/independent-out/native/
             .agents/skills/stickman-video/assets/remotion-project/independent-out/web/
             .agents/skills/stickman-video/assets/remotion-project/independent-out/scene-qa.json
+            .agents/skills/stickman-video/assets/remotion-project/independent-out/image-content-qa.json
             .agents/skills/stickman-video/assets/remotion-project/independent-out/checksums.sha256
             .agents/skills/stickman-video/assets/remotion-project/independent-out/source/
           retention-days: 7

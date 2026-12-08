@@ -1,9 +1,9 @@
 {
   "id": "independent-animation-master",
-  "version": "0.1.0-candidate",
+  "version": "0.2.0-candidate",
   "date": "2026-12-08",
   "scope": "independent original workflow; not PlotRoam",
-  "status": "G1 candidate / technical and artistic validation pending",
+  "status": "G1 repair: prior B blank, A had clipped heads and clothing overlaps; pending actual render",
   "reference": {
     "title": "The Driver Who Wiped Chalk Off His Own Tire",
     "sha256": "7bb91a33cadf88f8277603ec85c528e1e5ed670525743fb3f67ce67d4aa0fd7c",
@@ -31,7 +31,7 @@
       "clerk",
       "supervisor"
     ],
-    "head": "continuous weighted 3D mesh with hair/face material regions, facial morphs",
+    "head": "continuous 3D face/hair with reversed-winding outline geometry, separate renderer-compatible shaders, expanded gaze/face morphs",
     "face_states": [
       "neutral",
       "concern",
@@ -63,7 +63,7 @@
       "Blender Cycles CPU",
       "Three.js/Remotion imported static GLB"
     ],
-    "quality_gate": "same geometry/camera, compare material and readability; lights/color not bit identical"
+    "quality_gate": "native Cycles and explicit standalone Three.js rendering of identical posed geometry and cameras; renderer light conversion calibrated separately; artistic QA not automatic"
   },
   "timing": {
     "voice": "Supertonic 3 M1 pinned model; fresh cues, measured and aligned",
@@ -82,7 +82,11 @@
       "GLB camera count",
       "same preview dimensions",
       "decode",
-      "hashes"
+      "hashes",
+      "WebGL readback before release",
+      "nonblank saved PNG luma variance/color bins/range",
+      "four-view distinct image content",
+      "head projected bounds logged"
     ],
     "human": [
       "front/profile/rear silhouette",
@@ -100,5 +104,5 @@
     "routine_standard_actions_authorized": true,
     "new_paid_services": false
   },
-  "next": "Review 4 native/web still pairs; select renderer and revise art; then voice-led animated shot gate"
+  "next": "Verify repaired A/B images and head framing before animation; then new voice-led 10-second narrative gate"
 }

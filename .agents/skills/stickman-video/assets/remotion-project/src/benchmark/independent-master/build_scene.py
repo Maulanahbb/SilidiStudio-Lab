@@ -7,6 +7,7 @@ separate actor .blend/.glb files retain their skeletons, actions and morphs.
 import bpy,sys,math,json,hashlib,random,struct
 from pathlib import Path
 from mathutils import Vector,Matrix
+from bpy_extras.object_utils import world_to_camera_view
 from math import pi
 out=Path(sys.argv[sys.argv.index("--")+1]).resolve()
 out.mkdir(parents=True,exist_ok=True)
@@ -17,7 +18,7 @@ s.render.resolution_x=720;s.render.resolution_y=1280;s.render.resolution_percent
 s.render.image_settings.file_format="PNG"
 # Ubuntu Blender 4.0.2 is compiled without OpenImageDenoiser (run 48014598762).
 # Keep native Cycles; use more real samples instead of unsupported denoising.
-s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=48;s.cycles.use_denoising=False
+s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=64;s.cycles.use_denoising=False
 s.render.use_persistent_data=True
 s.render.threads_mode="FIXED";s.render.threads=4
 s.view_settings.view_transform="Standard"
@@ -168,11 +169,14 @@ def load_actor(role,poseframe,position,yaw,scale):
                 if k.name=="Concern":k.value=.52 if role=="clerk" else .15
                 elif k.name=="Widen":k.value=.37 if role=="clerk" else 0
                 elif k.name=="Frown":k.value=.30 if role=="clerk" else 0
-                elif k.name=="Smile":k.value=.1 if role=="supervisor" else 0
+                elif k.name=="Smile":k.value=.25 if role=="supervisor" else 0
+                elif k.name=="LookRight":k.value=.42 if role=="clerk" else 0
+                elif k.name=="LookLeft":k.value=.38 if role=="supervisor" else 0
+                elif k.name=="Uneasy":k.value=.28 if role=="clerk" else 0
     bpy.context.view_layer.update()
     return rig,obs
-clerk,co=load_actor("clerk",134,(-.78,-.10,.016),.13,1.0)
-supervisor,so=load_actor("supervisor",1,(.99,.42,.016),-.45,1.05)
+clerk,co=load_actor("clerk",130,(-.72,-.10,.016),.13,1.0)
+supervisor,so=load_actor("supervisor",1,(.79,.42,.016),-.45,1.04)
 s.frame_set(1);bpy.context.view_layer.update()
 # Shared lights; environment bounce differs slightly between renderers.
 def lamp(name,kind,p,q,power,color):
@@ -180,17 +184,32 @@ def lamp(name,kind,p,q,power,color):
     if kind=="SUN":data.angle=math.radians(1.4)
     if kind=="POINT":data.shadow_soft_size=.55
     o=bpy.data.objects.new(name,data);s.collection.objects.link(o);o.location=p;look(o,q);return o
-lamp("Warm key sun","SUN",(-4,-6,7),(0,0,.8),2.2,(1,.91,.77))
-lamp("Interior fill","POINT",(0,-1.6,3.05),(0,0,1),145,(.78,.88,1))
+lamp("Warm key sun","SUN",(-4,-6,7),(0,0,.8),1.65,(1,.94,.84))
+lamp("Interior fill","POINT",(0,-1.6,3.05),(0,0,1),105,(.82,.91,1))
 lamp("Shelf bounce","POINT",(1.6,1.4,2.8),(0,0,1),85,(1,.79,.60))
 def cam(name,p,q,lens):
     data=bpy.data.cameras.new(name);data.lens=lens;data.sensor_fit="VERTICAL";data.sensor_height=32;data.clip_start=.05;data.clip_end=80
     o=bpy.data.objects.new(name,data);s.collection.objects.link(o);o.location=p;look(o,q);return o
 cameras=[
- cam("G1_01_face",(-.79,-2.06,1.52),(-.78,-.17,1.30),43),
- cam("G1_02_profile",(-2.78,-.48,1.36),(-.67,-.38,.97),34),
- cam("G1_03_reverse",(-1.49,1.89,1.58),(-.75,-.16,1.17),35),
- cam("G1_04_twoshot",(.08,-2.79,1.73),(.05,.14,1.01),28)]
+ cam("G1_01_face",(-.76,-2.43,1.48),(-.71,-.10,1.28),39),
+ cam("G1_02_profile",(-3.01,-.53,1.41),(-.70,-.25,1.00),31),
+ cam("G1_03_reverse",(-1.58,2.09,1.60),(-.72,-.14,1.16),31),
+ cam("G1_04_twoshot",(.04,-3.64,1.76),(.05,.18,1.02),24)]
+# Explicit head framing check in normalized image coordinates.
+bpy.context.view_layer.update()
+dep=bpy.context.evaluated_depsgraph_get()
+framing={}
+for c,roles in zip(cameras,[(co,),(co,),(co,),(co,so)]):
+    framing[c.name]=[]
+    for objects in roles:
+        o=next(o for o in objects if "Unified_Head_Surface" in o.name)
+        ev=o.evaluated_get(dep);me=ev.to_mesh()
+        pts=[world_to_camera_view(s,c,ev.matrix_world@v.co) for v in me.vertices]
+        ev.to_mesh_clear()
+        bounds=[min(v.x for v in pts),min(v.y for v in pts),max(v.x for v in pts),max(v.y for v in pts)]
+        framing[c.name].append({"actor":o.name.split("__")[0],"head_bounds":bounds,"fully_visible":min(bounds[:2])>=.025 and max(bounds[2:])<=.975 and min(v.z for v in pts)>0})
+        if not framing[c.name][-1]["fully_visible"]:
+            print("FRAMING_WARNING",c.name,framing[c.name][-1])
 s.camera=cameras[0]
 s["master_status"]="candidate G1; still review required"
 s["episode_id"]="dispatch-labels-01"
@@ -201,9 +220,12 @@ bpy.ops.wm.save_as_mainfile(filepath=str(out/"Dispatch_Master.blend"))
 deps=bpy.context.evaluated_depsgraph_get()
 actor_objs=co+so
 baked=[]
+outline_glb=mat("Contour_Baked_GLTF","282128",1.)
+outline_glb.use_backface_culling=True
 for o in actor_objs:
     if o.type!="MESH":continue
     ev=o.evaluated_get(deps);me=bpy.data.meshes.new_from_object(ev,preserve_all_data_layers=True,depsgraph=deps)
+    if "Head_Contour_InvertedHull" in o.name:me.materials[0]=outline_glb
     n=bpy.data.objects.new("Baked__"+o.name,me);s.collection.objects.link(n);n.matrix_world=ev.matrix_world.copy();baked.append(n)
 bpy.ops.object.select_all(action="DESELECT")
 for o in list(s.objects):
@@ -217,7 +239,7 @@ g=json.loads(raw[20:20+n]);names=[c.get("name","") for c in g.get("cameras",[])]
 assert len(g.get("cameras",[]))==4,names
 assert len(g.get("meshes",[]))>30
 for o in baked:bpy.data.objects.remove(o,do_unlink=True)
-report={"status":"candidate","blender":bpy.app.version_string,"actor_count":2,"cameras":[c.name for c in cameras],"scene_meshes":len(g["meshes"]),"native_preview_dimensions":[720,1280],"native_cycles_samples":48,"native_denoising":False,"glb_sha256":hashlib.sha256(raw).hexdigest(),"native_and_glb_note":"same baked geometry and camera transforms; color management and world bounce may differ","motion_note":"frozen inherited motion pose; contacts and artistic quality not yet approved","hero_props":["D-104","D-207"]}
+report={"status":"candidate","blender":bpy.app.version_string,"actor_count":2,"cameras":[c.name for c in cameras],"scene_meshes":len(g["meshes"]),"native_preview_dimensions":[720,1280],"native_cycles_samples":64,"head_framing":framing,"native_denoising":False,"glb_sha256":hashlib.sha256(raw).hexdigest(),"native_and_glb_note":"same baked geometry and camera transforms; color management and world bounce may differ","motion_note":"frozen inherited motion pose; contacts and artistic quality not yet approved","hero_props":["D-104","D-207"]}
 (out/"scene-qa.json").write_text(json.dumps(report,indent=2))
 native=out/"native";native.mkdir(exist_ok=True)
 for c in cameras:

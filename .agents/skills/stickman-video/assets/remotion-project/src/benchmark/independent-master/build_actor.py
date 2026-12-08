@@ -37,7 +37,7 @@ hair=material("Hair", "52372D" if CLERK else "696C73",.92)
 hairline=material("Hair engraved strand","795041" if CLERK else "93949C",.96)
 face=material("Warm ivory face","FFFDF6",.98)
 face.node_tree.nodes.get("Principled BSDF").inputs["Emission Color"].default_value=(.82,.79,.72,1)
-face.node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"].default_value=.20
+face.node_tree.nodes.get("Principled BSDF").inputs["Emission Strength"].default_value=.10
 shirt=material("Oxford shirt" if CLERK else "Navy waistcoat","7DA7BE" if CLERK else "344B65",.93)
 collar=material("Collar highlight","DCECF2" if CLERK else "F4ECDD",.95)
 seam=material("Fabric seams","506D7A" if CLERK else "1F3248",.98)
@@ -166,14 +166,35 @@ flat("Satchel_flap",[(-.171,.193,.857),(.025,.193,.857),(.007,.197,.786),(-.153,
 flat("Satchel_clasp",[(-.088,.199,.787),(-.062,.199,.787),(-.062,.199,.814),(-.088,.199,.814)],brass,"pelvis")
 strip("Shoulder_strap_front",[(-.124,-.098,.78),(-.065,-.117,.92),(.055,-.111,1.07),(.125,-.077,1.157)],.026,strap,"spine")
 strip("Shoulder_strap_back",[(.125,.073,1.157),(.06,.109,1.04),(-.015,.123,.93),(-.075,.16,.86)],.026,strap,"spine")
+# Clear overlapping decorative layers before fitting the role-specific clothing.
+remove_prefix=("Tie_","Pocket","Garment_seam","Shoulder_strap_front","Belt_buckle") if CLERK else ("Satchel_","Shoulder_strap_")
+removed=[o for o in list(bpy.data.objects) if o.name.startswith(remove_prefix)]
+for o in removed:
+    mesh_stats[:]=[m for m in mesh_stats if m["name"]!=o.name]
+    bpy.data.objects.remove(o,do_unlink=True)
 # Extra original tailored costume panel and garment seams.
 if CLERK:
     loft("Apron_wrap",[(0,0,.687,.140,.109),(0,0,.724,.153,.115),(0,0,.83,.159,.119),(0,0,.955,.163,.112),(0,0,1.013,.167,.102)],tie,torso_weight)
-    flat("Apron_patch",[(-.103,-.124,.89),(.093,-.124,.89),(.083,-.132,.77),(-.093,-.132,.77)],leather,"spine")
-    strip("Apron_stitch",[(-.106,-.133,.89),(-.097,-.138,.77),(.085,-.138,.77),(.098,-.133,.89)],.006,strap,"spine")
+    # Curved fabric panel, stitch and shoulder loops follow the actual torso.
+    def apron_weight(z):return torso_weight(z)
+    def apron_panel(name,rings,mat):
+        vv=[];ff=[];ww=[]
+        for z,rx,ry in rings:
+            for j in range(17):
+                a=-.70+1.40*j/16
+                vv.append((rx*sin(a),-ry*cos(a)-.005,z));ww.append(apron_weight(z))
+        for i in range(len(rings)-1):
+            for j in range(16):
+                a=i*17+j;ff.append((a,a+1,a+18,a+17))
+        return skin(name,vv,ff,mat,ww)
+    apron_panel("Apron_pocket",[(.770,.135,.130),(.82,.139,.137),(.88,.143,.130)],leather)
+    for sign in (-1,1):
+        strip("Apron_strap_"+str(sign),[(sign*.112,-.093,1.147),(sign*.113,-.089,1.085),(sign*.105,-.104,1.015)],.024,tie,"spine")
+    apron_panel("Apron_upper_trim",[(.998,.166,.105),(1.015,.167,.106)],strap)
+    flat("Worker_badge",[(-.083,-.103,1.084),(-.032,-.103,1.084),(-.032,-.111,1.047),(-.083,-.111,1.047)],collar,"spine")
 else:
     for i in range(3):
-        ellipsoid("Vest_button_%d"%i,(0,-.116,1.015-.087*i),(.014,.010,.014),brass,"spine",n=16,m=10)
+        ellipsoid("Vest_button_%d"%i,(.071,-.108,1.015-.087*i),(.010,.008,.010),brass,"spine",n=16,m=10)
 # Skinning blends across the elbow and knee rather than disconnected rigid rods.
 for sign,label in [(-1,"L"),(1,"R")]:
     for first,second,name,radius in [("upper_arm","forearm","Arm",.022),("thigh","shin","Leg",.020)]:
@@ -198,7 +219,7 @@ def surface(x,z,offset=.004):
     return (x,-RY*sqrt(max(.006,1-(x/RX)**2-((z-CZ)/RZ)**2))-offset,z)
 N=96
 def edge(a):
-    return 1.65-.44*max(0,sin(a))+.045*cos(a)+.028*sin(3*a)
+    return 1.65-.57*max(0,sin(a))+.055*cos(a)+.052*sin(3*a)+(.035*cos(5*a) if CLERK else 0)
 def point(theta,a):
     return (RX*sin(theta)*cos(a),-RY*cos(theta),CZ+RZ*sin(theta)*sin(a))
 verts=[point(0,0)]
@@ -221,6 +242,21 @@ for j in range(N):polys.append((len(verts)-1,a+(j+1)%N,a+j));mats.append(2)
 head=skin("Unified_Head_Surface",verts,polys,face,"head")
 head.data.materials.append(ink);head.data.materials.append(hair)
 for p,m in zip(head.data.polygons,mats):p.material_index=m
+# A true silhouette contour, not a frontal billboard. Inverted hull faces are
+# invisible on the near side. Native Cycles uses a backface-transparent shader;
+# GLB uses a one-sided black material with the same reversed winding.
+contour_native=material("Contour_native","282128",.99)
+nt=contour_native.node_tree;bs=nt.nodes.get("Principled BSDF");outnode=nt.nodes.get("Material Output")
+g=nt.nodes.new("ShaderNodeNewGeometry");tr=nt.nodes.new("ShaderNodeBsdfTransparent");mixsh=nt.nodes.new("ShaderNodeMixShader")
+nt.links.new(g.outputs["Backfacing"],mixsh.inputs[0])
+nt.links.new(bs.outputs[0],mixsh.inputs[1]);nt.links.new(tr.outputs[0],mixsh.inputs[2]);nt.links.new(mixsh.outputs[0],outnode.inputs["Surface"])
+contour_native.use_backface_culling=True
+outline_verts=[(x*1.034,y*1.034,CZ+(z-CZ)*1.034) for x,y,z in verts]
+outline=skin("Head_Contour_InvertedHull",outline_verts,[tuple(reversed(p)) for p in polys],contour_native,"head")
+# Outline must not cast an enclosing dark shadow across the face.
+if hasattr(outline,"visible_shadow"):outline.visible_shadow=False
+contour_glb=material("Contour_glTF","282128",1.)
+contour_glb.use_backface_culling=True
 for i in range(9):
     a=-1.18+i*.295;pts=[]
     for j in range(17):
@@ -239,18 +275,18 @@ def radial(fn,n=64,rings=12):
         for j in range(n):f.append((a+j,b+j,b+(j+1)%n,a+(j+1)%n))
     return v,f
 # Facial features are actual surface meshes with shape keys exported to glTF.
-def oval_feature(name,x,z,rx,rz,morphs,tilt=0):
-    def coords(r,a,rx0,rz0,tilt0,shift=0,curve=0):
+def oval_feature(name,x,z,rx,rz,morphs,tilt=0,curve0=0):
+    def coords(r,a,rx0,rz0,tilt0,shift=0,curve=0,dx=0):
         X=rx0*r*cos(a);Z=rz0*r*sin(a)
-        px=x+X*cos(tilt0)-Z*sin(tilt0);pz=z+shift+X*sin(tilt0)+Z*cos(tilt0)+curve*(X/max(rx0,1e-5))**2
+        px=x+dx+X*cos(tilt0)-Z*sin(tilt0);pz=z+shift+X*sin(tilt0)+Z*cos(tilt0)+curve*(X/max(rx0,1e-5))**2
         return surface(px,pz,.0045)
-    v,f=radial(lambda r,a:coords(r,a,rx,rz,tilt),n=32,rings=3)
+    v,f=radial(lambda r,a:coords(r,a,rx,rz,tilt,0,curve0),n=32,rings=3)
     sh={k:radial(lambda r,a,args=args:coords(r,a,*args),n=32,rings=3)[0] for k,args in morphs.items()}
     return skin(name,v,f,ink,"head",sh)
 for sign,label in [(-1,"L"),(1,"R")]:
-    oval_feature("Eye_"+label,sign*.112,CZ+.018,.028,.034,{"Blink":(.024,.003,0),"Widen":(.033,.044,0),"Squint":(.024,.012,-sign*.20)})
-    oval_feature("Brow_"+label,sign*.110,CZ+.105,.062,.012,{"Concern":(.057,.013,-sign*.27,.012),"Angry":(.059,.013,sign*.30,-.012)},tilt=-sign*.05)
-oval_feature("Mouth",0,CZ-.105,.053,.010,{"Smile":(.059,.011,0,0,.019),"Frown":(.055,.011,0,0,-.020),"Open":(.040,.044,0),"Talk":(.044,.025,0)})
+    oval_feature("Eye_"+label,sign*.112,CZ+.018,.021,.029,{"Blink":(.027,.003,0),"Widen":(.026,.041,0),"Squint":(.028,.010,-sign*.18),"LookLeft":(.021,.029,0,0,0,-.028),"LookRight":(.021,.029,0,0,0,.028)})
+    oval_feature("Brow_"+label,sign*.110,CZ+.105,.056,.009,{"Concern":(.057,.011,-sign*.28,.015,-.013),"Angry":(.058,.010,sign*.34,-.012,-.006),"Raised":(.056,.010,0,.025,-.014)},tilt=-sign*.06,curve0=-.011)
+oval_feature("Mouth",0,CZ-.104,.043,.005,{"Smile":(.060,.006,0,0,.024),"Frown":(.055,.006,0,0,-.023),"Open":(.035,.043,0),"Talk":(.044,.023,0),"Uneasy":(.047,.006,.13,0,-.014)},curve0=.004)
 if not CLERK:
     for sign in (-1,1):
         pts=[surface(sign*.112+.075*cos(2*pi*j/48),CZ+.018+.060*sin(2*pi*j/48),.009) for j in range(49)]
@@ -334,6 +370,8 @@ for fc in action.fcurves:
     for k in fc.keyframe_points:k.interpolation="LINEAR"
 scene.frame_set(1);bpy.context.view_layer.update()
 bpy.ops.wm.save_as_mainfile(filepath=str(OUT/"MasterActor.blend"))
+# Export the same contour geometry with a glTF-compatible single-sided material.
+outline.data.materials[0]=contour_glb
 # Export supported glTF animation properties; fail loudly instead of silently omitting rig/morphs.
 opts=dict(filepath=str(OUT/"MasterActor.glb"),export_format="GLB",export_animations=True,export_force_sampling=True,export_animation_mode="ACTIONS",export_morph=True,export_skins=True,export_yup=True)
 supported=set(bpy.ops.export_scene.gltf.get_rna_type().properties.keys())
@@ -348,7 +386,7 @@ skins=g.get("skins",[]);animations=g.get("animations",[]);meshes=g.get("meshes",
 targets=sum(len(p.get("targets",[])) for m in meshes for p in m.get("primitives",[]))
 jointcount=max([len(s["joints"]) for s in skins] or [0])
 channels=sum(len(a.get("channels",[])) for a in animations)
-assert jointcount>=14 and targets>=8 and channels>=14, (jointcount,targets,channels)
+assert jointcount>=16 and targets>=21 and channels>=48, (jointcount,targets,channels)
 duration=max((g["accessors"][s["input"]].get("max",[0])[0] for a in animations for s in a["samplers"]),default=0)
 assert duration>=7.4, duration
 report=dict(role=ROLE,blender=bpy.app.version_string,frames=FRAMES,fps=FPS,armature_bones=len(R),glb_skin_joints=jointcount,glb_skins=len(skins),morph_targets=targets,animation_channels=channels,animation_duration=duration,animations=[a.get("name") for a in animations],mesh_stats=mesh_stats,hand_target_samples=len(errors),hand_target_max_error_m=max(errors,default=None),hand_world_positions=hand_positions,source="Original geometry and authored keyframes; approximate procedural contact; not Mocap; face morphs driven at runtime",sha256=hashlib.sha256(raw).hexdigest())
