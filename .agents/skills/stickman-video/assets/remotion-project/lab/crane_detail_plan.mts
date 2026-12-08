@@ -73,7 +73,7 @@ const labels={
  9:{owners:["lock1:1","load","mast4"],point:()=>[.72,H+.04,.72],half:[.29,.21,.29],title:"SAMBUNGAN BAJA",sub:"Jalur beban permanen",tag:"STRUKTUR",kind:"diamond"},
  10:{owners:["load"],point:()=>[.72,H+1.2,.72],half:[.50,.90,.50],title:"MENARA BERTAMBAH",sub:"Satu modul lagi",tag:"HASIL",kind:"ring"}
 };
-const slots=[];for(const side of ["L","R"])for(const y of [226,342,470,598,726,854,982,1110,1238,1366])slots.push({x:side==="L"?58:690,y,w:264,h:88,side});
+const slots=[];for(const side of ["L","R"])for(const y of [216,310,410,510,610,710,810,910,1010,1110,1210,1310,1400])for(const w of [244,218])slots.push({x:side==="L"?55:958-w,y,w,h:88,side});
 function boxFree(b){
  for(let x=b.x-5;x<=b.x+b.w+5;x+=22)for(let y=b.y-5;y<=b.y+b.h+5;y+=19)if(hit(x,y))return false;
  // Include boundary corners in addition to sampled interior.
@@ -115,22 +115,56 @@ function candidates(label){
  }return a;
 }
 function evaluate(c,b,style){const a=anchorFor(c);if(!a||!boxFree(b))return null;const r=pathFor(b,a,style);if(!r||!routeFree(r))return null;return {anchor:a,route:r};}
+// Find the FIRST visible target surface encountered by a leader originating in
+// a verified empty label slot. Interior face samples are often too far inside
+// a beam to route without crossing geometry. Edge samples fix that without
+// relaxing the protected-machinery route rule.
+function edgeCandidate(b,c,label){
+ const origin=[b.side==="L"?b.x+b.w:b.x,b.y+56],end=c.screen,d=Math.hypot(end[0]-origin[0],end[1]-origin[1]);
+ if(d<34||d>480)return null;
+ if((b.side==="L"?1:-1)*(end[0]-origin[0])<18)return null;
+ const at=t=>[origin[0]+(end[0]-origin[0])*t,origin[1]+(end[1]-origin[1])*t];
+ let prior=0;
+ for(let k=1;k<=Math.ceil(d/5);k++){
+  const t=Math.min(1,k/Math.ceil(d/5)),a=at(t),h=hit(a[0],a[1]);
+  if(!h){prior=t;continue;}
+  if(!label.owners.includes(h.object.userData.owner))return null;
+  let lo=prior,hi=t;
+  for(let j=0;j<10;j++){const m=(lo+hi)/2,p=at(m);if(hit(p[0],p[1]))hi=m;else lo=m;}
+  // A few pixels inside the silhouette creates a visible, truthful marker.
+  const p=at(Math.min(1,hi+3.5/d)),q=hit(p[0],p[1],true);
+  if(!q||!label.owners.includes(q.object.userData.owner))return null;
+  const center=label.point(),half=label.half;
+  if(q.point.toArray().some((v,i)=>Math.abs(v-center[i])>half[i]+.03))return null;
+  return {mesh:q.object,local:q.object.worldToLocal(q.point.clone()),screen:p};
+ }
+ return null;
+}
 const frames=Array(N).fill(null),audit=[],round=v=>Math.round(v*100)/100;
 let totalAnchored=0,maxStep=0,maxLength=0;
 for(let shot=1;shot<=10;shot++){
  const label=labels[shot],lo=ranges[shot]+12,hi=ranges[shot+1]-12,span=hi-lo;
- const sample=[.19,.38,.56,.74,.87].map(t=>Math.round(lo+(span-1)*t)),mid=sample[2];update(mid);
- const ca=candidates(label),validSlots=slots.filter(boxFree);
- // Rank by line length and safe slot at the middle of the shot; check other samples before selecting a stable route.
- const combos=[];
- for(const b of validSlots)for(const c of ca)for(let k=0;k<3;k++){const r=pathFor(b,c.screen,k);if(!r)continue;const l=length(r);if(l<=480&&l>=34)combos.push({c,b,k,l});}
- combos.sort((a,b)=>a.l-b.l||a.k-b.k||a.b.y-b.b.y);
- const eligible=[];
- for(const q of combos){if(evaluate(q.c,q.b,q.k))eligible.push(q);if(eligible.length>=18)break;}
+ const sample=[.14,.30,.46,.62,.78,.91].map(t=>Math.round(lo+(span-1)*t));
+ // Score actual visible local surface candidates on multiple phase snapshots.
+ // Keep each chosen anchor and slot fixed for its span; never chase a nearest hit per frame.
+ const eligible=[],diag=[];
+ for(const seed of [sample[3],sample[1],sample[4]]){
+  update(seed);const ca=candidates(label),validSlots=slots.filter(boxFree),combos=[];
+  for(const b of validSlots)for(const c of ca){
+   const e=edgeCandidate(b,c,label);
+   if(e){const r=pathFor(b,e.screen,2);if(r)combos.push({c:e,b,k:2,l:length(r)});}
+   for(let k=0;k<3;k++){const r=pathFor(b,c.screen,k);if(!r)continue;const l=length(r);if(l<=480&&l>=34)combos.push({c,b,k,l});}
+  }
+  combos.sort((a,b)=>a.l-b.l||a.k-b.k||a.b.y-b.b.y);
+  const pass=[];
+  for(const q of combos){if(evaluate(q.c,q.b,q.k))pass.push(q);if(pass.length>=24)break;}
+  diag.push({seed,candidates:ca.length,freeSlots:validSlots.length,combos:combos.length,pass:pass.length});
+  eligible.push(...pass);
+ }
  for(const q of eligible){let count=0;for(const f of sample){update(f);if(evaluate(q.c,q.b,q.k))count++;}q.count=count;}
  eligible.sort((a,b)=>b.count-a.count||a.l-b.l);
- // If a target becomes hidden, fade out before the invalid span. No nearest-object substitution or snap.
- const q=eligible[0];if(!q){audit.push({shot,title:label.title,midCandidates:ca.length,eligible:0,visible:0,reason:"no safe surface/route"});console.log("CALLOUT SKIP",shot,label.title);continue;}
+ const caCount=diag.reduce((n,q)=>n+q.candidates,0);
+ const q=eligible[0];if(!q){audit.push({shot,title:label.title,midCandidates:caCount,eligible:0,visible:0,diagnostics:diag,reason:"no safe surface/route"});console.log("CALLOUT SKIP",JSON.stringify(audit.at(-1)));continue;}
  const records=[];for(let f=lo;f<hi;f++){update(f);records.push(evaluate(q.c,q.b,q.k));}
  let count=0,segments=0,prev=null;
  for(let i=0;i<records.length;){if(!records[i]){i++;continue;}let end=i+1;while(end<records.length&&records[end])end++;
@@ -140,7 +174,7 @@ for(let shot=1;shot<=10;shot++){
    frames[lo+j]={shot,slot:q.b,anchor:v.anchor.map(round),route:v.route.map(p=>p.map(round)),title:label.title,sub:label.sub,tag:label.tag,kind:label.kind,alpha:round(a),draw:round(draw)};count++;
   }}i=end;
  }
- totalAnchored+=count;audit.push({shot,title:label.title,owner:q.c.mesh.userData.owner,midCandidates:ca.length,eligible:eligible.length,visible:count,segments,samplePass:q.count,routeStyle:q.k,slot:q.b});
+ totalAnchored+=count;audit.push({shot,title:label.title,owner:q.c.mesh.userData.owner,midCandidates:caCount,diagnostics:diag,eligible:eligible.length,visible:count,segments,samplePass:q.count,routeStyle:q.k,slot:q.b});
  console.log("CALLOUT",JSON.stringify(audit.at(-1)));
 }
 const used=audit.filter(x=>x.visible>0).length;
