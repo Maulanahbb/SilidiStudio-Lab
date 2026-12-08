@@ -27,18 +27,19 @@ export function mechanics(f:number,p:CraneProps,cache:number[]){
 }
 type Recipe={a:number;b:number;e:number;ee:number;fov:number;focus:V;half:V;dolly:number};
 const R=(a:number,b:number,e:number,ee:number,fov:number,focus:V,half:V,dolly:number):Recipe=>({a,b,e,ee,fov,focus,half,dolly});
+// Detail director: purposeful wide -> tracked component -> mechanical macro -> reveal.
 const C=[
  R(60,48,22,30,44,[2.6,7.4,0],[8.3,8.0,1.8],-.055),
- R(37,57,15,22,42,[1.1,10.8,0],[3.8,3.5,1.9],.055),
- R(35,51,19,30,43,[2,6.0,0],[2.4,6.3,1.7],.035),
- R(62,42,12,24,42,[1.6,11.1,0],[3.0,2.9,1.75],-.06),
- R(-38,-23,18,27,40,[-.5,10.4,0],[1.6,3.0,1.55],-.06),
+ R(55,43,18,25,39,[.54,9.98,.50],[1.15,1.40,1.10],-.07),
+ R(63,49,16,25,42,[3.25,1.35,0],[1.45,1.65,1.12],-.035),
+ R(67,50,12,22,39,[3.25,11.74,0],[1.30,1.65,1.12],-.055),
+ R(-83,-67,9,17,37,[-1.14,10.16,0],[.67,1.24,.68],-.065),
  R(48,70,18,31,43,[1.25,12.1,0],[3.45,3.9,1.75],.055),
- R(59,45,14,24,40,[1.6,13.0,0],[3.05,2.8,1.7],-.035),
- R(37,64,21,13,42,[1.3,13.0,0],[3.25,2.8,1.7],.07),
- R(38,20,24,33,40,[.3,12.1,0],[1.9,2.4,1.6],-.04),
- R(66,45,23,34,39,[0,13.2,0],[1.6,2.65,1.5],.035),
- R(49,70,15,27,45,[2.6,8.6,0],[8.3,8.8,1.8],.05),
+ R(69,52,18,27,39,[2.45,12.60,.78],[1.83,1.42,1.10],-.055),
+ R(58,73,19,26,40,[3.25,13.36,0],[1.66,1.74,1.25],-.04),
+ R(84,75,13,21,36,[.72,12.19,.72],[.69,.70,.66],-.07),
+ R(73,83,25,33,38,[.72,12.20,.72],[.83,.84,.72],.045),
+ R(47,61,20,28,42,[.2,11.74,0],[1.85,3.65,1.35],.07),
  R(72,52,29,35,44,[2.6,8.6,0],[8.3,8.8,1.8],.16)
 ];
 const D=[
@@ -66,8 +67,13 @@ function fit(r:Recipe){
 }
 const distances={C:C.map(fit),D:D.map(fit)};
 export function cameraAt(f:number,p:CraneProps){
- const s=state(f,p),r=dirs[p.variant][s.shot],u=ease(s.u),d=distances[p.variant][s.shot]*(1+Math.abs(r.dolly)*(r.dolly>=0?u:1-u)),target=new THREE.Vector3(...r.focus),pos=target.clone().addScaledVector(unit(mix(r.a,r.b,u),mix(r.e,r.ee,u)),d);
- return {p:[pos.x,pos.y,pos.z] as V,q:r.focus,fov:r.fov,recipe:r,shot:s.shot};
+ const s=state(f,p),r=dirs[p.variant][s.shot],u=ease(s.u),d=distances[p.variant][s.shot]*(1+Math.abs(r.dolly)*(r.dolly>=0?u:1-u)),focus=[...r.focus] as V;
+ // Camera targets follow the same measured action curves; no history or incremental state.
+ if(p.variant==="C"&&s.shot===2)focus[1]=mix(.15,H-HEIGHT,s.progress(1,0))+1.20;
+ if(p.variant==="C"&&s.shot===3)focus[1]=11.74+.55*s.progress(1,1);
+ if(p.variant==="C"&&s.shot===7)focus[0]=mix(3.25,0,s.progress(3,1));
+ const target=new THREE.Vector3(...focus),pos=target.clone().addScaledVector(unit(mix(r.a,r.b,u),mix(r.e,r.ee,u)),d);
+ return {p:[pos.x,pos.y,pos.z] as V,q:focus,fov:r.fov,recipe:{...r,focus},shot:s.shot};
 }
 export function cameraAudit(f:number,p:CraneProps){
  const s=cameraAt(f,p),cam=new THREE.PerspectiveCamera(s.fov,1080/1920,.08,180);cam.position.set(...s.p);cam.lookAt(...s.q);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);

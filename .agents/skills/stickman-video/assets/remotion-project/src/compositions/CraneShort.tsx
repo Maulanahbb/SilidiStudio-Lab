@@ -6,6 +6,8 @@ import * as THREE from "three";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {RGBELoader} from "three/examples/jsm/loaders/RGBELoader.js";
 import {CraneStage,type CraneAssets} from "../episodes/CraneStage";
+import {DetailOverlay} from "../episodes/CraneDetailOverlay";
+import type {DetailFrame} from "../episodes/CraneDetailTypes";
 import {state,total,cuts,ease,type CraneProps} from "../episodes/CraneModel";
 const fg="#f5f6ef",mint="#9de5d8",sub="#c5d2d3",gold="#e5b56d";
 const C=["MENARA YANG BISA TUMBUH","SATU MODUL BARU","RAHASIA DI PUNCAK","CELAH MENJADI SAMBUNGAN","JALUR BEBAN KEMBALI","TUMBUH BERSAMA GEDUNG"];
@@ -14,14 +16,15 @@ const defsC=["Bukan memanjangkan lengan crane","Kait mengangkat segmen menara","
 const defsD=["Panjang menara berubah, lengan tetap","Menuntun bagian atas dan segmen baru","Penopang sementara meneruskan beban","Ruang di bawah bagian atas terisi","Beban diteruskan melalui menara baja","Ilustrasi sistem pemanjat eksternal"];
 async function loadAssets():Promise<CraneAssets>{
  const glb=new GLTFLoader(),tex=new THREE.TextureLoader(),rgbe=new RGBELoader(),url=(x:string)=>staticFile("crane-hybrid/"+x);
- const [mast,cage,head,diff,normal,rough,hdr,response]=await Promise.all([glb.loadAsync(url("mast.glb")),glb.loadAsync(url("cage.glb")),glb.loadAsync(url("head.glb")),tex.loadAsync(url("concrete-diff.jpg")),tex.loadAsync(url("concrete-normal.jpg")),tex.loadAsync(url("concrete-rough.jpg")),rgbe.loadAsync(url("environment.hdr")),fetch(url("settle.json"))]);
- if(!response.ok)throw Error("physics cache "+response.status);
+ const [mast,cage,head,diff,normal,rough,hdr,response,planResponse]=await Promise.all([glb.loadAsync(url("mast.glb")),glb.loadAsync(url("cage.glb")),glb.loadAsync(url("head.glb")),tex.loadAsync(url("concrete-diff.jpg")),tex.loadAsync(url("concrete-normal.jpg")),tex.loadAsync(url("concrete-rough.jpg")),rgbe.loadAsync(url("environment.hdr")),fetch(url("settle.json")),fetch(url("detail-callouts.json"))]);
+ if(!response.ok||!planResponse.ok)throw Error("required physics/callout cache unavailable");
+ const plan=await planResponse.json() as {frames:(DetailFrame|null)[]};if(!Array.isArray(plan.frames))throw Error("invalid detail plan");
  const b=await response.json() as {hz:number;offsets:number[]};if(b.hz!==120||b.offsets.length!==241)throw Error("invalid physics cache");
  diff.colorSpace=THREE.SRGBColorSpace;normal.colorSpace=THREE.NoColorSpace;rough.colorSpace=THREE.NoColorSpace;
  for(const t of [diff,normal,rough]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=4;t.needsUpdate=true;}
  hdr.mapping=THREE.EquirectangularReflectionMapping;
  for(const g of [mast.scene,cage.scene,head.scene])g.traverse(o=>{if(o instanceof THREE.Mesh){o.castShadow=true;o.receiveShadow=true;}});
- return {mast:mast.scene,cage:cage.scene,head:head.scene,diff,normal,rough,hdr,settle:b.offsets};
+ return {mast:mast.scene,cage:cage.scene,head:head.scene,diff,normal,rough,hdr,settle:b.offsets,callouts:plan.frames};
 }
 const PathDraw:React.FC<{d:string;u:number;c?:string;w?:number}>=({d,u,c=mint,w=3})=><path d={d} {...evolvePath(Math.min(1,Math.max(0,u)),d)} stroke={c} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round"/>;
 const MiniMast:React.FC<{x:number;y:number;h:number;opacity?:number}>=({x,y,h,opacity=1})=><g transform={`translate(${x},${y})`} opacity={opacity} stroke={mint} strokeWidth="2.7" fill="none"><path d={`M0 0V${h}H38V0Z M0 0L38 ${h/2}L0 ${h} M38 0L0 ${h/2}L38 ${h}`}/></g>;
@@ -61,11 +64,12 @@ export const CraneShort:React.FC<CraneProps>=(p)=>{
  const f=useCurrentFrame(),{fps,width,height}=useVideoConfig(),s=state(f,p),r=cuts(p),local=f-r[s.scene*2],d=p.variant==="D";
  const [a,setA]=useState<CraneAssets|null>(null),[handle]=useState(()=>delayRender("Load verified GLB/PBR/HDR/physics cache",{timeoutInMilliseconds:120000}));
  useEffect(()=>{let alive=true;loadAssets().then(v=>{if(alive)setA(v);}).catch(e=>cancelRender(e));return()=>{alive=false;};},[]);
- useEffect(()=>{if(a)continueRender(handle);},[a,handle]);
+ useEffect(()=>{if(a){if(a.callouts.length!==total(p)){cancelRender(new Error("callout plan does not match measured timeline"));return;}continueRender(handle);}},[a,handle,p]);
  const u=spring({frame:local,fps,config:{damping:25,stiffness:110,mass:.82},durationInFrames:32}),alpha=interpolate(local,[0,12],[0,1],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
  return <AbsoluteFill style={{backgroundColor:"#b8cbd5",fontFamily:"Arial,sans-serif"}}>
   {a&&<ThreeCanvas width={width} height={height} dpr={1} shadows gl={{antialias:true,preserveDrawingBuffer:true,toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.02}}><CraneStage frame={f} props={p} assets={a}/></ThreeCanvas>}
   <AbsoluteFill style={{pointerEvents:"none",background:"linear-gradient(180deg,rgba(15,30,36,.90) 0%,rgba(15,30,36,.40) 8%,transparent 16%,transparent 77%,rgba(15,30,36,.47) 84%,rgba(15,30,36,.96) 100%)"}}/>
+  {a&&p.variant==="C"&&<DetailOverlay frame={f} plan={a.callouts}/>}
   <div style={{position:"absolute",left:58,right:126,top:72,display:"flex",justifyContent:"space-between",color:fg,fontWeight:800,fontSize:26,letterSpacing:2}}>MADEVERSE <span style={{color:mint,fontSize:20}}>04 / CRANE</span></div>
   <div style={{position:"absolute",left:58,right:126,top:123,display:"flex",gap:7}}>{p.sceneFrames.map((n,i)=>{const t=Math.max(0,Math.min(1,(f-r[i*2]+1)/n));return <div key={i} style={{flex:n,height:4,background:"#677d80",borderRadius:3,overflow:"hidden"}}><div style={{height:4,width:(t*100)+"%",background:mint}}/></div>;})}</div>
   <div style={{position:"absolute",left:60,right:126,top:155,color:fg,fontSize:22,fontWeight:650,letterSpacing:1.3}}>{s.scene===0?"BAGAIMANA CRANE BISA TUMBUH?":s.scene===2?"DETAIL SISTEM PEMANJAT":"REKONSTRUKSI PROSES"}</div>
