@@ -15,7 +15,10 @@ s=bpy.context.scene
 s.render.fps=30
 s.render.resolution_x=720;s.render.resolution_y=1280;s.render.resolution_percentage=100
 s.render.image_settings.file_format="PNG"
-s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=16;s.cycles.use_denoising=True
+# Ubuntu Blender 4.0.2 is compiled without OpenImageDenoiser (run 48014598762).
+# Keep native Cycles; use more real samples instead of unsupported denoising.
+s.render.engine="CYCLES";s.cycles.device="CPU";s.cycles.samples=48;s.cycles.use_denoising=False
+s.render.use_persistent_data=True
 s.render.threads_mode="FIXED";s.render.threads=4
 s.view_settings.view_transform="Standard"
 s.world=bpy.data.worlds.new("Daylight bounce")
@@ -40,7 +43,9 @@ def box(n,p,dim,m,bevel=0):
     bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);o.data.materials.append(m)
     if bevel:
         b=o.modifiers.new("Edge bevel","BEVEL");b.width=bevel;b.segments=2
-        o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
+        if hasattr(o.data,"use_auto_smooth"):
+            o.data.use_auto_smooth=True
+            o.modifiers.new("Weighted normals","WEIGHTED_NORMAL")
     return o
 def batch_boxes(n,items,mats):
     v=[];f=[];ids=[]
@@ -212,7 +217,7 @@ g=json.loads(raw[20:20+n]);names=[c.get("name","") for c in g.get("cameras",[])]
 assert len(g.get("cameras",[]))==4,names
 assert len(g.get("meshes",[]))>30
 for o in baked:bpy.data.objects.remove(o,do_unlink=True)
-report={"status":"candidate","blender":bpy.app.version_string,"actor_count":2,"cameras":[c.name for c in cameras],"scene_meshes":len(g["meshes"]),"native_preview_dimensions":[720,1280],"glb_sha256":hashlib.sha256(raw).hexdigest(),"native_and_glb_note":"same baked geometry and camera transforms; color management and world bounce may differ","motion_note":"frozen inherited motion pose; contacts and artistic quality not yet approved","hero_props":["D-104","D-207"]}
+report={"status":"candidate","blender":bpy.app.version_string,"actor_count":2,"cameras":[c.name for c in cameras],"scene_meshes":len(g["meshes"]),"native_preview_dimensions":[720,1280],"native_cycles_samples":48,"native_denoising":False,"glb_sha256":hashlib.sha256(raw).hexdigest(),"native_and_glb_note":"same baked geometry and camera transforms; color management and world bounce may differ","motion_note":"frozen inherited motion pose; contacts and artistic quality not yet approved","hero_props":["D-104","D-207"]}
 (out/"scene-qa.json").write_text(json.dumps(report,indent=2))
 native=out/"native";native.mkdir(exist_ok=True)
 for c in cameras:
