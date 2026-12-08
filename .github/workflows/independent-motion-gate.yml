@@ -57,6 +57,13 @@ jobs:
           cp motion-assets/Dispatch_Art_Comparison.glb public/independent-motion/dispatch-art-comparison.glb
           cp motion-assets/clerk/MasterActor.glb public/independent-motion/clerk.glb
           cp motion-assets/supervisor/MasterActor.glb public/independent-motion/supervisor.glb
+      - name: Retrieve exact G2 voice and audio stems
+        uses: actions/download-artifact@v4
+        with:
+          name: independent-motion-gate
+          run-id: 48050057388
+          github-token: ${{ github.token }}
+          path: .agents/skills/stickman-video/assets/remotion-project/g2-replay-input
       - name: Provision FFmpeg
         run: |
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
@@ -64,16 +71,23 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install known working neural voice runtime
-        run: python -m pip install 'supertonic==1.3.1' huggingface_hub numpy soundfile faster-whisper
-      - name: Actual measured Supertonic 3 narration and event audio
+      - name: Install QA audio dependencies
+        run: python -m pip install numpy soundfile
+      - name: Replay verified Supertonic narration and event audio
         env:
           OMP_NUM_THREADS: '2'
         run: |
           set -euo pipefail
-          python src/benchmark/independent-motion/synthesize_cues.py --cues src/benchmark/independent-motion/cues.json --out motion-out/voice
-          python src/benchmark/independent-motion/prepare_audio.py motion-out/voice public/independent-motion
-          python -m pip freeze > motion-out/source/voice-runtime.txt
+          cp -a g2-replay-input/voice motion-out/voice
+          cp g2-replay-input/source/voice-runtime.txt motion-out/source/voice-runtime.txt
+          cp motion-out/voice/mix.wav public/independent-motion/mix.wav
+          python - <<'PY'
+          import json,soundfile as sf,pathlib
+          p=pathlib.Path("motion-out/voice");t=json.loads((p/"timeline.json").read_text());r=json.loads((p/"voice_report.json").read_text())
+          assert r["frames"]==264 and abs(t["duration"]-8.8)<1e-8 and r["model_revision"]=="aafc6e32416a594460b32413efc49d7fe4ce6d46"
+          assert sf.info(p/"mix.wav").frames==422400 and sf.info(p/"mix.wav").samplerate==48000
+          print("EXACT_G2_AUDIO_REPLAY_OK")
+          PY
       - uses: actions/setup-node@v4
         with:
           node-version: '22'

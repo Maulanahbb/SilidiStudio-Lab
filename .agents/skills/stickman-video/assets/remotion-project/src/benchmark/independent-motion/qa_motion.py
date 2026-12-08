@@ -22,4 +22,8 @@ for line in (p/"render.log").read_text(errors="replace").splitlines():
         except ValueError:pass
 contacts=[v for d in samples.values() for v in d["contacts"].values()]
 report=dict(status="technical_candidate",frames=len(a),native_resolution=[1080,1920],audio=aud["codec_name"],duration=vr["duration"],blank_frames=bad,min_luma_std=float(luma.min()),p95_frame_change=float(np.percentile(motion,95)),exact_duplicate_frames=int((motion==0).sum()),motion_log_samples=len(samples),palm_contact_samples=len(contacts),palm_max_error_m=max(contacts,default=None),foot_max_reach_clamp_m=max([d["footClampMax"] for d in samples.values()],default=None),asr_alignment=[c["alignment"] for c in vr["cues"]],sha256=hashlib.sha256(v.read_bytes()).hexdigest(),artistic_approval=False,notes="IK reach and palm position are numerical; contact, limb penetration, visual motion and audio require playback. No claim of quality parity.")
+report["prior_g2_palm_max_error_m"]=0.1526322841498866
+report["contact_gate_5cm"]=bool(contacts and max(contacts)<=.05)
+report["contact_improved_vs_g2"]=bool(contacts and max(contacts)<report["prior_g2_palm_max_error_m"])
 (p/"qa.json").write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+# Preserve rendered evidence even if artistic/contact gate fails. Technical success is not approval.

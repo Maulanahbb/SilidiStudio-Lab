@@ -50,7 +50,7 @@ function reset(a:Actor,p:T.Vector3,yaw:number){a.group.position.copy(p);a.group.
 function solveChain(c:Chain,target:T.Vector3,pole:T.Vector3){
  const q=solve(wp(c.a),target,c.l1,c.l2,pole);aim(c.a,c.b,q.joint);aim(c.b,c.c,q.end);return q.clampError;
 }
-type Pose={p:T.Vector3;yaw:number;crouch:number;lean:number;gaze:number;feet?:Record<Side,T.Vector3>;hands?:Partial<Record<Side,{p:T.Vector3;weight:number}>>;face:Record<string,number>;swing:number;reaction:number};
+type Pose={p:T.Vector3;yaw:number;crouch:number;lean:number;gaze:number;headPitch?:number;feet?:Record<Side,T.Vector3>;hands?:Partial<Record<Side,{p:T.Vector3;weight:number}>>;face:Record<string,number>;swing:number;reaction:number};
 export function poseActor(a:Actor,p:Pose){
  reset(a,p.p,p.yaw);
  const rot=yawQ(p.yaw),forward=V(0,0,1).applyQuaternion(rot),right=V(1,0,0).applyQuaternion(rot);
@@ -58,7 +58,7 @@ export function poseActor(a:Actor,p:Pose){
  setWorldP(a.pelvis,wp(a.pelvis).add(V(0,-p.crouch,0)));
  const tilt=new T.Quaternion().setFromAxisAngle(right,p.lean);
  setWorldQ(a.spine,tilt.multiply(wq(a.spine)));
- setWorldQ(a.head,yawQ(p.gaze).multiply(headQ));
+ setWorldQ(a.head,yawQ(p.gaze).multiply(new T.Quaternion().setFromAxisAngle(right,p.headPitch??0)).multiply(headQ));
  const errors:Record<string,number>={};
  for(const s of ["L","R"] as const){
   const sign=s==="L"?-1:1,c=a.legs[s],f=p.feet?.[s]??feet[s];
@@ -76,8 +76,8 @@ export function poseActor(a:Actor,p:Pose){
  a.group.updateMatrixWorld(true);return errors;
 }
 export function beat(t:Timeline,frame:number){const sec=frame/FPS,i=Math.max(0,t.shots.findIndex(s=>sec<s.end-1e-8));const index=sec>=t.duration? t.shots.length-1:i;const s=t.shots[index];return {index,s,u:clamp((sec-s.start)/(s.end-s.start)),sec};}
-const clerkStart=V(-2.15,.016,-.23),clerkEnd=V(-.13,.016,.12),bossStart=V(1.39,.016,-.60),bossEnd=V(.78,.016,1.15);
-function clerkPath(u:number){return clerkStart.clone().lerp(clerkEnd,ease(clamp(u/.82)));}
+const clerkStart=V(-2.15,.016,-.23),clerkEnd=V(-.13,.016,.12),bossStart=V(1.39,.016,-.60),bossEnd=V(.75,.016,.43);
+function clerkPath(u:number){return clerkStart.clone().lerp(clerkEnd,ease(clamp((u-.045)/.59)));}
 function bossPath(u:number){const q=ease(u);return bossStart.clone().lerp(bossEnd,q);}
 function stepFeet(path:(u:number)=>T.Vector3,u:number,yaw:number,cycles:number){
  const out={} as Record<Side,T.Vector3>;
@@ -102,33 +102,33 @@ export function makeLabels(world:T.Object3D):Label[]{
 }
 export function choreography(t:Timeline,frame:number,clerk:Actor,boss:Actor,labels:Label[]){
  const {index:i,u,sec}=beat(t,frame),blink=Math.max(0,1-Math.abs((sec%2.1)-1.05)/.065);
- const arrival=i===0?u:1,step=clamp(arrival/.82),clerkPos=clerkPath(arrival);
- const yaw=i===0?mix(Math.PI/2,0,ease((u-.68)/.32)):0;
- const reach=i===1?ease((u-.05)/.48):i===2?1-ease((u-.88)/.12):0;
- const squat=i===1?ease(u/.36):i===2?1-ease((u-.85)/.15):0;
- const reaction=i===4?ease(u/.16)*(1-ease((u-.80)/.20)):0;
- let swap=i<2?0:i===2?ease((u-.11)/.75):1;
+ const arrival=i===0?u:1,step=clamp(arrival/.68),clerkPos=clerkPath(arrival);
+ const yaw=i===0?mix(1.30,0,ease((u-.50)/.32)):0;
+ const reach=i===1?ease((u-.04)/.30):i===2?1-ease((u-.78)/.16):0;
+ const squat=i===1?ease(u/.24):i===2?1-ease((u-.91)/.09):0;
+ const reaction=i===4?ease(u/.095)*(1-ease((u-.66)/.34)):0;
+ let swap=i<2?0:i===2?ease((u-.08)/.64):1;
  const pickup=i===2?Math.sin(Math.PI*swap):0;
  for(let j=0;j<2;j++){
-  const l=labels[j],p=l.start.clone().lerp(l.dest,swap);p.y+=(j===0?.19:.08)*pickup;p.z+=(j===0?.045:-.045)*pickup;
+  const l=labels[j],p=l.start.clone().lerp(l.dest,swap);p.y+=(j===0?.175:.065)*pickup;p.z+=(j===0?.095:-.085)*pickup;
   setWorldP(l.group,p);
  }
  const hands={} as Pose["hands"] & object;
  for(const [j,side] of ["L","R"].entries()){hands[side as Side]={p:wp(labels[j].group).add(V(0,.036,0)),weight:reach};}
- const a=poseActor(clerk,{p:clerkPos,yaw,crouch:.23*squat+.038*(i===0?Math.sin(4*Math.PI*step)**2:0),lean:.42*squat+.16*(i===0?1-ease((u-.65)/.35):0)-.10*reaction,gaze:i===4?.62:0,feet:i===0?stepFeet(clerkPath,arrival,yaw,5):undefined,hands,face:{Blink:blink*(1-reaction),Concern:.5*squat+.8*reaction,Widen:.85*reaction,Open:.8*reaction,LookRight:i>=3?.60:0,Uneasy:.55*squat,Frown:.55*reaction},swing:i===0?.18*Math.sin(10*Math.PI*step):0,reaction});
+ const a=poseActor(clerk,{p:clerkPos,yaw,crouch:.255*squat+.035*(i===0?Math.sin(4*Math.PI*step)**2:0),lean:.48*squat+.19*(i===0?1-ease((u-.50)/.35):0)-.16*reaction,gaze:i===0?-.56*(1-ease((u-.53)/.28)):i===4?.48:i===2?-.19*Math.sin(2*Math.PI*swap):0,headPitch:.25*squat-.10*reaction,feet:i===0?stepFeet(clerkPath,arrival,yaw,5):undefined,hands,face:{Blink:blink*(1-reaction),Concern:.48*squat+.65*reaction,Widen:.96*reaction,Open:.90*reaction,LookRight:i>=3?.60:0,Uneasy:.55*squat,Frown:.32*reaction,Smile:i===2?.72*ease((u-.66)/.25):0,Raised:i===0?.45:0},swing:i===0?.23*Math.sin(10*Math.PI*step):0,reaction});
  const bp=i<2?bossStart.clone():i===2?bossPath(ease(u/.85)):bossEnd.clone();
- const bossYaw=i<2?-1.1:i===2?mix(-1.1,-2.13,ease((u-.6)/.4)):-2.13;
- const inspect=i===3?ease(u/.30)*(1-ease((u-.83)/.17)):0;
+ const bossYaw=i<2?-1.1:i===2?mix(-1.1,-1.02,ease((u-.6)/.4)):-1.02;
+ const inspect=i===3?ease(u/.19)*(1-ease((u-.76)/.24)):0;
  const proof=V(.11,.5002,.8309);
- const b=poseActor(boss,{p:bp,yaw:bossYaw,crouch:.26*inspect,lean:.38*inspect,gaze:i===4?-.27:0,feet:i===2?stepFeet(bossPath,ease(u/.85),bossYaw,4):undefined,hands:{R:{p:proof,weight:inspect}},face:{Blink:blink*.7,Squint:.7*inspect,Concern:.3*inspect,Raised:.6*(i===4?1:0),Smile:.35*(i===4?1:0),LookLeft:.4},swing:i===2?.12*Math.sin(8*Math.PI*u):0,reaction:0});
+ const b=poseActor(boss,{p:bp,yaw:bossYaw,crouch:.31*inspect,lean:.63*inspect,gaze:i===4?-.27:0,headPitch:.34*inspect,feet:i===2?stepFeet(bossPath,ease(u/.85),bossYaw,4):undefined,hands:{L:{p:proof.clone().add(V(0,.045,.025)),weight:inspect}},face:{Blink:blink*.7,Squint:.75*inspect,Concern:.25*inspect,Raised:.65*(i===4?1:0),Smile:.40*(i===4?1:0),LookLeft:.4},swing:i===2?.12*Math.sin(8*Math.PI*u):0,reaction:0});
  return {index:i,key:t.shots[i].key,u,swap,contacts:{...Object.fromEntries(Object.entries(a).filter(([k])=>k.startsWith("contact")).map(([k,v])=>["clerk_"+k,v])),...Object.fromEntries(Object.entries(b).filter(([k])=>k.startsWith("contact")).map(([k,v])=>["boss_"+k,v]))},footClampMax:Math.max(a.footL,a.footR,b.footL,b.footR),clerkPos:clerkPos.toArray(),bossPos:bp.toArray()};
 }
 export function cameraFor(i:number,u:number,clerk:T.Vector3){
  const k=ease(u);let p:T.Vector3,q:T.Vector3,fov:number;
- if(i===0){p=clerk.clone().add(V(mix(-.8,-.65,k),1.60,mix(3.2,2.8,k)));q=clerk.clone().add(V(.1,1.0,.1));fov=48;}
+ if(i===0){p=clerk.clone().add(V(mix(1.55,.80,k),1.48,mix(3.1,2.7,k)));q=clerk.clone().add(V(.10,1.0,.10));fov=47;}
  else if(i===1){p=V(-2.35,1.39,2.10).lerp(V(-1.95,1.27,2.00),k);q=V(-.14,1.02,.30);fov=45;}
  else if(i===2){p=V(.12,2.03,2.18).lerp(V(.10,1.72,1.93),k);q=V(-.09,.78,.55);fov=37;}
- else if(i===3){p=V(1.90,1.05,2.65).lerp(V(1.54,1.0,2.35),k);q=V(.32,.88,.82);fov=41;}
- else {p=V(-.75,1.45,2.87).lerp(V(-.62,1.46,2.48),k);q=V(-.12,1.28,.10);fov=41;}
+ else if(i===3){if(u<.50){p=V(-.85,1.43,2.8).lerp(V(-.68,1.33,2.56),ease(u/.50));q=V(.38,.96,.60);fov=44;}else if(u<.80){p=V(.46,.79,1.75);q=V(.11,.50,.831);fov=30;}else{p=V(-.73,1.38,2.43);q=V(.42,1.14,.54);fov=40;}}
+ else {p=V(-.64,1.46,2.70).lerp(V(-.42,1.46,2.22),k);q=V(-.13,1.33,.10);fov=40;}
  return {p,q,fov};
 }

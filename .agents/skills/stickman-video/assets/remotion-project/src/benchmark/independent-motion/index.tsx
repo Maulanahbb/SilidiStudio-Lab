@@ -1,6 +1,7 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {AbsoluteFill,Audio,Composition,registerRoot,useCurrentFrame,useVideoConfig,delayRender,continueRender,cancelRender,staticFile} from "remotion";
 import * as T from "three";
+import {actorArt,worldArt} from "./art-direction";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {beat,cameraFor,choreography,createActor,makeLabels,type Timeline,type Actor,type Label} from "./motion";
 type Props={timeline:Timeline;frames:number;audioPath:string};
@@ -17,12 +18,13 @@ const Video:React.FC<Props>=({timeline,audioPath})=>{
    if(!alive)return;
    const baked:T.Object3D[]=[];world.scene.traverse(o=>{if(o.name.startsWith("Baked__"))baked.push(o);});if(baked.length<40)throw Error("Missing old static actors");baked.forEach(o=>o.removeFromParent());
    const scene=new T.Scene();scene.background=new T.Color("#b5c9d9");scene.add(world.scene);
-   scene.add(new T.HemisphereLight("#e1ecff","#ae937d",1.10));
+   scene.add(new T.HemisphereLight("#e1ecff","#ae937d",.75));
    world.scene.traverse(o=>{
     if((o as T.Mesh).isMesh){const m=o as T.Mesh;m.castShadow=true;m.receiveShadow=true;}
-    if((o as T.DirectionalLight).isDirectionalLight){const l=o as T.DirectionalLight;l.intensity=2.4;l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.05,far:45});l.shadow.camera.updateProjectionMatrix();l.shadow.bias=-.00015;l.shadow.normalBias=.015;}
+    if((o as T.DirectionalLight).isDirectionalLight){const l=o as T.DirectionalLight;l.intensity=2.8;l.castShadow=true;l.shadow.mapSize.set(2048,2048);Object.assign(l.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.05,far:45});l.shadow.camera.updateProjectionMatrix();l.shadow.bias=-.00015;l.shadow.normalBias=.015;}
     if((o as T.PointLight).isPointLight){const l=o as T.PointLight;l.intensity=6;l.decay=2;}
    });
+   actorArt(cl.scene);actorArt(boss.scene);worldArt(world.scene);
    const ca=createActor(cl.scene),ba=createActor(boss.scene);scene.add(ca.group,ba.group);scene.updateMatrixWorld(true);
    const labels=makeLabels(world.scene);
    r=new T.WebGLRenderer({canvas:canvas.current,antialias:true,preserveDrawingBuffer:true,alpha:false});r.setSize(width,height,false);r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
@@ -46,7 +48,7 @@ const Video:React.FC<Props>=({timeline,audioPath})=>{
  const {index}=beat(timeline,frame);
  return <AbsoluteFill style={{backgroundColor:"#b5c9d9"}}><canvas ref={canvas} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/>
  {audioPath&&<Audio src={staticFile(audioPath)}/>}
- <div style={{position:"absolute",left:65,right:65,bottom:index===2?300:315,textAlign:"center",fontFamily:"Arial, sans-serif",fontWeight:900,fontSize:69,lineHeight:1.06,color:"white",WebkitTextStroke:"7px #1a1717",paintOrder:"stroke fill",textShadow:"0 3px 3px #101010"}}>{caption}</div></AbsoluteFill>;
+ <div style={{position:"absolute",left:65,right:65,bottom:index===2?300:315,textAlign:"center",fontFamily:"Arial, sans-serif",fontWeight:900,fontSize:77,lineHeight:1.06,color:"white",WebkitTextStroke:"8px #1a1717",paintOrder:"stroke fill",textShadow:"0 3px 3px #101010"}}>{caption}</div></AbsoluteFill>;
 };
 const dummy:Props={frames:30,audioPath:"",timeline:{fps:30,duration:1,shots:[{key:"rush",start:0,end:1,line:"",speech_start:0,speech_end:1}],captions:[],voice:"placeholder for Remotion metadata only"}};
 const Root:React.FC=()=> <Composition id="DispatchMotionGate" component={Video} width={1080} height={1920} fps={30} durationInFrames={30} defaultProps={dummy} calculateMetadata={({props})=>{if(props.timeline.shots.length!==5||props.frames!==Math.round(props.timeline.duration*30))throw Error("Expected five measured cues and frame count");return {durationInFrames:props.frames,props}}}/>;
