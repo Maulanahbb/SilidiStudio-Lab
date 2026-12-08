@@ -1,0 +1,94 @@
+name: Independent Animation Master - G1 art A-B
+on:
+  push:
+    branches: [experiment/independent-animation-master-20261208]
+    paths:
+      - '.github/workflows/independent-animation-master.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/independent-master/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: independent-animation-master-g1
+  cancel-in-progress: true
+jobs:
+  master:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/experiment/independent-animation-master-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Provision Blender and validated Python runtime
+        run: |
+          set -eux
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends blender ffmpeg python3-numpy
+          echo "PYTHONPATH=/usr/lib/python3/dist-packages" >> "$GITHUB_ENV"
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python-expr 'import numpy; print("NUMPY_OK",numpy.__version__)'
+      - name: Author two original reusable characters
+        run: |
+          set -euo pipefail
+          mkdir -p independent-out/clerk independent-out/supervisor independent-out/source
+          cp src/benchmark/independent-master/* independent-out/source/
+          for role in clerk supervisor; do
+            blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python src/benchmark/independent-master/build_actor.py -- "$PWD/independent-out/$role" "$role" 2>&1 | tee "independent-out/$role/build.log"
+          done
+      - name: Assemble native master scene and render four Cycles views
+        run: |
+          set -euo pipefail
+          blender -b --factory-startup --python-use-system-env --python-exit-code 1 --python src/benchmark/independent-master/build_scene.py -- "$PWD/independent-out" 2>&1 | tee independent-out/scene.log
+          mkdir -p public/models
+          cp independent-out/Dispatch_Art_Comparison.glb public/models/dispatch-art-comparison.glb
+      - name: Preserve master assets and native render evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-master-native-assets
+          path: .agents/skills/stickman-video/assets/remotion-project/independent-out/
+          retention-days: 7
+          if-no-files-found: warn
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install verified web renderer dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Render four matching GLB camera views
+        run: |
+          set -euo pipefail
+          mkdir -p independent-out/web
+          names=(G1_01_face G1_02_profile G1_03_reverse G1_04_twoshot)
+          for i in 0 1 2 3; do
+            npx --no-install remotion still src/benchmark/independent-master/index.tsx DispatchArtGate "independent-out/web/${names[$i]}.png" --frame="$i" --gl=swangle
+          done
+      - name: QA images and assemble A-B contact sheet
+        run: |
+          set -euo pipefail
+          for name in G1_01_face G1_02_profile G1_03_reverse G1_04_twoshot; do
+            for mode in native web; do
+              p="independent-out/$mode/$name.png"
+              test -s "$p"
+              test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$p")" = "720,1280"
+              ffmpeg -v error -xerror -i "$p" -f null -
+            done
+            ffmpeg -v error -y -i "independent-out/native/$name.png" -i "independent-out/web/$name.png" -filter_complex "[0:v]scale=360:640[a];[1:v]scale=360:640[b];[a][b]hstack=inputs=2" -frames:v 1 "independent-out/web/$name-AB.jpg"
+          done
+          (cd independent-out && sha256sum native/*.png web/*.png Dispatch_Master.blend Dispatch_Art_Comparison.glb clerk/MasterActor.glb supervisor/MasterActor.glb > checksums.sha256)
+          echo "G1 stills complete: native Cycles left, Three.js right. Artistic review and animated benchmark still pending." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload A-B image evidence and source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: independent-master-art-comparison
+          path: |
+            .agents/skills/stickman-video/assets/remotion-project/independent-out/native/
+            .agents/skills/stickman-video/assets/remotion-project/independent-out/web/
+            .agents/skills/stickman-video/assets/remotion-project/independent-out/scene-qa.json
+            .agents/skills/stickman-video/assets/remotion-project/independent-out/checksums.sha256
+            .agents/skills/stickman-video/assets/remotion-project/independent-out/source/
+          retention-days: 7
+          if-no-files-found: warn

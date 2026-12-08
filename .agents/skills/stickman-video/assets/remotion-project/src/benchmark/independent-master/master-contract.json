@@ -1,0 +1,104 @@
+{
+  "id": "independent-animation-master",
+  "version": "0.1.0-candidate",
+  "date": "2026-12-08",
+  "scope": "independent original workflow; not PlotRoam",
+  "status": "G1 candidate / technical and artistic validation pending",
+  "reference": {
+    "title": "The Driver Who Wiped Chalk Off His Own Tire",
+    "sha256": "7bb91a33cadf88f8277603ec85c528e1e5ed670525743fb3f67ce67d4aa0fd7c",
+    "video_seconds": 64.5,
+    "frames": 1935,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "integrated_loudness_lufs": -14,
+    "notes": "visual and pacing benchmark only; original creator software unknown; reference asset not copied"
+  },
+  "base_commit": "08e75e9fc61b14a6b633406d30d9ab66f0c8a630",
+  "locked_other_baselines_unchanged": true,
+  "episode": {
+    "id": "dispatch-labels-01",
+    "title": "The Clerk Who Swapped Two Parcel Labels",
+    "kind": "original_fiction",
+    "lab_id": "SHORTS",
+    "content_format": "SHORTS",
+    "channel_id": null
+  },
+  "asset_contract": {
+    "coordinate_system": "Blender Z up; glTF Y up",
+    "actor_roles": [
+      "clerk",
+      "supervisor"
+    ],
+    "head": "continuous weighted 3D mesh with hair/face material regions, facial morphs",
+    "face_states": [
+      "neutral",
+      "concern",
+      "blink",
+      "surprise",
+      "smile",
+      "frown",
+      "talk"
+    ],
+    "world": "persistent dispatch office, hero parcel serial IDs, modular interior",
+    "props": [
+      "parcel_D104",
+      "parcel_D207"
+    ],
+    "reused_motion": "prior verified baked 228-frame procedural armature gate; new narrative motion library not implemented"
+  },
+  "render": {
+    "preview": [
+      720,
+      1280
+    ],
+    "native_final": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "codec": "H.264/AAC BT.709",
+    "paths": [
+      "Blender Cycles CPU",
+      "Three.js/Remotion imported static GLB"
+    ],
+    "quality_gate": "same geometry/camera, compare material and readability; lights/color not bit identical"
+  },
+  "timing": {
+    "voice": "Supertonic 3 M1 pinned model; fresh cues, measured and aligned",
+    "final_timeline": "not yet generated; follows actual VO",
+    "shared_events": [
+      "root/contact/prop state",
+      "gaze/expression",
+      "camera",
+      "SFX",
+      "caption"
+    ]
+  },
+  "qa": {
+    "technical": [
+      "skin joints and morph targets",
+      "GLB camera count",
+      "same preview dimensions",
+      "decode",
+      "hashes"
+    ],
+    "human": [
+      "front/profile/rear silhouette",
+      "expression and material",
+      "prop contact",
+      "world density",
+      "no clipping",
+      "rapid readable acting",
+      "audio sync"
+    ],
+    "artistic_approval": false,
+    "publish_approval": false
+  },
+  "costs": {
+    "routine_standard_actions_authorized": true,
+    "new_paid_services": false
+  },
+  "next": "Review 4 native/web still pairs; select renderer and revise art; then voice-led animated shot gate"
+}
