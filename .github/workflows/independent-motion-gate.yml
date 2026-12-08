@@ -40,10 +40,19 @@ jobs:
           python - <<'PY'
           import json,hashlib,pathlib
           p=pathlib.Path("motion-assets")
-          assert hashlib.sha256((p/"Dispatch_Art_Comparison.glb").read_bytes()).hexdigest()=="8c9694029a8cd71bf12f1d24658557778822cdec0071092ca2b673d255f53"
+          expected={"Dispatch_Art_Comparison.glb":"8c9694029a8cd71bf12f1d24658557778822cdec0071092ca2b22b673d255f53","clerk/MasterActor.glb":"cfd3f635dc7488f3e153a6d53852d9ee879051298226d54d29fbcb9f88b6aa97","supervisor/MasterActor.glb":"42e54f5cdae348a3785515185325eae0e7098a830e2096dc298911962067f54a"}
+          assert all(len(h)==64 for h in expected.values())
+          report=json.loads((p/"scene-qa.json").read_text())
+          assert report["glb_sha256"]==expected["Dispatch_Art_Comparison.glb"], report["glb_sha256"]
           for role in ("clerk","supervisor"):
-              q=json.loads((p/role/"asset-qa.json").read_text());assert q["morph_targets"]>=21 and q["glb_skin_joints"]>=16
-              assert hashlib.sha256((p/role/"MasterActor.glb").read_bytes()).hexdigest()==q["sha256"]
+              q=json.loads((p/role/"asset-qa.json").read_text())
+              assert q["morph_targets"]>=21 and q["glb_skin_joints"]>=16, (role,q)
+              assert q["sha256"]==expected[role+"/MasterActor.glb"], (role,q["sha256"])
+          for name,h in expected.items():
+              actual=hashlib.sha256((p/name).read_bytes()).hexdigest()
+              print("ASSET_HASH",name,actual,"expected",h,flush=True)
+              if actual!=h: raise ValueError(f"Verified input mismatch {name}: {actual} != {h}")
+          print("ASSET_INTEGRITY_OK",flush=True)
           PY
           cp motion-assets/Dispatch_Art_Comparison.glb public/independent-motion/dispatch-art-comparison.glb
           cp motion-assets/clerk/MasterActor.glb public/independent-motion/clerk.glb
