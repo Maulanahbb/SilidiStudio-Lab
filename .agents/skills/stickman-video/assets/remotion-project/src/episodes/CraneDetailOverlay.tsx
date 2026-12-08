@@ -16,7 +16,8 @@ export const DetailOverlay:React.FC<{frame:number;plan:(DetailFrame|null)[]}>=({
  if(!b||r.length<2)throw Error("Missing connected callout");
  const barX=b.edge==="R"?b.x+b.w*(1-m.bar):b.x;
  const barY=b.edge==="B"?b.y+b.h*(1-m.bar):b.y;
- const barW=b.edge==="B"?b.w:b.w*m.bar,barH=b.edge==="B"?b.h*m.bar:b.h;
+ const vertical=b.edge==="B"||b.edge==="T";
+ const barW=vertical?b.w:b.w*m.bar,barH=vertical?b.h*m.bar:b.h;
  const titleSize=Math.min(b.placement==="header"?36:33,(b.w-26)/Math.max(1,p.title.length*.64));
  const bodySize=Math.min(25,(b.w-26)/Math.max(1,p.sub.length*.54));
  const ring="M0 -16A16 16 0 1 1 0 16A16 16 0 1 1 0 -16";

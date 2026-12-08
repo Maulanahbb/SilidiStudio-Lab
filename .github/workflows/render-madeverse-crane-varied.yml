@@ -1,0 +1,213 @@
+name: MADEVERSE Advanced Hybrid - Varied Local Callout
+on:
+  push:
+    branches: [lab/madeverse-crane-clean-routing]
+    paths:
+      - '.github/workflows/render-madeverse-crane-varied.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/episodes/Crane*'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/compositions/CraneShort.tsx'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/crane-index.tsx'
+      - '.agents/skills/stickman-video/assets/remotion-project/lab/crane*'
+      - '.agents/skills/stickman-video/assets/remotion-project/public/scenes_madeverse_crane.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-crane-varied-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  PROJ: .agents/skills/stickman-video/assets/remotion-project
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/lab/madeverse-crane-clean-routing'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify locked inputs, author surface callouts and validate closeups
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-hybrid-assets --dir crane-assets
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-aligned-input --dir crane-input
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-hybrid-benchmark --dir baseline-bench
+          gh run download 48055188481 --repo "$GITHUB_REPOSITORY" --name crane-connected-prepare --dir approved
+          (cd approved && sha256sum -c detail.sha256)
+          # Enforce the visual lock at source level.
+          git diff --quiet HEAD 59c5609183af62fb6963a30db8336284cdd5c492 -- "$PROJ/src/episodes/CraneModel.ts" "$PROJ/src/episodes/CraneStage.tsx" "$PROJ/src/compositions/CraneShort.tsx" "$PROJ/src/crane-index.tsx" || { echo "Locked geometry/camera/composition changed"; exit 1; }
+          (cd crane-assets && sha256sum -c assets.sha256)
+          (cd crane-input/C && sha256sum -c input.sha256)
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          t=json.loads(Path("crane-input/C/timeline.json").read_text())
+          assert t["total_frames"]==3380 and t["fps"]==60
+          p=json.loads(Path("crane-input/C/props.json").read_text());p["look"]=json.loads(Path("baseline-bench/benchmark.json").read_text())["selected"];assert p["look"]=="ao"
+          Path("crane-input/C/detail-props.json").write_text(json.dumps(p))
+          m=json.loads(Path("crane-input/matrix.json").read_text());m["include"]=[x for x in m["include"] if x["variant"]=="C"]
+          assert len(m["include"])==6 and sum(x["count"] for x in m["include"])==3380
+          Path("detail-matrix.json").write_text(json.dumps(m,separators=(",",":")))
+          PY
+          cd "$PROJ"
+          mkdir -p public/crane-hybrid output
+          cp -a "$GITHUB_WORKSPACE/crane-assets/." public/crane-hybrid/
+          npm ci --ignore-scripts --no-audit --no-fund
+          # The pinned lockfile already includes BVH 0.8.3 through drei.
+          node -e 'require("three-mesh-bvh");console.log("BVH dependency ready")'
+          npx --no-install tsc -p tsconfig.crane.json
+          npx --no-install tsx lab/crane_qa.ts "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" public/crane-hybrid/settle.json output/geometry-C.json
+          cmp "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" "$GITHUB_WORKSPACE/approved/detail-props.json"
+          npx --no-install tsx lab/crane_varied_plan.mts "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" public/crane-hybrid output "$GITHUB_WORKSPACE/approved"
+          cp output/detail-callouts.json public/crane-hybrid/
+          cp "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" output/detail-props.json
+          cp "$GITHUB_WORKSPACE/baseline-bench/benchmark.json" output/benchmark.json
+          npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
+          # Actual video smoke clips avoid the known still-mode 3D initialization issue.
+          python3 - <<'PY' > output/review-frames.txt
+          import json
+          a=json.load(open("output/detail-callouts.json"))["frames"]
+          for shot in range(1,11):
+              f=[i for i,x in enumerate(a) if x and x["shot"]==shot]
+              print(f[len(f)//2])
+          PY
+          while read -r f; do
+            npx --no-install remotion render dist MadeverseCranePortrait "output/smoke-$f.mp4" --frames="$f-$((f+4))" --scale=.5 --crf=17 --gl=swangle --concurrency=1 --props=output/detail-props.json --overwrite
+            ffmpeg -v error -xerror -i "output/smoke-$f.mp4" -vf "select=eq(n\\,2)" -frames:v 1 "output/detail-$f.png"
+          done < output/review-frames.txt
+          F=$(head -n 1 output/review-frames.txt)
+          test -n "$F"
+          npx --no-install remotion render dist MadeverseCranePortrait output/repeat.mp4 --frames="$F-$((F+4))" --scale=.5 --crf=17 --gl=swangle --concurrency=1 --props=output/detail-props.json --overwrite
+          ffmpeg -v error -i "output/smoke-$F.mp4" -map 0:v:0 -f rawvideo -pix_fmt rgb24 - | sha256sum > output/pixel-a.sha256
+          ffmpeg -v error -i output/repeat.mp4 -map 0:v:0 -f rawvideo -pix_fmt rgb24 - | sha256sum > output/pixel-b.sha256
+          cmp output/pixel-a.sha256 output/pixel-b.sha256
+          (cd output && sha256sum detail-callouts.json detail-callout-audit.json detail-props.json geometry-C.json benchmark.json > detail.sha256)
+      - id: matrix
+        run: echo "matrix=$(cat detail-matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: crane-varied-prepare
+          path: .agents/skills/stickman-video/assets/remotion-project/output/
+          retention-days: 7
+          if-no-files-found: warn
+  chunk:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      VARIANT: ${{ matrix.variant }}
+      PART: ${{ matrix.part }}
+      FRAMES: ${{ matrix.frames }}
+      EXPECTED: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore immutable model, physics cache, look and voice inputs
+        run: |
+          set -euo pipefail
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-hybrid-assets --dir crane-assets
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-aligned-input --dir crane-input
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name crane-varied-prepare --dir bench
+          (cd crane-assets && sha256sum -c assets.sha256)
+          (cd "crane-input/$VARIANT" && sha256sum -c input.sha256)
+          mkdir -p "$PROJ/public/crane-hybrid" "$PROJ/output/checkpoint"
+          cp -a crane-assets/. "$PROJ/public/crane-hybrid/"
+          (cd bench && sha256sum -c detail.sha256)
+          cp bench/detail-callouts.json "$PROJ/public/crane-hybrid/"
+          cp bench/detail-props.json "$PROJ/output/crane-props.json"
+      - name: Render native checkpoint using gated hybrid look
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
+          npx --no-install remotion render dist MadeverseCranePortrait output/raw.mp4 --frames="$FRAMES" --scale=1 --crf=17 --gl=swangle --concurrency=1 --props=output/crane-props.json --overwrite 2>&1 | tee output/render.log
+          F="output/checkpoint/chunk-$PART.mp4"
+          ffmpeg -v error -y -i output/raw.mp4 -map 0:v:0 -c copy "$F"
+          test "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$F")" = "$EXPECTED"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$F")" = "1080,1920,60/1"
+          ffmpeg -v error -xerror -i "$F" -f null -
+          cp output/render.log output/checkpoint/
+          (cd output/checkpoint && sha256sum "chunk-$PART.mp4" > "chunk-$PART.sha256")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crane-varied-chunk-${{ matrix.variant }}-${{ matrix.part }}
+          path: .agents/skills/stickman-video/assets/remotion-project/output/checkpoint/
+          retention-days: 7
+          if-no-files-found: error
+  assemble:
+    needs: [prepare,chunk]
+    if: ${{ needs.prepare.result == 'success' && needs.chunk.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [C]
+    env:
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Assemble, decode and screen full native output
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          mkdir -p output
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-aligned-input --dir crane-input
+          gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-hybrid-assets --dir crane-assets
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name crane-varied-prepare --dir bench
+          IN="crane-input/$VARIANT"
+          (cd "$IN" && sha256sum -c input.sha256)
+          for p in 01 02 03 04 05 06; do
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "crane-varied-chunk-$VARIANT-$p" --dir "checkpoint-$p"
+            (cd "checkpoint-$p" && sha256sum -c "chunk-$p.sha256")
+            printf "file '%s/checkpoint-%s/chunk-%s.mp4'\n" "$PWD" "$p" "$p" >> output/concat.txt
+          done
+          VIDEO="output/MADEVERSE_Crane_C_Advanced_Hybrid_Varied_Callout_1080p60.mp4"
+          ffmpeg -v error -y -f concat -safe 0 -i output/concat.txt -i "$IN/voice-mix.m4a" -map 0:v:0 -map 1:a:0 -c copy -movflags +faststart "$VIDEO"
+          N=$(python -c 'import json,sys;print(json.load(open(sys.argv[1]))["total_frames"])' "$IN/timeline.json")
+          test "$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$VIDEO")" = "$N"
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$VIDEO")" = "1080,1920,60/1"
+          ffmpeg -v error -xerror -i "$VIDEO" -map 0:v:0 -map 0:a:0 -f null -
+          ffmpeg -v error -i "$VIDEO" -map 0:a:0 -c copy -f hash -hash sha256 - > output/audio-packets.sha256
+          cmp output/audio-packets.sha256 "$IN/audio-packets.sha256"
+          ffprobe -v error -show_format -show_streams -of json "$VIDEO" > output/ffprobe.json
+          python -m pip install 'numpy==2.4.6'
+          python "$PROJ/lab/crane_temporal.py" "$VIDEO" "$IN/timeline.json"
+          ffmpeg -hide_banner -i "$VIDEO" -vn -af loudnorm=I=-14:TP=-2:LRA=9:print_format=json -f null - 2> output/loudness-measurement.log
+          cp "$IN"/timeline.json "$IN"/script.json "$IN"/audio-audit.json "$IN"/casting.json "$IN"/captions.srt "$IN"/alignment-audit.json output/
+          (cd bench && sha256sum -c detail.sha256)
+          cp crane-assets/*audit.json crane-assets/assets.sha256 bench/benchmark.json bench/detail-callouts.json bench/detail-callout-audit.json bench/detail-props.json bench/detail.sha256 "bench/geometry-$VARIANT.json" output/
+          cp "$PROJ/lab/MADEVERSE_CRANE_DETAIL_DIRECTOR.md" "$PROJ/lab/MADEVERSE_KINETIC_CALLOUT_FINISH.md" "$PROJ/lab/MADEVERSE_CONNECTED_CALLOUT_FINISH.md" "$PROJ/lab/MADEVERSE_VARIED_CALLOUT.md" output/
+          ffmpeg -v error -y -i "$VIDEO" -vf "fps=1/3,scale=180:320,tile=6x5" -frames:v 1 output/contact-sheet.jpg
+          sha256sum "$VIDEO" > output/video.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-crane-varied-C-preview
+          path: output/
+          retention-days: 7
+          if-no-files-found: error
