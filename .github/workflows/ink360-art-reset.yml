@@ -1,0 +1,65 @@
+name: Ink360 art reset - original hybrid character
+on:
+  push:
+    branches: [experiment/ink360-art-reset-20261208]
+    paths:
+      - '.github/workflows/ink360-art-reset.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ink360-art-reset
+  cancel-in-progress: true
+jobs:
+  art:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/experiment/ink360-art-reset-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Provision FFmpeg and CC0 material maps
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
+          mkdir -p ink-out/source
+          cp src/benchmark/ink360/* ink-out/source/
+          python src/benchmark/ink360/fetch_textures.py public/ink360
+          cp public/ink360/manifest.json ink-out/
+      - name: Install exact baseline renderer
+        run: npm ci --no-audit --no-fund
+      - name: Native shot stills and 90-frame visual test
+        run: |
+          set -euo pipefail
+          for f in 12 26 37 58 80; do
+            npx --no-install remotion still src/benchmark/ink360/index.tsx Ink360ArtReset "ink-out/art-$f.png" --frame="$f" --gl=swangle
+          done
+          npx --no-install remotion render src/benchmark/ink360/index.tsx Ink360ArtReset ink-out/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee ink-out/render.log
+          ffmpeg -v error -y -i ink-out/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart ink-out/Ink360_Art_Reset_1080p.mp4
+          rm ink-out/raw.mp4
+      - name: Technical QA and contact sheet
+        run: |
+          set -euo pipefail
+          v=ink-out/Ink360_Art_Reset_1080p.mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json "$v" > ink-out/probe.json
+          node -e 'const s=require("./ink-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==90)throw Error("Incorrect output")'
+          ffmpeg -v error -xerror -i "$v" -f null -
+          ffmpeg -v error -i "$v" -vf "fps=3,scale=180:320,tile=3x3" -frames:v 1 ink-out/contact-sheet.jpg
+          sha256sum "$v" > ink-out/checksum.txt
+          echo "Silent art reset test, original story, CC0 maps by Poly Haven. Technical QA does not imply artistic approval." >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve actual render and source
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ink360-art-reset
+          path: .agents/skills/stickman-video/assets/remotion-project/ink-out/
+          retention-days: 7
+          if-no-files-found: warn
