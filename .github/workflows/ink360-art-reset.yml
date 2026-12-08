@@ -32,7 +32,12 @@ jobs:
           if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
           mkdir -p ink-out/source
           cp src/benchmark/ink360/* ink-out/source/
-          python src/benchmark/ink360/fetch_textures.py public/ink360
+          mkdir -p ink-out/asset-diagnostics
+          if ! python src/benchmark/ink360/fetch_textures.py public/ink360; then
+            cp public/ink360/*-api.json ink-out/asset-diagnostics/ || true
+            exit 1
+          fi
+          cp public/ink360/*-api.json ink-out/asset-diagnostics/
           cp public/ink360/manifest.json ink-out/
       - name: Install exact baseline renderer
         run: npm ci --no-audit --no-fund
