@@ -1,0 +1,58 @@
+name: Ink360 V3 - rapid contact action gate
+on:
+  push:
+    branches: [experiment/ink360-contact-speed-v3-20261209]
+    paths:
+      - '.github/workflows/ink360-contact-speed-v3.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-contact-speed/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ink360-contact-speed-v3
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48223673663
+          name: ink360-minute-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/speed-input
+      - name: Verify source, CC0 maps and measured 157-frame audio
+        run: |
+          set -euo pipefail
+          mkdir -p speed-out/source
+          cp src/benchmark/ink360-contact-speed/* speed-out/source/
+          cp src/benchmark/ink360-minute/{core.ts,scene.ts,timeline.json} speed-out/source/
+          git rev-parse HEAD > speed-out/source/commit.txt
+          python src/benchmark/ink360-contact-speed/prepare.py
+      - name: Install exact renderer
+        timeout-minutes: 8
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Install media QA
+        run: python -m pip install imageio-ffmpeg==0.6.0 numpy==2.4.6
+      - name: Render rapid action sequence
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render src/benchmark/ink360-contact-speed/index.tsx Ink360ContactSpeedPreview speed-out/Ink360_Contact_Speed_Preview.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee speed-out/render.log
+      - name: Report every collision proxy, contact and frame
+        run: python src/benchmark/ink360-contact-speed/qa.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-contact-speed-v3
+          path: .agents/skills/stickman-video/assets/remotion-project/speed-out/
+          retention-days: 7
