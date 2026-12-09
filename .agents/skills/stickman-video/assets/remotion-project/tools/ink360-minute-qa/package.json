@@ -1,0 +1,1 @@
+{"name":"ink360-validation","private":true,"version":"0.0.0","dependencies":{"@napi-rs/canvas":"^0.1.95","esbuild":"^0.27.4","three":"^0.187.0"}}

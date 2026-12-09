@@ -1,0 +1,19 @@
+{
+  "previewRun": 48223673663,
+  "previewArtifact": 16248190605,
+  "reviewedPreviewCommit": "229911f5ee9413ea5695cb3771d3520411aa5001",
+  "previewArtifactSHA256": "861c9b3b9fb06e5674094db8777fa5e8dd9d5489ef3d40066d2a1c699e4cf6a7",
+  "targetFrames": 1800,
+  "targetFps": 30,
+  "targetWidth": 1080,
+  "targetHeight": 1920,
+  "status": "reviewed_candidate_for_native_render",
+  "review": "All 21 authored cues reviewed through actual preview frame samples. Critical parcel-number, dispatch-book, label-tying and key-handoff views checked. Candidate, not user-approved final master.",
+  "measuredPreview": {
+    "frames": 1800,
+    "duration": 60,
+    "fullDecode": true,
+    "encodedLoudnessLUFS": -14.6,
+    "encodedTruePeakDBTP": -1.94
+  }
+}

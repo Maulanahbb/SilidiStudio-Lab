@@ -14,13 +14,17 @@ jobs:
   render:
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         include:
           - part: 0
-            frames: '0-899'
+            frames: '0-449'
           - part: 1
-            frames: '900-1799'
+            frames: '450-899'
+          - part: 2
+            frames: '900-1349'
+          - part: 3
+            frames: '1350-1799'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     defaults:
@@ -67,6 +71,23 @@ jobs:
         run: |
           set -euo pipefail
           npx --no-install remotion render src/benchmark/ink360-minute/index.tsx Ink360Minute native-out/part-${{ matrix.part }}.mp4 --frames=${{ matrix.frames }} --props=silent-props.json --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee native-out/part-${{ matrix.part }}.log
+      - name: Verify decoded chunk and source frame coverage
+        run: |
+          python - '${{ matrix.part }}' '${{ matrix.frames }}' <<'PY'
+          from pathlib import Path
+          import json,subprocess,sys,hashlib
+          part,span=sys.argv[1:];first,last=map(int,span.split('-'));movie=Path(f'native-out/part-{part}.mp4')
+          fp=str(next(Path('node_modules/@remotion').rglob('ffprobe')).resolve())
+          probe=json.loads(subprocess.check_output([fp,'-v','error','-count_frames','-select_streams','v:0','-show_streams','-of','json',str(movie)],text=True));stream=probe['streams'][0]
+          assert (stream['width'],stream['height'],stream['r_frame_rate'],int(stream['nb_read_frames']))==(1080,1920,'30/1',last-first+1)
+          seen=set();decoder=json.JSONDecoder()
+          for line in Path(f'native-out/part-{part}.log').read_text().splitlines():
+              if 'INK_MINUTE_POSE' in line:
+                  text=line.split('INK_MINUTE_POSE',1)[1];obj,_=decoder.raw_decode(text[text.index('{'):]);seen.add(obj['frame'])
+          assert set(range(first,last+1))<=seen,'Missing authored source-frame poses'
+          report={'part':int(part),'first_frame':first,'last_frame':last,'decoded_frames':int(stream['nb_read_frames']),'all_expected_source_frames_seen':True,'sha256':hashlib.sha256(movie.read_bytes()).hexdigest()}
+          Path(f'native-out/part-{part}-QA.json').write_text(json.dumps(report,indent=2));print(json.dumps(report))
+          PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
@@ -113,7 +134,7 @@ jobs:
           from pathlib import Path
           import imageio_ffmpeg
           ff=imageio_ffmpeg.get_ffmpeg_exe();out=Path('minute-final');out.mkdir(exist_ok=True)
-          listing=Path('parts/concat.txt');listing.write_text("file 'part-0.mp4'\nfile 'part-1.mp4'\n")
+          listing=Path('parts/concat.txt');listing.write_text(''.join(f"file 'part-{i}.mp4'\n" for i in range(4)))
           subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(listing),'-c','copy',str(out/'joined.mp4')],check=True)
           subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-i',str(out/'joined.mp4'),'-i','voice-input/audio/mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','60','-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',str(out/'Ink360_One_Minute_1080p.mp4')],check=True)
           (out/'joined.mp4').unlink()
@@ -125,6 +146,7 @@ jobs:
           cp src/benchmark/ink360-minute/production/director.md minute-final/
           cp src/benchmark/ink360-minute/native-trigger.json minute-final/
           cp parts/*.log minute-final/
+          cp parts/*-QA.json minute-final/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
