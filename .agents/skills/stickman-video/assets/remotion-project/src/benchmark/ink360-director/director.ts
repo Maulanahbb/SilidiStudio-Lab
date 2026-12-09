@@ -86,15 +86,15 @@ function cameraAt(rt:DRuntime,f:number){
  const track=(base:V,offset:V)=>base.clone().add(offset);
  const insert=(o:T.Object3D,dist:number,side:number,up:number)=>{const target=surf(o),n=normal(o);const tangent=v(0,1,0).cross(n).normalize();return {p:target.clone().addScaledVector(n,dist).addScaledVector(tangent,side).add(v(0,up,0)),t:target}};
  if(f<35){
-  shot="suspicion_two_shot";p=v(lerp(.85,.38,S(f,0,34)),1.76,3.95);t=mid.clone().add(v(.14,0,.10));fov=46;priority=["courier","supervisor"];
+  shot="suspicion_two_shot";p=v(lerp(-.48,-.30,S(f,0,34)),1.82,4.22);t=mid.clone().add(v(.14,0,.10));fov=46;priority=["courier","supervisor"];
  }else if(f<86){
-  shot="rear_stamp_insert";focus=A.numbers[1];const c=insert(focus,.48,lerp(-.12,.06,S(f,35,85)),.04);p=c.p;t=c.t;fov=51;
+  shot="rear_stamp_insert";focus=A.numbers[1];const c=insert(focus,.29,lerp(.20,.24,S(f,35,85)),.12);p=c.p;t=c.t;fov=58;
  }else if(f<118){
   shot="confidence_breaks";p=track(ah,v(lerp(.72,.52,S(f,86,117)),.12,1.76));t=ah.clone().lerp(ap,.24);fov=43;priority=["courier"];
  }else if(f<151){
   shot="side_lift";p=v(lerp(1.62,1.30,S(f,118,150)),1.53,2.80);t=ah.clone().lerp(ap,.55);fov=43;priority=["courier"];
  }else if(f<186){
-  shot="underside_insert";focus=A.numbers[2];const c=insert(focus,.48,-.10,.10);p=c.p;t=c.t;fov=54;
+  shot="underside_insert";focus=A.numbers[2];const c=insert(focus,.36,.20,.19);p=c.p;t=c.t;fov=55;
  }else if(f<220){
   shot="hands_trapped";p=v(.90,1.52,2.72);t=ah.clone().lerp(ap,.44);fov=43;priority=["courier"];
  }else if(f<252){
@@ -140,7 +140,7 @@ export function frameState(rt:DRuntime,f:number,timeline:Timeline){
  const cStart=v(-.11,0,-.36),cEnd=v(.70,0,-.23),sStart=v(-1.06,0,.17),sEnd=v(-1.06,0,-.17);
  const cMove=S(f,283,334),sMove=S(f,311,357),lunge=S(f,280,331)*(1-S(f,334,380)),lift=S(f,123,169),lower=S(f,267,303);
  const c:Pose={position:mix(cStart,cEnd,cMove),yaw:lerp(-.20,.18,cMove),hip:.66-.15*lunge,lean:.23+.25*lunge-.13*lift*(1-lower),twist:-.11*S(f,80,104)+.21*S(f,210,253)-.10*cMove,headRoll:-.07*S(f,75,100)+.13*S(f,196,236)-.06*cMove,look:v(),face:{}};
- const s:Pose={position:mix(sStart,sEnd,sMove),yaw:lerp(1.43,.27,sMove),hip:.66-.10*S(f,316,356)*(1-S(f,356,391)),lean:.28+.18*S(f,312,356)-.36*S(f,356,395),look:v(),face:{}};
+ const s:Pose={position:mix(sStart,sEnd,sMove),yaw:lerp(1.43,.27,sMove),hip:.66-.10*S(f,316,356)*(1-S(f,356,391)),lean:.13+.10*S(f,34,78)+.23*S(f,312,356)-.36*S(f,356,395),look:v(),face:{}};
  c.feet=[step(v(-.22,.025,-.39),v(.40,.025,-.29),f,298,334),step(v(0,.025,-.34),v(.81,.025,-.21),f,279,308)];
  s.feet=[step(v(-1.06,.025,.27),v(-1.18,.025,-.19),f,311,339),step(v(-1.06,.025,.06),v(-.95,.025,-.10),f,337,357)];
  const aStart=v(-.31,.77,.18),aLift=v(-.14,1.02,.06),aSet=v(-.46,.77,.17),aEdge=v(-.70,.73,.22),aCatch=v(-.94,.54,.30),aHeld=v(-.97,.82,.22);
@@ -158,7 +158,7 @@ export function frameState(rt:DRuntime,f:number,timeline:Timeline){
  s.face={focus:.60+.20*S(f,25,66),anger:.38*S(f,22,67)*(1-S(f,298,329)),shock:.68*S(f,316,339)*(1-S(f,356,398)),smile:.18*S(f,378,408)};
  const cL=rest(c,0),cR=rest(c,1),sR=rest(s,1);
  // Point first, then react and cover; second hand supports before it covers the underside.
- if(f<106){s.hands=[null,reach(sR,rearPad,S(f,34,78)*(1-S(f,82,106)),"show-stamp")]}
+ if(f<106){s.hands=[null,reach(sR,rearPad.clone().add(v(0,-.055,.09)),S(f,34,78)*(1-S(f,82,106)),"show-stamp-edge")]}
  if(f>=91&&f<313){
   const left=mix(rearPad,grips(A,c)[0].point,lower);
   const support=surf(A.group,v(.223,.10,0)),right=mix(support,bottomPad,S(f,177,202));
@@ -166,7 +166,7 @@ export function frameState(rt:DRuntime,f:number,timeline:Timeline){
   c.elbowPoles=[v(-.82,-.30,-.20),mix(v(.85,-.32,-.26),v(.89,-.20,.25),S(f,209,233))];
  }
  if(f>=306&&f<=408){
-  c.hands=reaching(B,c,S(f,306,334));
+  const pair=grips(B,c);const u=S(f,306,334);const oldLeft=reach(cL,mix(rearPad,grips(A,c)[0].point,lower),S(f,91,117)*(1-S(f,303,313)),"release-A").point;const from=[oldLeft,cR];c.hands=u>=1?pair:pair.map((h,i)=>({...h,point:mix(from[i],h.point,u),kind:"catch-approach"}));
  }
  if(f>=326){s.hands=reaching(A,s,S(f,326,356));}
  w.keys.position.copy(v(-.22,.70,.07).applyAxisAngle(Y,s.yaw).add(s.position));w.keys.rotation.y=s.yaw;

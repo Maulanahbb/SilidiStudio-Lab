@@ -9,7 +9,7 @@ assert (video['width'],video['height'],video['r_frame_rate'],int(video['nb_read_
 assert audio['codec_name']=='aac'
 ff=imageio_ffmpeg.get_ffmpeg_exe()
 subprocess.run([ff,'-v','error','-xerror','-i',str(v),'-f','null','-'],check=True)
-raw=subprocess.check_output([ff,'-v','error','-i',str(v),'-vf','scale=96:170,format=gray','-f','rawvideo','-'])
+raw=subprocess.check_output([ff,'-v','error','-i',str(v),'-vf','scale=96:170,format=gray','-fps_mode','passthrough','-f','rawvideo','-'])
 a=np.frombuffer(raw,np.uint8).reshape(-1,170,96).astype(np.float32)
 assert len(a)==409
 delta=np.abs(np.diff(a,axis=0)).mean(axis=(1,2))/255
