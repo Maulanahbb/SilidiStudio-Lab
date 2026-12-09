@@ -9,4 +9,4 @@ for(let j=0;j<p.sceneFrames[i];j++){const l=layout(state(start+j,p));if(l.visibl
 rows.push({scene:i+1,frames:p.sceneFrames[i],visible,maxLine,anchorInsideCard:inside});
 }
 console.log(JSON.stringify({totalFrames:total(p),scenes:rows,note:'Analytic projection screening; visual review required'},null,2));
-if(rows.some(r=>r.visible<.60*r.frames))throw Error('Callout visible less than 60% of scene; inspect camera framing');
+if(rows.some(r=>r.visible<.60*r.frames||r.anchorInsideCard>0||r.maxLine>360.01))throw Error('Callout gate failed: visible coverage, anchor-card clearance or line length');

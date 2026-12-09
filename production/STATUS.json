@@ -3,7 +3,7 @@
   "timezone": "Asia/Jakarta",
   "active_engine_version": "1.0.0",
   "current_episode": "MADEVERSE-002",
-  "episode_status": "preview_requested",
+  "episode_status": "preview_recovery_requested",
   "production_branch": "studio/madeverse",
   "migration_status": "validated",
   "skill_name": "madeverse-production",
@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review measured F1 narration and actual rendered EP002 preview",
-    "Refine visuals before native 1080p60 render; preserve EP001"
+    "Check recovery run, confirm measured VO, strict coordinate checks and quantitative repeat gate",
+    "Review full rendered preview before final native render"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,5 +22,11 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "Visual Guidance System v1"
+  "candidate_engine_feature": "Visual Guidance System v1",
+  "ep002_first_run": {
+    "id": 48241984147,
+    "conclusion": "failure",
+    "failed_gate": "exact decoded pixel repeat; also identified camera/anchor and VO issues",
+    "artifact": 16255290182
+  }
 }

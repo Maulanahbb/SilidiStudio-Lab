@@ -9,7 +9,8 @@ const fg='#f5f6ef',mint='#9de5d8',amber='#e5b56d';
 const TunnelShort:React.FC<Props>=(p)=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig(),s=state(f,p),c=cameraFor(s);
  const [tex,setTex]=useState<THREE.Texture|null>(null),[handle]=useState(()=>delayRender('Load approved concrete texture',{timeoutInMilliseconds:120000}));
- useEffect(()=>{let live=true;new THREE.TextureLoader().loadAsync(staticFile('ep002-assets/concrete-diff.jpg')).then(t=>{if(!live)return;t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=4;t.needsUpdate=true;setTex(t);continueRender(handle)}).catch(e=>cancelRender(e));return()=>{live=false}},[handle]);
+ useEffect(()=>{let live=true;new THREE.TextureLoader().loadAsync(staticFile('ep002-assets/concrete-diff.jpg')).then(t=>{if(!live)return;t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);t.anisotropy=4;t.needsUpdate=true;setTex(t)}).catch(e=>cancelRender(e));return()=>{live=false}},[handle]);
+ useEffect(()=>{if(tex)continueRender(handle)},[tex,handle]);
  const alpha=ease(s.u/.07),lines=['Pernah terpikir bagaimana caranya?','01  /  ELEMEN BETON','02  /  FONDASI','03  /  TRANSPORTASI','04  /  PENENGGELAMAN','05  /  PENYAMBUNGAN','06  /  KEDAP AIR','07  /  PERLINDUNGAN'];
  return <AbsoluteFill style={{background:'#183e52',fontFamily:'Arial, sans-serif'}}>
  {tex&&<ThreeCanvas width={width} height={height} dpr={1} shadows camera={{position:c.pos,fov:c.fov,near:.08,far:130}} gl={{antialias:true,preserveDrawingBuffer:true,toneMapping:THREE.ACESFilmicToneMapping,toneMappingExposure:1.0}}><World s={s} map={tex}/></ThreeCanvas>}

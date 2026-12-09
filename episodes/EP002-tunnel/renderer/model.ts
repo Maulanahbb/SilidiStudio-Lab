@@ -25,9 +25,9 @@ export function cameraFor(s:State){
  case 1:a=[12,8,13];b=[9,6,10];t=[0,1.4,0];break;
  case 2:a=[20,14,16];b=[16,10,13];t=[0,0,0];break;
  case 3:a=[nx+12,12,13];b=[nx+10,10,11];t=[nx,6.3,0];break;
- case 4:a=[nx+11,y+7.5,13];b=[nx+8,y+5.0,11.5];t=[nx,y+.6,0];break;
- case 5:a=[7,5,10];b=[3.4,3.7,6.5];t=[.1,1.6,0];fov=35;break;
- case 6:a=[2.7,3.2,5.6];b=[1.3,2.5,4.6];t=[.08,1.55,0];fov=34;break;
+ case 4:a=[nx+17,12,17];b=[nx+13.5,10.6,15.7];t=[nx-.75,3.6,0];fov=40;break;
+ case 5:a=[9,6,12];b=[5.7,4.8,9.5];t=[.25,1.65,0];fov=38;break;
+ case 6:a=[5.4,4.8,9.1];b=[3.9,3.9,7.7];t=[.32,1.63,0];fov=39;break;
  default:a=[20,11,17];b=[23,13,19];t=[0,2.4,0];break;
  }
  // Two deliberate perspectives per scene; camera paths remain continuous inside each shot.

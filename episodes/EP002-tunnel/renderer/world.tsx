@@ -95,8 +95,7 @@ export const World:React.FC<{s:State;map:THREE.Texture|null}>=({s,map})=>{
  {showNew&&<Tube x={center} y={yy} cut={cut} sealed={i!==0&&i!==7} frontSeal={join} compression={i===6?ease((u-.17)/.68):0} map={map} endFade={i===7?0:1}/>}
  {i===3&&<><Tug x={center+5.8} y={SEA+.03} z={.15}/><Rod a={[center+L/2,yy+.85,0]} b={[center+4.95,SEA,.15]} r={.024} c="#e7d5a1"/></>}
  {i===4&&[-1,1].map(k=><group key={k}><Pontoon x={center} y={SEA+.12} z={k*2.1}/>{[-1,1].map(a=><Rod key={a} a={[center+a*1.67,SEA+.66,k*2.1]} b={[center+a*2.8,yy+HEIGHT/2+.1,k*1.02]} r={.029} c="#decba6"/>)}</group>)}
- {i===6&&<Box p={[.02,1.325,0]} d={[mix(.09,.015,m),HEIGHT-.43,WIDTH-.43]} c="#68b9c5" alpha={Math.max(.04,.56*(1-ease((u-.12)/.6)))}/>}
- {i===5&&<Box p={[.1,1.325,0]} d={[.15,HEIGHT-.44,WIDTH-.44]} c="#6ab9c7" alpha={.34}/>}
+ {(i===5||i===6)&&(()=>{const gap=Math.max(.08,center-3.6+.36),remain=i===5?1:Math.max(.025,1-ease((u-.12)/.62)),h=(HEIGHT-.56)*remain;return <Box p={[(center-3.6)/2,.29+h/2,0]} d={[gap,h,WIDTH-.57]} c="#62bed3" alpha={.43}/>;})()}
  {i===7&&<group position={[0,.32,0]}><Box p={[-4+8*m,.26,.78]} d={[.76,.40,.55]} c="#d6a657" metal={.23}/><Box p={[-4+8*m+.12,.5,.78]} d={[.34,.18,.46]} c="#577e89"/></group>}
  <Water s={s}/>
  </>;

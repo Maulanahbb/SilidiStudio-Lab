@@ -11,23 +11,28 @@ export const annotations=(s:State):Anchor=>{
  case 3:return {a:[x+3.4,y+.9,.85],title:'PENGANGKUTAN',sub:'Kapal tunda menarik elemen',edge:'B'};
  case 4:return {a:[x+2.8,y+HEIGHT/2+.12,1.02],title:'KABEL PENGENDALI',sub:'Menuntun gerak turun elemen',edge:'L'};
  case 5:return {a:[x-L/2-.04,1.325,1.63],title:'SEGEL KARET',sub:'Mengelilingi bidang sambungan',edge:'R'};
- case 6:return {a:[x-L/2-.04,1.325,1.63],title:'TEKANAN HIDROSTATIK',sub:'Membantu memampatkan segel',edge:'B'};
+ case 6:return {a:[x-L/2-.04,1.325,1.63],title:'TEKANAN AIR LAUT',sub:'Membantu merapatkan segel',edge:'R'};
  default:return {a:[2.0,2.68+s.fill*.45,-.25],title:'TIMBUNAN PELINDUNG',sub:'Melindungi elemen di parit',edge:'T'};
  }
 };
 export function layout(s:State){
  const d=annotations(s),p=project(d.a,s),w=352,h=104;
- const px=Math.max(75,Math.min(944,p.x)),py=Math.max(340,Math.min(1430,p.y));
- let x=px-w/2,y=py+86;
- if(d.edge==='L'){x=px-w-62;y=py-45;}
- if(d.edge==='R'){x=px+62;y=py-45;}
- if(d.edge==='T'){x=px-w/2;y=py-h-88;}
- x=Math.max(54,Math.min(1020-w,x));y=Math.max(312,Math.min(1460-h,y));
- // Stable side preferred; choose the actual closest card edge, never a detached leader.
- const docks=[{x,y:y+h/2},{x:x+w,y:y+h/2},{x:x+w/2,y},{x:x+w/2,y:y+h}];
- const q=docks.reduce((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)<Math.hypot(b.x-p.x,b.y-p.y)?a:b);
- const visible=p.z>-1&&p.z<1&&p.x>35&&p.x<1045&&p.y>230&&p.y<1515;
- return {d,p,x,y,w,h,q,visible};
+ const lo=54,hi=1020-w,top=310,bottom=1455-h;
+ const clampv=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
+ const candidates=(['L','R','T','B'] as const).map(edge=>{
+ let x=p.x-w/2,y=p.y+86;
+ if(edge==='L'){x=p.x-w-65;y=p.y-h/2;}
+ if(edge==='R'){x=p.x+65;y=p.y-h/2;}
+ if(edge==='T'){x=p.x-w/2;y=p.y-h-86;}
+ x=clampv(x,lo,hi);y=clampv(y,top,bottom);
+ const q=edge==='L'?{x:x+w,y:y+h/2}:edge==='R'?{x,y:y+h/2}:edge==='T'?{x:x+w/2,y:y+h}:{x:x+w/2,y};
+ const distance=Math.hypot(Math.max(x-p.x,0,p.x-x-w),Math.max(y-p.y,0,p.y-y-h));
+ const line=Math.hypot(p.x-q.x,p.y-q.y);
+ const valid=distance>=30&&line<=360;
+ return {x,y,q,edge,valid,score:line+(edge===d.edge?0:120)};
+ }).sort((a,b)=>Number(b.valid)-Number(a.valid)||a.score-b.score);
+ const c=candidates[0],visible=c.valid&&p.z>-1&&p.z<1&&p.x>35&&p.x<1045&&p.y>230&&p.y<1515;
+ return {d,p,x:c.x,y:c.y,w,h,q:c.q,visible,edge:c.edge};
 }
 const Arrow:React.FC<{a:V;b:V;s:State;dash?:boolean;col?:string}>=({a,b,s,dash=false,col=A})=>{
  const p=project(a,s),q=project(b,s);const angle=Math.atan2(q.y-p.y,q.x-p.x),h=17;
@@ -49,7 +54,7 @@ export const Guidance:React.FC<{s:State}>=({s})=>{
  {s.i===3&&<Arrow s={s} a={[x-1,SEA+.55,-1.2]} b={[x+4.0,SEA+.55,-1.2]} dash/>}
  {s.i===4&&<><Arrow s={s} a={[x-2.8,y+2.55,1.9]} b={[x-2.8,y+.7,1.9]}/><Bracket s={s} a={[x+2.5,SEA,2.2]} b={[x+2.5,.06,2.2]}/></>}
  {s.i===5&&<><Arrow s={s} a={[x+.6,3.05,1.5]} b={[.22,3.05,1.5]}/><Ring s={s} a={a.d.a} radius={32}/></>}
- {s.i===6&&<><Arrow s={s} a={[1.95,2.4,1.82]} b={[.24,2.4,1.82]}/><Arrow s={s} a={[.15,1.8,1.5]} b={[.15,3.24,1.5]} dash col={M}/><Ring s={s} a={a.d.a} radius={29}/></>}
+ {s.i===6&&<><Arrow s={s} a={[2.15,2.45,1.72]} b={[.22,2.45,1.72]}/><Arrow s={s} a={[.08,1.5,1.1]} b={[.08,3.18,1.1]} dash col={M}/><Ring s={s} a={a.d.a} radius={29}/></>}
  {s.i===7&&<><Arrow s={s} a={[2.1,4.1,-.2]} b={[2.1,2.9+s.fill*.3,-.2]}/><Arrow s={s} a={[-5.6,.6,.7]} b={[5.7,.6,.7]} dash col={M}/></>}
  {a.visible&&<g>
  <path d={'M'+a.p.x+' '+a.p.y+' L'+a.q.x+' '+a.q.y} stroke={M} strokeWidth="2.8" fill="none"/>

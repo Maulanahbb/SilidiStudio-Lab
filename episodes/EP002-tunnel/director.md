@@ -15,3 +15,9 @@ Camera: overview, dry casting basin, dredged trench, aerial towing, follow desce
 Cover: DIRAKIT DI DASAR LAUT?
 Caption: Bagaimana terowongan bawah laut dibuat? Metode immersed tube merakit elemen beton yang dibuat di darat, diturunkan, lalu disambung dengan segel kedap air. Tekanan air bahkan dapat membantu menutup sambungannya. Mekanisme mana yang mau lo lihat berikutnya? #MADEVERSE #Engineering #TerowonganBawahLaut
 KPI hypothesis: visual cues improve clarity; compare viewer comprehension of sequence and pressure payoff, 1–5 on motion/readability, and render cost; audience retention only after authorized publishing. No real retention data.
+
+
+# First smoke review — 9 Dec 2026
+Run 48241984147, artifact 16255290182. Frozen EP001 validation run 48241984089 passed; source/voice and coordinate checks passed. First TTS: F1, 4003 frames, 66.7167 sec. Both real smoke clips rendered but the exact decoded pixel hash differed; per-frame MAE [0,.044073,.002321,.054316,0], max 31/255, fraction of pixels >8 at most .000296, none >32. Difference very small, exact determinism NOT established. Actual extracted frames reviewed: descent framing cropped pontoons and trench; pressure camera too close, annotation anchor inside card in 131 frames. Corrected wider sinking/pressure cameras, explicit 30px card clearance and 360px leader cap, full gap water volume draining, tightened narration and retry alternate F1 seed for ASR WER>0.10. Added strict per-frame decoded tolerance (.12 mean, .001 fraction pixels >8, zero >48) with hashes and report, rather than falsely declaring equality. EP001 hashes unchanged. New run must pass. Preview at 540x960; not final or published.
+
+Revised VO text is in script.json; previous voice retained in first run provenance. Use measured revised timeline.

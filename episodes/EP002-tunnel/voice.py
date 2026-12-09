@@ -48,10 +48,15 @@ def gen(t,seed):
     return x
 frames=[];ledger=[];buffers=[];cursor=0
 for i,scene in enumerate(spec["scenes"]):
-    t=scene["voice"];x=gen(t,2026+53*i);voice=out/f"voice-{i+1:02d}.wav";save(voice,x)
-    pcm=subprocess.check_output(["ffmpeg","-nostdin","-v","error","-i",str(voice),"-ar","16000","-ac","1","-f","f32le","-"],stdin=subprocess.DEVNULL)
-    seg,_=asr.transcribe(np.frombuffer(pcm,dtype=np.float32).copy(),language="id",beam_size=5,vad_filter=False,condition_on_previous_text=False,temperature=0)
-    heard=" ".join(q.text.strip() for q in seg);score=wer(t,heard)
+    t=scene["voice"];voice=out/f"voice-{i+1:02d}.wav";choices=[]
+    for k in range(2):
+        x=gen(t,2026+53*i+17*k);save(voice,x)
+        pcm=subprocess.check_output(["ffmpeg","-nostdin","-v","error","-i",str(voice),"-ar","16000","-ac","1","-f","f32le","-"],stdin=subprocess.DEVNULL)
+        seg,_=asr.transcribe(np.frombuffer(pcm,dtype=np.float32).copy(),language="id",beam_size=5,vad_filter=False,condition_on_previous_text=False,temperature=0)
+        heard=" ".join(q.text.strip() for q in seg);score=wer(t,heard)
+        choices.append((score,heard,x))
+        if score<=.10:break
+    score,heard,x=min(choices,key=lambda z:z[0]);save(voice,x)
     lead=round(.08*44100);tail=round(.15*44100);n=math.ceil((lead+len(x)+tail)/735)
     assert 180<=n<=1200,(i,n)
     buf=np.zeros(n*735,np.float32);buf[lead:lead+len(x)]=x;buffers.append(buf);frames.append(n)

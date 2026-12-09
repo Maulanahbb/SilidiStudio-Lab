@@ -8,7 +8,7 @@
     {
       "title": "JALAN DI BAWAH LAUT",
       "sub": "Metode immersed tube",
-      "voice": "Bagaimana jalan di bawah laut bisa dibangun tanpa air masuk? Ternyata, ada metode yang tidak harus mengebor dari ujung ke ujung.",
+      "voice": "Bagaimana jalan bawah laut bisa dibangun tanpa kemasukan air? Ternyata, ada cara yang tidak perlu mengebor dari ujung ke ujung.",
       "guides": [
         "focus",
         "route",
@@ -18,7 +18,7 @@
     {
       "title": "DIBUAT DI DARAT",
       "sub": "Elemen beton dengan ujung tertutup",
-      "voice": "Elemen terowongan dibuat di darat. Kedua ujungnya ditutup dengan dinding kedap air sementara, sehingga elemen ini bisa diapungkan.",
+      "voice": "Bagian terowongan ini dibuat di darat. Kedua ujungnya ditutup rapat agar air tidak masuk saat diapungkan.",
       "guides": [
         "bracket",
         "card",
@@ -28,7 +28,7 @@
     {
       "title": "PARIT DASAR LAUT",
       "sub": "Fondasi disiapkan di dasar galian",
-      "voice": "Sementara itu, dasar laut dikeruk membentuk parit. Fondasi disiapkan untuk menopang elemen terowongan.",
+      "voice": "Dasar laut dikeruk membentuk parit. Fondasi disiapkan untuk menopang terowongan.",
       "guides": [
         "bracket",
         "dashed_path",
@@ -38,7 +38,7 @@
     {
       "title": "DITARIK KE LOKASI",
       "sub": "Elemen tertutup dibawa melalui permukaan",
-      "voice": "Elemen raksasa ini ditarik kapal tunda menuju lokasi pemasangan, dalam keadaan kedua ujungnya masih tertutup.",
+      "voice": "Kapal tunda menarik bagian terowongan yang masih tertutup menuju lokasi pemasangan.",
       "guides": [
         "travel_arrow",
         "route",
@@ -48,7 +48,7 @@
     {
       "title": "TURUN DENGAN KONTROL",
       "sub": "Pemberat dan kabel pengendali",
-      "voice": "Pemberat membantu elemen tenggelam, sementara ponton dan kabel pengendali menurunkannya perlahan hingga mencapai fondasi.",
+      "voice": "Pemberat dan kabel pengendali membantu menurunkannya perlahan sampai ke fondasi.",
       "guides": [
         "down_arrows",
         "depth_guide",
@@ -58,7 +58,7 @@
     {
       "title": "DUA ELEMEN BERTEMU",
       "sub": "Segel karet mengelilingi sambungan",
-      "voice": "Setiap elemen diposisikan menempel pada elemen sebelumnya. Di antara dua dinding penutup terdapat ruang berisi air, yang dikelilingi segel karet.",
+      "voice": "Di dasar laut, dua bagian disatukan. Di antara dinding penutupnya masih ada ruang berisi air dan penyekat karet.",
       "guides": [
         "alignment_arrows",
         "focus_ring",
@@ -68,7 +68,7 @@
     {
       "title": "TEKANAN AIR MEMBANTU",
       "sub": "Ruang sambungan dikeringkan",
-      "voice": "Saat air di ruang sambungan dipompa keluar, tekanan laut pada ujung elemen mendorongnya lebih rapat. Segel karet pun tertekan dan menutup sambungan.",
+      "voice": "Air di ruang itu dipompa keluar. Tekanan laut dari ujung terowongan mendorong sambungan lebih rapat, sehingga karet menutup celah.",
       "guides": [
         "pressure_arrows",
         "drain_path",
@@ -79,7 +79,7 @@
     {
       "title": "PUZZLE DI DASAR LAUT",
       "sub": "Sambungan dilindungi dengan timbunan",
-      "voice": "Setelah sambungan aman, dinding sementara dilepas dan terowongan dilindungi timbunan. Jadi, jalan bawah laut bisa dirakit seperti puzzle raksasa.",
+      "voice": "Setelah sambungan aman, dinding sementara dilepas dan terowongan ditimbun. Bayangkan, jalan bawah laut dirakit seperti puzzle raksasa.",
       "guides": [
         "backfill_arrows",
         "route",

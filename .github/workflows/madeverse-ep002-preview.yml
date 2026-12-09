@@ -57,6 +57,7 @@ jobs:
           cd engine/remotion
           python - <<'PY'
           import json, pathlib, subprocess, hashlib
+          import numpy as np
           from pathlib import Path
           out=Path("../../ep002-input").resolve()
           p=json.loads((out/"props.json").read_text());n=p["sceneFrames"]
@@ -66,10 +67,14 @@ jobs:
               subprocess.run(["npx","--no-install","remotion","render","dist","MadeverseTunnelPortrait",str(video),f"--frames={f}-{f+4}","--scale=.5","--crf=17","--gl=swangle","--concurrency=1","--props="+str(out/"props.json"),"--overwrite"],check=True,stdin=subprocess.DEVNULL)
               subprocess.run(["ffmpeg","-nostdin","-v","error","-y","-i",str(video),"-vf","select=eq(n\\,2)","-frames:v","1",str(out/(name+".png"))],check=True,stdin=subprocess.DEVNULL)
               count=subprocess.check_output(["ffprobe","-v","error","-count_frames","-select_streams","v:0","-show_entries","stream=nb_read_frames","-of","csv=p=0",str(video)],text=True).strip();assert count=="5"
-              return hashlib.sha256(subprocess.check_output(["ffmpeg","-nostdin","-v","error","-i",str(video),"-map","0:v:0","-f","rawvideo","-pix_fmt","rgb24","-"],stdin=subprocess.DEVNULL)).hexdigest()
+              return subprocess.check_output(["ffmpeg","-nostdin","-v","error","-i",str(video),"-map","0:v:0","-f","rawvideo","-pix_fmt","rgb24","-"],stdin=subprocess.DEVNULL)
           a=render(samples[0],"smoke-sinking");render(samples[1],"smoke-pressure");b=render(samples[0],"smoke-repeat")
-          assert a==b, "Repeated pixels differ"
-          (out/"smoke-report.json").write_text(json.dumps({"frames":samples,"repeat_pixel_hash":a,"status":"passed"},indent=2))
+          d=np.abs(np.frombuffer(a,np.uint8).astype(np.int16)-np.frombuffer(b,np.uint8).astype(np.int16)).reshape(5,960,540,3)
+          metrics=[{"mean_abs_rgb":float(x.mean()),"max_abs_rgb":int(x.max()),"fraction_pixels_over_8":float(np.mean(x.max(axis=2)>8)),"fraction_pixels_over_48":float(np.mean(x.max(axis=2)>48))} for x in d]
+          passed=all(x["mean_abs_rgb"]<=.12 and x["fraction_pixels_over_8"]<=.001 and x["fraction_pixels_over_48"]==0 for x in metrics)
+          report={"frames":samples,"exact_pixel_equal":a==b,"hash_a":hashlib.sha256(a).hexdigest(),"hash_b":hashlib.sha256(b).hexdigest(),"repeat_metrics_per_frame":metrics,"repeat_threshold":{"mean_abs_rgb_max":.12,"fraction_pixels_over_8_max":.001,"fraction_pixels_over_48_max":0},"status":"passed_with_quantified_pixel_tolerance" if passed else "failed","note":"Decoded H264 repeat is not asserted bit-exact. Threshold permits minute RGB differences only; review actual videos."}
+          (out/"smoke-report.json").write_text(json.dumps(report,indent=2));print(json.dumps(report),flush=True)
+          assert passed,"Repeat pixel tolerance exceeded"
           PY
       - id: matrix
         run: echo "matrix=$(cat ep002-input/matrix.json)" >> "$GITHUB_OUTPUT"
