@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "approved_routine_sync_revision",
   "source_timeline_sha256": "6d5e8dd3bfb85d827ca87df65d9834a6039c616a79be09be9154eac6de24ae11",
-  "source_acting_sha256": "b3951c8b4f2a4262b95be01701b4844a55206b95c9fbf5c2d1008103c983dac1",
+  "source_acting_sha256": "f013f3b1d6bff491768e65bb03850d30bb24d630525047e4e02e9ccb66c424ad",
   "timing_rule": "frame = shot.startFrame + round(at * (shot.durationFrames - 1)); at=1 is the final included frame",
   "provenance": "Normalized contact anchors confirmed by minute_world_runtime after the numeric acting repair. No narration, shot length or caption changes.",
   "replace_by_cue": {
@@ -208,4 +208,3 @@
     }
   ]
 }
-

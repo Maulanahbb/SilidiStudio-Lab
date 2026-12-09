@@ -132,7 +132,8 @@ export function frameState(rt:Runtime,f:number,timeline:Timeline){
    camera=v(.8,1.52,2.38);target=v(-.3,1.23,-.14);fov=34;break;
   }
   case "stamp_reveal": {
-   carry(A,Ahome.clone().add(v(0,0,-.22)),PI/2);s.lean=.22;s.hands=[null,touch(v(-.50,.90,.08),"show-stamp")];s.look=v(-.5,.9,.08);
+   c.lean=.08+.08*E(u,.3,.65);
+   carry(A,Ahome.clone().add(v(0,0,-.22)),PI/2);s.lean=.22;s.hands=[null,touch(v(-.515,.90,-.08),"show-stamp")];s.look=v(-.5,.9,.08);
    c.face={focus:.55,smile:.6*(1-E(u,.2,.55)),worry:.7*E(u,.25,.65)};c.look=mix(s.position.clone().add(v(0,1.3,0)),v(-.51,.90,.3),E(u,.25,.65));c.headRoll=-.08*E(u);
    const az=lerp(.12,-1.22,E(u));camera=v(-.2+2.5*Math.sin(az),1.62, .3+2.5*Math.cos(az));target=v(-.26,1.08,.18);fov=43;break;
   }
@@ -169,13 +170,13 @@ export function frameState(rt:Runtime,f:number,timeline:Timeline){
   case "admit_return": {
    const travel=E(u,.13,1);dest(c,walk(v(.58,0,-.20),v(0,0,-4.82),travel));c.face={worry:.55*(1-travel),focus:.75,smile:.12};bodyCarry(B,c);
    dest(s,walk(v(-.74,0,-.24),v(0,0,-3.72),E(u,.23,1)));s.yaw=angle(.20,s.yaw,E(u,.08,.23));s.face={focus:.6,smile:.1};bodyCarry(A,s);
-   if(u<.13){c.yaw=angle(-.08,PI,E(u,0,.13));c.look=s.position.clone().add(v(0,1.4,0));bodyCarry(B,c);}
-   w.door.rotation.y=1.5*E(u,.38,.56);
+   if(u<.13){c.walk=undefined;c.yaw=angle(-.08,PI,E(u,0,.13));c.look=s.position.clone().add(v(0,1.4,0));bodyCarry(B,c);}
+   if(u<.23)s.walk=undefined;w.door.rotation.y=1.5*E(u,.38,.56);
    camera=u<.72?c.position.clone().add(v(1.2,1.7,3.6)):v(-.65,1.70,-7.75);target=c.position.clone().add(v(0,1.1,0));fov=48;break;
   }
   case "book_match": {
    w.door.rotation.y=1.5;const tr=E(u,0,.45);dest(c,walk(v(0,0,-4.82),v(.78,0,-6.00),tr));const sv=E(u,0,.45);if(sv<.28)dest(s,walk(v(0,0,-3.72),v(0,0,-4.72),sv/.28));else dest(s,walk(v(0,0,-4.72),v(1.49,0,-6),E(sv,.28,1)));c.yaw=angle(c.yaw,PI,E(u,.3,.55));s.yaw=angle(s.yaw,PI,E(u,.3,.55));c.lean=.07+.11*E(u,.38,.55);s.lean=c.lean;c.hip=s.hip=.70;c.face={focus:.95,smile:.08};s.face={focus:.85,smile:.1};
-   bodyCarry(B,c);bodyCarry(A,s);const drop=E(u,.45,.65);carry(B,mix(B.group.position,v(.88,.935,-6.48),drop),angle(c.yaw,0,drop));carry(A,mix(A.group.position,v(1.43,.935,-6.48),drop),angle(s.yaw,0,drop));c.hands=grips(B,c);s.hands=grips(A,s);c.look=w.ledger.position.clone();s.look=w.ledger.position.clone();
+   bodyCarry(B,c);bodyCarry(A,s);const drop=E(u,.45,.58),turn=E(u,.58,.65);carry(B,mix(B.group.position,v(.88,.935,-6.48),drop),angle(c.yaw,0,turn));carry(A,mix(A.group.position,v(1.43,.935,-6.48),drop),angle(s.yaw,0,turn));c.hands=grips(B,c);s.hands=grips(A,s);if(u>.54){const x=lerp(.223,.04,E(u,.565,.58)),y=lerp(.13,.267,E(u,.54,.565));c.hands=[contact(B,v(-x,y,0),-1,"table-turn"),contact(B,v(x,y,0),1,"table-turn")];s.hands=[contact(A,v(-x,y,0),-1,"table-turn"),contact(A,v(x,y,0),1,"table-turn")];}c.look=w.ledger.position.clone();s.look=w.ledger.position.clone();
    if(u>.65){c.hands=[null,touch(v(.88,1.19,-6.35),"check-record")];s.hands=[null,null];dest(s,walk(v(1.49,0,-6),v(1.55,0,-5.15),E(u,.68,1)));s.look=w.ledger.position.clone();}
    camera=u<.5?v(1.05,1.80,-8.05):v(1.12,1.95,-5.05);target=u<.5?v(1.0,1.10,-6):v(1.18,1.23,-6.76);fov=u<.5?50:43;break;
   }
@@ -190,7 +191,7 @@ export function frameState(rt:Runtime,f:number,timeline:Timeline){
    w.door.rotation.y=1.5;c.face={focus:.85,smile:.25};s.face={focus:.7,smile:.25};
    if(u<.35){
     dest(c,walk(v(1.36,0,-6),v(.88,0,-6),E(u,0,.15)));dest(s,walk(v(1.55,0,-5.15),v(1.43,0,-6),E(u,0,.15)));c.yaw=s.yaw=PI;c.lean=s.lean=.18;c.hip=s.hip=.70;
-    const lift=E(u,.17,.32);carry(B,mix(v(.88,.935,-6.48),c.position.clone().add(v(0,.85,-.39)),lift),angle(0,PI,lift));carry(A,mix(v(1.43,.935,-6.48),s.position.clone().add(v(0,.85,-.39)),lift),angle(0,PI,lift));c.hands=reaching(B,c,E(u,.10,.17));s.hands=reaching(A,s,E(u,.10,.17));c.look=B.group.position.clone();s.look=A.group.position.clone();
+    const lift=E(u,.17,.32);carry(B,mix(v(.88,.935,-6.48),c.position.clone().add(v(0,.85,-.39)),lift),0);carry(A,mix(v(1.43,.935,-6.48),s.position.clone().add(v(0,.85,-.39)),lift),0);c.hands=reaching(B,c,E(u,.10,.17));s.hands=reaching(A,s,E(u,.10,.17));c.look=B.group.position.clone();s.look=A.group.position.clone();
     camera=v(.45,2.15,-5.05);target=v(1.15,1.08,-6.4);fov=46;
    }else{
     // Motivated travel ellipsis: office check cuts to the final two metres by the van.

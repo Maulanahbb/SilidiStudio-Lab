@@ -33,10 +33,11 @@ export function directCamera(c:CameraContext,fallback:CameraDirection):CameraDir
    target=a.root.position.clone().add(v(0,.98,.10));fov=48;points=[...actorA(true),...parcelPoints(A)];break;
   }
   case "stop":
-   position=v(-6.7,2.15,2.42);target=middle(a,b,1.06);fov=49;points=both(true);break;
+   // Reverse reaction angle: courier face and supervisor's raised hand carry the stop.
+   position=v(-6.2,1.95,-1.0);target=middle(a,b,1.06);fov=49;points=both(true);break;
   case "backwards":
    // Side view keeps the open cargo visible. The following clock beat pays the reaction.
-   position=v(-6.9,2.12,2.40);target=middle(a,b,1.06);target.z+=.26;fov=49;points=[...both(true),...parcelPoints(A)];break;
+   position=v(-.10,1.95,.35);target=middle(a,b,1.06);target.z+=.26;fov=49;points=[...both(true),...parcelPoints(A)];break;
   case "closing_time":
    if(u<=.65){position=a.root.position.clone().add(v(1.7,1.80,-3.15));target=a.root.position.clone().add(v(0,1.0,0));fov=44;points=[...actorA(true),...parcelPoints(A)];}
    // The last third is an intentional clock insert, not a lost actor.
@@ -46,10 +47,14 @@ export function directCamera(c:CameraContext,fallback:CameraDirection):CameraDir
   case "false_relief":
    position=v(-.40,1.65,3.45);target=a.head.getWorldPosition(v()).lerp(v(-.31,.98,.10),.28);fov=37;points=actorA();break;
   case "stamp_reveal": {
-   const az=lerp(.10,-1.12,smooth(u));position=v(-.20+3.20*Math.sin(az),1.78,.15+3.20*Math.cos(az));target=v(-.28,1.05,.05);fov=43;points=[...actorA(),...parcelPoints(A)];break;
+   if(u<.60){const az=lerp(.10,-.62,smooth(u/.60));position=v(-.20+3.20*Math.sin(az),1.92,Math.min(2.30,.15+3.20*Math.cos(az)));target=v(-.28,1.05,.05);fov=43;points=[...actorA(),...parcelPoints(A)];}
+   else{position=v(-1.70,1.20,.65);target=A.numbers[1].getWorldPosition(v());fov=35;points=parcelPoints(A);}
+   break;
   }
   case "second_stamp":
-   position=v(-1.85,1.32,3.20);target=v(-.08,1.13,.12);fov=42;points=[...actorA(),...parcelPoints(A)];break;
+   if(u<.55){position=v(-1.40,1.32,2.45);target=v(-.08,1.13,.12);fov=45;points=[...actorA(),...parcelPoints(A)];}
+   else{target=A.numbers[2].getWorldPosition(v());position=target.clone().add(v(-1.30,-.36,.22));fov=35;points=parcelPoints(A);}
+   break;
   case "hands_full":
    position=v(.82,1.74,3.85);target=v(.03,1.05,.13);fov=43;points=[...actorA(),...parcels()];break;
   case "parcel_slide":
@@ -64,20 +69,20 @@ export function directCamera(c:CameraContext,fallback:CameraDirection):CameraDir
    break;
   case "book_match":
    if(u<.54){position=v(-.90,1.90,-7.90);target=middle(a,b,1.08);fov=52;points=[...both(),...parcels()];}
-   else{position=v(.17,2.52,-5.15);target=v(1.18,1.23,-6.67);fov=48;points=[...parcels(),w.ledger.localToWorld(v(-.36,.27,0)),w.ledger.localToWorld(v(.36,-.27,0))];}
+   else{position=v(-1.30,1.80,-5.70);target=v(1.16,1.20,-6.63);fov=46;points=[...parcels(),w.ledger.localToWorld(v(-.36,.27,0)),w.ledger.localToWorld(v(.36,-.27,0))];}
    break;
   case "secure_labels":
-   // High three-quarter desk insert: fingertips, label and knot are the subject.
-   position=v(-.15,2.66,-5.0);target=v(1.16,1.10,-6.43);fov=50;points=parcels();for(const arm of a.arms)points.push(arm.hand.getWorldPosition(v()));break;
+   // Left desk angle clears the working head; active label and knot have open sight lines.
+   position=v(-1.30,1.80,-5.70);target=v(1.16,1.10,-6.43);fov=46;points=parcels();for(const arm of a.arms)points.push(arm.hand.getWorldPosition(v()));break;
   case "check_then_load":
-   if(u<.35){position=v(-.15,2.66,-5.0);target=v(1.16,1.10,-6.43);fov=50;points=parcels();}
+   if(u<.35){position=v(-1.30,1.80,-5.70);target=v(1.16,1.10,-6.43);fov=46;points=parcels();}
    else{position=v(-.10,2.00,.10);target=middle(a,b,1.05);target.z+=.20;fov=52;points=[...both(true),...parcels()];}
    break;
   case "keys":
    // Reverse angle prioritizes the courier's relieved face and the shared key ring.
-   position=v(-5.90,1.82,.45);target=middle(a,b,1.10);fov=45;points=[...actorA(),...actorB(),w.keys.getWorldPosition(v())];break;
+   position=v(-3.40,1.85,-1.60);target=middle(a,b,1.10);fov=45;points=[...actorA(),...actorB(),w.keys.getWorldPosition(v())];break;
   case "payoff":
-   position=v(lerp(-6.5,-7.15,smooth(u)),lerp(2.1,2.45,smooth(u)),1.7);target=middle(a,b,1.04);target.z+=.35;fov=51;points=both(true);break;
+   position=v(-6.30,2.70,.60);target=middle(a,b,1.04);target.z+=.35;fov=51;points=both(true);break;
  }
  if(points.length)fov=fitFov(position,target,fov,points);
  return {position,target,fov};
