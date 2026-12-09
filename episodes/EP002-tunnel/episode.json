@@ -177,7 +177,7 @@
   },
   "blocking_development": {
     "id": "R06",
-    "status": "source_candidate_pending_motion_proof",
+    "status": "motion_proof_verified_editorial_refinement_required",
     "base_commit": "205c508f984ecc7a5b734d840a94a3f58b4b312a",
     "path": "episodes/EP002-tunnel/candidates/R06/",
     "scope": "continuous camera and blocking in dry-dock and dredging; other scenes unchanged",
@@ -193,6 +193,43 @@
         "count": 252
       }
     ],
-    "goal": "No camera reset at prior cut; stable callout outside critical action box; staged equipment lanes"
+    "goal": "No camera reset at prior cut; stable callout outside critical action box; staged equipment lanes",
+    "proof": {
+      "run_id": 48291924359,
+      "clips": [
+        {
+          "scene": 2,
+          "artifact_id": 16278668667,
+          "frames": 268,
+          "sha256": "400eca9b9fb2f1534818aab37983ee2c6c322aa26496293054fd058aee857f7d",
+          "max_adjacent_roi_mean_luma_delta": 6.1320549075
+        },
+        {
+          "scene": 3,
+          "artifact_id": 16279408205,
+          "frames": 252,
+          "sha256": "5a958ce9c828a2fb897cfa062f46634547d61806167c8fed7b689ef74ce90e5b",
+          "max_adjacent_roi_mean_luma_delta": 5.8171320844
+        }
+      ],
+      "full_decode": true,
+      "head_gate": true,
+      "review": "Dredging handoff clear; foreground gantry upright still occludes bulkhead and marker. Card proxy alone insufficient."
+    }
+  },
+  "native_development": {
+    "id": "R07",
+    "status": "native_candidate_source_pending_ci",
+    "base_commit": "508a3cbdfdc1bcefaccd9fd1b4e4df6bf92feae4",
+    "path": "episodes/EP002-tunnel/candidates/R07/",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "frames": 3327,
+      "crf": 15
+    },
+    "scope": "all 8 scenes; continuous within 7, intentional magnified schematic cut in scene 7",
+    "gate": "native smoke, projected critical action, dock ray checks, exact chunk frames, full decode, original AAC packet hash, temporal screen; editorial review required"
   }
 }

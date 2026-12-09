@@ -1,0 +1,116 @@
+name: MADEVERSE - EP002 R07 quality-first native candidate
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP002-tunnel/candidates/R07/**'
+      - '.github/workflows/madeverse-ep002-r07-native.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-r07-native-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify locked engine and freeze exact episode inputs
+        run: bash episodes/EP002-tunnel/candidates/R07/prepare.sh
+      - name: Check scoped TypeScript, camera and blocking
+        run: bash episodes/EP002-tunnel/candidates/R07/stage.sh
+      - name: Native actual-video smoke at bulkhead, immersion and joint
+        run: |
+          set -euo pipefail
+          mkdir -p native-input/smoke
+          cd engine/remotion
+          for N in 850 1740 2650; do
+            python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/candidates/R07/render_native.py" --props "$GITHUB_WORKSPACE/native-input/props.json" --start "$N" --count 12 --out "$GITHUB_WORKSPACE/native-input/smoke/start-$N.mp4" </dev/null
+          done
+      - id: matrix
+        run: echo "matrix=$(cat native-input/matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r07-native-input
+          path: native-input/
+          retention-days: 7
+          if-no-files-found: warn
+  chunk:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore same frozen inputs
+        run: gh run download "$GITHUB_RUN_ID" --name madeverse-ep002-r07-native-input --dir native-input
+      - name: Build scoped candidate and validate
+        run: bash episodes/EP002-tunnel/candidates/R07/stage.sh
+      - name: Render true native frames with exact preroll discard
+        run: |
+          set -euo pipefail
+          mkdir -p native-chunk
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/candidates/R07/render_native.py" --props "$GITHUB_WORKSPACE/native-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/native-chunk/$ID.mp4" </dev/null
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r07-chunk-${{ matrix.id }}
+          path: native-chunk/
+          retention-days: 7
+          if-no-files-found: warn
+  assemble:
+    needs: [prepare,chunk]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Restore all completed chunks and verify native candidate
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep002-r07-native-input --dir native-input
+          (cd native-input && sha256sum -c frozen.sha256)
+          for ID in $(python3 -c 'import json; print(" ".join(x["id"] for x in json.load(open("native-input/matrix.json"))["include"]))'); do
+            gh run download "$GITHUB_RUN_ID" --name "madeverse-ep002-r07-chunk-$ID" --dir "part-$ID"
+          done
+          python3 -m venv .qa-venv
+          .qa-venv/bin/pip install 'numpy==2.4.6'
+          .qa-venv/bin/python episodes/EP002-tunnel/candidates/R07/assemble_native.py
+          cp native-input/{props.json,timeline.json,annotation-audit.json,matrix.json,asset-audit.json,frozen.sha256} native-candidate/
+          cp episodes/EP002-tunnel/{script.json,sources.md,director.md} native-candidate/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r07-native-candidate
+          path: native-candidate/
+          retention-days: 7
+          if-no-files-found: warn
