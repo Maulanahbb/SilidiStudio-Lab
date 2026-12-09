@@ -1,0 +1,14 @@
+{
+  "previewRun": 48223673663,
+  "nativeBaseRun": 48225716671,
+  "nativeBaseCommit": "4ca1b45e67d862f779dd3a4b1a095167c2aafcb3",
+  "baseActingSHA256": "f013f3b1d6bff491768e65bb03850d30bb24d630525047e4e02e9ccb66c424ad",
+  "polishedActingSHA256": "29ad56d2de1e625f561380de92fee108abce2fd28e322febd195f8c33248dd01",
+  "replaceFirstFrame": 1631,
+  "replaceLastFrame": 1645,
+  "authoredChangedFrames": [
+    1631,
+    1644
+  ],
+  "reason": "Ease the supervisor out of the loading pose into a retreat without the observed one-frame head/body/foot snap. Preserve all other story frames and audio."
+}

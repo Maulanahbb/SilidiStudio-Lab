@@ -1,0 +1,92 @@
+name: Ink360 minute retreat polish
+on:
+  push:
+    branches: [experiment/ink360-minute-20261209]
+    paths:
+      - '.agents/skills/stickman-video/assets/remotion-project/tools/ink360-minute-qa/polish-trigger.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ink360-minute-retreat-polish
+  cancel-in-progress: false
+jobs:
+  polish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read reviewed preview
+        id: proof
+        run: |
+          node -e 'const fs=require("fs"),p=require("./tools/ink360-minute-qa/polish-trigger.json");fs.appendFileSync(process.env.GITHUB_OUTPUT,"run_id="+p.previewRun+"\n");'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.proof.outputs.run_id }}
+          name: ink360-minute-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/preview-proof
+      - name: Verify frozen baseline and apply isolated retreat change
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json,shutil
+          root=Path('src/benchmark/ink360-minute');tools=Path('tools/ink360-minute-qa')
+          cfg=json.loads((tools/'polish-trigger.json').read_text())
+          for name in ['core.ts','scene.ts','acting.ts','camera.ts','index.tsx','timeline.json']:
+              assert hashlib.sha256((root/name).read_bytes()).digest()==hashlib.sha256((Path('preview-proof/source')/name).read_bytes()).digest(),name
+          patched=(tools/'polish-acting.ts').read_bytes()
+          assert hashlib.sha256(patched).hexdigest()==cfg['polishedActingSHA256']
+          (root/'acting.ts').write_bytes(patched)
+          out=Path('polish-out');out.mkdir(exist_ok=True)
+          shutil.copy2(tools/'polish-trigger.json',out/'provenance.json')
+          shutil.copy2(root/'acting.ts',out/'acting.ts')
+          p=json.loads(Path('preview-proof/audio/props.json').read_text());p['silent']=True
+          Path('silent-props.json').write_text(json.dumps(p))
+          PY
+          mkdir -p public/ink360 public/ink360-minute
+          cp -a preview-proof/textures/. public/ink360/
+          cp preview-proof/audio/mix.wav public/ink360-minute/
+          git rev-parse HEAD > polish-out/commit.txt
+      - name: Install exact renderer
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Render affected native frames
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render src/benchmark/ink360-minute/index.tsx Ink360Minute polish-out/retreat-polish.mp4 --frames=1631-1645 --props=silent-props.json --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee polish-out/render.log
+      - name: Verify native frames and reach targets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,subprocess,hashlib
+          movie=Path('polish-out/retreat-polish.mp4')
+          fp=str(next(Path('node_modules/@remotion').rglob('ffprobe')).resolve())
+          p=json.loads(subprocess.check_output([fp,'-v','error','-count_frames','-show_streams','-of','json',str(movie)],text=True));v=next(s for s in p['streams'] if s['codec_type']=='video')
+          assert (v['width'],v['height'],v['r_frame_rate'],int(v['nb_read_frames']))==(1080,1920,'30/1',15)
+          decoded={};d=json.JSONDecoder()
+          for line in Path('polish-out/render.log').read_text().splitlines():
+              if 'INK_MINUTE_POSE' in line:
+                  t=line.split('INK_MINUTE_POSE',1)[1];o,_=d.raw_decode(t[t.index('{'):]);decoded[o['frame']]=o
+          assert set(range(1631,1646))<=set(decoded)
+          poses=[decoded[n] for n in range(1631,1646)]
+          contacts=[h['distance'] for p in poses for a in p['actors'] for h in a['contacts']]
+          feet=[h['distance'] for p in poses for a in p['actors'] for h in a['feet']]
+          assert max(contacts,default=0)<=.015
+          assert max(feet,default=0)<=.01
+          out={'width':1080,'height':1920,'fps':30,'decoded_frames':15,'first_frame':1631,'last_frame':1645,'duration':float(v['duration']),'max_hand_target_error_m':max(contacts,default=0),'max_foot_target_error_m':max(feet,default=0),'sha256':hashlib.sha256(movie.read_bytes()).hexdigest()}
+          Path('polish-out/QA.json').write_text(json.dumps(out,indent=2));Path('polish-out/poses.json').write_text(json.dumps(poses));print(json.dumps(out))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-minute-retreat-polish
+          path: .agents/skills/stickman-video/assets/remotion-project/polish-out/
+          retention-days: 7
