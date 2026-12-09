@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Inspect native smoke and full candidate if technical gates pass",
-    "Review actual blocking, temporal candidates and entire audio/visual episode; correct before final approval"
+    "Review native R08 proofs and compare complete dry dock against R07",
+    "Correct remaining visual defects before full R08 native candidate"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,7 +22,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R07 — quality-first native candidate; approved Hybrid 1.0.0 unchanged",
+  "candidate_engine_feature": "EP002 R08 — orbit reveal and stabilized action graphics; Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -37,7 +37,7 @@
     "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020",
     "artifact_id": 16256986584
   },
-  "editorial_feedback": "Maul: improving; continue, complex frames and longer render acceptable; quality/detail first, continuous camera and blocking.",
+  "editorial_feedback": "Maul requests continuous orbit side-to-front and helper stickers/arrows; quality-first further refinement.",
   "ep002_r02": {
     "status": "rendered_comparison_not_approved",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
@@ -203,7 +203,7 @@
     }
   },
   "ep002_r07": {
-    "status": "native_candidate_source_pending_ci",
+    "status": "native_rendered_verified_editorial_revision_required",
     "base_commit": "508a3cbdfdc1bcefaccd9fd1b4e4df6bf92feae4",
     "path": "episodes/EP002-tunnel/candidates/R07/",
     "target": {
@@ -214,6 +214,45 @@
       "crf": 15
     },
     "scope": "all 8 scenes; continuous within 7, intentional magnified schematic cut in scene 7",
-    "gate": "native smoke, projected critical action, dock ray checks, exact chunk frames, full decode, original AAC packet hash, temporal screen; editorial review required"
+    "gate": "native smoke, projected critical action, dock ray checks, exact chunk frames, full decode, original AAC packet hash, temporal screen; editorial review required",
+    "proof": {
+      "run_id": 48349691290,
+      "artifact_id": 16314354316,
+      "sha256": "27948301ca7bb6f6fc3f821a01a4676c7f147b88445e681956a1bbaceb759490",
+      "bytes": 59183251,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "frames": 3327,
+      "video_duration": 55.45,
+      "full_decode": true,
+      "audio_packet_sha256": "4635bfe9a6b79f88dc9981e9b7f3f2b91f27dbda074ca96ddb2ae116d0f2bcb6",
+      "temporal": {
+        "blank_candidates": 0,
+        "unplanned_large_luma_transition_candidates": 0,
+        "intentional_cut_candidates": 8
+      },
+      "editorial": "R07 rear support clearer, bulkhead still oblique, helper graphics sparse. Not approved."
+    },
+    "camera_qa_patch": {
+      "commit": "c3586b8a5facfb4f2576d95da00146b9c2953067",
+      "run_id": 48399184045,
+      "scope": "preserved approved R07 cinematography gate; separate workflow; render source unchanged",
+      "status": "workflow queued at inspection"
+    }
+  },
+  "ep002_r08": {
+    "status": "candidate_source_pending_native_proof",
+    "base_commit": "c3586b8a5facfb4f2576d95da00146b9c2953067",
+    "path": "episodes/EP002-tunnel/candidates/R08/",
+    "scope": "side-to-frontal orbit, full face ray/framing gate, stable helper graphics across all 8 scenes; towing direction corrected",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "full_episode_frames": 3327,
+      "proof_frames": 758
+    },
+    "gate": "unchanged camera-qa thresholds and tests, face and helper checks, actual native motion review"
   }
 }

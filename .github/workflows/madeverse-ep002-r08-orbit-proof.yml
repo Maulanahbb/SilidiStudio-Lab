@@ -1,0 +1,89 @@
+name: MADEVERSE - EP002 R08 orbital reveal and helper proof
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP002-tunnel/candidates/R08/**'
+      - '.github/workflows/madeverse-ep002-r08-orbit-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-r08-proof-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify frozen inputs and all-frame camera and helper gates
+        run: |
+          set -euo pipefail
+          bash episodes/EP002-tunnel/candidates/R08/prepare.sh
+          bash episodes/EP002-tunnel/candidates/R08/stage.sh
+      - id: matrix
+        run: echo "matrix=$(cat native-input/proof-matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r08-input
+          path: native-input/
+          retention-days: 7
+          if-no-files-found: warn
+  proof:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore and build
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep002-r08-input --dir native-input
+          bash episodes/EP002-tunnel/candidates/R08/stage.sh
+      - name: Render actual native motion, exact preroll discard
+        run: |
+          set -euo pipefail
+          mkdir -p r08-proof
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/candidates/R08/render_native.py" --props "$GITHUB_WORKSPACE/native-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/r08-proof/$ID.mp4" </dev/null
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          p=Path('r08-proof');n=int(os.environ['COUNT']);v=p/(os.environ['ID']+'.mp4')
+          for k,f in enumerate([0,n//5,n//2,n*3//4,n-2]):
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(v),'-vf',f'select=eq(n\\,{f})','-frames:v','1',str(p/f'{k:02d}-frame-{f}.png')],check=True,stdin=subprocess.DEVNULL)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r08-${{ matrix.id }}
+          path: r08-proof/
+          retention-days: 7
+          if-no-files-found: warn
