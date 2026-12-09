@@ -27,3 +27,6 @@ Candidate improvement, belum menjadi baseline: generalisasi adapter topik lain; 
 
 ## 2026-12-09 — EP002 underwater tunnel
 Maul memilih immersed tube tunnel dan mengizinkan produksi preview, dengan arrow, path, bracket, sticker, focus marker serta FX penuntun di samping connected callout. Visual Guidance System v1 adalah kandidat episode, belum baseline baru. F1 Indonesian mengikuti master; target final native 1080x1920/60. Preview 540x960/60 untuk hemat iterasi, geometri prosedural Three.js; hasil harus diperiksa sebelum approval. Pressure/joint causality diverifikasi ITA-AITES dan Femern. EP001 tidak berubah. Tidak ada izin publikasi.
+
+## 2026-12-09 — EP002 revision requested by Maul
+Previous preview is NOT approved. Maul requested the earlier EP001 format, cleaner graphics, better construction illustrations, richer camera direction, better detail and removal of shaking (especially text inside bars). Keep EP001 master/engine files untouched. R02 candidate: brighter C Hybrid visual hierarchy and lower explanatory diagram, shot-level camera direction, construction material/detail and stable integer-pixel connected callouts. Reuse frozen EP002 narration/timeline from prior run. No automatic approval, final or publication. Technical and full-motion review required.

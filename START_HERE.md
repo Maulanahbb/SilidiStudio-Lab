@@ -8,7 +8,7 @@
 
 **Lokasi kerja:** [studio/madeverse](https://github.com/Maulanahbb/SilidiStudio-Lab/tree/studio/madeverse). Periksa nama cabang sebelum mengedit. Checkout cabang ini di direktori terpisah dari pekerjaan channel lain.
 
-**Baseline aktif:** MADEVERSE Hybrid 1.0.0. **Episode resmi terakhir:** MADEVERSE-001 / crane, disetujui Maul pada 9 Desember 2026. **Episode aktif:** 02 — terowongan bawah laut (immersed tube), preview diminta. Baca `episodes/EP002-tunnel/episode.json`; Episode 01 tetap master.
+**Baseline aktif:** MADEVERSE Hybrid 1.0.0. **Episode resmi terakhir:** MADEVERSE-001 / crane, disetujui Maul pada 9 Desember 2026. **Episode aktif:** 02 — terowongan bawah laut (immersed tube), preview sebelumnya ditolak Maul; R02 revisi visual sedang dikembangkan. Baca `episodes/EP002-tunnel/episode.json`; Episode 01 tetap master.
 
 ## Prompt untuk chat baru
 

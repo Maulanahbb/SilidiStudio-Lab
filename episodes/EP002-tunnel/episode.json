@@ -9,11 +9,11 @@
   "video_id": null,
   "lab_id": "SHORTS",
   "content_format": "SHORTS",
-  "status": "preview_rendered_pending_review",
+  "status": "revision_requested_candidate_source",
   "topic": "immersed tube tunnel, generic",
   "engine_id": "madeverse-remotion-hybrid",
   "engine_version": "1.0.0",
-  "candidate": "Visual Guidance System v1",
+  "candidate": "R02 — Advanced Hybrid / stable shot-local connected callout",
   "width": 1080,
   "height": 1920,
   "fps": 60,
@@ -39,7 +39,7 @@
     "video_duration_seconds": 55.45,
     "audio_duration_seconds": 55.5,
     "technical_status": "passed_preview",
-    "editorial_status": "pending_maul_review",
+    "editorial_status": "rejected_revision_requested",
     "publication_status": "not_published",
     "qa": {
       "workflow_all_8_chunks_and_assemble": "success",
@@ -69,6 +69,14 @@
   "script": "script.json",
   "director_plan": "director.md",
   "renderer": "renderer/index.tsx",
-  "approval": "topic and preview authorized; result not yet approved",
-  "geometry": "procedural Three.js draft, not Blender GLB or structural simulation"
+  "approval": "topic and preview authorized; previous result rejected; R02 pending",
+  "geometry": "procedural Three.js draft, not Blender GLB or structural simulation",
+  "revision": {
+    "version": "R02",
+    "status": "source_candidate_not_rendered",
+    "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
+    "voice_source_run": 48242791020,
+    "shot_count": 16,
+    "notes": "qa/R02-revision.md"
+  }
 }

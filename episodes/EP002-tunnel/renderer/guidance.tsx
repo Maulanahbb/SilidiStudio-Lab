@@ -1,6 +1,6 @@
 import React from 'react';
 import {State,V,project,clamp,ease,L,HEIGHT,SEA} from './model';
-const M='#9de5d8',A='#efbd78',F='#f5f6ef',D='#102c34';
+const M='#A2E9DD',A='#F3C574',F='#F8FAF2',D='#102128';
 type Anchor={a:V;title:string;sub:string;edge:'L'|'R'|'T'|'B'};
 export const annotations=(s:State):Anchor=>{
  const x=s.nx,y=s.y;
@@ -15,24 +15,22 @@ export const annotations=(s:State):Anchor=>{
  default:return {a:[2.0,2.68+s.fill*.45,-.25],title:'TIMBUNAN PELINDUNG',sub:'Melindungi elemen di parit',edge:'T'};
  }
 };
+// Frozen integer pixel docks, one per shot, fitted to the 3327-frame measured timeline.
+type Dock=[number,number,'L'|'R'|'T'|'B'];
+const slots:Dock[]=[
+ [474,860,'T'],[144,662,'L'],[430,1102,'L'],[298,1146,'B'],
+ [188,1080,'B'],[56,1146,'B'],[452,728,'T'],[452,706,'T'],
+ [408,948,'L'],[452,926,'L'],[144,926,'T'],[166,926,'T'],
+ [166,1102,'B'],[364,1014,'R'],[408,750,'L'],[496,772,'T']
+];
 export function layout(s:State){
- const d=annotations(s),p=project(d.a,s),w=352,h=104;
- const lo=54,hi=1020-w,top=310,bottom=1455-h;
- const clampv=(v:number,a:number,b:number)=>Math.max(a,Math.min(b,v));
- const candidates=(['L','R','T','B'] as const).map(edge=>{
- let x=p.x-w/2,y=p.y+86;
- if(edge==='L'){x=p.x-w-65;y=p.y-h/2;}
- if(edge==='R'){x=p.x+65;y=p.y-h/2;}
- if(edge==='T'){x=p.x-w/2;y=p.y-h-86;}
- x=clampv(x,lo,hi);y=clampv(y,top,bottom);
+ const d=annotations(s),p=project(d.a,s),w=380,h=104;
+ const [x,y,edge]=slots[s.i*2+s.shot];
  const q=edge==='L'?{x:x+w,y:y+h/2}:edge==='R'?{x,y:y+h/2}:edge==='T'?{x:x+w/2,y:y+h}:{x:x+w/2,y};
  const distance=Math.hypot(Math.max(x-p.x,0,p.x-x-w),Math.max(y-p.y,0,p.y-y-h));
  const line=Math.hypot(p.x-q.x,p.y-q.y);
- const valid=distance>=30&&line<=360;
- return {x,y,q,edge,valid,score:line+(edge===d.edge?0:120)};
- }).sort((a,b)=>Number(b.valid)-Number(a.valid)||a.score-b.score);
- const c=candidates[0],visible=c.valid&&p.z>-1&&p.z<1&&p.x>35&&p.x<1045&&p.y>230&&p.y<1515;
- return {d,p,x:c.x,y:c.y,w,h,q:c.q,visible,edge:c.edge};
+ const visible=distance>=25&&line<=360&&p.z>-1&&p.z<1&&p.x>35&&p.x<1045&&p.y>230&&p.y<1515;
+ return {d,p,x,y,w,h,q,visible,edge,distance};
 }
 const Arrow:React.FC<{a:V;b:V;s:State;dash?:boolean;col?:string}>=({a,b,s,dash=false,col=A})=>{
  const p=project(a,s),q=project(b,s);const angle=Math.atan2(q.y-p.y,q.x-p.x),h=17;
@@ -40,30 +38,35 @@ const Arrow:React.FC<{a:V;b:V;s:State;dash?:boolean;col?:string}>=({a,b,s,dash=f
  if([p,q].some(k=>k.z>1||k.z< -1))return null;
  return <g><path d={'M'+p.x+' '+p.y+' L'+q.x+' '+q.y} fill="none" stroke={col} strokeWidth="4.5" opacity=".86" strokeDasharray={dash?'15 12':undefined} strokeDashoffset={dash?-(s.frame%54)*.7:undefined} strokeLinecap="round"/><path d={'M'+l.join(' ')+' L'+tip.join(' ')+' L'+r.join(' ')} fill="none" stroke={col} strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"/></g>;
 };
-const Ring:React.FC<{a:V;s:State;radius?:number}>=({a,s,radius=31})=>{const p=project(a,s),r=radius+8*Math.sin(s.frame*.055);return <g><circle cx={p.x} cy={p.y} r={r} fill="none" stroke={M} strokeWidth="2.4" opacity=".8"/><circle cx={p.x} cy={p.y} r={r+13} fill="none" stroke={M} strokeWidth="1.4" opacity=".32" strokeDasharray="8 7"/></g>};
-const Bracket:React.FC<{a:V;b:V;s:State}>=({a,b,s})=>{const p=project(a,s),q=project(b,s),dx=q.x-p.x,dy=q.y-p.y,n=Math.hypot(dx,dy)||1,vx=-dy/n*13,vy=dx/n*13;return <g stroke={M} fill="none" strokeWidth="2.6"><path d={'M'+(p.x-vx)+' '+(p.y-vy)+' L'+(p.x+vx)+' '+(p.y+vy)+' M'+p.x+' '+p.y+' L'+q.x+' '+q.y+' M'+(q.x-vx)+' '+(q.y-vy)+' L'+(q.x+vx)+' '+(q.y+vy)} strokeDasharray="8 5"/></g>};
+// EP001-inspired connected callout: marker/leader/card. Only the anchor follows the world.
+const phase=(n:number,a:number,b:number)=>ease((n-a)/(b-a));
 export const Guidance:React.FC<{s:State}>=({s})=>{
- const a=layout(s),x=s.nx,y=s.y,opacity=ease(s.u/.09)*ease((1-s.u)/.07);
- const label=a.d.title.length>19?22:25;
- return <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,pointerEvents:'none',overflow:'hidden'}}>
- <defs><clipPath id="guidanceSafe"><rect x="30" y="237" width="1020" height="1280"/></clipPath></defs>
- <g opacity={opacity} clipPath="url(#guidanceSafe)">
- {s.i===0&&<><Arrow s={s} a={[-5.5,3.0,-.3]} b={[4.7,3.0,-.3]} dash col={M}/><Ring s={s} a={[0,2.66,1.56]} radius={27}/></>}
- {s.i===1&&<Bracket s={s} a={[3.6,.25,-1.4]} b={[3.6,2.6,-1.4]}/>}
- {s.i===2&&<><Bracket s={s} a={[-4,.08,-2.05]} b={[-4,.08,2.05]}/><Arrow s={s} a={[-5,.13,0]} b={[5,.13,0]} dash col={M}/></>}
- {s.i===3&&<Arrow s={s} a={[x-1,SEA+.55,-1.2]} b={[x+4.0,SEA+.55,-1.2]} dash/>}
- {s.i===4&&<><Arrow s={s} a={[x-2.8,y+2.55,1.9]} b={[x-2.8,y+.7,1.9]}/><Bracket s={s} a={[x+2.5,SEA,2.2]} b={[x+2.5,.06,2.2]}/></>}
- {s.i===5&&<><Arrow s={s} a={[x+.6,3.05,1.5]} b={[.22,3.05,1.5]}/><Ring s={s} a={a.d.a} radius={32}/></>}
- {s.i===6&&<><Arrow s={s} a={[2.15,2.45,1.72]} b={[.22,2.45,1.72]}/><Arrow s={s} a={[.08,1.5,1.1]} b={[.08,3.18,1.1]} dash col={M}/><Ring s={s} a={a.d.a} radius={29}/></>}
- {s.i===7&&<><Arrow s={s} a={[2.1,4.1,-.2]} b={[2.1,2.9+s.fill*.3,-.2]}/><Arrow s={s} a={[-5.6,.6,.7]} b={[5.7,.6,.7]} dash col={M}/></>}
+ const a=layout(s),x=s.nx,y=s.y,fade=phase(s.age,0,10)*phase(s.remaining,0,13);
+ const lock=phase(s.age,0,15),line=phase(s.age,7,24),bar=phase(s.age,24,38),title=phase(s.age,33,46),sub=phase(s.age,43,54);
+ const titleSize=Math.min(32,(a.w-28)/Math.max(1,a.d.title.length*.65));
+ const subSize=Math.min(24,(a.w-28)/Math.max(1,a.d.sub.length*.55));
+ const endX=a.p.x+(a.q.x-a.p.x)*line,endY=a.p.y+(a.q.y-a.p.y)*line;
+ return <svg width="100%" height="100%" viewBox="0 0 1080 1920" fontFamily="Arial,sans-serif" style={{position:'absolute',inset:0,pointerEvents:'none'}}>
+ <defs><linearGradient id="barfill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#19313A" stopOpacity=".97"/><stop offset="100%" stopColor={D} stopOpacity=".94"/></linearGradient></defs>
+ <g opacity={fade}>
+ {/* Only intentional directional cues for movement. No looping pulsing ring, no animated label tracking. */}
+ {s.i===3&&s.shot===0&&<Arrow s={s} a={[x-1,SEA+.55,-1.2]} b={[x+4,SEA+.55,-1.2]} col={A}/>}
+ {s.i===4&&s.shot===0&&<Arrow s={s} a={[x-2.8,y+2.55,1.9]} b={[x-2.8,y+.7,1.9]} col={A}/>}
+ {s.i===6&&s.shot===1&&<Arrow s={s} a={[1.3,2.2,1.72]} b={[.22,2.2,1.72]} col={A}/>}
  {a.visible&&<g>
- <path d={'M'+a.p.x+' '+a.p.y+' L'+a.q.x+' '+a.q.y} stroke={M} strokeWidth="2.8" fill="none"/>
- <circle cx={a.p.x} cy={a.p.y} r="8.5" fill="none" stroke={M} strokeWidth="2.8"/><circle cx={a.p.x} cy={a.p.y} r="2.5" fill={F}/>
- <rect x={a.x} y={a.y} width={a.w} height={a.h} rx="10" fill={D} opacity=".96" stroke="#42676c" strokeWidth="1.5"/>
- <rect x={a.x+14} y={a.y+16} width="4" height="70" rx="2" fill={A}/>
- <text x={a.x+29} y={a.y+38} fill={F} fontSize={label} fontWeight="800" letterSpacing=".3">{a.d.title}</text>
- <text x={a.x+29} y={a.y+67} fill="#ccdedc" fontSize="19" fontWeight="500">{a.d.sub}</text>
+  <circle cx={a.p.x} cy={a.p.y} r={16+10*(1-lock)} stroke={M} strokeWidth="1.5" fill="none" opacity={1-lock}/>
+  <circle cx={a.p.x} cy={a.p.y} r="15" stroke={M} strokeWidth="2.6" fill="none" opacity={lock}/>
+  <circle cx={a.p.x} cy={a.p.y} r="4" fill={A} stroke={D} strokeWidth="1.4" opacity={lock}/>
+  <path d={'M'+a.p.x+' '+a.p.y+' L'+endX+' '+endY} stroke={D} strokeOpacity=".78" strokeWidth="5.8" strokeLinecap="round" fill="none"/>
+  <path d={'M'+a.p.x+' '+a.p.y+' L'+endX+' '+endY} stroke={A} strokeWidth="3.1" strokeLinecap="round" fill="none"/>
+  <g opacity={bar}>
+   <rect x={a.x} y={a.y} width={a.w} height={a.h} rx="7" fill="url(#barfill)" stroke="#63878B" strokeWidth="1.5"/>
+   <path d={'M'+(a.x+7)+' '+(a.y+2)+'H'+(a.x+a.w-7)} stroke={A} strokeWidth="3" strokeLinecap="round"/>
+   <text x={a.x+14} y={a.y+23} fontSize="16" fontWeight="800" letterSpacing="1.4" fill={M}>{String(s.i*2+s.shot+1).padStart(2,'0')} / DETAIL</text>
+   <text x={a.x+13} y={a.y+60} fontSize={titleSize} fontWeight="850" fill={F} letterSpacing="-.35" opacity={title}>{a.d.title}</text>
+   <text x={a.x+13} y={a.y+87} fontSize={subSize} fontWeight="550" fill="#DAE7E6" opacity={sub}>{a.d.sub}</text>
+   <circle cx={a.q.x} cy={a.q.y} r="4.2" fill={A} stroke={D} strokeWidth="1.4"/>
+  </g>
  </g>}
- </g>
- </svg>;
+ </g></svg>;
 };
