@@ -2,7 +2,7 @@ import * as THREE from 'three';
 export type Props={sceneFrames:number[]};
 export type V=[number,number,number];
 export const W=1080,H=1920,FPS=60,L=7.2,WIDTH=3.4,HEIGHT=2.65,SEA=7.4;
-export const DEFAULT:Props={sceneFrames:[420,420,360,360,420,420,480,420]};
+export const DEFAULT:Props={sceneFrames:[522,422,308,307,283,460,496,529]};
 export const titles=['JALAN DI BAWAH LAUT','DIBUAT DI DARAT','PARIT DASAR LAUT','DITARIK KE LOKASI','TURUN DENGAN KONTROL','DUA ELEMEN BERTEMU','TEKANAN AIR MEMBANTU','PUZZLE DI DASAR LAUT'];
 export const subtitles=['Metode immersed tube','Elemen beton dengan ujung tertutup','Fondasi disiapkan di dasar galian','Elemen tertutup dibawa melalui permukaan','Pemberat dan kabel pengendali','Segel karet mengelilingi sambungan','Ruang sambungan dikeringkan','Sambungan dilindungi dengan timbunan'];
 export const total=(p:Props)=>p.sceneFrames.reduce((a,b)=>a+b,0);

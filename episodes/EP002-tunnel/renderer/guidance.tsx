@@ -5,10 +5,10 @@ type Anchor={a:V;title:string;sub:string;edge:'L'|'R'|'T'|'B'};
 export const annotations=(s:State):Anchor=>{
  const x=s.nx,y=s.y;
  switch(s.i){
- case 0:return {a:[3.1,2.64,1.4],title:'IMMERSED TUBE',sub:'Elemen dirakit di dasar laut',edge:'T'};
+ case 0:return {a:[3.1,2.65,.33],title:'IMMERSED TUBE',sub:'Elemen dirakit di dasar laut',edge:'T'};
  case 1:return {a:[3.37,1.45,1.10],title:'DINDING PENUTUP',sub:'Menahan air saat diapungkan',edge:'L'};
  case 2:return {a:[0,.03,2.0],title:'PARIT DASAR LAUT',sub:'Ruang untuk fondasi elemen',edge:'R'};
- case 3:return {a:[x+3.4,y+.9,.85],title:'PENGANGKUTAN',sub:'Kapal tunda menarik elemen',edge:'B'};
+ case 3:return {a:[x+3.42,y+.6,.85],title:'PENGANGKUTAN',sub:'Kapal tunda menarik elemen',edge:'B'};
  case 4:return {a:[x+2.8,y+HEIGHT/2+.12,1.02],title:'KABEL PENGENDALI',sub:'Menuntun gerak turun elemen',edge:'L'};
  case 5:return {a:[x-L/2-.04,1.325,1.63],title:'SEGEL KARET',sub:'Mengelilingi bidang sambungan',edge:'R'};
  case 6:return {a:[x-L/2-.04,1.325,1.63],title:'TEKANAN AIR LAUT',sub:'Membantu merapatkan segel',edge:'R'};
@@ -18,8 +18,8 @@ export const annotations=(s:State):Anchor=>{
 // Frozen integer pixel docks, one per shot, fitted to the 3327-frame measured timeline.
 type Dock=[number,number,'L'|'R'|'T'|'B'];
 const slots:Dock[]=[
- [474,860,'T'],[144,662,'L'],[430,1102,'L'],[298,1146,'B'],
- [188,1080,'B'],[56,1146,'B'],[452,728,'T'],[452,706,'T'],
+ [562,838,'T'],[276,618,'L'],[430,1102,'L'],[298,1146,'B'],
+ [188,1080,'B'],[56,1146,'B'],[452,948,'B'],[474,948,'B'],
  [408,948,'L'],[452,926,'L'],[144,926,'T'],[166,926,'T'],
  [166,1102,'B'],[364,1014,'R'],[408,750,'L'],[496,772,'T']
 ];
