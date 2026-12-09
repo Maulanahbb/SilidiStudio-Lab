@@ -27,7 +27,7 @@ function paintFace(c:HTMLCanvasElement,shock:number,focus:number,smile:number,gl
  for(let i=-2;i<40;i++){const x=i*W/36;stroke(g,2.4,p=>{p.moveTo(x+32,58);p.bezierCurveTo(x-38,240,x+48,570,x-24,938)},"#564032")}
  const cx=W*.25,cy=H*.515;g.save();g.translate(cx,cy);
  fill(g,INK,p=>{p.moveTo(-361,-192);p.bezierCurveTo(-349,-333,-209,-390,-78,-372);p.bezierCurveTo(55,-390,235,-370,344,-229);p.bezierCurveTo(409,-80,365,209,194,345);p.bezierCurveTo(64,448,-154,407,-276,282);p.bezierCurveTo(-362,181,-384,-34,-361,-192)});
- const skin=g.createRadialGradient(-25,-88,60,-15,-30,480);skin.addColorStop(0,"#fffefa");skin.addColorStop(.64,"#fffefa");skin.addColorStop(.87,"#f6f1f5");skin.addColorStop(1,"#dfcfe1");
+ const skin=g.createRadialGradient(-15,-75,45,-15,-75,400);skin.addColorStop(0,"#fffefa");skin.addColorStop(.45,"#fffefa");skin.addColorStop(.70,"#f8f4f7");skin.addColorStop(.88,"#e3d3e7");skin.addColorStop(1,"#d3bcd9");
  g.fillStyle=skin;g.beginPath();g.moveTo(-338,-178);g.bezierCurveTo(-323,-263,-265,-312,-197,-333);g.bezierCurveTo(-127,-307,-70,-344,15,-337);g.bezierCurveTo(128,-347,237,-322,322,-216);g.bezierCurveTo(386,-72,344,191,179,329);g.bezierCurveTo(58,421,-140,386,-259,267);g.bezierCurveTo(-343,171,-361,-26,-338,-178);g.fill();
  // Compact facial feature cluster leaves a broad forehead, with independent lids/brows.
  for(const s of [-1,1]){
@@ -195,17 +195,17 @@ function deliveryVan(p:T.Object3D,x:number,z:number){
 }
 function world(scene:T.Scene,m:Materials){
  // Rotate the street so a camera at positive X/Z sees along/across it, not into the shop wall.
- const street=new T.Group();street.rotation.y=-Math.PI/2;scene.add(street);
+ const street=new T.Group();street.rotation.y=-2.35;scene.add(street);
  const stone=solid("#bbb9aa"),road=solid("#555f66",.98),stripe=solid("#dddcc3"),iron=solid("#2d3e42",.5,.23),wood=solid("#73563a"),leaf=[solid("#619445"),solid("#79a549"),solid("#4c7e3d")];
  const ground=mesh(street,new T.PlaneGeometry(44,25),road,0,-.075,5);ground.rotation.x=-Math.PI/2;
- const walk=mesh(street,new T.PlaneGeometry(38,4.8),m.paving,0,.004,0);walk.rotation.x=-Math.PI/2;
+ const walk=mesh(street,new T.PlaneGeometry(38,6.6),m.paving,0,.004,-.9);walk.rotation.x=-Math.PI/2;
  for(let i=-19;i<19;i++)box(street,i+.5,-.01,2.45,.985,.13,.21,stone);
  // Asphalt lane lines, parking bays, and a small drain establish scale.
  for(let x=-18;x<=18;x+=3)box(street,x,-.064,6.25,1.35,.007,.065,stripe);
  for(let x=-16;x<=16;x+=3.5)box(street,x,-.063,3.52,.05,.008,1.60,stripe);
  box(street,-2.9,-.056,2.7,.48,.02,.31,iron);for(let i=0;i<8;i++)box(street,-3.1+i*.055,-.042,2.7,.022,.01,.28,road);
  const shops=["NORTH BOOKS","TEA ROOM","REPAIRS","WEST QUAY","BAKERY","MARKET","STUDIO"];
- for(let i=-3;i<=3;i++)facade(street,i*4,-2.65,3.91,6.08+(i%2===0?.28:0),m.brick,shops[i+3],i+3);
+ for(let i=-3;i<=3;i++)facade(street,i*4,-4.8,3.91,6.08+(i%2===0?.28:0),m.brick,shops[i+3],i+3);
  // The opposite block uses the same street language and materials, facing inward.
  const opposite=new T.Group();opposite.position.z=11.1;opposite.rotation.y=Math.PI;street.add(opposite);
  for(let i=-2;i<=2;i++)facade(opposite,i*4,0,3.91,5.85+(i%2===0?.35:0),m.brick,["LANTERN","GENERAL STORE","COFFEE","POST ROOM","MUSIC"][i+2],i+8);
@@ -216,7 +216,7 @@ function world(scene:T.Scene,m:Materials){
   box(street,x,.031,1.77,.73,.06,.73,stone);
  }
  for(const x of [-9.7,7.8]){mesh(street,new T.CylinderGeometry(.025,.047,2.9,10),iron,x,1.45,1.98);box(street,x,2.91,1.98,.24,.28,.24,solid("#e1dec3"));box(street,x,3.08,1.98,.31,.055,.31,iron);}
- deliveryVan(street,-3.5,3.24);
+ deliveryVan(street,-2.5,3.24);
  // Original compact parked car provides color/scale further down the road.
  const car=new T.Group();car.position.set(-10.4,0,8.9);street.add(car);const red=new T.MeshPhysicalMaterial({color:"#a74b40",roughness:.32,metalness:.25,clearcoat:.6}),carGlass=streetGlass(7);
  curvedVehiclePanel(car,[[-1.30,.28],[-1.30,.66],[1.32,.66],[1.32,.30]],1.12,red);curvedVehiclePanel(car,[[-.75,.65],[-.43,1.13],[.56,1.13],[.88,.65]],1.02,carGlass);
@@ -225,7 +225,7 @@ function world(scene:T.Scene,m:Materials){
 
 function parcelCart(scene:T.Scene){
  const oak=solid("#8e6745"),steel=solid("#425259",.6,.25),card=solid("#b59064"),tape=solid("#debf89"),rubber=solid("#27282c");
- const x=.48,z=.29;
+ const x=.70,z=.06;
  box(scene,x,.69,z,.94,.095,.63,oak);
  for(const dx of [-.39,.39])for(const dz of [-.245,.245]){box(scene,x+dx,.34,z+dz,.055,.60,.055,steel);mesh(scene,new T.CylinderGeometry(.075,.075,.06,18),rubber,x+dx,.09,z+dz).rotation.x=Math.PI/2}
  box(scene,x,.85,z,.48,.24,.39,card);box(scene,x,.973,z,.07,.006,.39,tape);
@@ -244,7 +244,7 @@ async function materials(){
   const get=async(kind:string)=>{const e=entries.find(x=>x.asset===id&&x.type===kind);if(!e)throw Error("Missing licensed texture "+id+"/"+kind);const t=await loader.loadAsync(staticFile("ink360/"+e.file));t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(repeatX,repeatY);t.anisotropy=8;if(kind==="diff")t.colorSpace=T.SRGBColorSpace;return t};
   const [map,normalMap,roughnessMap]=await Promise.all([get("diff"),get("nor_gl"),get("rough")]);return new T.MeshStandardMaterial({map,normalMap,roughnessMap,roughness:.95,normalScale:new T.Vector2(.7,.7)});
  }
- return {paving:await make("brick_pavement",16,2.4),brick:await make("brick_wall_001",1.4,2.0)};
+ return {paving:await make("brick_pavement",16,3.3),brick:await make("brick_wall_001",1.4,2.0)};
 }
 function pose(rt:Runtime,f:number){
  const a=rt.a,t=f/30;
@@ -255,9 +255,9 @@ function pose(rt:Runtime,f:number){
  const smile=smooth((t-2.76)/.27),focus=(1-shock)*(1-.85*smile);
  const base=v(-.02,0,.015),yaw=.28;
  a.root.position.copy(base).add(v(-.035*shock,0,-.040*shock));a.root.rotation.y=yaw;
- a.torso.position.set(0,.69-.045*reach+.014*shock+.003*Math.sin(t*5),0);
- a.torso.rotation.set(.26*reach-.11*shock,.08*glance,-.035*smile);
- a.head.rotation.set(-.15*reach+.045*shock,.46*glance-.08*focus,-.06*shock+.045*smile);
+ a.torso.position.set(0,.69-.075*reach+.014*shock+.003*Math.sin(t*5),0);
+ a.torso.rotation.set(.30*reach-.11*shock,.08*glance,-.34*reach-.035*smile);
+ a.head.rotation.set(-.21*reach+.045*shock,.46*glance-.08*focus,.21*reach-.06*shock+.045*smile);
  a.root.updateMatrixWorld(true);
  const blink=Math.max(0,1-Math.abs(t-3.19)/.065);
  paintFace(a.face,shock,focus,smile,.50*focus+.65*glance,blink);a.map.needsUpdate=true;
@@ -290,8 +290,8 @@ function pose(rt:Runtime,f:number){
  }
  // Three purposeful shots: pickup, label evidence, expression and a glance down the street.
  let p:V,q:V,fov:number;
- if(t<1.40){p=v(1.45,1.55,3.55);q=v(.14,.93,.10);fov=38;}
- else if(t<1.85){p=v(.90,1.32,1.50);q=v(.48,.875,.33);fov=36;}
+ if(t<1.40){p=v(1.45,1.55,3.55);q=v(.23,.93,.10);fov=38;}
+ else if(t<1.85){p=v(1.08,1.32,1.32);q=v(.70,.875,.10);fov=36;}
  else{p=v(1.23,1.58,2.83);q=v(-.015,1.16,.025);fov=37;}
  rt.camera.position.copy(p);rt.camera.lookAt(q);rt.camera.fov=fov;rt.camera.updateProjectionMatrix();rt.camera.updateMatrixWorld(true);
  rt.scene.updateMatrixWorld(true);
@@ -306,6 +306,7 @@ const Gate:React.FC=()=>{
   r=new T.WebGLRenderer({canvas:ref.current,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(width,height,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
   const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
+  const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
   world(scene,m);const cart=parcelCart(scene),a=actor(scene);scene.updateMatrixWorld(true);
   setRt({r,scene,camera:new T.PerspectiveCamera(39,width/height,.04,70),a,cart});
  })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);

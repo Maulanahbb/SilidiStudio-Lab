@@ -27,3 +27,7 @@ The workflow records the full command output in `render.log` and applies BT.709 
 Two CC0 Poly Haven material sets: `brick_pavement` and `brick_wall_001`; API-returned MD5 and downloaded byte sizes are verified, SHA256 and URLs are recorded in the asset manifest. Store window reflections are authored texture illustrations, not ray-traced reflections. Character, street, vehicle and props are original procedural geometry. The user-provided reference is used only for visual study.
 
 This is a procedural art/action candidate, not a full skinned production rig, physics simulation or complete narrated episode. Numerical grip attachment does not prove collision-free fingers, acting quality, reference parity, or human playback approval. No automatic artistic approval or publication. No new paid service used; GitHub Actions quota/cost is unknown unless separately measured.
+
+## Framing correction after Run4 inspection
+
+Run4 rendered technically, but the opposite block lay outside the visible sightline and the actor foot overlapped a caster. This revision rotates the street to -2.35 radians, moves the near facade behind the camera, moves the van into frame, separates the cart from the planted feet, and adds a stronger torso lean/head counter-tilt before recovery. A soft fill lights the painted vehicle side; the head rim shading is more visible. The actual hand/foot gates are rerun after staging changes.
