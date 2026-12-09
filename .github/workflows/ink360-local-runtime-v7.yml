@@ -1,0 +1,38 @@
+name: Ink360 verified offline runtime bundle
+on:
+  push:
+    branches: [experiment/ink360-local-runtime-v7-20261209]
+    paths: ['.github/workflows/ink360-local-runtime-v7.yml']
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exactly the pinned renderer dependencies
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Bundle the same Three runtime for deterministic local preview
+        run: |
+          set -euo pipefail
+          mkdir -p offline-runtime/three
+          cp -a node_modules/three/{build,examples,package.json,LICENSE} offline-runtime/three/
+          cp package-lock.json offline-runtime/
+          git rev-parse HEAD > offline-runtime/commit.txt
+          node -e 'const fs=require("fs");const p=require("./node_modules/three/package.json");const l=require("./package-lock.json");const lock=l.packages["node_modules/three"];if(p.version!==lock.version)throw Error("Version mismatch");fs.writeFileSync("offline-runtime/manifest.json",JSON.stringify({three:p.version,integrity:lock.integrity,source:"npm ci exact package-lock"},null,2));'
+          cd offline-runtime
+          find three -type f -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ink360-offline-runtime-v7
+          path: .agents/skills/stickman-video/assets/remotion-project/offline-runtime/
+          retention-days: 7
