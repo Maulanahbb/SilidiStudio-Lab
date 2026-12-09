@@ -1,0 +1,332 @@
+{
+  "episode_id": "INK360_SHORTCUT_01",
+  "title": "The Courier Who Tried to Finish Early",
+  "content_status": "original_fiction",
+  "lab_id": "SHORTS",
+  "content_format": "SHORTS",
+  "channel_id": null,
+  "language": "en",
+  "voice": "M1",
+  "target_frames": 1800,
+  "fps": 30,
+  "timing_status": "beat_weights_only_pending_measured_voice",
+  "cues": [
+    {
+      "key": "shortcut",
+      "world": "street",
+      "text": "This courier guessed the labels so he could finish early.",
+      "weight": 1.05,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.7,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "key": "destinations",
+      "world": "street",
+      "text": "One parcel belonged north. The other belonged south.",
+      "weight": 0.85,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.28,
+          "gain": 0.25
+        },
+        {
+          "type": "tap",
+          "at": 0.72,
+          "gain": 0.25
+        }
+      ]
+    },
+    {
+      "key": "unchecked",
+      "world": "street",
+      "text": "The loose labels looked right. He never checked the numbers.",
+      "weight": 1.0,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.3,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "key": "load_follow",
+      "world": "street",
+      "text": "He loaded the van and headed for the driver's door.",
+      "weight": 1.5,
+      "min_frames": 135,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "box_set",
+          "at": 0.2,
+          "gain": 0.5
+        },
+        {
+          "type": "footsteps",
+          "at": 0.55,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "key": "stop",
+      "world": "van",
+      "text": "Then his supervisor raised one hand.",
+      "weight": 0.7,
+      "tail_seconds": 0.16,
+      "events": [
+        {
+          "type": "step_stop",
+          "at": 0.6,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "key": "backwards",
+      "world": "van",
+      "text": "Those destinations are backwards.",
+      "weight": 0.65,
+      "tail_seconds": 0.18,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.3,
+          "gain": 0.25
+        }
+      ]
+    },
+    {
+      "key": "closing_time",
+      "world": "van",
+      "text": "The courier glanced at the clock. Nearly closing time.",
+      "weight": 0.95,
+      "tail_seconds": 0.1,
+      "events": [
+        {
+          "type": "clock_tick",
+          "at": 0.75,
+          "gain": 0.18
+        }
+      ]
+    },
+    {
+      "key": "turn_box",
+      "world": "van",
+      "text": "So he turned the first box around.",
+      "weight": 0.9,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "cardboard",
+          "at": 0.55,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "key": "false_relief",
+      "world": "van",
+      "text": "The wrong label disappeared. Problem solved.",
+      "weight": 0.75,
+      "tail_seconds": 0.14,
+      "events": [
+        {
+          "type": "box_set",
+          "at": 0.35,
+          "gain": 0.4
+        }
+      ]
+    },
+    {
+      "key": "stamp_reveal",
+      "world": "van",
+      "text": "Except the number was stamped on the other side.",
+      "weight": 1.25,
+      "min_frames": 105,
+      "tail_seconds": 0.14,
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.75,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "key": "second_stamp",
+      "world": "van",
+      "text": "He covered it, then noticed another stamp underneath.",
+      "weight": 0.95,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.3,
+          "gain": 0.35
+        },
+        {
+          "type": "cardboard",
+          "at": 0.72,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "key": "hands_full",
+      "world": "van",
+      "text": "Now both hands were hiding the evidence.",
+      "weight": 0.8,
+      "tail_seconds": 0.12,
+      "events": []
+    },
+    {
+      "key": "parcel_slide",
+      "world": "van",
+      "text": "And the second parcel started sliding.",
+      "weight": 0.8,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "slide",
+          "at": 0.45,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "key": "double_catch",
+      "world": "van",
+      "text": "He lunged after it. His supervisor caught the first.",
+      "weight": 1.2,
+      "min_frames": 90,
+      "tail_seconds": 0.18,
+      "events": [
+        {
+          "type": "catch",
+          "at": 0.48,
+          "gain": 0.6
+        },
+        {
+          "type": "catch",
+          "at": 0.72,
+          "gain": 0.48
+        }
+      ]
+    },
+    {
+      "key": "caught_pause",
+      "world": "van",
+      "text": "For a moment, neither of them moved.",
+      "weight": 0.65,
+      "tail_seconds": 0.28,
+      "events": []
+    },
+    {
+      "key": "admit_return",
+      "world": "street",
+      "text": "Then he stopped pretending and pointed at the loose labels.",
+      "weight": 1.45,
+      "min_frames": 135,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.25,
+          "gain": 0.3
+        },
+        {
+          "type": "footsteps",
+          "at": 0.55,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "key": "book_match",
+      "world": "office",
+      "text": "Together, they matched each parcel to the dispatch book.",
+      "weight": 1.0,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "page",
+          "at": 0.25,
+          "gain": 0.4
+        },
+        {
+          "type": "tap",
+          "at": 0.66,
+          "gain": 0.3
+        }
+      ]
+    },
+    {
+      "key": "secure_labels",
+      "world": "office",
+      "text": "The courier tied the correct labels on securely.",
+      "weight": 0.9,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.38,
+          "gain": 0.35
+        }
+      ]
+    },
+    {
+      "key": "check_then_load",
+      "world": "street",
+      "text": "This time, he checked the numbers before loading.",
+      "weight": 1.15,
+      "min_frames": 105,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "box_set",
+          "at": 0.7,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "key": "keys",
+      "world": "van",
+      "text": "His supervisor finally handed him the van keys.",
+      "weight": 0.85,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "keys",
+          "at": 0.6,
+          "gain": 0.45
+        }
+      ]
+    },
+    {
+      "key": "payoff",
+      "world": "van",
+      "text": "His shortcut had taken longer than doing it right.",
+      "weight": 0.95,
+      "tail_seconds": 0.18,
+      "events": [
+        {
+          "type": "door_latch",
+          "at": 0.7,
+          "gain": 0.4
+        }
+      ]
+    }
+  ]
+}

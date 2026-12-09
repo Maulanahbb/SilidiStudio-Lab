@@ -1,0 +1,44 @@
+name: Ink360 minute fresh M1 narration
+on:
+  push:
+    branches: ["experiment/ink360-minute-20261209"]
+    paths:
+      - ".github/workflows/ink360-minute-voice.yml"
+      - ".agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/**"
+permissions:
+  contents: read
+concurrency:
+  group: ink360-minute-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "2"
+      OPENBLAS_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Archive inputs
+        run: |
+          mkdir -p minute-out/inputs
+          cp .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/* minute-out/inputs/
+          git rev-parse HEAD > minute-out/inputs/commit.txt
+      - name: Install locked narration dependencies
+        run: python -m pip install -r .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/requirements.txt
+      - name: Generate and measure fresh M1 narration
+        run: |
+          python .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/synthesize_minute.py --cues .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/cues.json --out minute-out/voice
+      - name: Create and measure continuous audio mix
+        run: |
+          python .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/mix_minute.py --voice-dir minute-out/voice --out minute-out/audio
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-minute-voice
+          path: minute-out
+          retention-days: 7
+
