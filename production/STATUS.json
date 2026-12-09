@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review completed R02 full preview; preserve for comparison",
-    "Review actual R03 shot proof before full render; no automatic editorial approval"
+    "Check R04 motion proof in construction, excavation and joint dewatering",
+    "Review and iterate before full episode render; preserve EP001"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,7 +22,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R03 — mechanical cutaway (candidate); Hybrid 1.0.0 unchanged",
+  "candidate_engine_feature": "EP002 R04 — action-first world candidate; approved Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -37,9 +37,9 @@
     "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020",
     "artifact_id": 16256986584
   },
-  "editorial_feedback": "Rejected by Maul: graphics, construction illustration, camera, detail and visual/text shaking",
+  "editorial_feedback": "Maul: earlier graphics, camera, detail, shaking; latest world/detail unconvincing and imagery does not show actual work",
   "ep002_r02": {
-    "status": "rendering_preview",
+    "status": "rendered_comparison_not_approved",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
     "voice_source_run": 48242791020,
     "preview_target": "540x960 60fps",
@@ -59,20 +59,53 @@
       "callout_hold_shots_checked": 10,
       "max_integer_text_translation_at_540p": 0,
       "note": "First frame of each sampled chunk is blank. Actual model visibility gate must pass before full assembly is accepted."
+    },
+    "completed": {
+      "artifact_id": 16271349631,
+      "sha256": "895924e0489e5c03c028023dfc2bbd6985982be669d51dae254f41e45b40d733",
+      "frames": 3327,
+      "video_duration": 55.45,
+      "decode": "pass",
+      "audio_packets": "match",
+      "note": "Retain comparison; first-frame defect known."
     }
   },
   "ep002_r03": {
-    "status": "candidate_source_pending_visual_proof",
+    "status": "proof_rendered_editorial_revision_required",
     "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e",
     "path": "episodes/EP002-tunnel/candidates/R03/",
     "scope": "targeted shot samples; not full episode render",
     "purpose": "mechanical clarity, stronger depth, stable callout, different camera scales",
     "preroll_candidate": {
-      "status": "source_pending_test",
+      "status": "passed_three_sample_windows",
       "path": "episodes/EP002-tunnel/render-support/",
       "padding_frames": 3,
       "logical_timing_preserved": true,
-      "scope": "actual head clips at 0,522,2550"
+      "scope": "actual head clips at 0,522,2550",
+      "evidence": {
+        "run_id": 48278687656,
+        "artifact_id": 16271705860,
+        "windows": 3,
+        "all_hashes_match": true,
+        "max_output_head_delta": 0.619169,
+        "scope": "12-frame windows at 0,522,2550; not whole-video certification"
+      }
+    },
+    "proof": {
+      "run_id": 48278216104,
+      "artifact_id": 16271430765,
+      "sha_verified_clips": 16,
+      "scene_count": 8,
+      "analytic_frames_passed": 3327,
+      "card_movement_pixels": 0,
+      "review": "Sparse world and unclear actions; Maul requests richer context and visible construction."
     }
+  },
+  "ep002_r04": {
+    "status": "candidate_source_pending_motion_proof",
+    "path": "episodes/EP002-tunnel/candidates/R04/",
+    "base_commit": "4f6df2e2982a77e0eaac320c00df9f207bf9d2f9",
+    "goal": "action-first causal construction and coherent world",
+    "proof_scope": "3 motion sequences with preroll, before full preview"
   }
 }

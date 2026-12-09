@@ -69,11 +69,11 @@
   "script": "script.json",
   "director_plan": "director.md",
   "renderer": "renderer/index.tsx",
-  "approval": "topic and preview authorized; previous result rejected; R02 pending",
+  "approval": "EP001 remains approved. EP002 still revision required; no final or publication.",
   "geometry": "procedural Three.js draft, not Blender GLB or structural simulation",
   "revision": {
     "version": "R02",
-    "status": "rendering_preview",
+    "status": "rendered_comparison_not_approved",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
     "voice_source_run": 48242791020,
     "shot_count": 16,
@@ -90,13 +90,45 @@
       "integer_text_translation_pixels": 0,
       "checked_hold_shots": 10,
       "technical_note": "First-frame defect, not cleared for final"
+    },
+    "full_preview": {
+      "artifact_id": 16271349631,
+      "sha256": "895924e0489e5c03c028023dfc2bbd6985982be669d51dae254f41e45b40d733",
+      "frames": 3327,
+      "video_duration": 55.45,
+      "decode": "pass",
+      "audio_packets": "match",
+      "note": "Retain comparison; first-frame defect known."
     }
   },
   "next_candidate": {
     "id": "R03",
-    "status": "source_pending_visual_proof",
+    "status": "proof_rendered_editorial_revision_required",
     "path": "episodes/EP002-tunnel/candidates/R03/",
     "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e",
-    "preroll_candidate": "render-support/"
+    "preroll_candidate": "render-support/",
+    "proof": {
+      "run_id": 48278216104,
+      "artifact_id": 16271430765,
+      "sha_verified_clips": 16,
+      "scene_count": 8,
+      "analytic_frames_passed": 3327,
+      "card_movement_pixels": 0,
+      "review": "Sparse world and unclear actions; Maul requests richer context and visible construction."
+    },
+    "preroll_proof": {
+      "run_id": 48278687656,
+      "artifact_id": 16271705860,
+      "windows": 3,
+      "all_hashes_match": true,
+      "max_output_head_delta": 0.619169,
+      "scope": "12-frame windows at 0,522,2550; not whole-video certification"
+    }
+  },
+  "active_development": {
+    "id": "R04",
+    "path": "episodes/EP002-tunnel/candidates/R04/",
+    "status": "pending_motion_proof",
+    "base_commit": "4f6df2e2982a77e0eaac320c00df9f207bf9d2f9"
   }
 }

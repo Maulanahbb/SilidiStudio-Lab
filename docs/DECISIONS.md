@@ -36,3 +36,6 @@ Maul requested continued quality improvement. R02 prepare passed all 3327 analyt
 
 ## 2026-12-09 — first-frame defect
 Actual decoded R02 frames show missing 3D world on the first frame of each of five inspected chunks. Keep R02 as comparison only; no final approval. R03 render-support introduces candidate pre-roll, exact discard and first-frame visibility gate. Test first logical frame, scene boundary, and macro shot before using this in a full render. No changes to EP001.
+
+## 2026-12-09 — action-first visual correction
+R02 full preview completed 3327 frames, verified SHA, full decode and audio packet hash; comparison only. R03 16 actual clips verified and reviewed: sparse context, mostly already-built objects and weak cause-and-effect. Maul feedback: world/detail unconvincing, visuals do not show work. Preroll proof passed 3 sampled 12-frame windows (0,522,2550), not whole-video clearance. R04 isolated episode adapter introduces coherent sea/port/dock world and explicit changing construction states. Test actual action sequences before full render. Do not promote engine or publish.
