@@ -43,6 +43,17 @@ jobs:
           gh run download 47495057446 --repo "$GITHUB_REPOSITORY" --name crane-hybrid-benchmark --dir baseline-bench
           gh run download 48055188481 --repo "$GITHUB_REPOSITORY" --name crane-connected-prepare --dir approved
           (cd approved && sha256sum -c detail.sha256)
+          # The previous planner passed all ten-shot gates. Restore only its
+          # verified plan/metrics; do not reuse the corrupted smoke frame list.
+          gh run download 48199290379 --repo "$GITHUB_REPOSITORY" --name crane-varied-prepare --dir validated-layout
+          (cd validated-layout && sha256sum -c - <<'SUMS'
+          04e27c22a2cdf4c1d91b01eeef5b9278c7772f23cd3e80cf57aa4ec80a148ebe  detail-callouts.json
+          5651b068f764aef55ae24181c203756c78c63d034e0410722c02858dd305fb70  detail-callout-audit.json
+          caa7c096e9a9393f5cbdc7067bd4b8d11a55dd57446b72f4e082b67aff32e38b  detail-props.json
+          fccfc7d2b6b307da23e810ab006ae6e9cdd05847b8574a0512cfc52d3b5ea79a  geometry-C.json
+          86f18a6751bad23a0442ec1c3d1d4e0136679ea0894802d756511cf35ce42066  benchmark.json
+          SUMS
+          )
           # Enforce the visual lock at source level.
           git diff --quiet HEAD 59c5609183af62fb6963a30db8336284cdd5c492 -- "$PROJ/src/episodes/CraneModel.ts" "$PROJ/src/episodes/CraneStage.tsx" "$PROJ/src/compositions/CraneShort.tsx" "$PROJ/src/crane-index.tsx" || { echo "Locked geometry/camera/composition changed"; exit 1; }
           (cd crane-assets && sha256sum -c assets.sha256)
@@ -67,29 +78,30 @@ jobs:
           npx --no-install tsc -p tsconfig.crane.json
           npx --no-install tsx lab/crane_qa.ts "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" public/crane-hybrid/settle.json output/geometry-C.json
           cmp "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" "$GITHUB_WORKSPACE/approved/detail-props.json"
-          npx --no-install tsx lab/crane_varied_plan.mts "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" public/crane-hybrid output "$GITHUB_WORKSPACE/approved"
+          git diff --quiet HEAD fc2a1d6d14ae6a4234ef80dd6ce4a04de5e75695 -- src/episodes/CraneDetailOverlay.tsx src/episodes/CraneConnectedMotion.ts src/episodes/CraneDetailTypes.ts lab/crane_varied_plan.mts
+          cmp "$GITHUB_WORKSPACE/validated-layout/detail-props.json" "$GITHUB_WORKSPACE/crane-input/C/detail-props.json"
+          cmp "$GITHUB_WORKSPACE/validated-layout/benchmark.json" "$GITHUB_WORKSPACE/baseline-bench/benchmark.json"
+          cmp "$GITHUB_WORKSPACE/validated-layout/geometry-C.json" output/geometry-C.json
+          cp "$GITHUB_WORKSPACE/validated-layout/detail-callouts.json" "$GITHUB_WORKSPACE/validated-layout/detail-callout-audit.json" output/
+          python3 - <<'PY'
+          import json, math
+          p=json.load(open("output/detail-callouts.json"))["frames"]
+          q=json.load(open("output/detail-callout-audit.json"))
+          assert len(p)==3380 and sum(x is not None for x in p)==2526
+          assert q["connectedShots"]==q["localLabelShots"]==10 and q["headerLabelShots"]==0
+          assert q["anchorMismatch"]==q["detachedTextFrames"]==0 and q["referenceShot2Preserved"]
+          assert q["distinctDockEdges"]>=3 and q["maxLeaderLengthPixels"]<=360.01 and q["maxBarStepPixels"]<=2.1
+          assert all(s["fullyReadableFrames"]>=60 for s in q["shots"])
+          for x in filter(None,p):
+              assert math.dist(x["route"][0],x["anchor"])<=.02 and math.dist(x["route"][-1],x["bar"]["dock"])<=.02
+          print("Restored and validated the exact previously passed layout")
+          PY
           cp output/detail-callouts.json public/crane-hybrid/
           cp "$GITHUB_WORKSPACE/crane-input/C/detail-props.json" output/detail-props.json
           cp "$GITHUB_WORKSPACE/baseline-bench/benchmark.json" output/benchmark.json
           npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
-          # Actual video smoke clips avoid the known still-mode 3D initialization issue.
-          python3 - <<'PY' > output/review-frames.txt
-          import json
-          a=json.load(open("output/detail-callouts.json"))["frames"]
-          for shot in range(1,11):
-              f=[i for i,x in enumerate(a) if x and x["shot"]==shot]
-              print(f[len(f)//2])
-          PY
-          while read -r f; do
-            npx --no-install remotion render dist MadeverseCranePortrait "output/smoke-$f.mp4" --frames="$f-$((f+4))" --scale=.5 --crf=17 --gl=swangle --concurrency=1 --props=output/detail-props.json --overwrite
-            ffmpeg -v error -xerror -i "output/smoke-$f.mp4" -vf "select=eq(n\\,2)" -frames:v 1 "output/detail-$f.png"
-          done < output/review-frames.txt
-          F=$(head -n 1 output/review-frames.txt)
-          test -n "$F"
-          npx --no-install remotion render dist MadeverseCranePortrait output/repeat.mp4 --frames="$F-$((F+4))" --scale=.5 --crf=17 --gl=swangle --concurrency=1 --props=output/detail-props.json --overwrite
-          ffmpeg -v error -i "output/smoke-$F.mp4" -map 0:v:0 -f rawvideo -pix_fmt rgb24 - | sha256sum > output/pixel-a.sha256
-          ffmpeg -v error -i output/repeat.mp4 -map 0:v:0 -f rawvideo -pix_fmt rgb24 - | sha256sum > output/pixel-b.sha256
-          cmp output/pixel-a.sha256 output/pixel-b.sha256
+          # Isolated subprocess stdin: render/ffmpeg must never read the frame list.
+          python3 lab/crane_varied_smoke.py
           (cd output && sha256sum detail-callouts.json detail-callout-audit.json detail-props.json geometry-C.json benchmark.json > detail.sha256)
       - id: matrix
         run: echo "matrix=$(cat detail-matrix.json)" >> "$GITHUB_OUTPUT"
@@ -202,7 +214,7 @@ jobs:
           cp "$IN"/timeline.json "$IN"/script.json "$IN"/audio-audit.json "$IN"/casting.json "$IN"/captions.srt "$IN"/alignment-audit.json output/
           (cd bench && sha256sum -c detail.sha256)
           cp crane-assets/*audit.json crane-assets/assets.sha256 bench/benchmark.json bench/detail-callouts.json bench/detail-callout-audit.json bench/detail-props.json bench/detail.sha256 "bench/geometry-$VARIANT.json" output/
-          cp "$PROJ/lab/MADEVERSE_CRANE_DETAIL_DIRECTOR.md" "$PROJ/lab/MADEVERSE_KINETIC_CALLOUT_FINISH.md" "$PROJ/lab/MADEVERSE_CONNECTED_CALLOUT_FINISH.md" "$PROJ/lab/MADEVERSE_VARIED_CALLOUT.md" output/
+          cp "$PROJ/lab/MADEVERSE_CRANE_DETAIL_DIRECTOR.md" "$PROJ/lab/MADEVERSE_KINETIC_CALLOUT_FINISH.md" "$PROJ/lab/MADEVERSE_CONNECTED_CALLOUT_FINISH.md" "$PROJ/lab/MADEVERSE_VARIED_CALLOUT.md" "$PROJ/lab/crane_varied_recovery_02.md" output/
           ffmpeg -v error -y -i "$VIDEO" -vf "fps=1/3,scale=180:320,tile=6x5" -frames:v 1 output/contact-sheet.jpg
           sha256sum "$VIDEO" > output/video.sha256
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
