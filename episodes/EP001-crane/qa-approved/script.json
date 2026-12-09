@@ -1,0 +1,39 @@
+{
+  "title": "Bagaimana Crane Bisa Membangun Dirinya Sendiri Semakin Tinggi?",
+  "episode": "EP.004",
+  "bank_id": "42",
+  "language": "id",
+  "scope": "illustrative external climbing mechanism; not an operating or erection manual",
+  "profiles": {
+    "C": {
+      "name": "Advanced Director",
+      "scenes": [
+        "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+        "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+        "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+        "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+        "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+        "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik."
+      ]
+    },
+    "D": {
+      "name": "Brand DNA Director",
+      "scenes": [
+        "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Coba lihat menara bajanya. Yang berubah bukan panjang lengannya, melainkan jumlah segmen yang menopang bagian atas.",
+        "Segmen baru diangkat menggunakan kait crane sendiri. Rangka pemanjat di sekeliling menara membantu menyediakan tempat dan menuntun bagian atas saat bergerak.",
+        "Rahasia utamanya ada pada sistem hidrolik. Tenaga dorong mengangkat bagian atas, sementara penopang sementara meneruskan beban ke menara lama. Terbentuklah ruang untuk segmen baru.",
+        "Segmen baru dimasukkan ke ruang tersebut. Saat rangka baja bertemu dengan sambungan menara di bawahnya, terbentuk jalur untuk menopang bagian atas crane.",
+        "Setelah sambungan permanen diamankan, beban kembali ditopang oleh menara baja yang telah bertambah tinggi. Rangka pemanjat dapat digunakan kembali untuk pertambahan berikutnya.",
+        "Inilah alasan crane bisa tumbuh mengikuti gedung. Bukan karena batang bajanya memanjang, tetapi karena modul demi modul ditambahkan di bawah bagian atasnya."
+      ]
+    }
+  },
+  "sources": [
+    "https://www.liebherr.com/shared/media/construction-machinery/tower-cranes/brochures/top-slewing-cranes/high-top-ec-h/liebherr-vorsprung-durch-modularitaet_en.pdf",
+    "https://polyhaven.com/a/concrete",
+    "https://polyhaven.com/a/industrial_sunset",
+    "https://huggingface.co/cahya/wav2vec2-large-xlsr-indonesian",
+    "https://www.remotion.dev/docs/paths",
+    "https://rapier.rs/docs/user_guides/javascript/rigid_bodies/"
+  ]
+}

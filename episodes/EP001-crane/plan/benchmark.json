@@ -1,0 +1,27 @@
+{
+  "modes": {
+    "base": {
+      "frames": 360,
+      "black": 0,
+      "local_luma_candidates": 0,
+      "sha256": "0ad239e5f7ac6fdfee4fa29e609a4f72734b497cd3778e899ab451046bb9c0dd",
+      "wall_seconds": 243.0
+    },
+    "pbr": {
+      "frames": 360,
+      "black": 0,
+      "local_luma_candidates": 0,
+      "sha256": "0459d8c4208b002ae5d64e8c85934f3a54f0c3cb72b8633b023b4ed443a1b49a",
+      "wall_seconds": 480.0
+    },
+    "ao": {
+      "frames": 360,
+      "black": 0,
+      "local_luma_candidates": 0,
+      "sha256": "71bfd59ed27b93b1b30ec5212e1e035369a213f2998b9905419e11171a0d3b09",
+      "wall_seconds": 721.0
+    }
+  },
+  "selected": "ao",
+  "note": "Low-resolution benchmark, automated screening only; visual quality not established. Full native QA still required."
+}

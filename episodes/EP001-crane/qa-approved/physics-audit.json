@@ -1,0 +1,16 @@
+{
+  "engine": "Rapier 0.19.3",
+  "hz": 120,
+  "steps": 240,
+  "deterministic_repeat": true,
+  "cache_sha256": "91a0ba6c40e387475b9bb7d3fbe74c9723f1ca1d99a30c267cfb58bbd977f034",
+  "maxDrift": 0,
+  "minY": -0.00027019977569575637,
+  "final": {
+    "y": -0.00027019977569575637,
+    "x": 0,
+    "z": 0,
+    "vy": 1.396983917434369e-11
+  },
+  "note": "Visual proxy contact only, not structural or operational simulation; tiny solver penetration clipped to zero for rendering."
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "asset": "concrete",
+    "type": "diff",
+    "api_field": "Diffuse",
+    "credit": "Powered by Poly Haven",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete/concrete_diff_1k.jpg",
+    "license": "CC0",
+    "bytes": 543902,
+    "sha256": "046c0e2aebe31e6043a6bc074e779f6a345f1d823d0ca1c69446c5cabadefa8a",
+    "path": "concrete-diff.jpg"
+  },
+  {
+    "asset": "concrete",
+    "type": "nor_gl",
+    "api_field": "nor_gl",
+    "credit": "Powered by Poly Haven",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete/concrete_nor_gl_1k.jpg",
+    "license": "CC0",
+    "bytes": 114447,
+    "sha256": "298a0e93040c9d76d239a894bdf28a9787755ea5f22baa068ffa8075369ee428",
+    "path": "concrete-normal.jpg"
+  },
+  {
+    "asset": "concrete",
+    "type": "rough",
+    "api_field": "Rough",
+    "credit": "Powered by Poly Haven",
+    "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete/concrete_rough_1k.jpg",
+    "license": "CC0",
+    "bytes": 215714,
+    "sha256": "0dc74e17295160cf2fc214bf22a57fddc68f261e2cbacebb706f5b3fa5d07458",
+    "path": "concrete-rough.jpg"
+  },
+  {
+    "asset": "industrial_sunset",
+    "type": "hdri",
+    "api_field": "hdri",
+    "credit": "Powered by Poly Haven",
+    "source": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/industrial_sunset_1k.hdr",
+    "license": "CC0",
+    "bytes": 1640864,
+    "sha256": "808d615bfa3cf8836810a4379c5007a060db283434005b41939b4b4bbc5ae7a7",
+    "path": "environment.hdr"
+  }
+]

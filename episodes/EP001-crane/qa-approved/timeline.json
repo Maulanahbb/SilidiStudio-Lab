@@ -1,0 +1,222 @@
+{
+  "profile": "C",
+  "title": "Bagaimana Crane Bisa Membangun Dirinya Sendiri Semakin Tinggi?",
+  "fps": 60,
+  "total_frames": 3380,
+  "duration_seconds": 56.333333333333336,
+  "scene_frames": [
+    533,
+    517,
+    600,
+    569,
+    586,
+    575
+  ],
+  "cuts": [
+    0,
+    266,
+    533,
+    791,
+    1050,
+    1350,
+    1650,
+    1934,
+    2219,
+    2512,
+    2805,
+    3092,
+    3380
+  ],
+  "scenes": [
+    {
+      "scene": 1,
+      "text": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+      "speech_samples": 385656,
+      "frames": 533,
+      "voice_sha256": "64ef48fb3e89d84c40f91dfe04cf8655e483a9117345b868db696f7e23707f9f",
+      "lead_seconds": 0.04498866213151927,
+      "tail_seconds": 0.09331065759637189,
+      "quiet": {
+        "duration_sec": 8.745034013605443,
+        "longest_low_energy_gap_sec": 0.15,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.05,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "asr": {
+        "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+        "transcribed": "Bagaimana keren bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan keren harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+        "word_error_rate": 0.087,
+        "character_error_rate": 0.0146
+      },
+      "start_frame": 0,
+      "end_frame_exclusive": 533
+    },
+    {
+      "scene": 2,
+      "text": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+      "speech_samples": 373854,
+      "frames": 517,
+      "voice_sha256": "738afce95354b2994c8d451716ea60374530d0d894a131855a8cff47460f14bd",
+      "lead_seconds": 0.04498866213151927,
+      "tail_seconds": 0.09426303854875283,
+      "quiet": {
+        "duration_sec": 8.477414965986394,
+        "longest_low_energy_gap_sec": 0.18,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.24,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "asr": {
+        "expected": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+        "transcribed": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, keren mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat Puncak.",
+        "word_error_rate": 0.0476,
+        "character_error_rate": 0.0085
+      },
+      "start_frame": 533,
+      "end_frame_exclusive": 1050
+    },
+    {
+      "scene": 3,
+      "text": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+      "speech_samples": 435104,
+      "frames": 600,
+      "voice_sha256": "c6ba340dc5cbc5496cd2f2c3bf063cc9352888e43f9a2ccb5ff5f8130f3692ad",
+      "lead_seconds": 0.04498866213151927,
+      "tail_seconds": 0.08870748299319728,
+      "quiet": {
+        "duration_sec": 9.866303854875284,
+        "longest_low_energy_gap_sec": 0.28,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.51,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "asr": {
+        "expected": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+        "transcribed": "Disinilah bagian menariknya. Rangka pemanjat menuntun gerakan sementara sistem hidrolik mendorong bagian atas naik, celah pun terbuka untuk segmen baru.",
+        "word_error_rate": 0.0952,
+        "character_error_rate": 0.0
+      },
+      "start_frame": 1050,
+      "end_frame_exclusive": 1650
+    },
+    {
+      "scene": 4,
+      "text": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+      "speech_samples": 411991,
+      "frames": 569,
+      "voice_sha256": "c11cd1250a0723546ed3e3456ab5a6a7c44589c26800bc8006c2e49fc043cd33",
+      "lead_seconds": 0.04498866213151927,
+      "tail_seconds": 0.09614512471655329,
+      "quiet": {
+        "duration_sec": 9.342199546485261,
+        "longest_low_energy_gap_sec": 0.15,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 0.7,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "asr": {
+        "expected": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+        "transcribed": "Sekmen yang sudah diangkat kemudian digeser masuk kecelah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+        "word_error_rate": 0.1304,
+        "character_error_rate": 0.0072
+      },
+      "start_frame": 1650,
+      "end_frame_exclusive": 2219
+    },
+    {
+      "scene": 5,
+      "text": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+      "speech_samples": 425035,
+      "frames": 586,
+      "voice_sha256": "7c772c9a0e9ee17df0387f56242578326aaa3ed379a82b917b8a0c2b71498ca8",
+      "lead_seconds": 0.04498866213151927,
+      "tail_seconds": 0.08369614512471656,
+      "quiet": {
+        "duration_sec": 9.63798185941043,
+        "longest_low_energy_gap_sec": 0.21,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.12,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "asr": {
+        "expected": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+        "transcribed": "Setelah segmen terhubung dan sambungannya di kunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+        "word_error_rate": 0.087,
+        "character_error_rate": 0.0
+      },
+      "start_frame": 2219,
+      "end_frame_exclusive": 2805
+    },
+    {
+      "scene": 6,
+      "text": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+      "speech_samples": 416683,
+      "frames": 575,
+      "voice_sha256": "c7203003c387992b528c81f0ca78284e536bb5c523b9dad9262ab2f84f058e17",
+      "lead_seconds": 0.04498866213151927,
+      "tail_seconds": 0.08975056689342403,
+      "quiet": {
+        "duration_sec": 9.44859410430839,
+        "longest_low_energy_gap_sec": 0.25,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.22,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "asr": {
+        "expected": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+        "transcribed": "Proses ini dapat diulang sesuai rencangan keren. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidroli.",
+        "word_error_rate": 0.1304,
+        "character_error_rate": 0.0221
+      },
+      "start_frame": 2805,
+      "end_frame_exclusive": 3380
+    }
+  ],
+  "events": [
+    {
+      "frame": 511,
+      "kind": "phase_completion",
+      "scene": 1
+    },
+    {
+      "frame": 769,
+      "kind": "phase_completion",
+      "scene": 2
+    },
+    {
+      "frame": 1028,
+      "kind": "phase_completion",
+      "scene": 2
+    },
+    {
+      "frame": 1628,
+      "kind": "phase_completion",
+      "scene": 3
+    },
+    {
+      "frame": 2197,
+      "kind": "phase_completion",
+      "scene": 4
+    },
+    {
+      "frame": 2490,
+      "kind": "phase_completion",
+      "scene": 5
+    },
+    {
+      "frame": 2783,
+      "kind": "phase_completion",
+      "scene": 5
+    },
+    {
+      "frame": 3358,
+      "kind": "phase_completion",
+      "scene": 6
+    }
+  ],
+  "voice": "F1",
+  "atempo": 1.0,
+  "alignment": "ctc_aligned; known-text CTC timestamps, human review required",
+  "human_approved": false
+}

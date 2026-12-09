@@ -5,7 +5,7 @@
   "current_episode": "MADEVERSE-001",
   "episode_status": "approved",
   "production_branch": "studio/madeverse",
-  "migration_status": "pending_validation",
+  "migration_status": "archived_pending_video_validation",
   "skill_name": "madeverse-production",
   "skill_installation": "pending_verification",
   "next_episode_number": 2,
@@ -14,5 +14,6 @@
   "next_actions": [
     "Verify isolated workspace and install personal skill",
     "For next request, develop Episode02 topic and scene adapter"
-  ]
+  ],
+  "durable_inputs": "preserved_in_git_and_verified"
 }

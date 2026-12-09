@@ -1,0 +1,858 @@
+{
+  "model": "cahya/wav2vec2-large-xlsr-indonesian",
+  "revision": "fe66c9f1114e958d0c08de5dcc7e82bb8001d4a1",
+  "license": "Apache-2.0 model card",
+  "status": "ctc_aligned",
+  "method": "CTC Viterbi using Indonesian model listed by WhisperX, not WhisperX runtime",
+  "scenes": [
+    {
+      "scene": 1,
+      "words": [
+        {
+          "word": "Bagaimana",
+          "start": 0.12498866213151927,
+          "end": 0.5252886621315193,
+          "mean_token_probability": 0.9612
+        },
+        {
+          "word": "crane",
+          "start": 0.6052886621315193,
+          "end": 0.8053886621315193,
+          "mean_token_probability": 0.9951
+        },
+        {
+          "word": "bisa",
+          "start": 0.8854886621315193,
+          "end": 1.0655886621315191,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "membangun",
+          "start": 1.1255886621315192,
+          "end": 1.5258886621315193,
+          "mean_token_probability": 0.9959
+        },
+        {
+          "word": "dirinya",
+          "start": 1.5858886621315191,
+          "end": 1.9260886621315192,
+          "mean_token_probability": 0.9777
+        },
+        {
+          "word": "sendiri",
+          "start": 2.0260886621315195,
+          "end": 2.3062886621315193,
+          "mean_token_probability": 0.9753
+        },
+        {
+          "word": "semakin",
+          "start": 2.4063886621315196,
+          "end": 2.7465886621315194,
+          "mean_token_probability": 0.9932
+        },
+        {
+          "word": "tinggi?",
+          "start": 2.8265886621315195,
+          "end": 3.1067886621315193,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "Saat",
+          "start": 3.4869886621315196,
+          "end": 3.7270886621315196,
+          "mean_token_probability": 0.9894
+        },
+        {
+          "word": "gedung",
+          "start": 3.8271886621315194,
+          "end": 4.047288662131519,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "bertambah",
+          "start": 4.10738866213152,
+          "end": 4.4675886621315195,
+          "mean_token_probability": 0.9997
+        },
+        {
+          "word": "tinggi,",
+          "start": 4.54758866213152,
+          "end": 4.80778866213152,
+          "mean_token_probability": 0.9986
+        },
+        {
+          "word": "lengan",
+          "start": 5.107888662131519,
+          "end": 5.348088662131519,
+          "mean_token_probability": 0.9996
+        },
+        {
+          "word": "crane",
+          "start": 5.428088662131519,
+          "end": 5.60818866213152,
+          "mean_token_probability": 0.9971
+        },
+        {
+          "word": "harus",
+          "start": 5.66828866213152,
+          "end": 5.90838866213152,
+          "mean_token_probability": 0.9996
+        },
+        {
+          "word": "naik",
+          "start": 5.94838866213152,
+          "end": 6.14848866213152,
+          "mean_token_probability": 0.9614
+        },
+        {
+          "word": "juga.",
+          "start": 6.248588662131519,
+          "end": 6.448688662131519,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "Tapi",
+          "start": 6.76888866213152,
+          "end": 6.948988662131519,
+          "mean_token_probability": 0.9996
+        },
+        {
+          "word": "siapa",
+          "start": 7.04908866213152,
+          "end": 7.269188662131519,
+          "mean_token_probability": 0.9907
+        },
+        {
+          "word": "yang",
+          "start": 7.309188662131519,
+          "end": 7.4092886621315195,
+          "mean_token_probability": 0.9739
+        },
+        {
+          "word": "mengangkat",
+          "start": 7.4492886621315195,
+          "end": 7.809488662131519,
+          "mean_token_probability": 0.9455
+        },
+        {
+          "word": "bagian",
+          "start": 7.869488662131519,
+          "end": 8.12968866213152,
+          "mean_token_probability": 0.8463
+        },
+        {
+          "word": "atasnya?",
+          "start": 8.16968866213152,
+          "end": 8.609988662131519,
+          "mean_token_probability": 0.9757
+        }
+      ],
+      "mean_token_probability": 0.9815130434782608,
+      "review_required": false
+    },
+    {
+      "scene": 2,
+      "words": [
+        {
+          "word": "Menara",
+          "start": 8.988421995464853,
+          "end": 9.249021995464853,
+          "mean_token_probability": 0.5325
+        },
+        {
+          "word": "ini",
+          "start": 9.349221995464852,
+          "end": 9.509521995464853,
+          "mean_token_probability": 0.9993
+        },
+        {
+          "word": "tersusun",
+          "start": 9.629721995464852,
+          "end": 10.090721995464852,
+          "mean_token_probability": 0.9468
+        },
+        {
+          "word": "dari",
+          "start": 10.231021995464852,
+          "end": 10.431421995464852,
+          "mean_token_probability": 0.9774
+        },
+        {
+          "word": "segmen",
+          "start": 10.531621995464853,
+          "end": 10.812221995464853,
+          "mean_token_probability": 0.2473
+        },
+        {
+          "word": "baja.",
+          "start": 10.872321995464851,
+          "end": 11.152921995464853,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "Dengan",
+          "start": 11.553721995464851,
+          "end": 11.774221995464853,
+          "mean_token_probability": 0.9971
+        },
+        {
+          "word": "kaitnya",
+          "start": 11.834321995464853,
+          "end": 12.175021995464853,
+          "mean_token_probability": 0.9877
+        },
+        {
+          "word": "sendiri,",
+          "start": 12.275221995464852,
+          "end": 12.635921995464852,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "crane",
+          "start": 12.996721995464853,
+          "end": 13.197121995464851,
+          "mean_token_probability": 0.9823
+        },
+        {
+          "word": "mengangkat",
+          "start": 13.257221995464853,
+          "end": 13.638021995464852,
+          "mean_token_probability": 0.9987
+        },
+        {
+          "word": "satu",
+          "start": 13.718221995464852,
+          "end": 13.938621995464853,
+          "mean_token_probability": 0.9534
+        },
+        {
+          "word": "segmen",
+          "start": 14.038821995464852,
+          "end": 14.399621995464852,
+          "mean_token_probability": 0.2278
+        },
+        {
+          "word": "dari",
+          "start": 14.459721995464852,
+          "end": 14.620021995464853,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "tanah",
+          "start": 14.720221995464852,
+          "end": 14.960721995464851,
+          "mean_token_probability": 0.9997
+        },
+        {
+          "word": "menuju",
+          "start": 15.020821995464853,
+          "end": 15.341521995464852,
+          "mean_token_probability": 0.9391
+        },
+        {
+          "word": "rangka",
+          "start": 15.401621995464852,
+          "end": 15.682221995464852,
+          "mean_token_probability": 0.9096
+        },
+        {
+          "word": "pemanjat",
+          "start": 15.762421995464852,
+          "end": 16.283421995464852,
+          "mean_token_probability": 0.9711
+        },
+        {
+          "word": "di",
+          "start": 16.423721995464852,
+          "end": 16.46382199546485,
+          "mean_token_probability": 1.0
+        },
+        {
+          "word": "dekat",
+          "start": 16.564021995464852,
+          "end": 16.804521995464853,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "puncak.",
+          "start": 16.924721995464854,
+          "end": 17.345621995464853,
+          "mean_token_probability": 0.9966
+        }
+      ],
+      "mean_token_probability": 0.8888476190476191,
+      "review_required": true
+    },
+    {
+      "scene": 3,
+      "words": [
+        {
+          "word": "Di",
+          "start": 17.62508866213152,
+          "end": 17.68508866213152,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "sinilah",
+          "start": 17.78518866213152,
+          "end": 18.18538866213152,
+          "mean_token_probability": 0.9652
+        },
+        {
+          "word": "bagian",
+          "start": 18.30548866213152,
+          "end": 18.62568866213152,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "menariknya.",
+          "start": 18.68568866213152,
+          "end": 19.24608866213152,
+          "mean_token_probability": 0.8817
+        },
+        {
+          "word": "Rangka",
+          "start": 19.62628866213152,
+          "end": 19.90648866213152,
+          "mean_token_probability": 0.917
+        },
+        {
+          "word": "pemanjat",
+          "start": 19.98658866213152,
+          "end": 20.46688866213152,
+          "mean_token_probability": 0.9862
+        },
+        {
+          "word": "menuntun",
+          "start": 20.54688866213152,
+          "end": 20.96718866213152,
+          "mean_token_probability": 0.953
+        },
+        {
+          "word": "gerakan,",
+          "start": 21.047188662131518,
+          "end": 21.48748866213152,
+          "mean_token_probability": 0.9965
+        },
+        {
+          "word": "sementara",
+          "start": 21.90778866213152,
+          "end": 22.30798866213152,
+          "mean_token_probability": 0.8881
+        },
+        {
+          "word": "sistem",
+          "start": 22.40808866213152,
+          "end": 22.72828866213152,
+          "mean_token_probability": 0.9929
+        },
+        {
+          "word": "hidrolik",
+          "start": 22.78838866213152,
+          "end": 23.248588662131517,
+          "mean_token_probability": 0.9503
+        },
+        {
+          "word": "mendorong",
+          "start": 23.32868866213152,
+          "end": 23.82898866213152,
+          "mean_token_probability": 0.965
+        },
+        {
+          "word": "bagian",
+          "start": 23.88908866213152,
+          "end": 24.28928866213152,
+          "mean_token_probability": 0.9996
+        },
+        {
+          "word": "atas",
+          "start": 24.36938866213152,
+          "end": 24.66958866213152,
+          "mean_token_probability": 0.9918
+        },
+        {
+          "word": "naik.",
+          "start": 24.70958866213152,
+          "end": 24.96978866213152,
+          "mean_token_probability": 0.9543
+        },
+        {
+          "word": "Celah",
+          "start": 25.249888662131518,
+          "end": 25.42998866213152,
+          "mean_token_probability": 0.9996
+        },
+        {
+          "word": "pun",
+          "start": 25.51008866213152,
+          "end": 25.63018866213152,
+          "mean_token_probability": 0.9997
+        },
+        {
+          "word": "terbuka",
+          "start": 25.69018866213152,
+          "end": 26.050388662131517,
+          "mean_token_probability": 0.9455
+        },
+        {
+          "word": "untuk",
+          "start": 26.27058866213152,
+          "end": 26.530688662131517,
+          "mean_token_probability": 0.9881
+        },
+        {
+          "word": "segmen",
+          "start": 26.61078866213152,
+          "end": 26.93098866213152,
+          "mean_token_probability": 0.308
+        },
+        {
+          "word": "baru.",
+          "start": 27.01108866213152,
+          "end": 27.21118866213152,
+          "mean_token_probability": 0.9997
+        }
+      ],
+      "mean_token_probability": 0.9372380952380952,
+      "review_required": true
+    },
+    {
+      "scene": 4,
+      "words": [
+        {
+          "word": "Segmen",
+          "start": 27.64518866213152,
+          "end": 27.96598866213152,
+          "mean_token_probability": 0.4013
+        },
+        {
+          "word": "yang",
+          "start": 28.04618866213152,
+          "end": 28.18648866213152,
+          "mean_token_probability": 0.9815
+        },
+        {
+          "word": "sudah",
+          "start": 28.28678866213152,
+          "end": 28.50728866213152,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "diangkat",
+          "start": 28.58748866213152,
+          "end": 28.98838866213152,
+          "mean_token_probability": 0.998
+        },
+        {
+          "word": "kemudian",
+          "start": 29.068588662131518,
+          "end": 29.42948866213152,
+          "mean_token_probability": 0.9715
+        },
+        {
+          "word": "digeser",
+          "start": 29.48958866213152,
+          "end": 29.99078866213152,
+          "mean_token_probability": 0.9744
+        },
+        {
+          "word": "masuk",
+          "start": 30.07098866213152,
+          "end": 30.33158866213152,
+          "mean_token_probability": 0.9548
+        },
+        {
+          "word": "ke",
+          "start": 30.391788662131518,
+          "end": 30.43188866213152,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "celah",
+          "start": 30.511988662131518,
+          "end": 30.67238866213152,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "tersebut.",
+          "start": 30.73258866213152,
+          "end": 31.13348866213152,
+          "mean_token_probability": 0.9696
+        },
+        {
+          "word": "Perhatikan",
+          "start": 31.27388866213152,
+          "end": 31.835188662131518,
+          "mean_token_probability": 0.9959
+        },
+        {
+          "word": "bagaimana",
+          "start": 31.91538866213152,
+          "end": 32.33638866213152,
+          "mean_token_probability": 0.9539
+        },
+        {
+          "word": "rangka",
+          "start": 32.41658866213152,
+          "end": 32.697188662131516,
+          "mean_token_probability": 0.9843
+        },
+        {
+          "word": "baja",
+          "start": 32.79748866213152,
+          "end": 33.05808866213152,
+          "mean_token_probability": 0.9984
+        },
+        {
+          "word": "baru",
+          "start": 33.17838866213152,
+          "end": 33.39888866213152,
+          "mean_token_probability": 0.9797
+        },
+        {
+          "word": "akhirnya",
+          "start": 33.49908866213152,
+          "end": 33.92008866213152,
+          "mean_token_probability": 0.9849
+        },
+        {
+          "word": "bertemu",
+          "start": 34.00028866213152,
+          "end": 34.36118866213152,
+          "mean_token_probability": 0.9991
+        },
+        {
+          "word": "dengan",
+          "start": 34.58168866213152,
+          "end": 34.80218866213152,
+          "mean_token_probability": 0.9493
+        },
+        {
+          "word": "menara",
+          "start": 34.86238866213152,
+          "end": 35.24328866213152,
+          "mean_token_probability": 0.9984
+        },
+        {
+          "word": "yang",
+          "start": 35.42368866213152,
+          "end": 35.54398866213152,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "berada",
+          "start": 35.64418866213152,
+          "end": 36.00508866213152,
+          "mean_token_probability": 0.9862
+        },
+        {
+          "word": "di",
+          "start": 36.10528866213152,
+          "end": 36.16548866213152,
+          "mean_token_probability": 0.9993
+        },
+        {
+          "word": "bawahnya.",
+          "start": 36.24568866213152,
+          "end": 36.72678866213152,
+          "mean_token_probability": 0.9812
+        }
+      ],
+      "mean_token_probability": 0.9591782608695653,
+      "review_required": false
+    },
+    {
+      "scene": 5,
+      "words": [
+        {
+          "word": "Setelah",
+          "start": 37.12852199546485,
+          "end": 37.38902199546485,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "segmen",
+          "start": 37.44912199546485,
+          "end": 37.72962199546485,
+          "mean_token_probability": 0.2716
+        },
+        {
+          "word": "terhubung",
+          "start": 37.78972199546485,
+          "end": 38.31072199546485,
+          "mean_token_probability": 0.9901
+        },
+        {
+          "word": "dan",
+          "start": 38.39082199546485,
+          "end": 38.51112199546485,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "sambungannya",
+          "start": 38.59122199546485,
+          "end": 39.09222199546485,
+          "mean_token_probability": 0.9551
+        },
+        {
+          "word": "dikunci,",
+          "start": 39.17232199546485,
+          "end": 39.61312199546485,
+          "mean_token_probability": 0.9887
+        },
+        {
+          "word": "bagian",
+          "start": 40.07402199546485,
+          "end": 40.43472199546485,
+          "mean_token_probability": 0.9532
+        },
+        {
+          "word": "atas",
+          "start": 40.49482199546485,
+          "end": 40.79532199546485,
+          "mean_token_probability": 0.9204
+        },
+        {
+          "word": "kembali",
+          "start": 40.83542199546485,
+          "end": 41.15602199546485,
+          "mean_token_probability": 0.9977
+        },
+        {
+          "word": "ditopang",
+          "start": 41.19612199546485,
+          "end": 41.69702199546485,
+          "mean_token_probability": 0.9903
+        },
+        {
+          "word": "oleh",
+          "start": 41.81722199546485,
+          "end": 42.01762199546485,
+          "mean_token_probability": 0.9924
+        },
+        {
+          "word": "menara",
+          "start": 42.07772199546485,
+          "end": 42.39832199546485,
+          "mean_token_probability": 0.92
+        },
+        {
+          "word": "yang",
+          "start": 42.47852199546485,
+          "end": 42.61872199546485,
+          "mean_token_probability": 0.9916
+        },
+        {
+          "word": "sekarang",
+          "start": 42.718921995464854,
+          "end": 43.05962199546485,
+          "mean_token_probability": 0.9984
+        },
+        {
+          "word": "lebih",
+          "start": 43.09962199546485,
+          "end": 43.30002199546485,
+          "mean_token_probability": 0.9996
+        },
+        {
+          "word": "tinggi.",
+          "start": 43.38022199546485,
+          "end": 43.66072199546485,
+          "mean_token_probability": 0.9726
+        },
+        {
+          "word": "Beban",
+          "start": 44.00132199546485,
+          "end": 44.241821995464846,
+          "mean_token_probability": 0.9539
+        },
+        {
+          "word": "tidak",
+          "start": 44.30192199546485,
+          "end": 44.48222199546485,
+          "mean_token_probability": 0.9743
+        },
+        {
+          "word": "lagi",
+          "start": 44.52232199546485,
+          "end": 44.70262199546485,
+          "mean_token_probability": 0.969
+        },
+        {
+          "word": "bergantung",
+          "start": 44.76272199546485,
+          "end": 45.26372199546485,
+          "mean_token_probability": 0.9666
+        },
+        {
+          "word": "pada",
+          "start": 45.34382199546485,
+          "end": 45.52422199546485,
+          "mean_token_probability": 0.9972
+        },
+        {
+          "word": "penopang",
+          "start": 45.60432199546485,
+          "end": 45.98502199546485,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "sementara.",
+          "start": 46.06522199546485,
+          "end": 46.50602199546485,
+          "mean_token_probability": 0.9886
+        }
+      ],
+      "mean_token_probability": 0.9474260869565218,
+      "review_required": true
+    },
+    {
+      "scene": 6,
+      "words": [
+        {
+          "word": "Proses",
+          "start": 46.834988662131515,
+          "end": 47.175288662131514,
+          "mean_token_probability": 0.8634
+        },
+        {
+          "word": "ini",
+          "start": 47.21538866213152,
+          "end": 47.33548866213152,
+          "mean_token_probability": 0.9979
+        },
+        {
+          "word": "dapat",
+          "start": 47.41558866213152,
+          "end": 47.63578866213152,
+          "mean_token_probability": 0.9997
+        },
+        {
+          "word": "diulang",
+          "start": 47.67578866213152,
+          "end": 48.016088662131516,
+          "mean_token_probability": 0.9728
+        },
+        {
+          "word": "sesuai",
+          "start": 48.09618866213152,
+          "end": 48.43648866213152,
+          "mean_token_probability": 0.9968
+        },
+        {
+          "word": "rancangan",
+          "start": 48.476488662131516,
+          "end": 48.896888662131516,
+          "mean_token_probability": 0.9855
+        },
+        {
+          "word": "crane.",
+          "start": 48.996988662131514,
+          "end": 49.27728866213152,
+          "mean_token_probability": 0.9021
+        },
+        {
+          "word": "Jadi,",
+          "start": 49.63758866213151,
+          "end": 49.837788662131516,
+          "mean_token_probability": 0.9974
+        },
+        {
+          "word": "satu",
+          "start": 50.358288662131514,
+          "end": 50.53838866213152,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "menara",
+          "start": 50.598488662131516,
+          "end": 50.83868866213152,
+          "mean_token_probability": 0.7554
+        },
+        {
+          "word": "bisa",
+          "start": 50.91878866213152,
+          "end": 51.098888662131515,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "terus",
+          "start": 51.178988662131516,
+          "end": 51.399188662131515,
+          "mean_token_probability": 0.9994
+        },
+        {
+          "word": "tumbuh",
+          "start": 51.49928866213152,
+          "end": 51.779588662131516,
+          "mean_token_probability": 0.9986
+        },
+        {
+          "word": "mengikuti",
+          "start": 51.859588662131515,
+          "end": 52.29998866213152,
+          "mean_token_probability": 0.9611
+        },
+        {
+          "word": "gedung",
+          "start": 52.400088662131516,
+          "end": 52.64028866213152,
+          "mean_token_probability": 0.9923
+        },
+        {
+          "word": "yang",
+          "start": 52.66038866213152,
+          "end": 52.78048866213152,
+          "mean_token_probability": 0.9994
+        },
+        {
+          "word": "dibangunnya,",
+          "start": 52.800488662131514,
+          "end": 53.340988662131515,
+          "mean_token_probability": 0.815
+        },
+        {
+          "word": "berkat",
+          "start": 53.801388662131515,
+          "end": 54.12168866213152,
+          "mean_token_probability": 0.9834
+        },
+        {
+          "word": "rangka",
+          "start": 54.141688662131514,
+          "end": 54.381888662131516,
+          "mean_token_probability": 0.9079
+        },
+        {
+          "word": "pemanjat",
+          "start": 54.50198866213152,
+          "end": 54.982488662131516,
+          "mean_token_probability": 0.9999
+        },
+        {
+          "word": "dan",
+          "start": 55.062488662131514,
+          "end": 55.202688662131514,
+          "mean_token_probability": 0.9998
+        },
+        {
+          "word": "sistem",
+          "start": 55.322788662131515,
+          "end": 55.64308866213152,
+          "mean_token_probability": 0.9301
+        },
+        {
+          "word": "hidrolik.",
+          "start": 55.68308866213152,
+          "end": 56.243588662131515,
+          "mean_token_probability": 0.3578
+        }
+      ],
+      "mean_token_probability": 0.931108695652174,
+      "review_required": false
+    }
+  ],
+  "errors": [],
+  "review_required": true,
+  "weights_sha256": "c5040535ffd0d67f26d24fbebbc3b9c887450085e7014c9294e25494d7b3954b"
+}

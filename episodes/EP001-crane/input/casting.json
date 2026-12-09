@@ -1,0 +1,109 @@
+{
+  "selected": "F1",
+  "control": "M1",
+  "model": {
+    "repo": "supertone-oss-archive/supertonic-3",
+    "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+    "sha256": {
+      "LICENSE": "0d944a9110fed9a9602d60e0423a272903e7bd21ab060490774efc77c2275e9f",
+      "README.md": "d414e4b085fb9989ebfd2b64f868ff861694022b4bdb805b09e702386dbdc7d5",
+      "config.json": "4099082b107a9d4029849ac76b89eca65e03732660969c2babe5bf308c7357f2",
+      "voice_styles/M1.json": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b",
+      "onnx/text_encoder.onnx": "c7befd5ea8c3119769e8a6c1486c4edc6a3bc8365c67621c881bbb774b9902ff",
+      "onnx/vocoder.onnx": "085de76dd8e8d5836d6ca66826601f615939218f90e519f70ee8a36ed2a4c4ba",
+      "onnx/duration_predictor.onnx": "c3eb91414d5ff8a7a239b7fe9e34e7e2bf8a8140d8375ffb14718b1c639325db",
+      "onnx/vector_estimator.onnx": "883ac868ea0275ef0e991524dc64f16b3c0376efd7c320af6b53f5b780d7c61c",
+      "onnx/unicode_indexer.json": "9bf7346e43883a81f8645c81224f786d43c5b57f3641f6e7671a7d6c493cb24f",
+      "onnx/tts.json": "42078d3aef1cd43ab43021f3c54f47d2d75ceb4e75f627f118890128b06a0d09"
+    }
+  },
+  "voice_style_hashes": {
+    "M1": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b",
+    "M2": "b76cbf62bac707c710cf0ae5aba5e31eea1a6339a9734bfae33ab98499534a50",
+    "M3": "ea1ac35ccb91b0d7ecad533a2fbd0eec10c91513d8951e3b25fbba99954e159b",
+    "F1": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2"
+  },
+  "asr": {
+    "repo": "Systran/faster-whisper-small",
+    "revision": "536b0662742c02347bc0e980a01041f333bce120"
+  },
+  "candidates": [
+    {
+      "voice": "M1",
+      "sha256": "d35283c8787fd6dd2fb62b525fac63c3254e25439f85309b2a14daba6bab1a51",
+      "preset_sha256": "e35604687f5d23694b8e91593a93eec0e4eca6c0b02bb8ed69139ab2ea6b0a5b",
+      "asr": {
+        "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Rangka baja menopang beban. Sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "transcribed": "Bagaimana keren bisa membangun dirinya sendiri semakin tinggi, rangka baja menopang beban, sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "word_error_rate": 0.0455,
+        "character_error_rate": 0.0069
+      },
+      "quiet": {
+        "duration_sec": 9.619909297052153,
+        "longest_low_energy_gap_sec": 0.16,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 0.87,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "score": 0.04831318594104307
+    },
+    {
+      "voice": "M2",
+      "sha256": "64d6cae2e10d08cee2621686e2d56a364e78a09c0cd72f72871385be15ef759a",
+      "preset_sha256": "b76cbf62bac707c710cf0ae5aba5e31eea1a6339a9734bfae33ab98499534a50",
+      "asr": {
+        "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Rangka baja menopang beban. Sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "transcribed": "bagaimana keren bisa membangun dirinya sendiri semakin tinggi. Rangka Baja menopang beban, sistem hydraulik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "word_error_rate": 0.0909,
+        "character_error_rate": 0.0278
+      },
+      "quiet": {
+        "duration_sec": 9.459909297052155,
+        "longest_low_energy_gap_sec": 0.15,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.0,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "score": 0.10343181405895689
+    },
+    {
+      "voice": "M3",
+      "sha256": "82fa2a11cb0d9b2ef62811829361739b77d89d8f25f5f103c35de014f50d14bc",
+      "preset_sha256": "ea1ac35ccb91b0d7ecad533a2fbd0eec10c91513d8951e3b25fbba99954e159b",
+      "asr": {
+        "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Rangka baja menopang beban. Sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "transcribed": "Bagaimana keren bisa membangun dirinya sendiri semakin tinggi, rangka bajam menopang beban. Sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "word_error_rate": 0.0909,
+        "character_error_rate": 0.0139
+      },
+      "quiet": {
+        "duration_sec": 8.079909297052154,
+        "longest_low_energy_gap_sec": 0.19,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 0.82,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "score": 0.1261668140589569
+    },
+    {
+      "voice": "F1",
+      "sha256": "ea7245d2ec24f93c4ebf7a53b12fb12008fb13864b0ed6600ab22ab4eda6d117",
+      "preset_sha256": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2",
+      "asr": {
+        "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Rangka baja menopang beban. Sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "transcribed": "Bagaimana keren bisa membangun dirinya sendiri semakin tinggi, rangka baja menopang beban, sistem hidrolik membantu mengangkat bagian atas, lalu segmen baru disambungkan.",
+        "word_error_rate": 0.0455,
+        "character_error_rate": 0.0069
+      },
+      "quiet": {
+        "duration_sec": 9.609909297052154,
+        "longest_low_energy_gap_sec": 0.23,
+        "gaps_over_0_35_sec": 0,
+        "low_energy_sec": 1.11,
+        "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+      },
+      "score": 0.04811318594104308
+    }
+  ],
+  "note": "Automatic ranking estimates pronunciation and pacing; human audition pending. No emotional quality claims."
+}

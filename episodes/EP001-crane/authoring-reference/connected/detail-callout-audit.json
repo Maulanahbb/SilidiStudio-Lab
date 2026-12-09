@@ -1,0 +1,283 @@
+{
+  "frames": 3380,
+  "anchoredShots": 10,
+  "anchorFrames": 2526,
+  "connectedFrames": 2526,
+  "connectedShots": 10,
+  "anchorMismatch": 0,
+  "detachedTextFrames": 0,
+  "fullyReadableFrames": 1816,
+  "localLabelFrames": 425,
+  "localLabelShots": 2,
+  "headerLabelFrames": 2101,
+  "headerLabelShots": 8,
+  "otherGeometryHairlineFrames": 1661,
+  "maxOtherGeometryTracePixels": 525.2,
+  "headerBackgroundMachineryFrames": 1455,
+  "maxLeaderLengthPixels": 1254.65,
+  "maxSameTopologyRouteStepPixels": 1.49,
+  "shots": [
+    {
+      "shot": 1,
+      "owner": "mast4",
+      "title": "MODUL BAJA",
+      "sub": "Menambah tinggi menara",
+      "placement": "header",
+      "bar": {
+        "x": 58,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          160,
+          244
+        ]
+      },
+      "style": 4,
+      "connectedFrames": 241,
+      "fullyReadableFrames": 170,
+      "otherGeometryHairlineFrames": 241,
+      "meanOtherGeometryTracePixels": 140.84,
+      "maxOtherGeometryTracePixels": 176.76,
+      "headerBackgroundMachineryFrames": 241
+    },
+    {
+      "shot": 2,
+      "owner": "load",
+      "title": "SEGMEN BARU",
+      "sub": "Diangkat ke puncak",
+      "placement": "local",
+      "bar": {
+        "x": 588,
+        "y": 1304,
+        "w": 366,
+        "h": 98,
+        "edge": "L",
+        "placement": "local",
+        "dock": [
+          588,
+          1353
+        ]
+      },
+      "style": 0,
+      "connectedFrames": 192,
+      "fullyReadableFrames": 121,
+      "otherGeometryHairlineFrames": 0,
+      "meanOtherGeometryTracePixels": 0,
+      "maxOtherGeometryTracePixels": 0,
+      "headerBackgroundMachineryFrames": 0
+    },
+    {
+      "shot": 3,
+      "owner": "trolley",
+      "title": "TROLI PENGANGKAT",
+      "sub": "Mengatur posisi kait",
+      "placement": "local",
+      "bar": {
+        "x": 588,
+        "y": 278,
+        "w": 366,
+        "h": 98,
+        "edge": "L",
+        "placement": "local",
+        "dock": [
+          588,
+          327
+        ]
+      },
+      "style": 0,
+      "connectedFrames": 233,
+      "fullyReadableFrames": 162,
+      "otherGeometryHairlineFrames": 233,
+      "meanOtherGeometryTracePixels": 156.76,
+      "maxOtherGeometryTracePixels": 186.03,
+      "headerBackgroundMachineryFrames": 0
+    },
+    {
+      "shot": 4,
+      "owner": "hydraulic-body",
+      "title": "SILINDER HIDROLIK",
+      "sub": "Mendorong bagian atas",
+      "placement": "header",
+      "bar": {
+        "x": 58,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          160,
+          244
+        ]
+      },
+      "style": 4,
+      "connectedFrames": 274,
+      "fullyReadableFrames": 203,
+      "otherGeometryHairlineFrames": 274,
+      "meanOtherGeometryTracePixels": 270.18,
+      "maxOtherGeometryTracePixels": 291.88,
+      "headerBackgroundMachineryFrames": 274
+    },
+    {
+      "shot": 5,
+      "owner": "cage",
+      "title": "RANGKA PEMANJAT",
+      "sub": "Menuntun gerak naik",
+      "placement": "header",
+      "bar": {
+        "x": 58,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          160,
+          244
+        ]
+      },
+      "style": 2,
+      "connectedFrames": 274,
+      "fullyReadableFrames": 203,
+      "otherGeometryHairlineFrames": 135,
+      "meanOtherGeometryTracePixels": 15.82,
+      "maxOtherGeometryTracePixels": 53.92,
+      "headerBackgroundMachineryFrames": 0
+    },
+    {
+      "shot": 6,
+      "owner": "rail1",
+      "title": "REL PEMASUKAN",
+      "sub": "Menuntun modul ke celah",
+      "placement": "header",
+      "bar": {
+        "x": 58,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          160,
+          244
+        ]
+      },
+      "style": 4,
+      "connectedFrames": 258,
+      "fullyReadableFrames": 187,
+      "otherGeometryHairlineFrames": 258,
+      "meanOtherGeometryTracePixels": 213.59,
+      "maxOtherGeometryTracePixels": 300.76,
+      "headerBackgroundMachineryFrames": 258
+    },
+    {
+      "shot": 7,
+      "owner": "load",
+      "title": "MODUL BERGESER",
+      "sub": "Mengisi ruang baru",
+      "placement": "header",
+      "bar": {
+        "x": 430,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          838,
+          244
+        ]
+      },
+      "style": 3,
+      "connectedFrames": 259,
+      "fullyReadableFrames": 188,
+      "otherGeometryHairlineFrames": 259,
+      "meanOtherGeometryTracePixels": 314.09,
+      "maxOtherGeometryTracePixels": 525.2,
+      "headerBackgroundMachineryFrames": 148
+    },
+    {
+      "shot": 8,
+      "owner": "load",
+      "title": "BIDANG SAMBUNGAN",
+      "sub": "Segmen baru bertemu lama",
+      "placement": "header",
+      "bar": {
+        "x": 430,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          532,
+          244
+        ]
+      },
+      "style": 3,
+      "connectedFrames": 267,
+      "fullyReadableFrames": 196,
+      "otherGeometryHairlineFrames": 0,
+      "meanOtherGeometryTracePixels": 0,
+      "maxOtherGeometryTracePixels": 0,
+      "headerBackgroundMachineryFrames": 267
+    },
+    {
+      "shot": 9,
+      "owner": "load",
+      "title": "SAMBUNGAN MENARA",
+      "sub": "Meneruskan beban ke bawah",
+      "placement": "header",
+      "bar": {
+        "x": 58,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          466,
+          244
+        ]
+      },
+      "style": 1,
+      "connectedFrames": 267,
+      "fullyReadableFrames": 196,
+      "otherGeometryHairlineFrames": 0,
+      "meanOtherGeometryTracePixels": 0,
+      "maxOtherGeometryTracePixels": 0,
+      "headerBackgroundMachineryFrames": 267
+    },
+    {
+      "shot": 10,
+      "owner": "load",
+      "title": "MENARA BERTAMBAH",
+      "sub": "Satu modul lebih tinggi",
+      "placement": "header",
+      "bar": {
+        "x": 58,
+        "y": 146,
+        "w": 510,
+        "h": 98,
+        "edge": "B",
+        "placement": "header",
+        "dock": [
+          160,
+          244
+        ]
+      },
+      "style": 3,
+      "connectedFrames": 261,
+      "fullyReadableFrames": 190,
+      "otherGeometryHairlineFrames": 261,
+      "meanOtherGeometryTracePixels": 101.41,
+      "maxOtherGeometryTracePixels": 213.48,
+      "headerBackgroundMachineryFrames": 0
+    }
+  ],
+  "policy": "One continuous visible leader joins each verified object anchor to one text bar. Fixed bar/route family per shot. Local text sampled clear every frame; reserved header bar stays above critical focus envelope. Thin lines may cross other geometry when unavoidable, minimized and reported; no claim of pixel-perfect no-overlap.",
+  "limitations": "Mesh ray sampling with analytic site proxies; not exhaustive raster occlusion or human playback."
+}

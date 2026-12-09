@@ -1,0 +1,324 @@
+{
+  "frames": 3380,
+  "anchoredShots": 10,
+  "connectedShots": 10,
+  "connectedFrames": 2526,
+  "anchorMismatch": 0,
+  "detachedTextFrames": 0,
+  "fullyReadableFrames": 1816,
+  "localLabelShots": 10,
+  "localLabelFrames": 2526,
+  "headerLabelShots": 0,
+  "edgeDistribution": {
+    "L": 3,
+    "R": 3,
+    "T": 3,
+    "B": 1
+  },
+  "distinctDockEdges": 4,
+  "referenceShot2Preserved": true,
+  "meanLeaderPixels": 64.5,
+  "maxLeaderLengthPixels": 264.01,
+  "previousMaxLeaderLengthPixels": 1254.65,
+  "meanOtherGeometryTracePixels": 16.73,
+  "previousMeanOtherGeometryTracePixels": 123.42,
+  "otherGeometryHairlineFrames": 1629,
+  "barOverlapFrames": 2334,
+  "meanBarMachineOverlap": 0.57,
+  "maxBarStepPixels": 1.49,
+  "maxRouteStepPixels": 1.49,
+  "shots": [
+    {
+      "shot": 1,
+      "owner": "mast4",
+      "title": "MODUL BAJA",
+      "edge": "R",
+      "mode": "fixed",
+      "referencePreserved": false,
+      "connectedFrames": 241,
+      "fullyReadableFrames": 170,
+      "meanLeaderPixels": 66.63,
+      "maxLeaderPixels": 67.49,
+      "meanOtherTracePixels": 43.28,
+      "otherGeometryHairlineFrames": 241,
+      "barOverlapFrames": 241,
+      "meanBarMachineOverlap": 0.58,
+      "meanBarTargetOverlap": 0.15,
+      "representativeBar": {
+        "x": 58,
+        "y": 672.15,
+        "w": 342,
+        "h": 98,
+        "dock": [
+          400,
+          721.15
+        ],
+        "edge": "R",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 2,
+      "owner": "load",
+      "title": "SEGMEN BARU",
+      "edge": "L",
+      "mode": "fixed",
+      "referencePreserved": true,
+      "connectedFrames": 192,
+      "fullyReadableFrames": 121,
+      "meanLeaderPixels": 245.22,
+      "maxLeaderPixels": 264.01,
+      "meanOtherTracePixels": 0,
+      "otherGeometryHairlineFrames": 0,
+      "barOverlapFrames": 0,
+      "meanBarMachineOverlap": 0,
+      "meanBarTargetOverlap": 0,
+      "representativeBar": {
+        "x": 588,
+        "y": 1304,
+        "w": 366,
+        "h": 98,
+        "edge": "L",
+        "placement": "local",
+        "dock": [
+          588,
+          1353
+        ]
+      }
+    },
+    {
+      "shot": 3,
+      "owner": "trolley",
+      "title": "TROLI PENGANGKAT",
+      "edge": "T",
+      "mode": "tracked",
+      "referencePreserved": false,
+      "connectedFrames": 233,
+      "fullyReadableFrames": 162,
+      "meanLeaderPixels": 48,
+      "maxLeaderPixels": 48,
+      "meanOtherTracePixels": 0,
+      "otherGeometryHairlineFrames": 0,
+      "barOverlapFrames": 233,
+      "meanBarMachineOverlap": 0.76,
+      "meanBarTargetOverlap": 0.04,
+      "representativeBar": {
+        "x": 247.98,
+        "y": 740.93,
+        "w": 370,
+        "h": 98,
+        "dock": [
+          432.98,
+          740.93
+        ],
+        "edge": "T",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 4,
+      "owner": "hydraulic-body",
+      "title": "SILINDER HIDROLIK",
+      "edge": "R",
+      "mode": "fixed",
+      "referencePreserved": false,
+      "connectedFrames": 274,
+      "fullyReadableFrames": 203,
+      "meanLeaderPixels": 46.55,
+      "maxLeaderPixels": 51.66,
+      "meanOtherTracePixels": 35.27,
+      "otherGeometryHairlineFrames": 274,
+      "barOverlapFrames": 274,
+      "meanBarMachineOverlap": 0.56,
+      "meanBarTargetOverlap": 0,
+      "representativeBar": {
+        "x": 58,
+        "y": 885.29,
+        "w": 390,
+        "h": 98,
+        "dock": [
+          448,
+          934.29
+        ],
+        "edge": "R",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 5,
+      "owner": "cage",
+      "title": "RANGKA PEMANJAT",
+      "edge": "T",
+      "mode": "tracked",
+      "referencePreserved": false,
+      "connectedFrames": 274,
+      "fullyReadableFrames": 203,
+      "meanLeaderPixels": 48,
+      "maxLeaderPixels": 48,
+      "meanOtherTracePixels": 11.15,
+      "otherGeometryHairlineFrames": 229,
+      "barOverlapFrames": 274,
+      "meanBarMachineOverlap": 0.64,
+      "meanBarTargetOverlap": 0.16,
+      "representativeBar": {
+        "x": 241.7,
+        "y": 994.47,
+        "w": 376,
+        "h": 98,
+        "dock": [
+          429.7,
+          994.47
+        ],
+        "edge": "T",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 6,
+      "owner": "rail1",
+      "title": "REL PEMASUKAN",
+      "edge": "B",
+      "mode": "fixed",
+      "referencePreserved": false,
+      "connectedFrames": 258,
+      "fullyReadableFrames": 187,
+      "meanLeaderPixels": 49.57,
+      "maxLeaderPixels": 52.2,
+      "meanOtherTracePixels": 20.56,
+      "otherGeometryHairlineFrames": 258,
+      "barOverlapFrames": 258,
+      "meanBarMachineOverlap": 0.8,
+      "meanBarTargetOverlap": 0.07,
+      "representativeBar": {
+        "x": 266.39,
+        "y": 850.91,
+        "w": 366,
+        "h": 98,
+        "dock": [
+          449.39,
+          948.91
+        ],
+        "edge": "B",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 7,
+      "owner": "load",
+      "title": "MODUL BERGESER",
+      "edge": "L",
+      "mode": "tracked",
+      "referencePreserved": false,
+      "connectedFrames": 259,
+      "fullyReadableFrames": 188,
+      "meanLeaderPixels": 48,
+      "maxLeaderPixels": 48,
+      "meanOtherTracePixels": 1.17,
+      "otherGeometryHairlineFrames": 38,
+      "barOverlapFrames": 259,
+      "meanBarMachineOverlap": 0.62,
+      "meanBarTargetOverlap": 0.5,
+      "representativeBar": {
+        "x": 487.73,
+        "y": 876.65,
+        "w": 346,
+        "h": 98,
+        "dock": [
+          487.73,
+          925.65
+        ],
+        "edge": "L",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 8,
+      "owner": "load",
+      "title": "BIDANG SAMBUNGAN",
+      "edge": "T",
+      "mode": "tracked",
+      "referencePreserved": false,
+      "connectedFrames": 267,
+      "fullyReadableFrames": 196,
+      "meanLeaderPixels": 48,
+      "maxLeaderPixels": 48,
+      "meanOtherTracePixels": 16,
+      "otherGeometryHairlineFrames": 267,
+      "barOverlapFrames": 267,
+      "meanBarMachineOverlap": 0.93,
+      "meanBarTargetOverlap": 0.01,
+      "representativeBar": {
+        "x": 284.7,
+        "y": 986.98,
+        "w": 394,
+        "h": 98,
+        "dock": [
+          481.7,
+          986.98
+        ],
+        "edge": "T",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 9,
+      "owner": "load",
+      "title": "SAMBUNGAN MENARA",
+      "edge": "R",
+      "mode": "fixed",
+      "referencePreserved": false,
+      "connectedFrames": 267,
+      "fullyReadableFrames": 196,
+      "meanLeaderPixels": 44.71,
+      "maxLeaderPixels": 45.36,
+      "meanOtherTracePixels": 32.74,
+      "otherGeometryHairlineFrames": 267,
+      "barOverlapFrames": 267,
+      "meanBarMachineOverlap": 0.45,
+      "meanBarTargetOverlap": 0,
+      "representativeBar": {
+        "x": 58,
+        "y": 854.92,
+        "w": 410,
+        "h": 98,
+        "dock": [
+          468,
+          903.92
+        ],
+        "edge": "R",
+        "placement": "local"
+      }
+    },
+    {
+      "shot": 10,
+      "owner": "load",
+      "title": "MENARA BERTAMBAH",
+      "edge": "L",
+      "mode": "fixed",
+      "referencePreserved": false,
+      "connectedFrames": 261,
+      "fullyReadableFrames": 190,
+      "meanLeaderPixels": 48.73,
+      "maxLeaderPixels": 59.72,
+      "meanOtherTracePixels": 1.84,
+      "otherGeometryHairlineFrames": 55,
+      "barOverlapFrames": 261,
+      "meanBarMachineOverlap": 0.23,
+      "meanBarTargetOverlap": 0.09,
+      "representativeBar": {
+        "x": 575.41,
+        "y": 808.66,
+        "w": 366,
+        "h": 98,
+        "dock": [
+          575.41,
+          857.66
+        ],
+        "edge": "L",
+        "placement": "local"
+      }
+    }
+  ],
+  "policy": "All bars local, varied by composition, including top/bottom/side docking. Exact screenshot-reference shot 02 kept. Intentional limited overlay allowed; avoid covering anchor, title region, bottom diagrams and unrelated structure where possible. Stable placement family per shot; no more than two bends; continuous leader ends at bar.",
+  "limitations": "Sampled projected machine ray/occupancy proxies, not pixel-perfect occlusion. Partial coverage is permitted by Maul; human visual review required."
+}

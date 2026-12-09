@@ -1,0 +1,437 @@
+{
+  "voice": "F1",
+  "model_revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+  "voice_style_sha256": "bbdec6ee00231c2c742ad05483df5334cab3b52fda3ba38e6a07059c4563dbc2",
+  "noise_generator_enabled": false,
+  "ambience_peak": 0.0,
+  "raw_speech_seconds": 55.57469387755102,
+  "duration": 56.333333333333336,
+  "atempo": 1.0,
+  "narration_coverage": 0.9855182546391338,
+  "quiet": {
+    "duration_sec": 56.333333333333336,
+    "longest_low_energy_gap_sec": 0.31,
+    "gaps_over_0_35_sec": 0,
+    "low_energy_sec": 7.84,
+    "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+  },
+  "mean_fitted_wer": 0.09626666666666667,
+  "asr_revision": "536b0662742c02347bc0e980a01041f333bce120",
+  "scenes": [
+    {
+      "id": 1,
+      "text": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+      "selected": {
+        "file": "01_phrases.wav",
+        "sha256": "3d1ad68271358e093ed55edabc370384d61a2d480172236bbe515fa51233ee1d",
+        "asr": {
+          "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+          "transcribed": "Bagaimana kren bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan kren harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+          "word_error_rate": 0.0,
+          "character_error_rate": 0.0
+        },
+        "quiet": {
+          "duration_sec": 8.749909297052154,
+          "longest_low_energy_gap_sec": 0.16,
+          "gaps_over_0_35_sec": 0,
+          "low_energy_sec": 1.1,
+          "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+        },
+        "split": true,
+        "removed_quiet_sec": 0.0
+      },
+      "candidates": [
+        {
+          "file": "01_continuous.wav",
+          "sha256": "f05eb3dfbdbb3777950dda303b47c7dc51e90e370c708d477872157336205e19",
+          "asr": {
+            "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+            "transcribed": "Bagaimana keren bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan keren harus naik juga, tapi siapa yang mengangkat bagian atasnya?",
+            "word_error_rate": 0.087,
+            "character_error_rate": 0.0146
+          },
+          "quiet": {
+            "duration_sec": 9.619977324263038,
+            "longest_low_energy_gap_sec": 0.16,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.26,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": false,
+          "removed_quiet_sec": 0.47
+        },
+        {
+          "file": "01_phrases.wav",
+          "sha256": "3d1ad68271358e093ed55edabc370384d61a2d480172236bbe515fa51233ee1d",
+          "asr": {
+            "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+            "transcribed": "Bagaimana kren bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan kren harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+            "word_error_rate": 0.0,
+            "character_error_rate": 0.0
+          },
+          "quiet": {
+            "duration_sec": 8.749909297052154,
+            "longest_low_energy_gap_sec": 0.16,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.1,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": true,
+          "removed_quiet_sec": 0.0
+        }
+      ],
+      "fitted_asr": {
+        "expected": "Bagaimana crane bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan crane harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+        "transcribed": "Bagaimana keren bisa membangun dirinya sendiri semakin tinggi? Saat gedung bertambah tinggi, lengan keren harus naik juga. Tapi siapa yang mengangkat bagian atasnya?",
+        "word_error_rate": 0.087,
+        "character_error_rate": 0.0146
+      }
+    },
+    {
+      "id": 2,
+      "text": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+      "selected": {
+        "file": "02_continuous.wav",
+        "sha256": "314afcfa29febeef0cacc0d4e1b53a08ef3bfd18667378fb5c89710994d0376f",
+        "asr": {
+          "expected": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+          "transcribed": "Menara ini tersusun dari segmen baja, dengan kaitnya sendiri, keren mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+          "word_error_rate": 0.0476,
+          "character_error_rate": 0.0085
+        },
+        "quiet": {
+          "duration_sec": 8.48997732426304,
+          "longest_low_energy_gap_sec": 0.18,
+          "gaps_over_0_35_sec": 0,
+          "low_energy_sec": 1.22,
+          "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+        },
+        "split": false,
+        "removed_quiet_sec": 0.2
+      },
+      "candidates": [
+        {
+          "file": "02_continuous.wav",
+          "sha256": "314afcfa29febeef0cacc0d4e1b53a08ef3bfd18667378fb5c89710994d0376f",
+          "asr": {
+            "expected": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+            "transcribed": "Menara ini tersusun dari segmen baja, dengan kaitnya sendiri, keren mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+            "word_error_rate": 0.0476,
+            "character_error_rate": 0.0085
+          },
+          "quiet": {
+            "duration_sec": 8.48997732426304,
+            "longest_low_energy_gap_sec": 0.18,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.22,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": false,
+          "removed_quiet_sec": 0.2
+        },
+        {
+          "file": "02_phrases.wav",
+          "sha256": "70eb78291a73aac069cab8b690b2fbf1b98aad52b45473e9343aad2f59490014",
+          "asr": {
+            "expected": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+            "transcribed": "Menara ini tersusun dari segmen baja, dengan kaitnya sendiri, keren mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+            "word_error_rate": 0.0476,
+            "character_error_rate": 0.0085
+          },
+          "quiet": {
+            "duration_sec": 8.134943310657597,
+            "longest_low_energy_gap_sec": 0.22,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.18,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": true,
+          "removed_quiet_sec": 0.0
+        }
+      ],
+      "fitted_asr": {
+        "expected": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, crane mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat puncak.",
+        "transcribed": "Menara ini tersusun dari segmen baja. Dengan kaitnya sendiri, keren mengangkat satu segmen dari tanah menuju rangka pemanjat di dekat Puncak.",
+        "word_error_rate": 0.0476,
+        "character_error_rate": 0.0085
+      }
+    },
+    {
+      "id": 3,
+      "text": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+      "selected": {
+        "file": "03_continuous.wav",
+        "sha256": "6d77b7ecc43c1ae266bca5fc255ad7c719eb05477db4eb8d9023f3308b81faf3",
+        "asr": {
+          "expected": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+          "transcribed": "Di sinilah bagian menariknya, rangka pemanjat menuntun gerakan sementara sistem hidrolik mendorong bagian atas naik, celah pun terbuka untuk segmen baru.",
+          "word_error_rate": 0.0,
+          "character_error_rate": 0.0
+        },
+        "quiet": {
+          "duration_sec": 9.869977324263038,
+          "longest_low_energy_gap_sec": 0.27,
+          "gaps_over_0_35_sec": 0,
+          "low_energy_sec": 1.57,
+          "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+        },
+        "split": false,
+        "removed_quiet_sec": 0.47
+      },
+      "candidates": [
+        {
+          "file": "03_continuous.wav",
+          "sha256": "6d77b7ecc43c1ae266bca5fc255ad7c719eb05477db4eb8d9023f3308b81faf3",
+          "asr": {
+            "expected": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+            "transcribed": "Di sinilah bagian menariknya, rangka pemanjat menuntun gerakan sementara sistem hidrolik mendorong bagian atas naik, celah pun terbuka untuk segmen baru.",
+            "word_error_rate": 0.0,
+            "character_error_rate": 0.0
+          },
+          "quiet": {
+            "duration_sec": 9.869977324263038,
+            "longest_low_energy_gap_sec": 0.27,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.57,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": false,
+          "removed_quiet_sec": 0.47
+        },
+        {
+          "file": "03_phrases.wav",
+          "sha256": "115dcb2c17f8bc6f4b56934e9a55824d86c565356f1fb6e1f836d3cf2efe4437",
+          "asr": {
+            "expected": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+            "transcribed": "Di sinilah bagian menariknya, rangka pemanjat menuntung gerakan sementara sistem hidrolik mendorong bagian atas naik, celapun terbuka untuk segmen baru.",
+            "word_error_rate": 0.1429,
+            "character_error_rate": 0.0154
+          },
+          "quiet": {
+            "duration_sec": 8.529909297052154,
+            "longest_low_energy_gap_sec": 0.22,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.17,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": true,
+          "removed_quiet_sec": 0.0
+        }
+      ],
+      "fitted_asr": {
+        "expected": "Di sinilah bagian menariknya. Rangka pemanjat menuntun gerakan, sementara sistem hidrolik mendorong bagian atas naik. Celah pun terbuka untuk segmen baru.",
+        "transcribed": "Disinilah bagian menariknya. Rangka pemanjat menuntun gerakan sementara sistem hidrolik mendorong bagian atas naik, celah pun terbuka untuk segmen baru.",
+        "word_error_rate": 0.0952,
+        "character_error_rate": 0.0
+      }
+    },
+    {
+      "id": 4,
+      "text": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+      "selected": {
+        "file": "04_phrases.wav",
+        "sha256": "802c280bce87013ef8bcaed8e820ed1ad3b643f917c93287f3547e624ef1baef",
+        "asr": {
+          "expected": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+          "transcribed": "Sekmen yang sudah diangkat kemudian digeser masuk kecelah tersebut, perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+          "word_error_rate": 0.1304,
+          "character_error_rate": 0.0072
+        },
+        "quiet": {
+          "duration_sec": 9.344943310657596,
+          "longest_low_energy_gap_sec": 0.16,
+          "gaps_over_0_35_sec": 0,
+          "low_energy_sec": 0.75,
+          "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+        },
+        "split": true,
+        "removed_quiet_sec": 0.0
+      },
+      "candidates": [
+        {
+          "file": "04_continuous.wav",
+          "sha256": "50f61484a16ebccca392c929791eb34a1b5ae1b55ec2d7994c0b6f85ada7eda9",
+          "asr": {
+            "expected": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+            "transcribed": "Sekmen yang sudah diangkat kemudian digeser masuk kecelah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+            "word_error_rate": 0.1304,
+            "character_error_rate": 0.0072
+          },
+          "quiet": {
+            "duration_sec": 10.129977324263038,
+            "longest_low_energy_gap_sec": 0.28,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.12,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": false,
+          "removed_quiet_sec": 0.0
+        },
+        {
+          "file": "04_phrases.wav",
+          "sha256": "802c280bce87013ef8bcaed8e820ed1ad3b643f917c93287f3547e624ef1baef",
+          "asr": {
+            "expected": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+            "transcribed": "Sekmen yang sudah diangkat kemudian digeser masuk kecelah tersebut, perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+            "word_error_rate": 0.1304,
+            "character_error_rate": 0.0072
+          },
+          "quiet": {
+            "duration_sec": 9.344943310657596,
+            "longest_low_energy_gap_sec": 0.16,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 0.75,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": true,
+          "removed_quiet_sec": 0.0
+        }
+      ],
+      "fitted_asr": {
+        "expected": "Segmen yang sudah diangkat kemudian digeser masuk ke celah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+        "transcribed": "Sekmen yang sudah diangkat kemudian digeser masuk kecelah tersebut. Perhatikan bagaimana rangka baja baru akhirnya bertemu dengan menara yang berada di bawahnya.",
+        "word_error_rate": 0.1304,
+        "character_error_rate": 0.0072
+      }
+    },
+    {
+      "id": 5,
+      "text": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+      "selected": {
+        "file": "05_phrases.wav",
+        "sha256": "dcca5ce5ad11a1ec24d2acbcf70b055b641df093276be34792105ad6ee108155",
+        "asr": {
+          "expected": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+          "transcribed": "Setelah segmen terhubung dan sambungannya di kunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+          "word_error_rate": 0.087,
+          "character_error_rate": 0.0
+        },
+        "quiet": {
+          "duration_sec": 9.664943310657597,
+          "longest_low_energy_gap_sec": 0.23,
+          "gaps_over_0_35_sec": 0,
+          "low_energy_sec": 1.26,
+          "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+        },
+        "split": true,
+        "removed_quiet_sec": 0.0
+      },
+      "candidates": [
+        {
+          "file": "05_continuous.wav",
+          "sha256": "4c3efda793c6e86d0e41e8d61c08e8e6d744c81c40d555dd008ff37703b21e91",
+          "asr": {
+            "expected": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+            "transcribed": "Setelah segmen terhubung dan sambungannya di kunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+            "word_error_rate": 0.087,
+            "character_error_rate": 0.0
+          },
+          "quiet": {
+            "duration_sec": 10.009977324263039,
+            "longest_low_energy_gap_sec": 0.16,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.29,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": false,
+          "removed_quiet_sec": 0.4
+        },
+        {
+          "file": "05_phrases.wav",
+          "sha256": "dcca5ce5ad11a1ec24d2acbcf70b055b641df093276be34792105ad6ee108155",
+          "asr": {
+            "expected": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+            "transcribed": "Setelah segmen terhubung dan sambungannya di kunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+            "word_error_rate": 0.087,
+            "character_error_rate": 0.0
+          },
+          "quiet": {
+            "duration_sec": 9.664943310657597,
+            "longest_low_energy_gap_sec": 0.23,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.26,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": true,
+          "removed_quiet_sec": 0.0
+        }
+      ],
+      "fitted_asr": {
+        "expected": "Setelah segmen terhubung dan sambungannya dikunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+        "transcribed": "Setelah segmen terhubung dan sambungannya di kunci, bagian atas kembali ditopang oleh menara yang sekarang lebih tinggi. Beban tidak lagi bergantung pada penopang sementara.",
+        "word_error_rate": 0.087,
+        "character_error_rate": 0.0
+      }
+    },
+    {
+      "id": 6,
+      "text": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+      "selected": {
+        "file": "06_phrases.wav",
+        "sha256": "cc5aa1750a979c88acd48b3e01304855d987217847fa716adb5b5a9428e3cdd3",
+        "asr": {
+          "expected": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+          "transcribed": "Proses ini dapat diulang sesuai rencangan keren. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidroli.",
+          "word_error_rate": 0.1304,
+          "character_error_rate": 0.0221
+        },
+        "quiet": {
+          "duration_sec": 9.454943310657596,
+          "longest_low_energy_gap_sec": 0.25,
+          "gaps_over_0_35_sec": 0,
+          "low_energy_sec": 1.29,
+          "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+        },
+        "split": true,
+        "removed_quiet_sec": 0.0
+      },
+      "candidates": [
+        {
+          "file": "06_continuous.wav",
+          "sha256": "ea0fef46faf304a857252577c67e21dcc0248174604b0f5c10587019236c5f94",
+          "asr": {
+            "expected": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+            "transcribed": "Proses ini dapat diulang sesuai rancangan keren. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat terangka pemanjat dan sistem hydraulik.",
+            "word_error_rate": 0.1304,
+            "character_error_rate": 0.0441
+          },
+          "quiet": {
+            "duration_sec": 10.029977324263038,
+            "longest_low_energy_gap_sec": 0.31,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.47,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": false,
+          "removed_quiet_sec": 0.2
+        },
+        {
+          "file": "06_phrases.wav",
+          "sha256": "cc5aa1750a979c88acd48b3e01304855d987217847fa716adb5b5a9428e3cdd3",
+          "asr": {
+            "expected": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+            "transcribed": "Proses ini dapat diulang sesuai rencangan keren. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidroli.",
+            "word_error_rate": 0.1304,
+            "character_error_rate": 0.0221
+          },
+          "quiet": {
+            "duration_sec": 9.454943310657596,
+            "longest_low_energy_gap_sec": 0.25,
+            "gaps_over_0_35_sec": 0,
+            "low_energy_sec": 1.29,
+            "threshold": "10ms RMS below max(-56dBFS, 1.6% peak RMS); proxy not phonetic VAD"
+          },
+          "split": true,
+          "removed_quiet_sec": 0.0
+        }
+      ],
+      "fitted_asr": {
+        "expected": "Proses ini dapat diulang sesuai rancangan crane. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidrolik.",
+        "transcribed": "Proses ini dapat diulang sesuai rencangan keren. Jadi, satu menara bisa terus tumbuh mengikuti gedung yang dibangunnya, berkat rangka pemanjat dan sistem hidroli.",
+        "word_error_rate": 0.1304,
+        "character_error_rate": 0.0221
+      }
+    }
+  ],
+  "note": "ASR is a screening proxy; human audition required."
+}

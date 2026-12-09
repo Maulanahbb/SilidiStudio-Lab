@@ -1,0 +1,8 @@
+{
+  "frames": 3380,
+  "black_frames": 0,
+  "local_luma_candidates": [],
+  "local_edge_candidates": [],
+  "sha256": "9d36a5cfcfd863e47d7b28f0f412b678553d878b28d0e47399e77cbee7bf8fa9",
+  "note": "Temporal proxies, not guarantee of visual smoothness."
+}

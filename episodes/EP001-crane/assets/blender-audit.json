@@ -1,0 +1,24 @@
+{
+  "blender": "4.0.2",
+  "assets": [
+    {
+      "asset": "mast",
+      "original_meshes": 83,
+      "original_vertices": 3624,
+      "export_meshes": 3
+    },
+    {
+      "asset": "cage",
+      "original_meshes": 37,
+      "original_vertices": 2072,
+      "export_meshes": 3
+    },
+    {
+      "asset": "head",
+      "original_meshes": 86,
+      "original_vertices": 4784,
+      "export_meshes": 7
+    }
+  ],
+  "source": "original procedural bevelled meshes, not engineering CAD"
+}
