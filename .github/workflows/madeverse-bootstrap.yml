@@ -1,4 +1,4 @@
-name: MADEVERSE - Preserve and validate isolated production
+name: MADEVERSE - Preserve approved production inputs
 
 on:
   push:
@@ -20,18 +20,15 @@ env:
   GH_TOKEN: ${{ github.token }}
 
 jobs:
-  preserve-and-validate:
+  preserve:
     if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: true
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
-        with:
-          node-version: '22'
-      - name: Preserve exact approved inputs once
+      - name: Preserve exact approved inputs within content-only permission
         run: |
           set -euo pipefail
           if [ -f episodes/EP001-crane/assets/mast.glb ]; then
@@ -41,55 +38,10 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- episodes/EP001-crane .github/workflows/madeverse-validate.yml production/STATUS.json
+          # The workflow itself is installed through the authorized GitHub connector.
+          # This token only writes preserved episode data and status.
+          git add -- episodes/EP001-crane production/STATUS.json
           if ! git diff --cached --quiet; then
             git commit -m 'madeverse: preserve approved Episode 01 inputs permanently'
             git push origin HEAD:studio/madeverse
           fi
-      - name: Prepare isolated engine
-        run: |
-          set -euo pipefail
-          python3 tools/prepare_episode.py --episode EP001-crane
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-      - name: Install locked dependencies and check source/mechanics
-        working-directory: engine/remotion
-        run: |
-          set -euo pipefail
-          npm ci --ignore-scripts --no-audit --no-fund
-          npx --no-install tsc -p tsconfig.crane.json
-          npx --no-install tsx lab/crane_qa.ts output/detail-props.json public/crane-hybrid/settle.json output/geometry-C.json
-          cmp output/geometry-C.json ../../episodes/EP001-crane/plan/geometry-C.json
-          npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
-      - name: Render two actual video samples and repeat one
-        run: python3 tools/production.py smoke --sample validation
-      - name: Record successful migration
-        run: |
-          set -euo pipefail
-          python3 - <<'PY'
-          import json, os
-          from pathlib import Path
-          p=Path("production/STATUS.json")
-          status=json.loads(p.read_text())
-          status["migration_status"]="validated"
-          status["durable_inputs"]="preserved_in_git_and_verified"
-          status["migration_validation"]={"run_id":int(os.environ["GITHUB_RUN_ID"]),"scope":"source/input hashes, TypeScript, mechanical QA, bundle, two actual video samples and repeated pixel equality","full_rerender_performed":False}
-          p.write_text(json.dumps(status,indent=2)+"\n")
-          report=json.loads(Path("engine/remotion/output/validation-smoke/smoke-report.json").read_text())
-          Path("production/validation.json").write_text(json.dumps(report,indent=2)+"\n")
-          PY
-          git add -- production/STATUS.json production/validation.json
-          git commit -m 'madeverse: record successful isolated engine validation'
-          git push origin HEAD:studio/madeverse
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: madeverse-ep001-isolation-validation
-          path: |
-            engine/remotion/output/validation-smoke/
-            engine/remotion/output/prepare-report.json
-            engine/remotion/output/geometry-C.json
-          retention-days: 7
-          if-no-files-found: warn

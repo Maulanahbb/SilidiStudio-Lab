@@ -36,9 +36,6 @@ def main():
             shutil.copyfile(tmp/"connected"/name,out)
         result=verify_workspace()
         print(json.dumps(result,indent=2))
-    template=ROOT/"bootstrap"/"templates"/"madeverse-validate.yml"
-    target=ROOT/".github"/"workflows"/"madeverse-validate.yml"
-    shutil.copyfile(template,target)
     status_path=ROOT/"production"/"STATUS.json"
     status=json.loads(status_path.read_text())
     status["durable_inputs"]="preserved_in_git_and_verified"
