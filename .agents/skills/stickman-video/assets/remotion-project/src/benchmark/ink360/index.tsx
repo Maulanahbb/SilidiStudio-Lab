@@ -1,6 +1,7 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {AbsoluteFill,Composition,registerRoot,useCurrentFrame,useVideoConfig,delayRender,continueRender,cancelRender,staticFile} from "remotion";
 import * as T from "three";
+import {auditCollisionFrame, type SolidCollider} from "./collision";
 type V=T.Vector3;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const clamp=(a:number)=>Math.max(0,Math.min(1,a));
@@ -226,15 +227,22 @@ function world(scene:T.Scene,m:Materials){
 function parcelCart(scene:T.Scene){
  const oak=solid("#8e6745"),steel=solid("#425259",.6,.25),card=solid("#b59064"),tape=solid("#debf89"),rubber=solid("#27282c");
  const x=.70,z=.06;
- box(scene,x,.69,z,.94,.095,.63,oak);
- for(const dx of [-.39,.39])for(const dz of [-.245,.245]){box(scene,x+dx,.34,z+dz,.055,.60,.055,steel);mesh(scene,new T.CylinderGeometry(.075,.075,.06,18),rubber,x+dx,.09,z+dz).rotation.x=Math.PI/2}
- box(scene,x,.85,z,.48,.24,.39,card);box(scene,x,.973,z,.07,.006,.39,tape);
+ const colliders:SolidCollider[]=[];
+ const register=(name:string,o:T.Mesh,thickness=0)=>{colliders.push({name,object:o,thickness});return o};
+ register("cart.top",box(scene,x,.69,z,.94,.095,.63,oak));
+ for(const dx of [-.39,.39])for(const dz of [-.245,.245]){
+  register("cart.leg."+dx+"."+dz,box(scene,x+dx,.34,z+dz,.055,.60,.055,steel));
+  const wheel=mesh(scene,new T.CylinderGeometry(.075,.075,.06,18),rubber,x+dx,.09,z+dz);wheel.rotation.x=Math.PI/2;register("cart.wheel."+dx+"."+dz,wheel);
+ }
+ register("parcel.body",box(scene,x,.85,z,.48,.24,.39,card));
+ register("parcel.tape",box(scene,x,.973,z,.07,.006,.39,tape));
  const label=sign(scene,x+.005,.982,z+.02,.26,.15,"NORTH","#f3ebd7");label.rotation.x=-Math.PI/2;
  // dark readable lettering on real paper, independent of the package identity.
  const c=canvas(512,256),g=c.getContext("2d")!;g.fillStyle="#fbf6e6";g.fillRect(0,0,512,256);g.fillStyle="#293b3d";g.font="bold 90px Arial";g.textAlign="center";g.fillText("NORTH",256,113);for(let i=0;i<22;i++){g.fillRect(45+i*18,145,3+(i%4)*2,70)}
  (label.material as T.MeshBasicMaterial).map=texture(c);
  const proof=sign(scene,x,.835,z+.199,.29,.082,"D-104","#394c50");
- return {label,proof,base:v(x+.005,.982,z+.02)}
+ register("parcel.paper",label,.0015);
+ return {label,proof,base:v(x+.005,.982,z+.02),colliders};
 }
 type Runtime={r:T.WebGLRenderer;scene:T.Scene;camera:T.PerspectiveCamera;a:Actor;cart:ReturnType<typeof parcelCart>}
 async function materials(){
@@ -248,8 +256,8 @@ async function materials(){
 }
 function pose(rt:Runtime,f:number){
  const a=rt.a,t=f/30;
- const acquire=smooth((t-.03)/.27),returnHome=smooth((t-.76)/.31);
- const reach=acquire*(1-returnHome),contactActive=t>=.30&&t<=.76;
+ const acquire=smooth((t-.03)/.37),returnHome=smooth((t-.76)/.50);
+ const reach=acquire*(1-returnHome),contactActive=t>=.40&&t<=.76;
  const shock=smooth((t-.80)/.12)*(1-smooth((t-1.60)/.29));
  const glance=smooth((t-2.03)/.28)*(1-smooth((t-2.62)/.29));
  const smile=smooth((t-2.76)/.27),focus=(1-shock)*(1-.85*smile);
@@ -262,26 +270,36 @@ function pose(rt:Runtime,f:number){
  const blink=Math.max(0,1-Math.abs(t-3.19)/.065);
  paintFace(a.face,shock,focus,smile,.50*focus+.65*glance,blink);a.map.needsUpdate=true;
  // Authored pickup, physical release, then gravity. Recoil begins after detachment.
- const lift=t<=.76?.075*smooth((t-.33)/.22):Math.max(0,.075-4.905*(t-.76)*(t-.76));
+ const lift=t<=.76?.075*smooth((t-.40)/.19):Math.max(0,.075-4.905*(t-.76)*(t-.76));
  rt.cart.label.position.copy(rt.cart.base).add(v(0,lift,0));rt.cart.label.rotation.set(-Math.PI/2,0,0);rt.cart.label.updateMatrixWorld(true);
- const grabLocal=v(-.065,.018,0),gripLocal=v(0,-.045,.009);
+ // Contact is at the underside tangent of the actual dark palm, not inside the paper.
+ const grabLocal=v(-.105,.018,0),gripLocal=v(0,-.047,0);
  const propGrip=rt.cart.label.localToWorld(grabLocal.clone());
- const releaseGrip=rt.cart.base.clone().add(v(-.065,.075,-.018));
+ const releaseGrip=rt.cart.base.clone().add(v(-.105,.075,-.018));
  const footAnchors:V[]=[],footActual:V[]=[];
  let rightResidual=0;
  for(let i=0;i<2;i++){
   const s=i===0?-1:1,hand=a.arms[i].hand;
-  hand.rotation.set(0,0,s*.06);
+  hand.rotation.set(0,0,i===1?0:s*.06);
   const shoulder=a.root.worldToLocal(a.torso.localToWorld(v(s*.151,.39,0)));
-  const rest=v(s*.219,.69-.035*reach+.15*shock,.052+.04*shock);
-  const offset=gripLocal.clone().applyQuaternion(hand.quaternion);
+  let rest=v(s*.219,.69-.035*reach+.15*shock,.052+.04*shock);
   let want:V;
   if(i===1){
-   const onProp=a.root.worldToLocal(propGrip.clone()).sub(offset);
-   const released=a.root.worldToLocal(releaseGrip.clone()).sub(offset);
-   want=t<=.76?rest.clone().lerp(onProp,acquire):released.lerp(rest,returnHome);
+   // Wrist starts on the actor side of the tabletop, rises outside the parcel,
+   // reaches across ABOVE the lid, then retracts above the parcel before lowering.
+   // All waypoints are world-space to preserve clearance during torso recoil.
+   rest=v(.135,.69-.035*reach+.15*shock,.16+.04*shock);
+   const approach=v(.405,1.075,.135);
+   const onProp=propGrip.clone().sub(gripLocal);
+   const released=releaseGrip.clone().sub(gripLocal);
+   if(t<=.20)want=rest.clone().lerp(a.root.worldToLocal(approach.clone()),smooth(t/.20));
+   else if(t<=.40)want=a.root.worldToLocal(approach.clone().lerp(onProp,smooth((t-.20)/.20)));
+   else if(t<=.76)want=a.root.worldToLocal(onProp);
+   else if(t<=.96)want=a.root.worldToLocal(released.lerp(approach,smooth((t-.76)/.20)));
+   else want=a.root.worldToLocal(approach.clone()).lerp(rest,smooth((t-.96)/.30));
   }else want=rest.clone().add(v(-.018*focus,.055*shock,-.01));
-  const sol=solve(shoulder,want,.255,.265,v(s*.82,-.32,-.12));
+  // Positive-Z elbow pole makes the complete arm stay in front of the carton.
+  const sol=solve(shoulder,want,.255,.265,i===1?v(.12,.28,1):v(s*.82,-.32,-.12));
   bend(a.arms[i],shoulder,sol.b,sol.end);if(i===1)rightResidual=sol.error;
   // Root/torso can recoil while the planted shoe centres stay fixed in world space.
   const anchor=v(s*.112,.025,.035+s*.025).applyAxisAngle(v(0,1,0),yaw).add(base);footAnchors.push(anchor);
@@ -297,7 +315,8 @@ function pose(rt:Runtime,f:number){
  rt.scene.updateMatrixWorld(true);
  for(const leg of a.legs)footActual.push(leg.hand.getWorldPosition(v()));
  const gripWorld=a.arms[1].hand.localToWorld(gripLocal.clone());
- console.log("INK360_CONTACT",JSON.stringify({f,contactActive,gripWorld:gripWorld.toArray(),propGripWorld:propGrip.toArray(),palmReachError:rightResidual,footWorld:footActual.map(x=>x.toArray()),footAnchorWorld:footAnchors.map(x=>x.toArray())}));
+ const collision=auditCollisionFrame(a,rt.cart.colliders);
+ console.log("INK360_CONTACT",JSON.stringify({f,contactActive,gripWorld:gripWorld.toArray(),propGripWorld:propGrip.toArray(),palmReachError:rightResidual,footWorld:footActual.map(x=>x.toArray()),footAnchorWorld:footAnchors.map(x=>x.toArray()),collision}));
 }
 const Gate:React.FC=()=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig(),ref=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Ink360 real WebGL and licensed textures")),[rt,setRt]=useState<Runtime|null>(null),released=useRef(false);

@@ -82,12 +82,30 @@ def main():
         failures.append(f"non-deterministic repeated diagnostics: {sorted(set(conflicting))}")
 
     measurements, held, steps, foot_errors = [], [], [], []
+    collision_frames, collision_hits = [], []
+    expected_solids = {"cart.top", "parcel.body", "parcel.tape", "parcel.paper", "sidewalk"}
+    expected_parts = {"arm.0.tube", "arm.0.end.0", "arm.0.end.1", "arm.1.tube", "arm.1.end.0", "arm.1.end.1", "leg.0.tube", "leg.0.end.0", "leg.1.tube", "leg.1.end.0"}
     for frame in sorted(rows):
         row = rows[frame]
         item = {"f": frame, "contactActive": row["contactActive"],
                 "contactErrorM": distance(row["gripWorld"], row["propGripWorld"]),
                 "palmReachErrorM": float(row["palmReachError"])}
         measurements.append(item)
+        # A contact anchor is insufficient: hard fail missing or overlapping geometry.
+        try:
+            c = row["collision"]
+            if c["schema"] != 1 or set(c["parts"]) != expected_parts or len(c["colliders"]) != 13 or not expected_solids.issubset(c["colliders"]):
+                raise ValueError("incomplete collision registry")
+            if c["checkedPairs"] < 180 or c["toleranceM"] != .0005:
+                raise ValueError("collision pair coverage/tolerance invalid")
+            depth = float(c["maxPenetrationM"])
+            if not math.isfinite(depth) or depth < 0:
+                raise ValueError("invalid penetration depth")
+            collision_frames.append({"f":frame, **c})
+            if depth > .0005 or c["hits"]:
+                collision_hits.append({"f":frame,"depthM":depth,"worstPair":c["worstPair"],"hits":c["hits"]})
+        except (KeyError, TypeError, ValueError) as error:
+            failures.append(f"invalid/missing mesh collision QA at frame {frame}: {error}")
         if row["contactActive"]:
             held.append(item)
         if frame-1 in rows:
@@ -116,8 +134,16 @@ def main():
     if max_foot and max_foot["maxErrorM"] > args.max_foot_error:
         failures.append("planted foot deviates from authored world anchor")
 
+    if len(collision_frames) != args.frames:
+        failures.append("collision diagnostics do not cover every rendered frame")
+    if collision_hits:
+        failures.append(f"geometry collision at {len(collision_hits)} frames; inspect collisionHits before delivery")
     report = {
         "status":"pass" if not failures else "fail",
+        "collisionScope":"posed limb sections and hand/shoe bounds vs 12 interaction solids and sidewalk; head ellipsoid vs mesh triangles; torso hull vertex test outside joint seams; nonadjacent limb bounds",
+        "collisionFrames":len(collision_frames),
+        "worstCollision":max(collision_frames,key=lambda x:x["maxPenetrationM"],default=None),
+        "collisionHits":collision_hits,
         "scope":"world-space attachment, reach, trajectory continuity; not artistic approval",
         "expectedFrames":args.frames,"observedFrames":len(rows),
         "heldFrameCount":len(held),"missingFrames":missing,

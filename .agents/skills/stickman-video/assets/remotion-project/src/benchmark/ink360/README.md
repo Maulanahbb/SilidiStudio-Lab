@@ -31,3 +31,12 @@ This is a procedural art/action candidate, not a full skinned production rig, ph
 ## Framing correction after Run4 inspection
 
 Run4 rendered technically, but the opposite block lay outside the visible sightline and the actor foot overlapped a caster. This revision rotates the street to -2.35 radians, moves the near facade behind the camera, moves the van into frame, separates the cart from the planted feet, and adds a stronger torso lean/head counter-tilt before recovery. A soft fill lights the painted vehicle side; the head rim shading is more visible. The actual hand/foot gates are rerun after staging changes.
+
+## Collision correction — Maul review, 9 Dec 2026
+
+Maul accepts the improved art direction as a better candidate, but identified hand/parcel penetration in the actual render. This is not final artistic sign-off. The previous QA only verified contact-anchor coincidence, not the entire geometry.
+
+- Preserve the current character, wardrobe, textures, street and camera. Approach the paper from above with a world-space side waypoint, a forward elbow pole, and an actor-side rest pose. The palm underside touches the label's upper surface; contact and release are explicit, not an exemption for penetration.
+- **Mandatory delivery gate for this independent engine:** declare all relevant interaction solids and moving body parts, test the actual posed geometry on every native frame, and reject missing diagnostics or penetration over 0.5 mm. No intentional overlap except declared assembly seams and nonpenetrating contact. Check geometry, not only IK residual. Inspect flagged frames and human playback before acceptance.
+- `collision.ts` checks conservative per-tube-section world bounds, hand/shoe mesh bounds, cart and paper geometry, sidewalk, nonadjacent limb pairs, triangle/ellipsoid head intersection and sampled torso hull intersections outside the attached joint seams. `validate_contact.py` now fails the workflow on any reported intersection beyond the tolerance or missing coverage.
+- Scope: the registered interaction in this shot, not a universal guarantee about unregistered world props or arbitrary mesh-mesh contacts. Future scenes must register their interaction colliders, use suitable narrow-phase tests for new shapes, and retain the hard gate and visual QA. No publication authorization. Keep V5 and other engines unchanged.
