@@ -47,8 +47,9 @@ export function directCamera(c:CameraContext,fallback:CameraDirection):CameraDir
   case "false_relief":
    position=v(-.40,1.65,3.45);target=a.head.getWorldPosition(v()).lerp(v(-.31,.98,.10),.28);fov=37;points=actorA();break;
   case "stamp_reveal": {
-   if(u<.60){const az=lerp(.10,-.62,smooth(u/.60));position=v(-.20+3.20*Math.sin(az),1.92,Math.min(2.30,.15+3.20*Math.cos(az)));target=v(-.28,1.05,.05);fov=43;points=[...actorA(),...parcelPoints(A)];}
-   else{position=v(-1.70,1.20,.65);target=A.numbers[1].getWorldPosition(v());fov=35;points=parcelPoints(A);}
+   // Keep the reaction readable, then cut inside the supervisor's silhouette to the physical ID.
+   if(u<.60){position=v(-.25,1.70,lerp(3.15,2.95,smooth(u/.60)));target=a.head.getWorldPosition(v()).lerp(A.group.position.clone().add(v(0,.13,0)),.25);fov=38;points=[...actorA(),...parcelPoints(A)];}
+   else{position=v(-.95,1.12,.50);target=A.numbers[1].getWorldPosition(v());fov=43;points=[];for(const x of [-.12,.12])for(const y of [-.075,.075])points.push(A.numbers[1].localToWorld(v(x,y,0)));}
    break;
   }
   case "second_stamp":

@@ -60,7 +60,7 @@ jobs:
       - name: Inspect first look at critical beats
         run: |
           mkdir -p minute-out/first-look
-          for frame in 450 809 850 940 1440 1490 1690 1751; do
+          for frame in 809 850; do
             npx --no-install remotion still src/benchmark/ink360-minute/index.tsx Ink360MinutePreview "minute-out/first-look/frame-$frame.png" --frame="$frame" --props=minute-remix/audio/props.json --gl=swangle
           done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
