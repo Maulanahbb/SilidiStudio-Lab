@@ -1,0 +1,88 @@
+name: Ink360 Wrong Thief - new episode cinematic preview
+on:
+  push:
+    branches: [episode/ink360-wrong-thief-20261209]
+    paths:
+      - '.github/workflows/ink360-wrong-thief-render.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/world.ts'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/performance.part'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/derive.py'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/index.tsx'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/preflight.ts'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/qa.py'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ink360-wrong-thief-render
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48292328271
+          name: ink360-wrong-thief-voice
+          path: .agents/skills/stickman-video/assets/remotion-project/thief-voice
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48223673663
+          name: ink360-minute-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/thief-original-assets
+      - name: Verify V7 source and adapt rig to episode 02
+        run: |
+          set -euo pipefail
+          mkdir -p thief-render/source public/ink360 public/ink360-wrong-thief
+          python src/benchmark/ink360-fidelity-v7/unpack.py
+          python src/benchmark/ink360-wrong-thief/derive.py
+          cp thief-voice/voice/timeline.json src/benchmark/ink360-wrong-thief/timeline.json
+          cp -a thief-original-assets/textures/. public/ink360/
+          python -c 'import json,hashlib,pathlib; p=pathlib.Path("public/ink360"); assert all(hashlib.sha256((p/x["file"]).read_bytes()).hexdigest()==x["sha256"] for x in json.loads((p/"manifest.json").read_text()))'
+          cp -a src/benchmark/ink360-wrong-thief/. thief-render/source/
+          cp src/benchmark/ink360-fidelity-v7/{core.ts,director.ts} thief-render/source/
+          git rev-parse HEAD > thief-render/commit.txt
+      - name: Install locked renderer and media utilities
+        run: |
+          npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+          python -m pip install imageio-ffmpeg==0.6.0 numpy==2.4.6 soundfile==0.14.0
+      - name: Fix mix using original measured 1306-frame voice
+        run: |
+          set -euo pipefail
+          python src/benchmark/ink360-wrong-thief/mix_fixed.py --voice-dir thief-voice/voice --out thief-render/audio --audio-path ink360-wrong-thief/mix.wav
+          cp thief-render/audio/mix.wav public/ink360-wrong-thief/
+          cp thief-voice/voice/{voice_report.json,timeline.json,captions.srt} thief-render/
+          cp public/ink360/manifest.json thief-render/texture_manifest.json
+      - name: Preflight continuous geometry and save exact motion tracks
+        run: |
+          set -euo pipefail
+          npx --no-install tsx src/benchmark/ink360-wrong-thief/preflight.ts 2>&1 | tee thief-render/preflight.log
+          python src/benchmark/ink360-wrong-thief/qa.py
+      - name: Render full original 1306-frame episode preview
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render src/benchmark/ink360-wrong-thief/index.tsx WrongThiefPreview thief-render/Wrong_Thief_Preview.mp4 --gl=swangle --concurrency=2 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee thief-render/render.log
+      - name: Decode and temporal QA
+        run: python src/benchmark/ink360-wrong-thief/qa.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-wrong-thief-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/thief-render/
+          retention-days: 7
+          if-no-files-found: warn

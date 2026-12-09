@@ -1,0 +1,171 @@
+
+// Measured VO cues are authoritative for narrative time. Acting is independent of lens cuts.
+const H_TABLE=v(.60,0,-.61),H_COUNTER=v(2.30,0,-.73),H_RACK=v(-2.12,0,-1.61),H_DOOR=v(-2.65,0,2.45);
+const S_TABLE=v(-.73,0,-.52),M_BACK=v(2.37,0,-2.63),M_FRONT=v(1.66,0,-.78);
+const RACK=v(-2.58,1.64,-2.10),TABLEPHONE=v(.28,.782,-.045);
+const forward=(p:Pose,x:number,y:number,z:number)=>v(x,y,z).applyAxisAngle(Y,p.yaw).add(p.position);
+const faceOf=(p:Pose)=>p.position.clone().add(v(0,1.45,0));
+const QFlat=q(0,-PI/2),QUp=q(0);
+function basePose(position:V,yaw:number,face:Partial<FaceState>={},lean=.05):Pose{
+ return {position:position.clone(),yaw,hip:.66,lean,look:position.clone().add(v(Math.sin(yaw),1.40,Math.cos(yaw))),face};
+}
+function palm(p:Pose,i:number,xyz=[i===0?-.24:.24,.84,-.015],kind="neutral"):Contact{
+ return {point:forward(p,xyz[0],xyz[1],xyz[2]),rotation:q(p.yaw,0,(i===0?-1:1)*.08),kind};
+}
+function gripPhone(p:Phone,side:number,kind:string):Contact{
+ const rot=p.group.quaternion.clone(),axis=v(1,0,0).applyQuaternion(rot),point=p.group.position.clone().addScaledVector(axis,side*.044);
+ // wrist stays outside the thin case; the pad makes contact on its side.
+ const handRot=q(Math.atan2(-axis.z,axis.x)+(side<0?PI:0));
+ return {point,rotation:handRot,gripLocal:v(-.049,0,0),kind};
+}
+function centerOf(c:Contact){return c.point.clone().sub((c.gripLocal??v()).clone().applyQuaternion(c.rotation??q()))}
+function blendContact(a:Contact,b:Contact,u:number,lift=0,kind="approach"):Contact{
+ const t=smooth(u),rot=(a.rotation??q()).clone().slerp(b.rotation??q(),t),local=(a.gripLocal??v()).clone().lerp(b.gripLocal??v(),t);
+ const center=centerOf(a).lerp(centerOf(b),t).add(v(0,lift*Math.sin(PI*clamp(u)),0));
+ return {point:center.add(local.clone().applyQuaternion(rot)),rotation:rot,gripLocal:local,kind:u>=.999?b.kind:kind};
+}
+function restHands(p:Pose){p.hands=[palm(p,0),palm(p,1)];}
+function move(p:Pose,from:V,to:V,y0:number,y1:number,u:number){
+ u=clamp(u);const distance=from.distanceTo(to),yaw=angle(y0,y1,smooth(u));p.position=mix(from,to,smooth(u));p.yaw=yaw;
+ const cycles=Math.max(1,Math.ceil(distance/.46)),total=cycles*2,phase=u*total;
+ p.feet=[0,1].map(i=>{
+  const side=i===0?-1:1;
+  const anchor=(t:number)=>mix(from,to,smooth(t)).add(v(side*.108,.025,0).applyAxisAngle(Y,angle(y0,y1,smooth(t))));
+  let old=anchor(0);
+  for(let j=i;j<total;j+=2){const a=j/total,b=(j+1)/total,target=anchor(Math.min(1,(j+1.5)/total));if(u<a)return old;if(u<b){const k=(u-a)/(b-a);return old.clone().lerp(target,smooth(k)).add(v(0,.105*Math.sin(PI*k),0));}old=target;}
+  return old.clone().lerp(anchor(1),smooth((u-.90)/.10));
+ });
+ p.lean=.09+.10*Math.sin(PI*u);p.roll=.025*Math.sin(2*PI*phase)*Math.sin(PI*u);
+ p.hip=.65-.014*Math.sin(PI*u);restHands(p);
+}
+function pulse(u:number,a:number,b:number,c:number,d:number){return S(u,a,b)*(1-S(u,c,d))}
+function shotInfo(rt:DRuntime,f:number){const shot=rt.timeline.shots.find(s=>f>=s.startFrame&&f<s.endFrame)??rt.timeline.shots.at(-1)!;return {shot,u:clamp((f-shot.startFrame)/Math.max(1,shot.durationFrames-1))};}
+function actionState(rt:DRuntime,f:number){
+ const {shot,u}=shotInfo(rt,f),k=shot.key,w=rt.world,[A,B,C]=w.phones;
+ let c=basePose(H_TABLE,-.30,{focus:.55}),s=basePose(S_TABLE,.38,{focus:.36}),m=basePose(M_BACK,0,{focus:.25});
+ restHands(c);restHands(s);restHands(m);
+ s.look=faceOf(c);m.look=faceOf(c);c.look=faceOf(s);
+ w.coat.position.copy(RACK);w.coat.rotation.set(0,0,0);w.coat.updateMatrixWorld(true);
+ w.door.rotation.y=-PI*.47;
+ phonePose(A,TABLEPHONE,QFlat);A.group.visible=true;
+ phonePose(B,w.coat.localToWorld(v(.10,-.38,.134)),QUp);B.group.visible=true;
+ C.group.visible=false;
+ const heldA=(p:Pose,near=.27)=>{phonePose(A,forward(p,.105,.99,near),q(p.yaw));p.hands![1]=gripPhone(A,1,"hold-A");};
+ const heldB=(p:Pose)=>{phonePose(B,forward(p,-.11,.98,.26),q(p.yaw));p.hands![0]=gripPhone(B,-1,"hold-B");};
+ const heldC=(p:Pose)=>{C.group.visible=true;phonePose(C,forward(p,.09,1.00,.26),q(p.yaw));p.hands![1]=gripPhone(C,1,"hold-C");};
+ const order=["hook","rewind","coat","empty","spot","take","protest","proof","dismiss","police","question","dial","silence","ring","turn","reveal","compare","return","payoff"];
+ const index=order.indexOf(k);
+ // The hook is a flash-forward; the next cue explicitly rewinds.
+ if(k==="hook"||k==="take"){
+  const arrive=k==="hook"?1:S(u,0,.51);
+  if(k==="take")move(c,H_COUNTER,H_TABLE,-PI*.80,-.30,arrive);
+  c.face={focus:.78,anger:.55*S(u,.23,.46)};c.lean=.07+.30*pulse(u,.48,.60,.76,.95);
+  c.look=TABLEPHONE.clone().add(v(0,.02,0));
+  const r=k==="hook"?S(u,.02,.36):S(u,.53,.72),lift=k==="hook"?S(u,.36,.66):S(u,.72,.96);
+  const goal=forward(c,.105,.99,.27);
+  phonePose(A,mix(TABLEPHONE,goal,lift),QFlat.clone().slerp(q(c.yaw),lift));
+  c.hands![1]=blendContact(palm(c,1),gripPhone(A,1,"hold-A"),r,.09);
+  if(lift>.01)c.look=mix(c.look,faceOf(s),lift);
+  s.face={shock:.8*S(u,.45,.60),worry:.4*S(u,.55,.72)};
+  s.hands![1]=palm(s,1,[.24,.84+.13*S(u,.55,.73),.07],"protest");
+ }else if(k==="rewind"){
+  move(c,H_DOOR,H_RACK,PI,-2.12,S(u,.04,.98));c.face={focus:.35,smile:.12};
+  c.look=v(-2.58,1.30,-2.22);w.coat.position.copy(forward(c,-.34,1.05,.03));w.coat.rotation.y=c.yaw;w.coat.updateMatrixWorld(true);
+  c.hands![0]=palm(c,0,[-.32,1.03,.025],"carry-coat");phonePose(B,w.coat.localToWorld(v(.10,-.38,.134)),q(c.yaw));
+ }else if(k==="coat"){
+  const hang=S(u,0,.31);const start=forward(basePose(H_RACK,-2.12),-.34,1.05,.03);
+  w.coat.position.copy(mix(start,RACK,hang));w.coat.rotation.y=angle(-2.12,0,hang);w.coat.updateMatrixWorld(true);
+  c=basePose(H_RACK,-2.12,{focus:.28,smile:.16},.10);restHands(c);c.look=w.coat.position.clone().add(v(0,-.13,.06));
+  if(u<.43){const palmPoint=w.coat.position.clone().add(v(0,-.07,.09));c.hands![0]=blendContact(palm(c,0,[-.32,1.03,.025]),{point:palmPoint,rotation:q(c.yaw),kind:"hang-coat"},hang);if(u>.32)c.hands![0]=blendContact(c.hands![0]!,palm(c,0),S(u,.32,.43),.025);}
+  else move(c,H_RACK,H_COUNTER,-2.12,-PI*.80,S(u,.43,1));
+  phonePose(B,w.coat.localToWorld(v(.10,-.38,.134)),q(w.coat.rotation.y));
+  c.look=mix(c.look,faceOf(m),S(u,.42,.80));
+ }else if(k==="empty"||k==="spot"){
+  c=basePose(H_COUNTER,-PI*.80,{focus:.55,worry:.7*S(u,.18,.45)},.08);restHands(c);
+  if(k==="empty"){c.hands![1]=palm(c,1,[.21,.82,.10+.035*pulse(u,.12,.30,.66,.90)],"pocket-search");c.look=forward(c,.18,.73,.08);}
+  else {c.yaw=angle(-PI*.80,-1.12,S(u,.08,.45));restHands(c);c.look=mix(forward(c,.18,.73,.08),TABLEPHONE,S(u,.09,.40));c.face={focus:.78,worry:.25,shock:.45*pulse(u,.08,.25,.51,.75),anger:.28*S(u,.50,.90)};}
+ }else if(index>=6){
+  if(index<=13){
+   c=basePose(H_TABLE,-.30,{focus:.68,anger:.57},.07);restHands(c);heldA(c);
+   if(k==="protest"){s.face={shock:.55,worry:.65};s.hands![1]=palm(s,1,[.28,.94,.20+.07*pulse(u,.12,.27,.55,.85)],"reach-request");c.lean=-.08*pulse(u,.22,.40,.65,.95);heldA(c,.27-.055*pulse(u,.20,.39,.70,.96));}
+   if(k==="proof"){s.face={focus:.77,worry:.32};s.hands![1]=palm(s,1,[.28,1.04,.22],"point-screen");s.look=A.group.position.clone();c.look=A.group.position.clone();c.face={focus:.38,anger:.53};}
+   if(k==="dismiss"){c.headRoll=-.13*pulse(u,.05,.20,.65,.90);c.look=mix(A.group.position.clone(),faceOf(s),S(u,.10,.42));c.face={anger:.75,focus:.68};}
+   if(index>=9){
+    if(k==="police"){const t=S(u,.08,.94);const via=v(1.12,0,-2.62),exit=v(1.12,0,-.78);if(t<.30)move(m,M_BACK,via,0,-PI/2,t/.30);else if(t<.79)move(m,via,exit,-PI/2,0,(t-.30)/.49);else move(m,exit,M_FRONT,0,-.82,(t-.79)/.21);c.hands![0]=palm(c,0,[-.32,.85+.20*pulse(u,.06,.23,.62,.96),.09],"call-barista");}
+    else m=basePose(M_FRONT,-.82,{focus:.64,worry:.12},.05);
+    if(k!=="police")restHands(m);m.look=faceOf(c);c.look=faceOf(m);
+    if(index>=11){heldC(m);m.look=C.group.position.clone();if(k==="dial"){m.hands![0]=palm(m,0,[-.03,1.02,.26],"dial-gesture");m.face={focus:.82};}}
+    if(k==="question"){m.hands![0]=palm(m,0,[-.30,1.01,.15],"ask-number");c.face={focus:.70,anger:.40};}
+    if(k==="silence"){c.face={focus:.40,worry:.58*S(u,.20,.60)};c.look=A.group.position.clone();m.look=faceOf(c);}
+    if(k==="ring"){c.look=mix(A.group.position.clone(),RACK,S(u,.18,.47));c.face={shock:.88*S(u,.18,.40),worry:.45};s.look=RACK.clone();m.look=RACK.clone();const amp=.004*Math.sin(f*2.1)*pulse(u,.10,.22,.80,.97);B.group.position.x+=amp;B.group.updateMatrixWorld(true);}
+   }
+  }
+  if(index>=14){
+   m=basePose(M_FRONT,-.82,{focus:.5,smile:.16},.04);restHands(m);heldC(m);m.look=RACK.clone();s.look=RACK.clone();s.face={focus:.48,worry:.12};
+   if(k==="turn"){move(c,H_TABLE,H_RACK,-.30,-2.12,S(u,.05,.98));c.look=RACK.clone();c.face={shock:.62,worry:.56};heldA(c);}
+   else if(k==="reveal"||k==="compare"){
+    c=basePose(H_RACK,-2.12,{shock:.68,worry:.55},.12);restHands(c);heldA(c);c.look=B.group.position.clone();
+    if(k==="reveal"){const r=S(u,.03,.27),lift=S(u,.27,.68);const pocket=w.coat.localToWorld(v(.10,-.38,.134)),goal=forward(c,-.11,.98,.26);phonePose(B,mix(pocket,goal,lift),QUp.clone().slerp(q(c.yaw),lift));c.hands![0]=blendContact(palm(c,0),gripPhone(B,-1,"hold-B"),r,.055);c.look=B.group.position.clone();c.face={shock:.95*pulse(u,.18,.33,.76,.98),worry:.75};}
+    else {c.yaw=angle(-2.12,-.05,S(u,0,.38));restHands(c);heldA(c,.31);heldB(c);c.look=forward(c,0,1.0,.29);c.face={worry:.85,focus:.52,shock:.22*(1-S(u,.25,.60))};}
+   }else if(k==="return"){
+    const t=S(u,0,.60);move(c,H_RACK,H_TABLE,-.05,-.30,t);c.face={worry:.8,focus:.25};c.look=faceOf(s);heldB(c);
+    const set=S(u,.60,.82),release=S(u,.82,1),start=forward(c,.105,.99,.27);
+    phonePose(A,mix(start,TABLEPHONE,set),q(c.yaw).slerp(QFlat,set));
+    c.hands![1]=blendContact(gripPhone(A,1,"hold-A"),palm(c,1),release,.055,"return-withdraw");c.lean=.08+.24*pulse(u,.59,.71,.83,1);
+    s.face={focus:.45,smile:.18*S(u,.78,.98)};
+   }else{
+    c=basePose(H_TABLE,-.30,{worry:.64,smile:.14*S(u,.25,.65)},.09);restHands(c);heldB(c);c.look=mix(A.group.position.clone(),faceOf(s),S(u,.40,.85));c.headRoll=-.07;
+    s.face={focus:.30,smile:.54*S(u,.08,.45)};s.look=faceOf(c);m.face={smile:.32,focus:.25};m.look=faceOf(c);
+   }
+  }
+ }
+ return {c,s,m,shot,u};
+}
+function cameraAt(rt:DRuntime,f:number){
+ const {shot,u}=shotInfo(rt,f),k=shot.key,[A,B,C]=rt.world.phones,c=rt.courier,s=rt.supervisor,m=rt.barista;
+ const ch=c.head.getWorldPosition(v()),sh=s.head.getWorldPosition(v()),mh=m.head.getWorldPosition(v()),a=A.group.position.clone(),b=B.group.position.clone(),cp=C.group.position.clone();
+ let p:V,t:V,fov=43,key=k,focus:Phone|null=null,required:V[]=[];
+ const two=(x=0)=>{t=ch.clone().lerp(sh,.5);t.y=1.10;p=t.clone().add(v(x,.83,4.25));fov=48;required=[ch,sh];};
+ const face=(head:V,actor:Actor,side=.22)=>{t=head.clone().add(v(0,-.09,0));const facing=v(0,0,1).applyAxisAngle(Y,actor.root.rotation.y);p=t.clone().addScaledVector(facing,1.90).add(v(side,.20,0));fov=42;required=[head];};
+ const phoneInsert=(ph:Phone)=>{focus=ph;t=ph.group.position.clone();const n=v(0,0,1).applyQuaternion(ph.group.quaternion),right=v(1,0,0).applyQuaternion(ph.group.quaternion);p=t.clone().addScaledVector(n,.57).addScaledVector(right,.10).add(v(0,.075,0));fov=36;required=[t];};
+ if(k==="hook"){if(u<.34){key="hook-grab";t=a.clone().lerp(ch,.42);p=t.clone().add(v(.43,1.07,2.22));fov=44;required=[a,ch];}else{key="hook-accusation";two(.25);}}
+ else if(k==="rewind"){key="entry-tracking";t=c.root.position.clone().add(v(0,.91,0));p=t.clone().add(v(2.45,.62,2.95));fov=50;required=[ch];}
+ else if(k==="coat"){if(u<.43){key="coat-hang";t=rt.world.coat.position.clone().lerp(ch,.42);p=t.clone().add(v(1.30,.38,2.42));fov=46;required=[ch,rt.world.coat.position.clone()];}else{key="counter-follow";t=c.root.position.clone().add(v(0,.90,0));p=t.clone().add(v(lerp(-.4,.75,smooth(u)),.75,3.60));fov=49;required=[ch];}}
+ else if(k==="empty"){if(u<.38){key="empty-pocket";t=c.root.position.clone().add(v(.10,.87,0));p=t.clone().add(v(-1.36,.55,-.40));fov=44;required=[t];}else{key="missing-phone-reaction";face(ch,c,.18);}}
+ else if(k==="spot"){if(u<.43){key="spot-eye-line";face(ch,c,.12);}else{key="blue-case-match";phoneInsert(A);}}
+ else if(k==="take"){if(u<.53){key="march-tracking";t=c.root.position.clone().add(v(0,.90,0));p=t.clone().add(v(.80,.65,3.50));fov=47;required=[ch];}else{key="take-palm";t=a.clone().lerp(ch,.35);p=t.clone().add(v(.38,1.18,2.50));fov=46;required=[a,ch];}}
+ else if(k==="protest"){key=u<.48?"protest-two-shot":"pull-away-reverse";two(lerp(-.4,.30,smooth(u)));t.y=1.11;}
+ else if(k==="proof"){if(u<.35){key="point-at-proof";two(.10);}else{key="lockscreen-photo";phoneInsert(A);}}
+ else if(k==="dismiss"){key="refusal-close";face(ch,c,lerp(.18,-.10,smooth(u)));}
+ else if(k==="police"){key="barista-tracking";t=mh.clone().lerp(ch,.40);t.y=1.02;p=t.clone().add(v(.55,.78,4.45));fov=53;required=[mh,ch];}
+ else if(k==="question"){key="barista-question";t=mh.clone().lerp(ch,.45);t.y=1.17;p=t.clone().add(v(.10,.58,3.80));fov=46;required=[mh,ch];}
+ else if(k==="dial"){if(u<.35){key="barista-number";face(mh,m,.15);}else{key="dial-insert";phoneInsert(C);}}
+ else if(k==="silence"){if(u<.53){key="silent-phone";phoneInsert(A);}else{key="certainty-breaks";face(ch,c,.12);}}
+ else if(k==="ring"){if(u<.32){key="hears-ring";two(.18);}else{key="coat-ringtone-reveal";t=b.clone().add(v(0,.02,0));p=t.clone().add(v(.30,.12,1.05));fov=39;required=[b];}}
+ else if(k==="turn"){key="reverse-follow";t=c.root.position.clone().add(v(0,.95,0));const az=lerp(.35,-.60,smooth(u));p=t.clone().add(v(3.20*Math.sin(az),.69,3.20*Math.cos(az)));fov=50;required=[ch];}
+ else if(k==="reveal"){if(u<.47){key="retrieve-phone";t=b.clone().lerp(ch,.20);p=t.clone().add(v(.95,.85,2.12));fov=42;required=[b];}else{key="second-phone-shock";t=b.clone().lerp(ch,.48);p=t.clone().add(v(.74,.48,2.56));fov=43;required=[b,ch];}}
+ else if(k==="compare"){if(u<.40){key="guilty-face";face(ch,c,.18);}else{key="opposite-scratches";t=a.clone().lerp(b,.5);p=t.clone().add(v(.08,.15,1.23));fov=36;required=[a,b];}}
+ else if(k==="return"){if(u<.60){key="return-follow";t=c.root.position.clone().add(v(0,.91,0));p=t.clone().add(v(.65,.76,3.28));fov=48;required=[ch];}else{key="phone-return-contact";t=a.clone().lerp(ch,.32);p=t.clone().add(v(.24,1.13,2.53));fov=46;required=[a,ch];}}
+ else {key=u<.55?"stranger-relief":"final-regret";if(u<.55)two(-.24);else face(ch,c,.12);}
+ rt.camera.position.copy(p!);rt.camera.fov=fov;rt.camera.lookAt(t!);rt.camera.updateProjectionMatrix();rt.camera.updateMatrixWorld(true);
+ return {key,target:t!,required,focus};
+}
+const ray=new T.Raycaster();
+function rayVisible(rt:DRuntime,target:V,blockers:T.Object3D[],margin=.035){
+ const ndc=target.clone().project(rt.camera);if(Math.abs(ndc.x)>.98||Math.abs(ndc.y)>.98||ndc.z< -1||ndc.z>1)return false;
+ const d=target.distanceTo(rt.camera.position);if(d<.07)return false;ray.set(rt.camera.position,target.clone().sub(rt.camera.position).normalize());ray.near=.05;ray.far=Math.max(.051,d-margin);
+ return !ray.intersectObjects(blockers,true).some(hit=>hit.object.visible&&hit.distance<d-margin);
+}
+export function exportPlan(rt:DRuntime){buildMotionPlan(rt);return [...planCache.get(rt)!].map(([key,list])=>[key,list.map(x=>({pole:x.pole,b:x.b.toArray(),end:x.end.toArray(),error:x.error,offset:x.offset.toArray(),worldElbow:x.worldElbow.toArray(),cost:x.cost}))]);}
+export function loadPlan(rt:DRuntime,data:any){planCache.set(rt,new Map(data.map(([key,list]:any)=>[key,list.map((x:any)=>({...x,b:v(...x.b as [number,number,number]),end:v(...x.end as [number,number,number]),offset:v(...x.offset as [number,number,number]),worldElbow:v(...x.worldElbow as [number,number,number])}))])));}
+export function frameState(rt:DRuntime,f:number,timeline:Timeline){
+ buildMotionPlan(rt);const {c,s,m,shot,u}=actionState(rt,f),{obstacles}=obstaclesFor(rt),plan=planCache.get(rt)!;
+ const actors=[[rt.courier,c],[rt.supervisor,s],[rt.barista,m]] as [Actor,Pose][];
+ const result=actors.map(([a,p])=>poseActor(a,p,f/30,obstacles,f,plan));
+ rt.scene.updateMatrixWorld(true);const cam=cameraAt(rt,f);
+ const focal=cam.required.map(p=>p.clone().project(rt.camera).toArray());
+ let evidence:null|number=null;
+ if(cam.focus){const ph=cam.focus;const samples=[v(0,0,.014),v(-.024,.045,.014),v(.024,.045,.014),v(-.024,-.045,.014),v(.024,-.045,.014)].map(p=>ph.group.localToWorld(p));const blockers=[...actors.map(([a])=>a.root),...rt.world.blockers,...rt.world.phones.filter(p=>p!==ph&&p.group.visible).map(p=>p.group)];evidence=samples.filter(p=>rayVisible(rt,p,blockers,.018)).length/samples.length;}
+ const palmVis=[];for(const [a,p] of actors){for(let i=0;i<2;i++){const kind=p.hands?.[i]?.kind??"neutral";const active=(cam.key.includes("grab")||cam.key.includes("palm")||cam.key.includes("contact")||cam.key.includes("retrieve"))&&kind!=="neutral";if(active){const center=a.arms[i].hand.getWorldPosition(v());const blockers=[a.torso,...actors.filter(([b])=>b!==a).map(([b])=>b.root),...rt.world.blockers,...rt.world.phones.filter(p=>p.group.visible).map(p=>p.group)];palmVis.push({role:a.role,hand:i,kind,visible:rayVisible(rt,center,blockers,.032)});}}}
+ return {frame:f,cue:shot.key,key:cam.key,actors:result,focal,evidence,palmVis,phones:rt.world.phones.map(p=>({id:p.id,position:p.group.position.toArray(),visible:p.group.visible})),camera:rt.camera.position.toArray()};
+}
