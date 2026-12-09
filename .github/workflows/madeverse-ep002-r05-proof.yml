@@ -45,9 +45,11 @@ jobs:
           mkdir -p engine/remotion/output/ep002-r05 engine/remotion/public/ep002-assets r05-proof
           cp episodes/EP002-tunnel/candidates/R05/*.ts* engine/remotion/output/ep002-r05/
           cp episodes/EP001-crane/assets/{concrete-diff.jpg,concrete-normal.jpg,concrete-rough.jpg,environment.hdr} engine/remotion/public/ep002-assets/
-          if ! command -v blender >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends blender; fi
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          export PYTHONPATH=/usr/lib/python3/dist-packages
           blender --version | head -3
-          blender --background --factory-startup --python-exit-code 1 --python episodes/EP002-tunnel/candidates/R05/build-assets.py -- "$GITHUB_WORKSPACE/engine/remotion/public/ep002-assets"
+          blender --background --factory-startup --python-use-system-env --python-exit-code 1 --python-expr "import numpy; print(numpy.__version__)" --python episodes/EP002-tunnel/candidates/R05/build-assets.py -- "$GITHUB_WORKSPACE/engine/remotion/public/ep002-assets"
           cp engine/remotion/public/ep002-assets/asset-audit.json r05-proof/
           cp engine/remotion/public/ep002-assets/{grab-jaw.glb,grab-head.glb,dredger-vessel.glb} r05-proof/
           (cd r05-proof && sha256sum *.glb > assets.sha256)

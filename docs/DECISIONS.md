@@ -42,3 +42,5 @@ R02 full preview completed 3327 frames, verified SHA, full decode and audio pack
 
 ## 2026-12-09 — migrate hero geometry to authored Blender GLBs
 R04 dredging clip (308 frames) decoded, SHA and first-frame gate verified. Actual visuals still look like blocks and a soil slab; action is visible but insufficient visual quality. Keep R04 as comparison, do not promote. R05 adds original hollow clamshell jaw, articulated crosshead and marine crane vessel GLBs plus continuous excavation surface and a closer action-oriented camera. Test actual motion before expanding asset approach. No new paid tools, no change to approved EP001 or publication. Other R04 clips pending at this check.
+
+R05 first attempt run 48288168371 failed at Blender 4.0.2 GLTF export: distro Python lacked numpy. Targeted dependency fix adds python3-numpy and explicit Python path/preflight; enables Auto Smooth for weighted normals where supported. No GLB or MP4 from first run. R04 dry-dock 422 frames verified; forms/bulkheads move, material requires refinement. A 730-frame narrated R04 comparison excerpt is archived separately.

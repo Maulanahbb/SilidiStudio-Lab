@@ -137,12 +137,25 @@
       "decode": "pass",
       "first_frame_gate": true,
       "actual_video_review": "visible action; overly geometric grab/vessel, slab and disappearing block; not editorial pass"
+    },
+    "dry_dock": {
+      "artifact_id": 16274806929,
+      "sha256": "1cb4fbf87b7c75d633e7b5cce7a44b02a1fe32194767767606b932788cb61624",
+      "frames": 422,
+      "decode": "pass",
+      "first_frame_gate": true,
+      "actual_video_review": "Formwork and bulkhead movement readable; dark concrete texture and sparse modeling still need revision."
     }
   },
   "asset_development": {
     "id": "R05",
-    "status": "pending_proof",
+    "status": "asset_export_dependency_recovery_pending",
     "path": "episodes/EP002-tunnel/candidates/R05/",
-    "base_commit": "1eea360ac1377a9cb3f624dbaff6f4a0e4950bcf"
+    "base_commit": "1eea360ac1377a9cb3f624dbaff6f4a0e4950bcf",
+    "first_attempt": {
+      "run_id": 48288168371,
+      "status": "failure",
+      "cause": "Blender 4.0.2 distro glTF exporter missing numpy; no GLB export or MP4"
+    }
   }
 }

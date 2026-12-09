@@ -23,6 +23,7 @@ def box(name,p,s,m,bevel=.008):
     if bevel>0:
         mod=o.modifiers.new("rounded steel edges","BEVEL");mod.width=min(bevel,min(s)*.17);mod.segments=2
         bpy.ops.object.modifier_apply(modifier=mod.name)
+        if hasattr(o.data,"use_auto_smooth"):o.data.use_auto_smooth=True
         n=o.modifiers.new("weighted normals","WEIGHTED_NORMAL");n.keep_sharp=True;bpy.ops.object.modifier_apply(modifier=n.name)
     return o
 def beam(name,a,b,w,m,d=None):
@@ -62,6 +63,7 @@ def mesh(name,verts,faces,m,bevel=0):
     bpy.ops.object.mode_set(mode="EDIT");bpy.ops.mesh.select_all(action="SELECT");bpy.ops.mesh.normals_make_consistent(inside=False);bpy.ops.object.mode_set(mode="OBJECT")
     if bevel:
         md=ob.modifiers.new("fabricated edge radius","BEVEL");md.width=bevel;md.segments=2;bpy.ops.object.modifier_apply(modifier=md.name)
+        if hasattr(ob.data,"use_auto_smooth"):ob.data.use_auto_smooth=True
         md=ob.modifiers.new("weighted normals","WEIGHTED_NORMAL");md.keep_sharp=True;bpy.ops.object.modifier_apply(modifier=md.name)
     return ob
 def pin(name,a,b,r,m,segments=24):
