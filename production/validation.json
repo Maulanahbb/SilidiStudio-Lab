@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "project": "MADEVERSE",
+  "episode_id": "MADEVERSE-001",
+  "status": "passed",
+  "checked_date": "2026-12-09",
+  "timezone": "Asia/Jakarta",
+  "repository": "Maulanahbb/SilidiStudio-Lab",
+  "branch": "studio/madeverse",
+  "validated_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
+  "workflow_run": {
+    "id": 48223017943,
+    "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48223017943",
+    "conclusion": "success"
+  },
+  "validation_artifact": {
+    "id": 16245793038,
+    "name": "madeverse-ep001-isolation-validation",
+    "zip_bytes": 1647029,
+    "zip_sha256": "20fde231a44a4cc550e997ccd1ee2e9429f76e06d4bb0d13b04f827d1d20ed4e"
+  },
+  "checks": {
+    "source_and_frozen_input_hashes": "passed",
+    "prepare_episode": "passed",
+    "typescript": "passed",
+    "mechanical_report_matches_baseline": "passed",
+    "remotion_bundle": "passed",
+    "two_video_samples": "passed",
+    "repeated_video_raw_pixels_identical": "passed",
+    "sample_frames_visually_reviewed": [
+      682,
+      1792
+    ]
+  },
+  "sample_settings": {
+    "width": 540,
+    "height": 960,
+    "fps": 60,
+    "frames_per_clip": 5
+  },
+  "smoke_report": {
+    "status": "passed",
+    "mode": "validation",
+    "episode_id": "MADEVERSE-001",
+    "source_commit": "24e79e917dd23550ef59bdeea6ace2f6c5298be5",
+    "clips": [
+      {
+        "frame": 682,
+        "shot": 2,
+        "sha256": "e2938f8f85fd683a0c2c965cb0a04c7540a6d847d5afaba50fb41cd46d900aee"
+      },
+      {
+        "frame": 1792,
+        "shot": 6,
+        "sha256": "d3f343626d6c781fd870e492360bee742e0aac24a924bcded007c4bdadfa871b"
+      }
+    ],
+    "repeat_raw_pixel_sha256": "9e9aeef02a3487f28274d23eefb9b7acfc8c3d4149375821983bd44966ed7689",
+    "note": "Actual video-derived frames; sample/repeat check is not a full-motion review."
+  },
+  "limitations": [
+    "This migration check uses two short clips plus a repeated clip; it is not a full-motion or audio review.",
+    "The accepted 1080x1920/60fps master remains unchanged. No complete rerender was performed.",
+    "Legacy 04 / CRANE pixels remain in the accepted master; official registry identity is MADEVERSE-001."
+  ],
+  "approved_master_sha256": "9d36a5cfcfd863e47d7b28f0f412b678553d878b28d0e47399e77cbee7bf8fa9"
+}

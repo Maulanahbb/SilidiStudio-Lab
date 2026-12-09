@@ -5,17 +5,19 @@
   "current_episode": "MADEVERSE-001",
   "episode_status": "approved",
   "production_branch": "studio/madeverse",
-  "migration_status": "awaiting_remote_video_validation",
+  "migration_status": "validated",
   "skill_name": "madeverse-production",
   "skill_installation": "installed_and_verified",
   "next_episode_number": 2,
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Complete remote sample-video validation",
-    "Develop Episode02 topic and scene adapter when requested"
+    "Choose Episode 02 topic and develop its scene adapter when requested"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
-  "archive_validation_run_id": 48222807212
+  "archive_validation_run_id": 48222807212,
+  "validation_run_id": 48223017943,
+  "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
+  "validation_report": "production/validation.json"
 }
