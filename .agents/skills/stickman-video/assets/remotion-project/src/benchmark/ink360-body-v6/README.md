@@ -3,3 +3,6 @@ V5 hand staging is the comparison base, not a new approved global engine. Same 1
 
 ## V6.1 regression correction
 V6 native scene preview rendered successfully (157 frames). Leg/shoe/body proxy flags, foot reach flags and planted-foot slips all zero; however supervisor palm occlusion returned in 40/254 required samples, including 37 during the proposed end orbit. The corrected candidate restores the exact V5 camera corridors for reverse catch and recovery while retaining V6 tracking and acting in the earlier shots. Extra arm bend continuity penalty targets the f76 left-arm offset jump; no changes to authored catch timing or foot paths. Retain both runs and require actual visual review. The proposed end orbit is deliberately withheld, not claimed complete.
+
+## V6.2 controlled combination
+V6.1 restored critical hand visibility (0 flags, 254 required samples); the extra arm transition penalty introduced a tabletop intersection at frame 68 without fixing the frame 76 bend jump. Remove only that extra penalty to restore the exact collision-cleared V6 motion solve and retain the V6.1 camera corridors. No other changes. Render and check both gates rather than assuming the combination passes. The one rapid arm bend change remains a separate animation issue.

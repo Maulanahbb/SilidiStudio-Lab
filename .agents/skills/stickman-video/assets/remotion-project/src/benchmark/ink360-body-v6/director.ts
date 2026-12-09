@@ -96,7 +96,7 @@ function solveTrack(frames:ArmOption[][],isLeg=false):ArmOption[]{
    let best=Infinity,bestK=0;
    for(let k=0;k<prev.length;k++){
     const delta=curr[j].offset.distanceTo(prev[k].offset),worldDelta=curr[j].worldElbow.distanceTo(prev[k].worldElbow);
-    const transition=65*delta*delta+8*worldDelta*worldDelta+460*Math.max(0,delta-.045)**2+(isLeg?0:1900*Math.max(0,delta-.072)**2);
+    const transition=65*delta*delta+8*worldDelta*worldDelta+460*Math.max(0,delta-.045)**2;
     const value=cost[k]+transition+curr[j].cost;
     if(value<best){best=value;bestK=k;}
    }row.push(bestK);next.push(best);
