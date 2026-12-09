@@ -1,0 +1,44 @@
+name: Ink360 Wrong Thief - measured narration
+on:
+  push:
+    branches: [episode/ink360-wrong-thief-20261209]
+    paths:
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/**'
+      - '.github/workflows/ink360-wrong-thief-voice.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ink360-wrong-thief-voice
+  cancel-in-progress: false
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Preserve original episode production inputs
+        run: |
+          mkdir -p thief-out/inputs
+          cp .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/* thief-out/inputs/
+          git rev-parse HEAD > thief-out/inputs/commit.txt
+          python -m py_compile .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/*.py
+      - name: Install exact M1 voice dependencies
+        run: python -m pip install -r .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/requirements.txt
+      - name: Fresh locked Supertonic narration and measured timeline
+        run: python .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/synthesize.py --cues .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/cues.json --out thief-out/voice --audio-path ink360-wrong-thief/mix.wav
+      - name: Mix original score, continuous ambience and Foley
+        run: python .agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-wrong-thief/production/mix.py --voice-dir thief-out/voice --out thief-out/audio --audio-path ink360-wrong-thief/mix.wav
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-wrong-thief-voice
+          path: thief-out
+          retention-days: 7

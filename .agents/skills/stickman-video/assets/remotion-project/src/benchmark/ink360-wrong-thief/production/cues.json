@@ -1,0 +1,278 @@
+{
+  "episode_id": "INK360_WRONG_THIEF_02",
+  "title": "The Man Who Accused the Wrong Thief",
+  "content_status": "original_fiction",
+  "lab_id": "SHORTS",
+  "content_format": "SHORTS",
+  "channel_id": null,
+  "language": "en",
+  "voice": "M1",
+  "fps": 30,
+  "target_frames": 1800,
+  "timing_status": "pending_measured_voice",
+  "cues": [
+    {
+      "key": "hook",
+      "world": "cafe",
+      "text": "He grabbed a stranger's phone, convinced the man had stolen his.",
+      "events": [
+        {
+          "type": "catch",
+          "at": 0.35,
+          "gain": 0.45
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "rewind",
+      "world": "entry",
+      "text": "Minutes earlier, he had rushed into a cafe.",
+      "events": [
+        {
+          "type": "door_latch",
+          "at": 0.2,
+          "gain": 0.38
+        },
+        {
+          "type": "footsteps",
+          "at": 0.45,
+          "gain": 0.3
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 65
+    },
+    {
+      "key": "coat",
+      "world": "entry",
+      "text": "He hung his coat by the door and headed to the counter.",
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.28,
+          "gain": 0.25
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 65
+    },
+    {
+      "key": "empty",
+      "world": "counter",
+      "text": "Then he reached for his phone. His pocket was empty.",
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.4,
+          "gain": 0.3
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "spot",
+      "world": "cafe",
+      "text": "Across the room, he spotted a phone in the same blue case.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "take",
+      "world": "cafe",
+      "text": "He marched over and took it before the stranger could react.",
+      "events": [
+        {
+          "type": "footsteps",
+          "at": 0.25,
+          "gain": 0.35
+        },
+        {
+          "type": "tap",
+          "at": 0.72,
+          "gain": 0.5
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 65
+    },
+    {
+      "key": "protest",
+      "world": "cafe",
+      "text": "The stranger reached for it. The man pulled it away.",
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.48,
+          "gain": 0.2
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "proof",
+      "world": "cafe",
+      "text": "The stranger pointed at the photograph on the lock screen.",
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.48,
+          "gain": 0.28
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "dismiss",
+      "world": "cafe",
+      "text": "But the man barely looked. He was already convinced.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "police",
+      "world": "counter",
+      "text": "He called the barista over and demanded she call the police.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "question",
+      "world": "counter",
+      "text": "Instead, she asked him for his own phone number.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "dial",
+      "world": "counter",
+      "text": "He gave it to her. She dialed.",
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.68,
+          "gain": 0.28
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "silence",
+      "world": "cafe",
+      "text": "The phone in his hand didn't make a sound.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "ring",
+      "world": "entry",
+      "text": "But another phone began ringing behind him.",
+      "events": [
+        {
+          "type": "keys",
+          "at": 0.25,
+          "gain": 0.75
+        },
+        {
+          "type": "keys",
+          "at": 0.68,
+          "gain": 0.55
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "turn",
+      "world": "entry",
+      "text": "The sound was coming from the coat he'd left by the door.",
+      "events": [
+        {
+          "type": "footsteps",
+          "at": 0.6,
+          "gain": 0.25
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 65
+    },
+    {
+      "key": "reveal",
+      "world": "entry",
+      "text": "He reached inside and pulled out an identical blue phone.",
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.3,
+          "gain": 0.33
+        },
+        {
+          "type": "keys",
+          "at": 0.72,
+          "gain": 0.26
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 65
+    },
+    {
+      "key": "compare",
+      "world": "entry",
+      "text": "His phone had a scratch on the other corner.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    },
+    {
+      "key": "return",
+      "world": "cafe",
+      "text": "He walked back and returned the stranger's phone.",
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.7,
+          "gain": 0.35
+        }
+      ],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 65
+    },
+    {
+      "key": "payoff",
+      "world": "cafe",
+      "text": "He had come looking for a thief. He almost became one.",
+      "events": [],
+      "weight": 1,
+      "tail_seconds": 0.1,
+      "min_frames": 36
+    }
+  ]
+}
