@@ -88,7 +88,7 @@ function armChoices(a:Actor,p:Pose,i:number,moving:boolean,phase:number,obstacle
   return {pole:k,b:arm.b,end:arm.end,error:arm.error,offset,worldElbow:a.root.localToWorld(arm.b.clone()),cost:1800*[...hit,...handHit].reduce((n,h)=>n+h.depth*h.depth,0)+2.2*torsoCost+silhouetteCost+.013*(1-Math.cos(theta))};
  });
 }
-function solveTrack(frames:ArmOption[][]):ArmOption[]{
+function solveTrack(frames:ArmOption[][],isLeg=false):ArmOption[]{
  let cost=frames[0].map(x=>x.cost);const back:number[][]=[Array(POLE_STATES).fill(-1)];
  for(let f=1;f<frames.length;f++){
   const prev=frames[f-1],curr=frames[f],row:number[]=[],next:number[]=[];
@@ -96,7 +96,7 @@ function solveTrack(frames:ArmOption[][]):ArmOption[]{
    let best=Infinity,bestK=0;
    for(let k=0;k<prev.length;k++){
     const delta=curr[j].offset.distanceTo(prev[k].offset),worldDelta=curr[j].worldElbow.distanceTo(prev[k].worldElbow);
-    const transition=65*delta*delta+8*worldDelta*worldDelta+460*Math.max(0,delta-.045)**2;
+    const transition=65*delta*delta+8*worldDelta*worldDelta+460*Math.max(0,delta-.045)**2+(isLeg?0:1900*Math.max(0,delta-.072)**2);
     const value=cost[k]+transition+curr[j].cost;
     if(value<best){best=value;bestK=k;}
    }row.push(bestK);next.push(best);
@@ -157,7 +157,7 @@ export function buildMotionPlan(rt:DRuntime){
    }
   }
  }
- const plan:ArmPlan=new Map();for(const [key,frames] of inputs)plan.set(key,solveTrack(frames));
+ const plan:ArmPlan=new Map();for(const [key,frames] of inputs)plan.set(key,solveTrack(frames,key.includes(":leg:")));
  planCache.set(rt,plan);
  console.log("INK360_V4_PLAN",JSON.stringify({frames:COUNT,poleStates:POLE_STATES,tracks:[...plan].map(([key,frames])=>({key,maxBendOffsetDelta:Math.max(...frames.slice(1).map((x,i)=>x.offset.distanceTo(frames[i].offset))),maxWorldElbowDelta:Math.max(...frames.slice(1).map((x,i)=>x.worldElbow.distanceTo(frames[i].worldElbow)))}))}));
 }
@@ -236,8 +236,8 @@ function cameraAt(rt:DRuntime,f:number){
  else if(f<43){shot="quick_reaction";p=ch.clone().add(v(lerp(.42,.18,S(f,24,42)),.12,lerp(1.80,1.57,S(f,24,42))));t=ch.clone().add(v(0,-.09,0));fov=40;required=[ch]}
  else if(f<64){shot="two_palms_high_angle";p=v(.10,2.85,3.05);t=v(.05,1.0,.20);fov=50;required=[a,b]}
  else if(f<89){shot="fast_lunge_track";p=c.root.position.clone().add(v(lerp(.72,.10,S(f,64,88)),lerp(1.68,1.98,S(f,64,80)),lerp(3.65,3.05,S(f,64,80))));t=ch.clone().lerp(b,.56);t.y-=.19*(1-S(f,68,80));fov=lerp(49,45,S(f,64,80));required=[ch,b]}
- else if(f<113){shot="supervisor_reverse_catch";p=s.root.position.clone().add(v(lerp(-.45,-.10,S(f,89,104)),lerp(1.75,1.93,S(f,89,104)),lerp(3.35,3.10,S(f,89,104))));t=sh.clone().lerp(a,.55);fov=44;required=[sh,a]}
- else {shot="two_actor_recovery";const az=lerp(.02,.23,S(f,113,156)),r=lerp(5.70,5.95,S(f,113,156));p=v(r*Math.sin(az),lerp(2.10,2.43,S(f,113,156)),r*Math.cos(az));t=v(0,1.05,.12);fov=53;required=[ch,sh,a,b]}
+ else if(f<113){shot="supervisor_reverse_catch";p=s.root.position.clone().add(v(-.10,1.93,3.10));t=sh.clone().lerp(a,.55);fov=44;required=[sh,a]}
+ else {shot="two_actor_recovery";p=v(lerp(.12,-.20,S(f,113,156)),2.10,5.70);t=v(0,1.05,.12);fov=53;required=[ch,sh,a,b]}
  rt.camera.position.copy(p);rt.camera.fov=fov;rt.camera.lookAt(t);rt.camera.updateProjectionMatrix();rt.camera.updateMatrixWorld(true);
  return {shot,target:t,required:required.map(x=>x.clone().project(rt.camera).toArray())}
 }
