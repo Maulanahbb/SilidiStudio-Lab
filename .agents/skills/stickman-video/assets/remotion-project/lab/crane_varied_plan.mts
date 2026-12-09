@@ -105,11 +105,11 @@ function makeBar(a,q,mid){
  const dock=q.edge==="L"?[x,round(y+h/2)]:q.edge==="R"?[x+w,round(y+h/2)]:q.edge==="T"?[round(x+w*.5),y]:[round(x+w*.5),y+h];
  return {x,y,w,h,dock:pt(dock),edge:q.edge,placement:"local"};
 }
-function safeBar(a,b){
+function safeBar(a,b,approach=30){
  const [x,y]=a;
  const dx=Math.max(b.x-x,0,x-b.x-b.w),dy=Math.max(b.y-y,0,y-b.y-b.h);
  if(Math.hypot(dx,dy)<32)return false;
- if(b.edge==="L"&&x>b.x-30||b.edge==="R"&&x<b.x+b.w+30||b.edge==="T"&&y>b.y-30||b.edge==="B"&&y<b.y+b.h+30)return false;
+ if(b.edge==="L"&&x>b.x-approach||b.edge==="R"&&x<b.x+b.w+approach||b.edge==="T"&&y>b.y-approach||b.edge==="B"&&y<b.y+b.h+approach)return false;
  return b.x>=bounds.left&&b.x+b.w<=bounds.right+.01&&b.y>=bounds.top&&b.y+b.h<=bounds.bottom+.01;
 }
 function route(a,b,style){
@@ -142,7 +142,10 @@ function measure(r,b,owner,step){
 }
 function evalFrame(f,q,mid,owner,step=12){
  const a=old[f].anchor,b=q.reference?old[f].bar:makeBar(a,q,mid);
- if(!safeBar(a,b))return null;
+ // Exact shot-02 reference has minimum horizontal separation 22.62px
+ // but actual point-to-card distance remains safe (diagonal leader).
+ // Reuse only the approved cached bar/route; keep 30px for every new layout.
+ if(!safeBar(a,b,q.reference?20:30))return null;
  const r=q.reference?old[f].route:route(a,b,q.style);
  if(!r||r.length<2||r.length>4||distance(r[0],a)>.02||distance(r.at(-1),b.dock)>.02)return null;
  const m=measure(r,b,owner,step);
@@ -182,7 +185,7 @@ for(let shot=1;shot<=10;shot++){
   const score=sum/ids.length+(shot===2?0:order.indexOf(q.edge)*25+edges[q.edge]*20+(q.mode==="tracked"?18:0));
   if(!best||score<best.score)best={q,records,score};
  }
- if(!best)throw Error("No stable local connected card in shot "+shot);
+ if(!best)throw Error("No stable local connected card in shot "+shot+"; candidates="+choices.length+"; reference="+(shot===2));
  edges[best.q.edge]++;
  let length=0,other=0,occ=0,own=0,blocked=0,barBlocked=0,full=0,maxLength=0,prev=null;
  for(const v of best.records){
@@ -201,6 +204,10 @@ for(let shot=1;shot<=10;shot++){
   }
   prev=v;length+=v.line;other+=v.other;occ+=v.occupancy;own+=v.own;
   maxLength=Math.max(maxLength,v.line);maxLeader=Math.max(maxLeader,v.line);
+  if(shot===2&&JSON.stringify(result)!==JSON.stringify(p)){
+   // Compare substantive fields, ignoring property insertion order.
+   for(const key of ["anchor","route","bar","title","sub","tag","kind","alpha","draw","age","remaining"]){if(JSON.stringify(result[key])!==JSON.stringify(p[key]))throw Error("Reference changed "+f+" "+key);}
+  }
   frames[f]=result;connected++;
  }
  if(full<60)throw Error("Insufficient readable dwell in shot "+shot);
