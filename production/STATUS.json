@@ -3,7 +3,7 @@
   "timezone": "Asia/Jakarta",
   "active_engine_version": "1.0.0",
   "current_episode": "MADEVERSE-002",
-  "episode_status": "preview_recovery_requested",
+  "episode_status": "preview_rendered_pending_review",
   "production_branch": "studio/madeverse",
   "migration_status": "validated",
   "skill_name": "madeverse-production",
@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Read recovery run 48242791020 for live status; review new actual-video smoke",
-    "If full preview completes, verify/download and review before native render"
+    "Review EP002 MP4 with Maul",
+    "Improve candidate visual quality based on actual feedback; native final after approval"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -32,8 +32,9 @@
   "ep002_recovery_run": {
     "id": 48242791020,
     "commit": "095e5562d121b6335a9d95fcad3d0a1be7c629fd",
-    "status_at_check": "in_progress",
+    "status_at_check": "success",
     "scope": "540x960 60fps preview only",
-    "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020"
+    "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020",
+    "artifact_id": 16256986584
   }
 }

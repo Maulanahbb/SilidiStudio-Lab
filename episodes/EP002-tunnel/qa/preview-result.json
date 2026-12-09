@@ -1,0 +1,38 @@
+{
+  "run_id": 48242791020,
+  "artifact_id": 16256986584,
+  "source_commit": "095e5562d121b6335a9d95fcad3d0a1be7c629fd",
+  "filename": "MADEVERSE_EP02_Underwater_Tunnel_Preview_540p60.mp4",
+  "sha256": "15517f5e68cd626c5c67bd69d2df9b8cf3548c2f473f574f5eeebe25c66d908c",
+  "size_bytes": 13404179,
+  "width": 540,
+  "height": 960,
+  "fps": 60,
+  "total_frames": 3327,
+  "video_duration_seconds": 55.45,
+  "audio_duration_seconds": 55.5,
+  "technical_status": "passed_preview",
+  "editorial_status": "pending_maul_review",
+  "publication_status": "not_published",
+  "qa": {
+    "workflow_all_8_chunks_and_assemble": "success",
+    "download_sha256": "matched",
+    "repeat_exact_equal": false,
+    "repeat_max_mean_abs_rgb": 0.02678883744855967,
+    "repeat_max_fraction_pixels_over_8": 0.00010030864197530864,
+    "repeat_max_abs_rgb": 22,
+    "repeat_status": "passed_with_quantified_pixel_tolerance",
+    "anchor_inside_card_frames": 0,
+    "analytic_visible_frames": 3327,
+    "max_leader_pixels": 174.72999918882894,
+    "mean_asr_wer": 0.07718697227694905,
+    "visual_review": "Contact sheet reviewed, full motion and audio human review pending",
+    "improvement_candidates": [
+      "Concrete material and lighting",
+      "Water and environment realism",
+      "Camera variety and mechanical detail",
+      "Review F1 pronunciation"
+    ]
+  },
+  "note": "Preview only; procedural Three.js model; no native render or editorial approval. Episode 01 remains unchanged."
+}
