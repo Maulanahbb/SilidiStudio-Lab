@@ -1,0 +1,7 @@
+# Source ledger — verified 9 Dec 2026
+- ITA-AITES, Immersed Tunnel, https://tunnel.ita-aites.org/en/how-to-go-underground/construction-methods/subaquatic-tunnelling/immersed-tunnel: dry fabrication, temporary watertight bulkheads, transport, dredged trench, lowering, joining, dewatering inter-bulkhead space, hydrostatic compression of rubber seal, backfill.
+- ITA-AITES, Gina gasket glossary, https://tunnel.ita-aites.org/en/component/seoglossary/1-main-glossary/281-gasket: perimeter seal, compression and soft initial sealing nose; detailed seal geometry varies. Generic illustrative rectangle in preview, not a dimensioned Gina design.
+- Femern A/S, Building the tunnel, https://femern.com/the-construction/building-the-tunnel: actual project uses tugs, waterproof bulkheads and hydrostatic pressure after pumping out the inter-bulkhead space.
+- Femern A/S, First tunnel element prepared for immersion (22 April 2026), https://femern.com/press/news/first-tunnel-element-prepared-for-immersion/: ballast weight enables controlled immersion. No project-specific weights or dimensions included in the generic episode.
+- Reused concrete texture: EP001 approved Poly Haven material asset; local hash verified by EP001 lock. All new geometry, illustrations, arrows, audio bed and typography are authored for MADEVERSE.
+- Not all undersea tunnels use immersed tube construction. No certified engineering simulation, exact dimensions, operating instructions or claim of zero leakage.

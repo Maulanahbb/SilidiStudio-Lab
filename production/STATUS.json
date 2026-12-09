@@ -2,22 +2,25 @@
   "updated_date": "2026-12-09",
   "timezone": "Asia/Jakarta",
   "active_engine_version": "1.0.0",
-  "current_episode": "MADEVERSE-001",
-  "episode_status": "approved",
+  "current_episode": "MADEVERSE-002",
+  "episode_status": "preview_requested",
   "production_branch": "studio/madeverse",
   "migration_status": "validated",
   "skill_name": "madeverse-production",
   "skill_installation": "installed_and_verified",
-  "next_episode_number": 2,
+  "next_episode_number": 3,
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Choose Episode 02 topic and develop its scene adapter when requested"
+    "Review measured F1 narration and actual rendered EP002 preview",
+    "Refine visuals before native 1080p60 render; preserve EP001"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
   "archive_validation_run_id": 48222807212,
   "validation_run_id": 48223017943,
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
-  "validation_report": "production/validation.json"
+  "validation_report": "production/validation.json",
+  "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
+  "candidate_engine_feature": "Visual Guidance System v1"
 }

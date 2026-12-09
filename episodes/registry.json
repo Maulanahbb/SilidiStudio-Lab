@@ -3,7 +3,7 @@
   "channel_id": null,
   "lab_id": "SHORTS",
   "content_format": "SHORTS",
-  "next_episode_number": 2,
+  "next_episode_number": 3,
   "episodes": [
     {
       "episode_id": "MADEVERSE-001",
@@ -12,6 +12,15 @@
       "title": "Bagaimana Crane Bisa Membangun Dirinya Sendiri Semakin Tinggi?",
       "status": "approved",
       "manifest": "episodes/EP001-crane/episode.json",
+      "publication_status": "not_published"
+    },
+    {
+      "episode_id": "MADEVERSE-002",
+      "production_id": "EP002-tunnel",
+      "episode_number": 2,
+      "title": "Bagaimana Terowongan Dibangun di Bawah Laut Tanpa Air Masuk?",
+      "status": "preview_requested",
+      "manifest": "episodes/EP002-tunnel/episode.json",
       "publication_status": "not_published"
     }
   ]

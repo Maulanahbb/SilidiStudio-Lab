@@ -1,6 +1,6 @@
 # Episode berikutnya
 
-**Nomor berikutnya: 02. Topik belum dipilih.**
+**Episode aktif: 02 — immersed tube tunnel.** Lihat `episodes/EP002-tunnel/director.md`. Nomor berikutnya 03, belum dipilih.
 
 1. Ambil topik dari Maul atau usulkan satu pilihan relevan dari bank ide yang terverifikasi. Jangan mengarang kode PB/arsip ide.
 2. Tentukan pertanyaan utama, payoff visual, dan sumber fakta primer. Buat naskah Indonesia yang bisa dibayar oleh visual.

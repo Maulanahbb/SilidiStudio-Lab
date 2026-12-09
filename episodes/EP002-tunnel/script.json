@@ -1,0 +1,102 @@
+{
+  "episode_id": "MADEVERSE-002",
+  "title": "Bagaimana Terowongan Dibangun di Bawah Laut Tanpa Air Masuk?",
+  "language": "id",
+  "method": "illustrative immersed tube tunnel; not a particular project",
+  "fps": 60,
+  "scenes": [
+    {
+      "title": "JALAN DI BAWAH LAUT",
+      "sub": "Metode immersed tube",
+      "voice": "Bagaimana jalan di bawah laut bisa dibangun tanpa air masuk? Ternyata, ada metode yang tidak harus mengebor dari ujung ke ujung.",
+      "guides": [
+        "focus",
+        "route",
+        "card"
+      ]
+    },
+    {
+      "title": "DIBUAT DI DARAT",
+      "sub": "Elemen beton dengan ujung tertutup",
+      "voice": "Elemen terowongan dibuat di darat. Kedua ujungnya ditutup dengan dinding kedap air sementara, sehingga elemen ini bisa diapungkan.",
+      "guides": [
+        "bracket",
+        "card",
+        "chip"
+      ]
+    },
+    {
+      "title": "PARIT DASAR LAUT",
+      "sub": "Fondasi disiapkan di dasar galian",
+      "voice": "Sementara itu, dasar laut dikeruk membentuk parit. Fondasi disiapkan untuk menopang elemen terowongan.",
+      "guides": [
+        "bracket",
+        "dashed_path",
+        "card"
+      ]
+    },
+    {
+      "title": "DITARIK KE LOKASI",
+      "sub": "Elemen tertutup dibawa melalui permukaan",
+      "voice": "Elemen raksasa ini ditarik kapal tunda menuju lokasi pemasangan, dalam keadaan kedua ujungnya masih tertutup.",
+      "guides": [
+        "travel_arrow",
+        "route",
+        "card"
+      ]
+    },
+    {
+      "title": "TURUN DENGAN KONTROL",
+      "sub": "Pemberat dan kabel pengendali",
+      "voice": "Pemberat membantu elemen tenggelam, sementara ponton dan kabel pengendali menurunkannya perlahan hingga mencapai fondasi.",
+      "guides": [
+        "down_arrows",
+        "depth_guide",
+        "card"
+      ]
+    },
+    {
+      "title": "DUA ELEMEN BERTEMU",
+      "sub": "Segel karet mengelilingi sambungan",
+      "voice": "Setiap elemen diposisikan menempel pada elemen sebelumnya. Di antara dua dinding penutup terdapat ruang berisi air, yang dikelilingi segel karet.",
+      "guides": [
+        "alignment_arrows",
+        "focus_ring",
+        "card"
+      ]
+    },
+    {
+      "title": "TEKANAN AIR MEMBANTU",
+      "sub": "Ruang sambungan dikeringkan",
+      "voice": "Saat air di ruang sambungan dipompa keluar, tekanan laut pada ujung elemen mendorongnya lebih rapat. Segel karet pun tertekan dan menutup sambungan.",
+      "guides": [
+        "pressure_arrows",
+        "drain_path",
+        "seal_pulse",
+        "card"
+      ]
+    },
+    {
+      "title": "PUZZLE DI DASAR LAUT",
+      "sub": "Sambungan dilindungi dengan timbunan",
+      "voice": "Setelah sambungan aman, dinding sementara dilepas dan terowongan dilindungi timbunan. Jadi, jalan bawah laut bisa dirakit seperti puzzle raksasa.",
+      "guides": [
+        "backfill_arrows",
+        "route",
+        "card"
+      ]
+    }
+  ],
+  "hook_alternatives": [
+    "Terowongan bawah laut ini tidak dibor dari ujung ke ujung. Mereka justru merakitnya di dasar laut.",
+    "Benda raksasa ini bukan kapal. Ia ditenggelamkan supaya menjadi bagian dari jalan bawah laut."
+  ],
+  "cover": "DIRAKIT DI DASAR LAUT?",
+  "caption": "Bagaimana terowongan bawah laut dibuat? Metode immersed tube merakit elemen beton yang dibuat di darat, diturunkan, lalu disambung dengan segel kedap air. Tekanan air bahkan dapat membantu menutup sambungannya. Mekanisme mana yang mau lo lihat berikutnya? #MADEVERSE #Engineering #TerowonganBawahLaut",
+  "sources": [
+    "https://tunnel.ita-aites.org/en/how-to-go-underground/construction-methods/subaquatic-tunnelling/immersed-tunnel",
+    "https://tunnel.ita-aites.org/en/component/seoglossary/1-main-glossary/281-gasket",
+    "https://femern.com/the-construction/building-the-tunnel",
+    "https://femern.com/press/news/first-tunnel-element-prepared-for-immersion/"
+  ]
+}

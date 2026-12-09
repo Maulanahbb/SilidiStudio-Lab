@@ -24,3 +24,6 @@ File timeline/audit lama bertuliskan human_approved=false atau candidate/pending
 ## Pengembangan bertahap
 
 Candidate improvement, belum menjadi baseline: generalisasi adapter topik lain; pemisahan primitives Box/Beam dari modul MonasWorld; metadata nomor episode yang tidak hardcoded; penambahan sound design bila berguna; kualitas material dan kamera yang lebih tinggi dengan benchmark biaya. Evaluasi pada preview episode berikutnya, ubah satu komponen utama per perbandingan. Baseline baru hanya setelah diterima.
+
+## 2026-12-09 — EP002 underwater tunnel
+Maul memilih immersed tube tunnel dan mengizinkan produksi preview, dengan arrow, path, bracket, sticker, focus marker serta FX penuntun di samping connected callout. Visual Guidance System v1 adalah kandidat episode, belum baseline baru. F1 Indonesian mengikuti master; target final native 1080x1920/60. Preview 540x960/60 untuk hemat iterasi, geometri prosedural Three.js; hasil harus diperiksa sebelum approval. Pressure/joint causality diverifikasi ITA-AITES dan Femern. EP001 tidak berubah. Tidak ada izin publikasi.
