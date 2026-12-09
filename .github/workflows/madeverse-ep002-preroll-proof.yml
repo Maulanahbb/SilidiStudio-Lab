@@ -1,0 +1,57 @@
+name: MADEVERSE - EP002 first-frame recovery proof
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP002-tunnel/render-support/**'
+      - '.github/workflows/madeverse-ep002-preroll-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-preroll-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  first-frame-proof:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify and stage the R03 composition with preroll
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download 48272547902 --name madeverse-ep002-input-and-smoke --dir r03-input
+          (cd r03-input && sha256sum -c input.sha256)
+          mkdir -p engine/remotion/output/ep002-preroll engine/remotion/public/ep002-assets preroll-proof
+          cp episodes/EP002-tunnel/candidates/R03/*.ts* engine/remotion/output/ep002-preroll/
+          cp episodes/EP001-crane/assets/{concrete-diff.jpg,concrete-normal.jpg,concrete-rough.jpg,environment.hdr} engine/remotion/public/ep002-assets/
+          python3 episodes/EP002-tunnel/render-support/stage_preroll.py engine/remotion/output/ep002-preroll/index.tsx
+          cd engine/remotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install tsc --noEmit --strict --skipLibCheck --module preserve --moduleResolution bundler --jsx react-jsx --target ES2018 --lib ES2022,DOM output/ep002-preroll/index.tsx output/ep002-preroll/qa.ts
+          npx --no-install remotion bundle output/ep002-preroll/index.tsx --out-dir=dist
+      - name: Check frame zero, new scene boundary and macro joint
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          cd engine/remotion
+          for N in 0 522 2550; do
+            python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/render-support/render_window.py" --props "$GITHUB_WORKSPACE/r03-input/props.json" --start "$N" --count 12 --out "$GITHUB_WORKSPACE/preroll-proof/start-$N.mp4" </dev/null
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-preroll-proof
+          path: preroll-proof/
+          retention-days: 7
+          if-no-files-found: warn

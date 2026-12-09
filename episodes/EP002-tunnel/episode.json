@@ -83,12 +83,20 @@
       "analytic_frames": 3327,
       "bar_movement_pixels": 0,
       "repeat_sample_decoded_equal": true
+    },
+    "qa_actual_partial": {
+      "decoded_chunks_checked": 5,
+      "missing_model_first_frames": 5,
+      "integer_text_translation_pixels": 0,
+      "checked_hold_shots": 10,
+      "technical_note": "First-frame defect, not cleared for final"
     }
   },
   "next_candidate": {
     "id": "R03",
     "status": "source_pending_visual_proof",
     "path": "episodes/EP002-tunnel/candidates/R03/",
-    "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e"
+    "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e",
+    "preroll_candidate": "render-support/"
   }
 }

@@ -33,3 +33,6 @@ Previous preview is NOT approved. Maul requested the earlier EP001 format, clean
 
 ## 2026-12-09 — continue EP002 quality development
 Maul requested continued quality improvement. R02 prepare passed all 3327 analytic callout projections (zero dock displacement); 5-frame repeat sample decoded pixels identical. Actual R02 partial clips reviewed: brighter and steadier but wide views crop too much, foundation looks like a flat slab, surface geometry/hardware is sparse and lacks the visual depth of EP001. R03 is a separate episode candidate for cutaway terrain, detailed equipment and varied framing; not an approved engine version. R02 run 48272547902 remains independently recoverable. R03 proof is targeted real video samples, not a full render. Keep the approved EP001 engine and master untouched. No publication.
+
+## 2026-12-09 — first-frame defect
+Actual decoded R02 frames show missing 3D world on the first frame of each of five inspected chunks. Keep R02 as comparison only; no final approval. R03 render-support introduces candidate pre-roll, exact discard and first-frame visibility gate. Test first logical frame, scene boundary, and macro shot before using this in a full render. No changes to EP001.

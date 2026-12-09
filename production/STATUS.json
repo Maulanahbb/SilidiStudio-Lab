@@ -50,6 +50,15 @@
       "all_3327_anchors_pass": true,
       "bar_movement_pixels": 0,
       "repeat_sample_decoded_equal": true
+    },
+    "visual_review": {
+      "scope": "actual decoded chunks 01–05, 1842 frames",
+      "editorial_status": "revision_in_progress",
+      "detected_missing_geometry_first_frame": 5,
+      "checked_chunk_count": 5,
+      "callout_hold_shots_checked": 10,
+      "max_integer_text_translation_at_540p": 0,
+      "note": "First frame of each sampled chunk is blank. Actual model visibility gate must pass before full assembly is accepted."
     }
   },
   "ep002_r03": {
@@ -57,6 +66,13 @@
     "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e",
     "path": "episodes/EP002-tunnel/candidates/R03/",
     "scope": "targeted shot samples; not full episode render",
-    "purpose": "mechanical clarity, stronger depth, stable callout, different camera scales"
+    "purpose": "mechanical clarity, stronger depth, stable callout, different camera scales",
+    "preroll_candidate": {
+      "status": "source_pending_test",
+      "path": "episodes/EP002-tunnel/render-support/",
+      "padding_frames": 3,
+      "logical_timing_preserved": true,
+      "scope": "actual head clips at 0,522,2550"
+    }
   }
 }
