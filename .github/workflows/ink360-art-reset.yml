@@ -26,21 +26,39 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Provision FFmpeg and CC0 material maps
+      - name: Preserve source before network operations
         run: |
           set -euo pipefail
-          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then sudo apt-get update && sudo apt-get install -y ffmpeg; fi
-          mkdir -p ink-out/source
+          mkdir -p ink-out/source ink-out/asset-diagnostics
           cp src/benchmark/ink360/* ink-out/source/
-          mkdir -p ink-out/asset-diagnostics
-          if ! python src/benchmark/ink360/fetch_textures.py public/ink360; then
-            cp public/ink360/*-api.json ink-out/asset-diagnostics/ || true
-            exit 1
-          fi
-          cp public/ink360/*-api.json ink-out/asset-diagnostics/
+      - name: Install exact baseline renderer without Ubuntu apt
+        timeout-minutes: 8
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Verify bundled Remotion FFmpeg and FFprobe
+        run: |
+          set -euo pipefail
+          # Remotion v4 includes platform-specific media binaries.
+          # No dependency on a slow regional Ubuntu mirror.
+          ff="$(find node_modules/@remotion -type f -name ffmpeg -print -quit)"
+          fp="$(find node_modules/@remotion -type f -name ffprobe -print -quit)"
+          test -n "$ff" && test -n "$fp"
+          ff="$(realpath "$ff")"
+          fp="$(realpath "$fp")"
+          test -x "$ff" && test -x "$fp"
+          "$ff" -version
+          "$fp" -version
+          echo "INK_FFMPEG=$ff" >> "$GITHUB_ENV"
+          echo "INK_FFPROBE=$fp" >> "$GITHUB_ENV"
+      - name: Acquire and validate exact CC0 material maps
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          mkdir -p public/ink360
+          trap 'cp -a public/ink360/. ink-out/asset-diagnostics/ 2>/dev/null || true' EXIT
+          timeout 420 python -u src/benchmark/ink360/fetch_textures.py public/ink360
           cp public/ink360/manifest.json ink-out/
-      - name: Install exact baseline renderer
-        run: npm ci --no-audit --no-fund
+          test -s ink-out/manifest.json
+          echo "LICENSED_TEXTURES_READY"
       - name: Native shot stills and 90-frame visual test
         run: |
           set -euo pipefail
@@ -48,17 +66,19 @@ jobs:
             npx --no-install remotion still src/benchmark/ink360/index.tsx Ink360ArtReset "ink-out/art-$f.png" --frame="$f" --gl=swangle
           done
           npx --no-install remotion render src/benchmark/ink360/index.tsx Ink360ArtReset ink-out/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee ink-out/render.log
-          ffmpeg -v error -y -i ink-out/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart ink-out/Ink360_Art_Reset_1080p.mp4
+          "$INK_FFMPEG" -v error -y -i ink-out/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart ink-out/Ink360_Art_Reset_1080p.mp4
           rm ink-out/raw.mp4
       - name: Technical QA and contact sheet
         run: |
           set -euo pipefail
           v=ink-out/Ink360_Art_Reset_1080p.mp4
-          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json "$v" > ink-out/probe.json
+          "$INK_FFPROBE" -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json "$v" > ink-out/probe.json
           node -e 'const s=require("./ink-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==90)throw Error("Incorrect output")'
-          ffmpeg -v error -xerror -i "$v" -f null -
-          ffmpeg -v error -i "$v" -vf "fps=3,scale=180:320,tile=3x3" -frames:v 1 ink-out/contact-sheet.jpg
+          "$INK_FFMPEG" -v error -xerror -i "$v" -f null -
           sha256sum "$v" > ink-out/checksum.txt
+          if ! "$INK_FFMPEG" -v error -i "$v" -vf "fps=3,scale=180:320,tile=3x3" -frames:v 1 ink-out/contact-sheet.jpg; then
+            echo "Bundled FFmpeg lacks contact-sheet support; review the five original PNG stills." | tee ink-out/contact-sheet-warning.txt
+          fi
           echo "Silent art reset test, original story, CC0 maps by Poly Haven. Technical QA does not imply artistic approval." >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve actual render and source
         if: always()
