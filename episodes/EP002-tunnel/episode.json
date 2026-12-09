@@ -26,7 +26,9 @@
     "first_run_artifact": 16255290182,
     "first_vo_frames": 4003,
     "first_vo_duration": 66.7166667,
-    "first_run_review": "qa/first-smoke-review.md"
+    "first_run_review": "qa/first-smoke-review.md",
+    "recovery_run_id": 48242791020,
+    "recovery_commit": "095e5562d121b6335a9d95fcad3d0a1be7c629fd"
   },
   "total_frames": null,
   "publication_status": "not_published",

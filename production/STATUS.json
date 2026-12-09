@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Check recovery run, confirm measured VO, strict coordinate checks and quantitative repeat gate",
-    "Review full rendered preview before final native render"
+    "Read recovery run 48242791020 for live status; review new actual-video smoke",
+    "If full preview completes, verify/download and review before native render"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -28,5 +28,12 @@
     "conclusion": "failure",
     "failed_gate": "exact decoded pixel repeat; also identified camera/anchor and VO issues",
     "artifact": 16255290182
+  },
+  "ep002_recovery_run": {
+    "id": 48242791020,
+    "commit": "095e5562d121b6335a9d95fcad3d0a1be7c629fd",
+    "status_at_check": "in_progress",
+    "scope": "540x960 60fps preview only",
+    "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020"
   }
 }
