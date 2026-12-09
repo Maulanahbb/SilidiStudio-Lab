@@ -128,7 +128,21 @@
   "active_development": {
     "id": "R04",
     "path": "episodes/EP002-tunnel/candidates/R04/",
-    "status": "pending_motion_proof",
-    "base_commit": "4f6df2e2982a77e0eaac320c00df9f207bf9d2f9"
+    "status": "partial_motion_proof_rendered",
+    "base_commit": "4f6df2e2982a77e0eaac320c00df9f207bf9d2f9",
+    "dredging": {
+      "artifact_id": 16273629040,
+      "sha256": "ebc7ae760718599ebf09a35df32c907ef96d261aa9fc74e56469d157dc1f1cfb",
+      "frames": 308,
+      "decode": "pass",
+      "first_frame_gate": true,
+      "actual_video_review": "visible action; overly geometric grab/vessel, slab and disappearing block; not editorial pass"
+    }
+  },
+  "asset_development": {
+    "id": "R05",
+    "status": "pending_proof",
+    "path": "episodes/EP002-tunnel/candidates/R05/",
+    "base_commit": "1eea360ac1377a9cb3f624dbaff6f4a0e4950bcf"
   }
 }

@@ -12,8 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Check R04 motion proof in construction, excavation and joint dewatering",
-    "Review and iterate before full episode render; preserve EP001"
+    "Review remaining R04 clips",
+    "Verify R05 Blender exports and actual-video motion",
+    "Apply validated asset approach to remaining mechanisms, then full episode preview"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,7 +23,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R04 — action-first world candidate; approved Hybrid 1.0.0 unchanged",
+  "candidate_engine_feature": "EP002 R05 — Blender hero assets candidate; approved Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -102,10 +103,26 @@
     }
   },
   "ep002_r04": {
-    "status": "candidate_source_pending_motion_proof",
+    "status": "partial_motion_proof_rendered",
     "path": "episodes/EP002-tunnel/candidates/R04/",
     "base_commit": "4f6df2e2982a77e0eaac320c00df9f207bf9d2f9",
     "goal": "action-first causal construction and coherent world",
-    "proof_scope": "3 motion sequences with preroll, before full preview"
+    "proof_scope": "3 motion sequences with preroll, before full preview",
+    "run_id": 48285609976,
+    "dredging": {
+      "artifact_id": 16273629040,
+      "sha256": "ebc7ae760718599ebf09a35df32c907ef96d261aa9fc74e56469d157dc1f1cfb",
+      "frames": 308,
+      "decode": "pass",
+      "first_frame_gate": true,
+      "actual_video_review": "visible action; overly geometric grab/vessel, slab and disappearing block; not editorial pass"
+    }
+  },
+  "ep002_r05": {
+    "status": "blender_asset_candidate_pending_proof",
+    "base_commit": "1eea360ac1377a9cb3f624dbaff6f4a0e4950bcf",
+    "path": "episodes/EP002-tunnel/candidates/R05/",
+    "scope": "308-frame dredging shot proof only",
+    "goal": "hollow articulated grab, detailed crane vessel, continuous excavated terrain"
   }
 }

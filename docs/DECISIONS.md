@@ -39,3 +39,6 @@ Actual decoded R02 frames show missing 3D world on the first frame of each of fi
 
 ## 2026-12-09 — action-first visual correction
 R02 full preview completed 3327 frames, verified SHA, full decode and audio packet hash; comparison only. R03 16 actual clips verified and reviewed: sparse context, mostly already-built objects and weak cause-and-effect. Maul feedback: world/detail unconvincing, visuals do not show work. Preroll proof passed 3 sampled 12-frame windows (0,522,2550), not whole-video clearance. R04 isolated episode adapter introduces coherent sea/port/dock world and explicit changing construction states. Test actual action sequences before full render. Do not promote engine or publish.
+
+## 2026-12-09 — migrate hero geometry to authored Blender GLBs
+R04 dredging clip (308 frames) decoded, SHA and first-frame gate verified. Actual visuals still look like blocks and a soil slab; action is visible but insufficient visual quality. Keep R04 as comparison, do not promote. R05 adds original hollow clamshell jaw, articulated crosshead and marine crane vessel GLBs plus continuous excavation surface and a closer action-oriented camera. Test actual motion before expanding asset approach. No new paid tools, no change to approved EP001 or publication. Other R04 clips pending at this check.
