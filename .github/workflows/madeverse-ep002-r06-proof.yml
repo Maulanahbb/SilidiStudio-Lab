@@ -1,0 +1,86 @@
+name: MADEVERSE - EP002 R06 continuous camera and blocking proof
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP002-tunnel/candidates/R06/**'
+      - '.github/workflows/madeverse-ep002-r06-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-r06-proof-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  action-proof:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - id: dry-dock
+            start: 610
+            count: 268
+          - id: dredging
+            start: 1000
+            count: 252
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify frozen baseline and stage R06 with preroll
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download 48272547902 --name madeverse-ep002-input-and-smoke --dir r06-input
+          (cd r06-input && sha256sum -c input.sha256)
+          echo "7f6cfc5512ce916ad00083f37d5133868b9ce1c1aadb2ce8b64890ccfaf72703  r06-input/props.json" | sha256sum -c -
+          echo "d2eda945ec326b40de1ea826b5052e5dd784fa1f81392e5f46a6971839eb592c  r06-input/voice-mix.m4a" | sha256sum -c -
+          mkdir -p engine/remotion/output/ep002-r06 engine/remotion/public/ep002-assets r06-proof
+          cp episodes/EP002-tunnel/candidates/R06/*.ts* engine/remotion/output/ep002-r06/
+          cp episodes/EP001-crane/assets/{concrete-diff.jpg,concrete-normal.jpg,concrete-rough.jpg,environment.hdr} engine/remotion/public/ep002-assets/
+          gh run download 48288493533 --name madeverse-ep002-r05-dredging --dir frozen-r05
+          echo "ee551cc4ef3d564b0109d1f52132e8fc74f971003156f02634eaedb00da5fa7b  frozen-r05/grab-jaw.glb" | sha256sum -c -
+          echo "5c653bcfa161e7c6f1ca8c97156c8aed72a8037148cd8dbb9aa8df132d9fc2ce  frozen-r05/grab-head.glb" | sha256sum -c -
+          echo "49a24f227dfc0b279b82caf5a519feb74953e92885fb9f5607324d82af5d39ac  frozen-r05/dredger-vessel.glb" | sha256sum -c -
+          cp frozen-r05/{grab-jaw.glb,grab-head.glb,dredger-vessel.glb} engine/remotion/public/ep002-assets/
+          cp frozen-r05/{asset-audit.json,assets.sha256} r06-proof/
+          python3 episodes/EP002-tunnel/render-support/stage_preroll.py engine/remotion/output/ep002-r06/index.tsx
+          cd engine/remotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install tsc --noEmit --strict --skipLibCheck --module preserve --moduleResolution bundler --jsx react-jsx --target ES2018 --lib ES2022,DOM output/ep002-r06/index.tsx output/ep002-r06/qa.ts
+          npx --no-install tsx output/ep002-r06/qa.ts "$GITHUB_WORKSPACE/r06-input/props.json" | tee "$GITHUB_WORKSPACE/r06-proof/annotation-audit.json"
+          npx --no-install remotion bundle output/ep002-r06/index.tsx --out-dir=dist
+      - name: Render uninterrupted logical action sequence, discard warmup and inspect first frames
+        env:
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          ID: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/render-support/render_window.py" --props "$GITHUB_WORKSPACE/r06-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/r06-proof/$ID.mp4" </dev/null
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          import os,subprocess,pathlib
+          p=pathlib.Path('r06-proof');s=p/(os.environ['ID']+'.mp4');n=int(os.environ['COUNT'])
+          for j,f in enumerate([0,n//5,n//2,3*n//4,n-2]):
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(s),'-vf',f'select=eq(n\\,{f})','-frames:v','1',str(p/f'{j:02}-frame-{f}.png')],check=True,stdin=subprocess.DEVNULL)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r06-${{ matrix.id }}
+          path: r06-proof/
+          retention-days: 7
+          if-no-files-found: warn

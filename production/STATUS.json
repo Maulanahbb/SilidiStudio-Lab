@@ -12,9 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review remaining R04 clips",
-    "Verify R05 Blender exports and actual-video motion",
-    "Apply validated asset approach to remaining mechanisms, then full episode preview"
+    "Verify R06 uninterrupted camera windows and actual blocking",
+    "Resolve remaining scenes including seal; render full preview only after proof"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -23,7 +22,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R05 — Blender hero assets candidate; approved Hybrid 1.0.0 unchanged",
+  "candidate_engine_feature": "EP002 R06 — continuous perspective and blocking candidate, Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -38,7 +37,7 @@
     "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020",
     "artifact_id": 16256986584
   },
-  "editorial_feedback": "Maul: earlier graphics, camera, detail, shaking; latest world/detail unconvincing and imagery does not show actual work",
+  "editorial_feedback": "Maul: R04 much better; remaining blocking/objects overlap. Wants continuous perspective camera.",
   "ep002_r02": {
     "status": "rendered_comparison_not_approved",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
@@ -103,7 +102,7 @@
     }
   },
   "ep002_r04": {
-    "status": "partial_motion_proof_rendered",
+    "status": "two_clips_rendered_seal_cancelled",
     "path": "episodes/EP002-tunnel/candidates/R04/",
     "base_commit": "4f6df2e2982a77e0eaac320c00df9f207bf9d2f9",
     "goal": "action-first causal construction and coherent world",
@@ -131,10 +130,16 @@
       "duration": 12.166667,
       "sha256": "895ac58048cbf4d0a1ede0722363f4410192e0d329c47a04008628edd8269165",
       "audio": "frozen mix excerpt re-encoded AAC; original full master preserved"
+    },
+    "seal": {
+      "run_id": 48285609976,
+      "artifact_id": 16275447899,
+      "status": "cancelled",
+      "note": "no completed seal MP4; retry later separately"
     }
   },
   "ep002_r05": {
-    "status": "asset_export_dependency_recovery_pending",
+    "status": "blender_assets_and_dredge_proof_verified",
     "base_commit": "1eea360ac1377a9cb3f624dbaff6f4a0e4950bcf",
     "path": "episodes/EP002-tunnel/candidates/R05/",
     "scope": "308-frame dredging shot proof only",
@@ -143,6 +148,36 @@
       "run_id": 48288168371,
       "status": "failure",
       "cause": "Blender 4.0.2 distro glTF exporter missing numpy; no GLB export or MP4"
+    },
+    "proof": {
+      "run_id": 48288493533,
+      "artifact_id": 16274759143,
+      "video_sha256": "07c1d4793b6156234fd7a9b9961e1d6d0bfec1b45640c2fdeffee6a1eaaaf2f5",
+      "frames": 308,
+      "decode": "pass",
+      "asset_hashes_verified": 3,
+      "original_meshes": 197,
+      "first_frame_gate": true,
+      "review": "Clearer detail, but grab still blocks foundation delivery after old shot cut."
     }
+  },
+  "ep002_r06": {
+    "status": "source_candidate_pending_motion_proof",
+    "base_commit": "205c508f984ecc7a5b734d840a94a3f58b4b312a",
+    "path": "episodes/EP002-tunnel/candidates/R06/",
+    "scope": "continuous camera and blocking in dry-dock and dredging; other scenes unchanged",
+    "proof_windows": [
+      {
+        "scene": 2,
+        "start": 610,
+        "count": 268
+      },
+      {
+        "scene": 3,
+        "start": 1000,
+        "count": 252
+      }
+    ],
+    "goal": "No camera reset at prior cut; stable callout outside critical action box; staged equipment lanes"
   }
 }
