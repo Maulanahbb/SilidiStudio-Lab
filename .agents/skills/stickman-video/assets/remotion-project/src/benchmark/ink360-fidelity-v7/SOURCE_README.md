@@ -1,0 +1,1 @@
+V7 exact preflight-tested source delta. Run unpack.py to reconstruct all seven files from V6.2; both base and output hashes checked. The renderer's artifact contains the readable reconstructed sources.
