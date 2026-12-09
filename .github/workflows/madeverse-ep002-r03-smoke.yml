@@ -1,0 +1,88 @@
+name: MADEVERSE - EP002 R03 mechanism and visual proof
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP002-tunnel/candidates/R03/**'
+      - '.github/workflows/madeverse-ep002-r03-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-r03-proof-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  proof:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify frozen engine and restore exact measured inputs
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download 48272547902 --name madeverse-ep002-input-and-smoke --dir r03-input
+          (cd r03-input && sha256sum -c input.sha256)
+          echo "7f6cfc5512ce916ad00083f37d5133868b9ce1c1aadb2ce8b64890ccfaf72703  r03-input/props.json" | sha256sum -c -
+          echo "d2eda945ec326b40de1ea826b5052e5dd784fa1f81392e5f46a6971839eb592c  r03-input/voice-mix.m4a" | sha256sum -c -
+      - name: Stage R03 candidate and check all 3327 projections
+        run: |
+          set -euo pipefail
+          mkdir -p engine/remotion/output/ep002-r03 engine/remotion/public/ep002-assets r03-proof
+          cp episodes/EP002-tunnel/candidates/R03/*.ts* engine/remotion/output/ep002-r03/
+          cp episodes/EP001-crane/assets/{concrete-diff.jpg,concrete-normal.jpg,concrete-rough.jpg,environment.hdr} engine/remotion/public/ep002-assets/
+          cd engine/remotion
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install tsc --noEmit --strict --skipLibCheck --module preserve --moduleResolution bundler --jsx react-jsx --target ES2018 --lib ES2022,DOM output/ep002-r03/index.tsx output/ep002-r03/qa.ts
+          npx --no-install tsx output/ep002-r03/qa.ts "$GITHUB_WORKSPACE/r03-input/props.json" | tee "$GITHUB_WORKSPACE/r03-proof/annotation-audit.json"
+          npx --no-install remotion bundle output/ep002-r03/index.tsx --out-dir=dist
+      - name: Render actual hero motion samples
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          cd engine/remotion
+          python3 - <<'PY'
+          import json,hashlib,subprocess
+          from pathlib import Path
+          root=Path('../..').resolve()
+          props=root/'r03-input/props.json'
+          out=root/'r03-proof'
+          n=json.loads(props.read_text())['sceneFrames']
+          # Sample all scenes, with longer actual motion checks for descent and pressure.
+          samples=[]
+          for i in range(8):
+              start=sum(n[:i]);split=round(n[i]*.52)
+              for shot in (0,1):
+                  off=0 if shot==0 else split
+                  length=split if shot==0 else n[i]-split
+                  first=start+off+max(60,int(length*.54))
+                  count=30 if (i,shot) in ((4,1),(6,1)) else 5
+                  first=min(first,start+off+length-count-15)
+                  samples.append((i,shot,first,count))
+          report=[]
+          for i,shot,first,count in samples:
+              name=f's{i+1:02d}-{shot+1}'
+              video=out/(name+'.mp4')
+              subprocess.run(['npx','--no-install','remotion','render','dist','MadeverseTunnelPortrait',str(video),f'--frames={first}-{first+count-1}','--scale=.5','--crf=17','--gl=swangle','--concurrency=1','--props='+str(props),'--overwrite'],check=True,stdin=subprocess.DEVNULL)
+              subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(video),'-vf',f'select=eq(n\\,{count//2})','-frames:v','1',str(out/(name+'.png'))],check=True,stdin=subprocess.DEVNULL)
+              frames=subprocess.check_output(['ffprobe','-v','error','-count_frames','-select_streams','v:0','-show_entries','stream=nb_read_frames','-of','csv=p=0',str(video)],text=True).strip()
+              assert int(frames)==count
+              report.append(dict(scene=i+1,shot=shot+1,first_frame=first,frames=count,sha256=hashlib.sha256(video.read_bytes()).hexdigest()))
+              (out/'render-report.json').write_text(json.dumps(report,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r03-visual-proof
+          path: r03-proof/
+          retention-days: 7
+          if-no-files-found: warn

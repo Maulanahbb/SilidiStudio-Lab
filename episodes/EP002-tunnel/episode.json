@@ -73,10 +73,22 @@
   "geometry": "procedural Three.js draft, not Blender GLB or structural simulation",
   "revision": {
     "version": "R02",
-    "status": "source_candidate_not_rendered",
+    "status": "rendering_preview",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
     "voice_source_run": 48242791020,
     "shot_count": 16,
-    "notes": "qa/R02-revision.md"
+    "notes": "qa/R02-revision.md",
+    "run_id": 48272547902,
+    "qa_prepare": {
+      "analytic_frames": 3327,
+      "bar_movement_pixels": 0,
+      "repeat_sample_decoded_equal": true
+    }
+  },
+  "next_candidate": {
+    "id": "R03",
+    "status": "source_pending_visual_proof",
+    "path": "episodes/EP002-tunnel/candidates/R03/",
+    "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e"
   }
 }

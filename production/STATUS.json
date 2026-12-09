@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "R02 restore EP001 Advanced Hybrid format; review actual video and full motion",
-    "No final or publication until Maul approves"
+    "Review completed R02 full preview; preserve for comparison",
+    "Review actual R03 shot proof before full render; no automatic editorial approval"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,7 +22,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R02 — Advanced Hybrid, fixed shot-local callout",
+  "candidate_engine_feature": "EP002 R03 — mechanical cutaway (candidate); Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -39,10 +39,24 @@
   },
   "editorial_feedback": "Rejected by Maul: graphics, construction illustration, camera, detail and visual/text shaking",
   "ep002_r02": {
-    "status": "candidate_source_unrendered",
+    "status": "rendering_preview",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
     "voice_source_run": 48242791020,
     "preview_target": "540x960 60fps",
-    "preserve_ep001": true
+    "preserve_ep001": true,
+    "run_id": 48272547902,
+    "source_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e",
+    "verified_prepare": {
+      "all_3327_anchors_pass": true,
+      "bar_movement_pixels": 0,
+      "repeat_sample_decoded_equal": true
+    }
+  },
+  "ep002_r03": {
+    "status": "candidate_source_pending_visual_proof",
+    "base_commit": "4de71ccfd39f696477e155e2b2e4cbcfcd3a3c8e",
+    "path": "episodes/EP002-tunnel/candidates/R03/",
+    "scope": "targeted shot samples; not full episode render",
+    "purpose": "mechanical clarity, stronger depth, stable callout, different camera scales"
   }
 }
