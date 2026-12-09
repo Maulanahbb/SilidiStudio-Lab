@@ -198,7 +198,30 @@ export function frameState(rt:Runtime,f:number,timeline:Timeline){
     const cp=u<.82?mix(v(-2.78,0,.30),v(-2.78,0,1.65),E(u,.35,.65)):mix(v(-2.78,0,1.65),v(-2.78,0,2.28),E(u,.82,.92));
     dest(c,walk(v(-2.78,0,.30),v(-2.78,0,2.28),(cp.z-.30)/1.98));c.yaw=0;c.lean=.08+.44*E(u,.84,.94);bodyCarry(B,c);carry(B,mix(B.group.position,Bcargo,E(u,.90,1)),0);c.hands=grips(B,c);c.look=B.group.position.clone();
     if(u<.86){dest(s,walk(v(-3.32,0,0),v(-3.32,0,2.28),E(u,.35,.72)));s.yaw=0;s.lean=.08+.44*E(u,.69,.77);bodyCarry(A,s);carry(A,mix(A.group.position,Acargo,E(u,.74,.86)),0);s.hands=grips(A,s);}
-    else{carry(A,Acargo,0);dest(s,walk(v(-3.32,0,2.28),v(-3.60,0,1.70),E(u,.86,1)));s.hands=[null,null];}
+    else{
+     carry(A,Acargo,0);dest(s,walk(v(-3.32,0,2.28),v(-3.60,0,1.70),E(u,.86,1)));s.hands=[null,null];
+     // Bounded polish: retain the original retreat and exact final pose, but leave the
+     // loading pose continuously across the last 15 native frames of this shot.
+     const lastLoadingU=(Math.ceil(.86*(shot.durationFrames-1))-1)/(shot.durationFrames-1);
+     const transition=clamp((u-lastLoadingU)/(1-lastLoadingU)),turn=smooth(transition),retreatYaw=s.yaw;
+     if(transition<1){
+      const retreatFeet=walkingFeet(s.walk!,retreatYaw),loadingFeet=walkingFeet(walk(v(-3.32,0,0),v(-3.32,0,2.28),1),0);
+      s.yaw=angle(0,retreatYaw,turn);s.lean=lerp(.52,.07,turn);
+      s.feet=loadingFeet.map((start,i)=>{
+       const step=clamp((transition-(i===0?0:.15))/.85),ease=smooth(step);
+       return mix(start,retreatFeet[i],ease).add(v(0,.075*Math.sin(PI*step),0));
+      });
+      const release=smooth(clamp(transition/.55));
+      if(release<1){
+       const grasp=grips(A,{...s,yaw:0}),walkPhase=s.walk!.from.distanceTo(s.walk!.to)*s.walk!.u/.57*PI*2;
+       s.hands=grasp.map((h,i)=>{
+        const side=i===0?-1:1,held=h.point.clone().sub((h.gripLocal??v()).clone().applyQuaternion(h.rotation!));
+        const resting=v(side*.230,.69+.022*Math.cos(walkPhase+i*PI),.04+side*.16*Math.sin(walkPhase)).applyAxisAngle(Y,s.yaw).add(s.position);
+        return {point:mix(held,resting,release),rotation:h.rotation!.clone().slerp(q(s.yaw,0,side*.08),release),kind:"release-loaded-parcel"};
+       });
+      }
+     }
+    }
     s.look=A.group.position.clone();camera=v(-.25,1.85,.05);target=v(-3.05,1.02,1.9);fov=48;
    }break;
   }

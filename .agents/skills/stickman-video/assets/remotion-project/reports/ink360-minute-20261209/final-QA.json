@@ -1,0 +1,280 @@
+{
+  "schema_version": 2,
+  "episode_id": "INK360_SHORTCUT_01",
+  "title": "The Courier Who Tried to Finish Early",
+  "content_status": "original_fiction",
+  "release_status": "development_candidate_delivered_for_artistic_review",
+  "file": {
+    "name": "Ink360_B_One_Minute_1080p.mp4",
+    "bytes": 54540979,
+    "sha256": "05dadb2bcafa179f594fec028db6f60b5797840f7a71ce1f514eae76447bfce0"
+  },
+  "metadata": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 1800,
+    "duration": 60.0,
+    "color": {
+      "color_space": "bt709",
+      "color_transfer": "bt709",
+      "color_primaries": "bt709",
+      "pix_fmt": "yuv420p"
+    }
+  },
+  "technical_checks": {
+    "full_decode_pass": true,
+    "exact_1800_frames": true,
+    "exact_60_seconds": true,
+    "native_1080x1920_30fps": true,
+    "AAC_48kHz_stereo": true,
+    "BT709_yuv420p": true,
+    "no_upscale_or_frame_interpolation": true
+  },
+  "encoded_audio": {
+    "integrated_lufs": -14.64,
+    "true_peak_dbtp": -1.63,
+    "measurements_from": "final exported MP4 decoded audio",
+    "AAC_stream_bit_identical_to_verified_base": true,
+    "demuxed_AAC_sha256": "d99ddfa0e96af8bebeb03e39976c6734336f3b5067751f84b72326a1b2ef4349"
+  },
+  "native_base": {
+    "run_id": 48225716671,
+    "artifact_id": 16247834319,
+    "source_commit": "4ca1b45e67d862f779dd3a4b1a095167c2aafcb3",
+    "artifact_zip_sha256": "9ae15643b083f7fbf33f92da5bae0450eaaf37348a12d796d3535feb60abe52c",
+    "mp4_sha256": "c9fae6be90e20cc1fa9c05676155adb1f34ec818df99ea2a872665d75fca7d7d",
+    "workflow_head_sha_verified_from_API": true,
+    "archived_commit_file_available": false,
+    "all_four_part_spans_verified": true,
+    "part_reports": [
+      {
+        "part": 0,
+        "first_frame": 0,
+        "last_frame": 449,
+        "decoded_frames": 450,
+        "all_expected_source_frames_seen": true,
+        "sha256": "33248b2fbf7626e23878d8ddcda5c8891f1e15bf1fd28fa90a5c428c0d11f442"
+      },
+      {
+        "part": 1,
+        "first_frame": 450,
+        "last_frame": 899,
+        "decoded_frames": 450,
+        "all_expected_source_frames_seen": true,
+        "sha256": "5271f0e97b301d4362d7762d3f15f98b0e99bfe6dc2fb7b0d03b0996abeace97"
+      },
+      {
+        "part": 2,
+        "first_frame": 900,
+        "last_frame": 1349,
+        "decoded_frames": 450,
+        "all_expected_source_frames_seen": true,
+        "sha256": "5dc93f9b7feb6e38d2a9a38a8d1d3c3327f08ec7e58a28965aae80dacea18bdf"
+      },
+      {
+        "part": 3,
+        "first_frame": 1350,
+        "last_frame": 1799,
+        "decoded_frames": 450,
+        "all_expected_source_frames_seen": true,
+        "sha256": "7138eec6083c6d604a6c6bc0ed72ead966f3c020a0ce5b16d39f962abbb19452"
+      }
+    ]
+  },
+  "reviewed_preview": {
+    "source_sha": "229911f5ee9413ea5695cb3771d3520411aa5001",
+    "run_id": 48223673663,
+    "artifact_id": 16248190605,
+    "sha256": "861c9b3b9fb06e5674094db8777fa5e8dd9d5489ef3d40066d2a1c699e4cf6a7",
+    "digest_verified": true,
+    "archived_commit_verified": true
+  },
+  "native_polish": {
+    "run_id": 48228322981,
+    "artifact_id": 16249705787,
+    "render_commit": "55c4cbf347a92a0b035d7a637ffcb56a1e6ee990",
+    "artifact_zip_sha256": "116f4d43bc93e383bb1a2648bf393497cd05c375c9d561f210a1cfc94521ac8c",
+    "source_acting_sha256": "29ad56d2de1e625f561380de92fee108abce2fd28e322febd195f8c33248dd01",
+    "changed_authored_frames": [
+      1631,
+      1644
+    ],
+    "rendered_replacement_frames": [
+      1631,
+      1645
+    ],
+    "native_render_QA": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "decoded_frames": 15,
+      "first_frame": 1631,
+      "last_frame": 1645,
+      "duration": 0.5,
+      "max_hand_target_error_m": 9.930136612989092e-16,
+      "max_foot_target_error_m": 9.931106305546747e-16,
+      "sha256": "454df18a67f0d6e3f114562c53f7d2f80d83e80d2cbb9aebdc0263aeb1dd0734"
+    },
+    "original_end_pose_matches_at_1645": true,
+    "sampled_unchanged_frames_pass": true,
+    "sampled_unchanged_frames": [
+      0,
+      56,
+      809,
+      850,
+      940,
+      1490,
+      1600,
+      1629,
+      1630,
+      1631,
+      1632,
+      1633,
+      1634,
+      1635,
+      1636,
+      1637,
+      1638,
+      1639,
+      1640,
+      1641,
+      1642,
+      1643,
+      1644,
+      1645,
+      1646,
+      1647,
+      1724,
+      1799
+    ],
+    "courier_geometry_unchanged": true,
+    "parcel_transforms_unchanged": true,
+    "first_transition_comparison": {
+      "from": 1630,
+      "to": 1631,
+      "original": {
+        "head": 0.4924327094067839,
+        "headAngle": 2.044625070111982,
+        "feet": [
+          0.2855643376567748,
+          0.31281106135197706
+        ],
+        "root": 0.007908652552952245,
+        "fov": 0
+      },
+      "polished": {
+        "head": 0.02084985254759302,
+        "headAngle": 0.04292899562994573,
+        "feet": [
+          0.018963043459127506,
+          4.440892098500626e-16
+        ],
+        "root": 0.007908652552952245,
+        "fov": 0
+      }
+    },
+    "max_hand_target_error_m": 9.930136612989092e-16,
+    "max_foot_target_error_m": 0.0008615639686374468
+  },
+  "conform": {
+    "frame_map": [
+      {
+        "source": "base",
+        "first_frame": 0,
+        "last_frame": 1630
+      },
+      {
+        "source": "native_polish",
+        "first_frame": 1631,
+        "last_frame": 1645
+      },
+      {
+        "source": "base",
+        "first_frame": 1646,
+        "last_frame": 1799
+      }
+    ],
+    "total_frames": 1800,
+    "changed_authored_frame_count": 15,
+    "base_sha256": "c9fae6be90e20cc1fa9c05676155adb1f34ec818df99ea2a872665d75fca7d7d",
+    "native_polish_sha256": "454df18a67f0d6e3f114562c53f7d2f80d83e80d2cbb9aebdc0263aeb1dd0734",
+    "final_sha256": "05dadb2bcafa179f594fec028db6f60b5797840f7a71ce1f514eae76447bfce0",
+    "native_resolution": [
+      1080,
+      1920
+    ],
+    "fps": 30,
+    "video_encoding": "H.264 CRF16 from native rendered source frames",
+    "audio_stream_copied_byte_identically": true,
+    "demuxed_aac_sha256": "d99ddfa0e96af8bebeb03e39976c6734336f3b5067751f84b72326a1b2ef4349",
+    "no_upscaling_or_frame_interpolation": true
+  },
+  "narration_and_mix": {
+    "engine": "Supertonic 3",
+    "sdk": "1.3.1",
+    "voice": "M1",
+    "language": "en",
+    "model_revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+    "speed": 1.08,
+    "post_tempo": 1.0,
+    "inference_steps": 10,
+    "speech_seconds": 47.73,
+    "voiceover_sha256": "1e51aadc2c9b58a1c20ae03f40d1099dc24cf1b9045a31daf1c5edf42e06ae20",
+    "no_speech_truncated": true,
+    "cue_count": 21,
+    "fully_asr_aligned_cues": 21,
+    "caption_phrase_count": 63,
+    "source_mix_sha256": "107c435a48f6793a785c32da574a88787e5ca9601a4b7aacdabd982adc593403",
+    "source_wav_integrated_lufs": -14.59,
+    "source_wav_true_peak_dbtp": -1.99,
+    "encoded_aac_values_are_reported_separately": true
+  },
+  "numeric_motion_baseline": {
+    "source_scope": "Base source before bounded retreat correction; not a blanket physical-simulation certification.",
+    "frames": 1800,
+    "hand_contact_samples": 3779,
+    "hand_target_threshold_failures": 0,
+    "foot_anchor_reach_samples": 7200,
+    "foot_anchor_reach_threshold_failures": 0,
+    "low_height_foot_target_displacement_flags": 283,
+    "displacement_flag_definition": "Consecutive authored anchors below 0.03m, same cue, displacement above0.006m/frame. Includes gait/pose transitions; not verified pixel sliding.",
+    "unsafe_camera_ranges": [],
+    "random_seek_checks": 63,
+    "random_seek_failures": 0,
+    "determinism_pixel_scope": "Face canvas pixels, transforms and label maps; not whole rendered-frame comparison.",
+    "brief_cargo_door_foreground_crossing_frames": [
+      1749,
+      1751
+    ],
+    "polish_reach_checks_reported_separately": true
+  },
+  "visual_review": {
+    "status": "assistant_sample_review_complete_candidate",
+    "preview": "42 representative samples covering all21cues, plus critical close views.",
+    "native_base": "21-cue contact sheet plus actual native dispatch-book, label-knot, key-handoff and cargo-door views.",
+    "native_polish_frames_inspected": [
+      1630,
+      1631,
+      1633,
+      1636,
+      1640,
+      1645
+    ],
+    "final_export_boundary_frames_inspected": [
+      1630,
+      1631,
+      1632,
+      1644,
+      1645,
+      1646
+    ],
+    "finding": "Retreat pose transition visibly progresses between frames; final splice and subsequent intentional camera cut are coherent. All21storycues remain readable.",
+    "review_is_sample_based": true,
+    "user_artistic_approval": false,
+    "listener_approval": false,
+    "reference_similarity_percentage_claimed": false
+  },
+  "camera_scope": "Connected 3D location with tracking and front/side/rear views; not one continuous 360-degree orbit.",
+  "source_repository": "Maulanahbb/SilidiStudio-Lab"
+}
