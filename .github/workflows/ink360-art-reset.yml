@@ -59,24 +59,25 @@ jobs:
           cp public/ink360/manifest.json ink-out/
           test -s ink-out/manifest.json
           echo "LICENSED_TEXTURES_READY"
-      - name: Native shot stills and 90-frame visual test
+      - name: Native shot stills and 120-frame visual test
         run: |
           set -euo pipefail
-          for f in 12 26 37 58 80; do
+          for f in 12 26 48 75 105; do
             npx --no-install remotion still src/benchmark/ink360/index.tsx Ink360ArtReset "ink-out/art-$f.png" --frame="$f" --gl=swangle
           done
           npx --no-install remotion render src/benchmark/ink360/index.tsx Ink360ArtReset ink-out/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee ink-out/render.log
-          "$INK_FFMPEG" -v error -y -i ink-out/raw.mp4 -c copy -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart ink-out/Ink360_Art_Reset_1080p.mp4
+          "$INK_FFMPEG" -v error -y -i ink-out/raw.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart ink-out/Ink360_Refined_1080p.mp4
           rm ink-out/raw.mp4
       - name: Technical QA and contact sheet
         run: |
           set -euo pipefail
-          v=ink-out/Ink360_Art_Reset_1080p.mp4
+          v=ink-out/Ink360_Refined_1080p.mp4
           "$INK_FFPROBE" -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json "$v" > ink-out/probe.json
-          node -e 'const s=require("./ink-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==90)throw Error("Incorrect output")'
-          "$INK_FFMPEG" -v error -xerror -i "$v" -f null -
+          node -e 'const s=require("./ink-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==120)throw Error("Incorrect output")'
+          "$INK_FFMPEG" -v error -xerror -i "$v" -an -c:v rawvideo -f null -
+          python3 src/benchmark/ink360/validate_contact.py ink-out/render.log --frames 120 --out ink-out/contact-QA.json
           sha256sum "$v" > ink-out/checksum.txt
-          if ! "$INK_FFMPEG" -v error -i "$v" -vf "fps=3,scale=180:320,tile=3x3" -frames:v 1 ink-out/contact-sheet.jpg; then
+          if ! "$INK_FFMPEG" -v error -i "$v" -vf "fps=3,scale=180:320,tile=4x3" -frames:v 1 ink-out/contact-sheet.jpg; then
             echo "Bundled FFmpeg lacks contact-sheet support; review the five original PNG stills." | tee ink-out/contact-sheet-warning.txt
           fi
           echo "Silent art reset test, original story, CC0 maps by Poly Haven. Technical QA does not imply artistic approval." >> "$GITHUB_STEP_SUMMARY"
@@ -88,3 +89,4 @@ jobs:
           path: .agents/skills/stickman-video/assets/remotion-project/ink-out/
           retention-days: 7
           if-no-files-found: warn
+
