@@ -1,9 +1,14 @@
-import {state,DEFAULT,total,cameraFor,grabX,pipeX,continuousScene,dockBeamBoxes,V} from './model';
+import {state,DEFAULT,total,cameraFor,grabX,pipeX,dockBeamBoxes,V,FPS} from './model';
 import {layout,annotations} from './guidance';
 import fs from 'node:fs';
+import {auditCamera} from './camera-qa';
 const p=JSON.parse(fs.readFileSync(process.argv[2],'utf8')) as typeof DEFAULT;
 const expected=[522,422,308,307,283,460,496,529];
 if(JSON.stringify(p.sceneFrames)!==JSON.stringify(expected))throw Error('R07 frozen measured timeline mismatch');
+const cameraAudit=auditCamera(Array.from({length:total(p)},(_,frame)=>{
+ const s=state(frame,p);return {frame,scene:s.i,shot:s.shot,...cameraFor(s)};
+}),FPS);
+if(cameraAudit.checkedPairs!==3318||cameraAudit.checkedTriples!==3309||cameraAudit.editorialCuts.length!==8||cameraAudit.beatBoundaries.length!==7)throw Error('R07 camera coverage mismatch');
 function hit(a:V,b:V,c:V,e:V){
  let lo=0,hi=.985;
  for(let k=0;k<3;k++){const d=b[k]-a[k],min=c[k]-e[k],max=c[k]+e[k];
@@ -35,8 +40,8 @@ for(let i=0;i<8;i++){
  }
  rows.push({scene:i+1,frames:p.sceneFrames[i],planned,visible,maxLine,anchorInsideCard:inside,minGap,barMovement,maxProtectedOverlap,maxCameraStep,beatBoundaryCameraStep,minEquipmentClearance:i===2?minEquipmentClearance:null});
 }
-console.log(JSON.stringify({totalFrames:total(p),dockRays,dockBlocked,scenes:rows,note:'Projected critical action box and equipment-axis clearance are analytic proxies; actual video still required. Scenes 2/3 intentionally leave callout-free handoff intervals.'},null,2));
+console.log(JSON.stringify({totalFrames:total(p),dockRays,dockBlocked,scenes:rows,cameraAudit,note:'Projected critical action box and equipment-axis clearance are analytic proxies; actual video still required. Scenes 2/3 intentionally leave callout-free handoff intervals.'},null,2));
 if(rows.some(r=>r.visible!==r.planned||r.anchorInsideCard>0||r.maxLine>360.01||r.barMovement!==0||r.minGap<25||r.maxProtectedOverlap>1e-7))throw Error('Callout/critical action gate failed');
-if(rows.filter(r=>continuousScene(r.scene-1)).some(r=>r.maxCameraStep>.30||r.beatBoundaryCameraStep>.30))throw Error('Camera continuity gate failed');
+if(!cameraAudit.passed)throw Error('Camera continuity gate failed: '+JSON.stringify(cameraAudit.violations.slice(0,10)));
 if(dockBlocked!==0)throw Error('Rear runway occludes critical dock rays');
 if((rows[2].minEquipmentClearance??0)<2.5)throw Error('Equipment lane clearance failed');
