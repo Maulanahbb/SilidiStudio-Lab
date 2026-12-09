@@ -37,12 +37,12 @@ rig=rig[:a]+'''function obstaclesFor(rt:DRuntime){
 '''+rig[b:]
 rig=rig.replace('const local=frame-LEAD;const dodge=a.role==="courier"?S(local,61,67)*(1-S(local,80,86)):0;','const dodge=0;')
 a=rig.index('function wheelObstacles()');b=rig.index('export function buildMotionPlan',a)
-rig=rig[:a]+'function wheelObstacles():Obstacle[]{return [];}\\n\\n'+rig[b:]
+rig=rig[:a]+'function wheelObstacles():Obstacle[]{return [];}\n\n'+rig[b:]
 rig=rig.replace('for(let f=0;f<COUNT;f++)','for(let f=0;f<rt.timeline.frames;f++)').replace('const {c,s}=actionState(rt,f)','const {c,s,m}=actionState(rt,f)').replace('[[rt.courier,c],[rt.supervisor,s]]','[[rt.courier,c],[rt.supervisor,s],[rt.barista,m]]').replace('(f-LEAD)/30','f/30').replace('frames:COUNT,poleStates','frames:rt.timeline.frames,poleStates')
 # Hard flashback cut does not impose artificial smoothing over distinct story time.
 rig=rig.replace('function solveTrack(frames:ArmOption[][],isLeg=false):ArmOption[]{','function solveTrack(frames:ArmOption[][],isLeg=false,cuts:number[]=[]):ArmOption[]{')
 rig=rig.replace('const transition=65*delta*delta+8*worldDelta*worldDelta+460*Math.max(0,delta-.045)**2;','const transition=cuts.includes(f)?0:65*delta*delta+8*worldDelta*worldDelta+460*Math.max(0,delta-.045)**2;')
 rig=rig.replace('solveTrack(frames,key.includes(":leg:"))','solveTrack(frames,key.includes(":leg:"),[rt.timeline.shots[1].startFrame])')
 helper=src[src.index('type Obstacle='):src.index('function boxObstacle(')]
-(p/'rig.ts').write_text(header+rig+'\\ntype DRuntime=Runtime;\\n'+helper+'\\n'+(p/'performance.part').read_text())
+(p/'rig.ts').write_text(header+rig+'\ntype DRuntime=Runtime;\n'+helper+'\n'+(p/'performance.part').read_text())
 print('DERIVED_FROM_V7',hashlib.sha256(src.encode()).hexdigest(),hashlib.sha256(core.encode()).hexdigest())

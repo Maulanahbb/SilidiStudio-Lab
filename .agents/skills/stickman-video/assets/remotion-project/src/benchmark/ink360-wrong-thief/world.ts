@@ -21,7 +21,7 @@ function phone(scene:T.Scene,id:string,color:string,corner:number,photo:boolean)
 }
 export function createCafe(scene:T.Scene,m:Materials):CafeWorld{
  const g=new T.Group();scene.add(g);g.name="cafe-connected-set";
- const mat=(color:string,rough=.82,metal=0)=>solid(color,rough,metal);
+ const cache=new Map<string,T.MeshStandardMaterial>();const mat=(color:string,rough=.82,metal=0)=>{const key=[color,rough,metal].join("|");if(!cache.has(key))cache.set(key,solid(color,rough,metal));return cache.get(key)!;};
  const wood=mat("#806042",.73),dark=mat("#45382e"),trim=mat("#2a4548",.66),cream=mat("#e5d6bd"),stone=mat("#b8b3a4"),steel=mat("#6d8185",.32,.65),black=mat("#20282a"),green=mat("#587b59"),brass=mat("#af9460",.38,.5),cloth=mat("#93694b");
  const obstacles:Bounds[]=[],blockers:T.Object3D[]=[];
  const obstacle=(id:string,x:number,y:number,z:number,w:number,h:number,d:number,material:T.Material,parent=g)=>{const ob=box(parent,x,y,z,w,h,d,material);ob.name=id;obstacles.push({id,lo:v(x-w/2,y-h/2,z-d/2),hi:v(x+w/2,y+h/2,z+d/2)});return ob};
