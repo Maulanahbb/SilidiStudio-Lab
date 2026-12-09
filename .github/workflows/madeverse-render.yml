@@ -1,0 +1,169 @@
+name: MADEVERSE - Replay approved Episode 01
+
+on:
+  push:
+    branches: [studio/madeverse]
+    paths: ['production/render-request.json']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Preview all callouts or render the complete approved episode'
+        type: choice
+        required: true
+        default: preview
+        options: [preview, final]
+      episode:
+        description: 'Preserved approved fixture; authoring a new topic is a separate task'
+        type: choice
+        required: true
+        default: EP001-crane
+        options: [EP001-crane]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: madeverse-replay-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  request:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      mode: ${{ steps.request.outputs.mode }}
+      episode: ${{ steps.request.outputs.episode }}
+      matrix: ${{ steps.request.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - id: request
+        env:
+          REQUEST_MODE: ${{ inputs.mode }}
+          REQUEST_EPISODE: ${{ inputs.episode }}
+        run: |
+          set -euo pipefail
+          python3 tools/production.py request-info --mode "$REQUEST_MODE" --episode "$REQUEST_EPISODE" >> "$GITHUB_OUTPUT"
+
+  preview-and-gate:
+    needs: request
+    if: needs.request.outputs.mode == 'preview' || needs.request.outputs.mode == 'final'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore only repository-owned approved inputs
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          python3 tools/prepare_episode.py --episode EP001-crane
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Install, check and bundle the frozen engine
+        working-directory: engine/remotion
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install tsc -p tsconfig.crane.json
+          npx --no-install tsx lab/crane_qa.ts output/detail-props.json public/crane-hybrid/settle.json output/geometry-C.json
+          cmp output/geometry-C.json ../../episodes/EP001-crane/plan/geometry-C.json
+          npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
+      - name: Render all ten callout samples and verify deterministic repeat
+        run: python3 tools/production.py smoke --sample all
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep001-callout-preview
+          path: |
+            engine/remotion/output/preview-smoke/
+            engine/remotion/output/prepare-report.json
+            engine/remotion/output/geometry-C.json
+          retention-days: 7
+          if-no-files-found: warn
+
+  chunk:
+    needs: [request, preview-and-gate]
+    if: needs.request.outputs.mode == 'final'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.request.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Stage exact frozen source and assets
+        run: |
+          set -euo pipefail
+          python3 tools/prepare_episode.py --episode EP001-crane
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Install and bundle isolated engine
+        working-directory: engine/remotion
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
+      - name: Render native checkpoint, decode and hash
+        env:
+          RENDER_PART: ${{ matrix.part }}
+        run: python3 tools/production.py chunk --part "$RENDER_PART"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-ep001-chunk-${{ matrix.part }}
+          path: render-output/checkpoints/
+          retention-days: 7
+          if-no-files-found: error
+
+  assemble:
+    needs: [request, chunk]
+    if: needs.request.outputs.mode == 'final' && needs.chunk.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Restore this run's checked checkpoints
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -m pip install 'numpy==2.4.6'
+          for p in 01 02 03 04 05 06; do
+            gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "madeverse-ep001-chunk-$p" --dir "render-output/downloads/$p"
+          done
+      - name: Join native video with unchanged narration and perform media QA
+        run: python3 tools/production.py assemble --chunks render-output/downloads
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-ep001-final
+          path: render-output/final/
+          retention-days: 7
+          if-no-files-found: error

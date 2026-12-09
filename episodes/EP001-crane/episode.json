@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "episode_id": "MADEVERSE-001",
+  "production_id": "EP001-crane",
+  "episode_number": 1,
+  "title": "Bagaimana Crane Bisa Membangun Dirinya Sendiri Semakin Tinggi?",
+  "channel_name": "MADEVERSE",
+  "channel_id": null,
+  "video_id": null,
+  "lab_id": "SHORTS",
+  "content_format": "SHORTS",
+  "status": "approved",
+  "approval_date": "2026-12-09",
+  "timezone": "Asia/Jakarta",
+  "approval_record": "APPROVAL.md",
+  "approved_source_commit": "24e79e917dd23550ef59bdeea6ace2f6c5298be5",
+  "engine_id": "madeverse-remotion-hybrid",
+  "engine_version": "1.0.0",
+  "width": 1080,
+  "height": 1920,
+  "fps": 60,
+  "total_frames": 3380,
+  "video_duration_seconds": 56.333333,
+  "container_duration_seconds": 56.4,
+  "variant": "C",
+  "look": "ao",
+  "scene_count": 6,
+  "shot_count": 12,
+  "callout_count": 10,
+  "publication_status": "not_published",
+  "legacy_source_episode": "EP.004",
+  "idea_bank_id": "42",
+  "burned_in_header": "04 / CRANE",
+  "renumbered_render": false,
+  "master": {
+    "filename": "MADEVERSE_Crane_C_Advanced_Hybrid_Varied_Callout_1080p60.mp4",
+    "sha256": "9d36a5cfcfd863e47d7b28f0f412b678553d878b28d0e47399e77cbee7bf8fa9",
+    "size_bytes": 79858580,
+    "github_run_id": 48200544148,
+    "github_artifact_id": 16239752406,
+    "durable_location": "Owner's saved video; private delivery locator is stored with the personal madeverse-production skill."
+  },
+  "inputs": {
+    "assets": "assets",
+    "voice_and_timeline": "input",
+    "layout": "plan",
+    "matrix": "matrix.json",
+    "authoring_reference": "authoring-reference/connected",
+    "qa": "qa-approved"
+  },
+  "qa": {
+    "technical_status": "pass",
+    "sample_visual_review": "10 callout midpoints reviewed",
+    "editorial_approval": "approved_by_Maul",
+    "temporal_note": "Automated proxies passed, not a guarantee of zero flicker."
+  },
+  "cost": {
+    "amount": null,
+    "currency": null,
+    "note": "Not measured/available; do not infer price from run duration."
+  }
+}

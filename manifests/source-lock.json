@@ -1,0 +1,223 @@
+{
+  "source_repository": "Maulanahbb/SilidiStudio-Lab",
+  "source_commit": "24e79e917dd23550ef59bdeea6ace2f6c5298be5",
+  "files": [
+    {
+      "path": "engine/remotion/src/crane-index.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/crane-index.tsx",
+      "git_blob_sha": "f9113b7645e591ab14633ad25ba532ddb55eae0e",
+      "sha256": "a43fe99ce19be8c7bcf3099daf706672dfab3159cca4dc40d2956830a3547616",
+      "bytes": 553
+    },
+    {
+      "path": "engine/remotion/src/compositions/CraneShort.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/compositions/CraneShort.tsx",
+      "git_blob_sha": "76e4e708106bcc4aefac5885d6f7df3a1c94c1c3",
+      "sha256": "a93669ed7d58bf337ebf6475727589dd65e33db965cccd9152d8a702615c2b7b",
+      "bytes": 9321
+    },
+    {
+      "path": "engine/remotion/src/episodes/CraneModel.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/episodes/CraneModel.ts",
+      "git_blob_sha": "70b8f4432c11713b654ce553a311996780ee26ff",
+      "sha256": "afa7ea0d46b2b9e32f2aa818d823a79c48849f61b9898179f6d9a640790978b3",
+      "bytes": 5671
+    },
+    {
+      "path": "engine/remotion/src/episodes/CraneStage.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/episodes/CraneStage.tsx",
+      "git_blob_sha": "61d5ca72a544bce99cab1b2ccd7857d55d24c663",
+      "sha256": "4e1a76ebc08c429eb4af94f3dee036e5bca4f62e2405bb4303eb7577d2810396",
+      "bytes": 6378
+    },
+    {
+      "path": "engine/remotion/src/episodes/CraneConnectedMotion.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/episodes/CraneConnectedMotion.ts",
+      "git_blob_sha": "853d32ed8cac9f9af60008a231e1469273d04696",
+      "sha256": "59711b8d64c174becc97c06579542197b0bd74cf4eae71b1f650a76acaf22fd6",
+      "bytes": 634
+    },
+    {
+      "path": "engine/remotion/src/episodes/CraneDetailOverlay.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/episodes/CraneDetailOverlay.tsx",
+      "git_blob_sha": "a1d9d446eced0c7557d3b1267ee7dceca96b4e14",
+      "sha256": "c54206872de4df37246c41e5e4861f0fffce07d2d4c90ff683505d7b13a5186a",
+      "bytes": 3854
+    },
+    {
+      "path": "engine/remotion/src/episodes/CraneDetailTypes.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/episodes/CraneDetailTypes.ts",
+      "git_blob_sha": "b2c8408f2c32791b70a506e27c12eb08e2d974a3",
+      "sha256": "e333a34a6f9d847ced448596f3bb0ab19179a9e34fd7bc0bbcb8738e62436c18",
+      "bytes": 365
+    },
+    {
+      "path": "engine/remotion/src/episodes/MonasWorld.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/episodes/MonasWorld.tsx",
+      "git_blob_sha": "ede37acdb38f388b43d03f34b959e5b6b6c6199e",
+      "sha256": "7c9170bb8a1102876f7b887971b5722e120fbae176813dc24431fcafafd8f533",
+      "bytes": 14785
+    },
+    {
+      "path": "engine/remotion/src/components/three/ProceduralTextures.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/components/three/ProceduralTextures.ts",
+      "git_blob_sha": "a1455a242c59018b72695e4597d635fccc8b481f",
+      "sha256": "e21e2a8760d41e3e474af4aeecd59e97d68938152f2b4cfec5210e6a265eec37",
+      "bytes": 10679
+    },
+    {
+      "path": "engine/remotion/src/components/three/world360/ProceduralWorldTextures.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/components/three/world360/ProceduralWorldTextures.ts",
+      "git_blob_sha": "37393089e5882810b0159869159c948466833c99",
+      "sha256": "add504301cc62381508c20fecd19681cac96ce2e0a70b38bfc999687092974b8",
+      "bytes": 12572
+    },
+    {
+      "path": "engine/remotion/src/components/three/world360/World360FullComponents.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/components/three/world360/World360FullComponents.tsx",
+      "git_blob_sha": "bdf7ce8df90b3602c2afcd75874848a7cfc77216",
+      "sha256": "c576fc9a5640ecbde580e3081f0c0510f4a791c0b85d9e72dd4967b780dd6168",
+      "bytes": 36757
+    },
+    {
+      "path": "engine/remotion/src/components/three/world360/World360Kit.tsx",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/src/components/three/world360/World360Kit.tsx",
+      "git_blob_sha": "1cba557223d481beb780d957bc58ff8783708572",
+      "sha256": "bc1d5c203c5c66fe1536c0c4446e72114424e55897a245e46334cbb935e79c54",
+      "bytes": 24402
+    },
+    {
+      "path": "engine/remotion/package.json",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/package.json",
+      "git_blob_sha": "c74c195fb6fe3cbeda06d50f619bd6ab872d3fcd",
+      "sha256": "80615255f2130f2e56169734d3b547bf5f394531172f85bd86c38e8ea225ec8c",
+      "bytes": 1406
+    },
+    {
+      "path": "engine/remotion/package-lock.json",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/package-lock.json",
+      "git_blob_sha": "2645f6e96d8ede2fc2309141547ec9dae052ebb7",
+      "sha256": "dd48808d8398ea7e7468b31a35ff0c34409c77629798b1bd4cd6b5483b8f6b0f",
+      "bytes": 217686
+    },
+    {
+      "path": "engine/remotion/tsconfig.json",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/tsconfig.json",
+      "git_blob_sha": "465b5078d20e2951487b10b00cff2bc8d5ef87e4",
+      "sha256": "489837d423350d31ca911cd860b20eb21263fb701e165794358264f3d49d2cde",
+      "bytes": 368
+    },
+    {
+      "path": "engine/remotion/tsconfig.crane.json",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/tsconfig.crane.json",
+      "git_blob_sha": "f4380e8f60d682a4a2e4242040603db7b1b7739f",
+      "sha256": "443dda8bfca4c5de279fd785a25b94e725891287475761a54947edc51eb8e9af",
+      "bytes": 256
+    },
+    {
+      "path": "engine/remotion/remotion.config.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/remotion.config.ts",
+      "git_blob_sha": "42124ed8d08de036f6e51a5a31901d6c10012707",
+      "sha256": "af5ce97f98b2c91a7891f2bef4801f7dc700843f010fd81e1566d9eebf6f5ad1",
+      "bytes": 371
+    },
+    {
+      "path": "engine/remotion/lab/crane_qa.ts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_qa.ts",
+      "git_blob_sha": "96e95ccf86e796c01ca96903f0166b28bbae8395",
+      "sha256": "fb36b0f4c9b4a4691ee6387a882694e97f94b3080f8cf22e20db313d8403a403",
+      "bytes": 2010
+    },
+    {
+      "path": "engine/remotion/lab/crane_temporal.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_temporal.py",
+      "git_blob_sha": "47e073b25dc657c05f1ce8764798fb06b3ac8c52",
+      "sha256": "b2ee5b14e974eac0642eed5c47528c138325771530d59ee0e255c77421b8e1d6",
+      "bytes": 1709
+    },
+    {
+      "path": "engine/remotion/lab/crane_varied_smoke.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_varied_smoke.py",
+      "git_blob_sha": "288ab567ead65ecf81a612fba14f89f89d13fdc3",
+      "sha256": "ae64e85fc0348d9b1e2f55069bc3f41f0fabfd7cc69f7dece1240cbd39a0f34b",
+      "bytes": 2032
+    },
+    {
+      "path": "engine/remotion/public/scenes_madeverse_crane.json",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/public/scenes_madeverse_crane.json",
+      "git_blob_sha": "c9c07b404dde31a6a6297a4275adb6d1b3090e88",
+      "sha256": "ef47c4392500c8dd9d992625b3db8e6a8faa3ff99fb37d5c88edd4deb030937c",
+      "bytes": 2965
+    },
+    {
+      "path": "engine/remotion/lab/crane_blender.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_blender.py",
+      "git_blob_sha": "a12d16a17faa15233a36135646ba3c0139e8a18f",
+      "sha256": "46eca84f7dbd25140fdad5bf8dd7355a72314ef6d685390336dc0533b7221bbd",
+      "bytes": 7057
+    },
+    {
+      "path": "engine/remotion/lab/crane_assets.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_assets.py",
+      "git_blob_sha": "edd50bdcd61b31d6f8d66e74d12623ae0938475d",
+      "sha256": "87df58ccf3a2cba00739b7a875506ea3aace4b58ebbb30e1216c809df6f813a8",
+      "bytes": 2107
+    },
+    {
+      "path": "engine/remotion/lab/crane_physics.mts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_physics.mts",
+      "git_blob_sha": "68b8968f9cc654142aba12e784b0fb4bd3d39e97",
+      "sha256": "f1710f0f5ade920de62c4e245e51271ae37f5d6f70221f04e2efd18d29230337",
+      "bytes": 1921
+    },
+    {
+      "path": "engine/remotion/lab/crane_voice.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_voice.py",
+      "git_blob_sha": "5866990b0ae8316a8a8c6131b6f28940c4372d4f",
+      "sha256": "9db26a716b5c13084b3a5c1a187f12662cba29a10b8c69d3b84dccd79f725d0f",
+      "bytes": 14440
+    },
+    {
+      "path": "engine/remotion/lab/monas_voice_lock.json",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/monas_voice_lock.json",
+      "git_blob_sha": "03c367542879b7a48bb81f35764febde765f4dd5",
+      "sha256": "b81d6cf46bf3bacb2fac63281561a28fe8ead5b41e3798b19296247ee34603ef",
+      "bytes": 1245
+    },
+    {
+      "path": "engine/remotion/lab/crane_alignment.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_alignment.py",
+      "git_blob_sha": "b0e6361da66494d2cae9437b7a3a5544210d9c9f",
+      "sha256": "d1d124b1860ed95496b554f18a750ee4a620131bfb4ef5c52f352b92571d0c65",
+      "bytes": 5478
+    },
+    {
+      "path": "engine/remotion/lab/crane_benchmark.py",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_benchmark.py",
+      "git_blob_sha": "504830780b9f0dec0a5016a59dd0bdd28d9b99cb",
+      "sha256": "b17c2eec897640838876295502f0eb3b08f51b251254b48a2c1fc38535bf4c1e",
+      "bytes": 2015
+    },
+    {
+      "path": "engine/remotion/lab/crane_detail_plan.mts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_detail_plan.mts",
+      "git_blob_sha": "15def77c9ae01fb1fd568749c7d8bf3fa8f2a47a",
+      "sha256": "51f60024151d7ae11b7a2b60dfec647079856c3f81517ed2b998f9f2c7ef619d",
+      "bytes": 14179
+    },
+    {
+      "path": "engine/remotion/lab/crane_connected_plan.mts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_connected_plan.mts",
+      "git_blob_sha": "a99257ea48c9199059c1bb54ff91c1651f72a27a",
+      "sha256": "68f78a1ba2b18c887d6a7c601b09449f2d4a7113d59028e99df8a2fb9494daf7",
+      "bytes": 15708
+    },
+    {
+      "path": "engine/remotion/lab/crane_varied_plan.mts",
+      "source_path": ".agents/skills/stickman-video/assets/remotion-project/lab/crane_varied_plan.mts",
+      "git_blob_sha": "f227caa4debee1efafbead980fc42a5f1f33daa0",
+      "sha256": "23e5261d7f2b9056f9aceae682094d5e043c57c90558133c5d133632ba98ae0a",
+      "bytes": 16805
+    }
+  ]
+}

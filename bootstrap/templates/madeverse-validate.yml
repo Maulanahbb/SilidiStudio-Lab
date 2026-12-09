@@ -1,0 +1,62 @@
+name: MADEVERSE - Validate isolated engine
+
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'engine/**'
+      - 'manifests/**'
+      - 'episodes/**'
+      - 'tools/**'
+      - '.github/workflows/madeverse-validate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: madeverse-validate-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify frozen source, approval and all durable episode inputs
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          python3 tools/prepare_episode.py --episode EP001-crane
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+      - name: Install locked engine and check measured mechanics
+        working-directory: engine/remotion
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          npx --no-install tsc -p tsconfig.crane.json
+          npx --no-install tsx lab/crane_qa.ts output/detail-props.json public/crane-hybrid/settle.json output/geometry-C.json
+          cmp output/geometry-C.json ../../episodes/EP001-crane/plan/geometry-C.json
+          npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
+      - name: Render two five-frame samples and verify repeated pixels
+        run: python3 tools/production.py smoke --sample validation
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep001-isolation-validation
+          path: |
+            engine/remotion/output/validation-smoke/
+            engine/remotion/output/prepare-report.json
+            engine/remotion/output/geometry-C.json
+          retention-days: 7
+          if-no-files-found: warn

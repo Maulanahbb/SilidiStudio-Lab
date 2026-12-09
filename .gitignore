@@ -1,31 +1,11 @@
-# Dependencies & Browser/Python Runtimes
-node_modules/
-.agents/skills/stickman-video/assets/remotion-project/node_modules/
-.remotion/
-.venv/
+engine/remotion/node_modules/
+engine/remotion/dist/
+engine/remotion/output/
+engine/remotion/public/crane-hybrid/
+render-output/
 __pycache__/
 *.pyc
-*.pyo
-
-# Generated Build, Cache & Render Artifacts
-.agents/skills/stickman-video/assets/remotion-project/dist/
-.agents/skills/stickman-video/assets/remotion-project/output/
-.agents/skills/stickman-video/assets/remotion-project/src/generated/
-.agents/skills/stickman-video/assets/remotion-project/public/audio/
-.agents/skills/stickman-video/assets/remotion-project/public/sfx/*.wav
-.agents/skills/stickman-video/assets/remotion-project/public/sfx/.sfx-version.json
-.agents/skills/stickman-video/assets/remotion-project/.claude/
-
-# Secrets & Local Reference Media
 .env
 .env.*
 !.env.example
-!.agents/skills/stickman-video/assets/remotion-project/.env.example
-Referensi/
-audioMentah/
-*.mp4
-*.mkv
-*.mov
-*.log
 .DS_Store
-Thumbs.db

@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "engine_id": "madeverse-remotion-hybrid",
+  "engine_name": "MADEVERSE Hybrid",
+  "version": "1.0.0",
+  "status": "approved_baseline",
+  "approval_date": "2026-12-09",
+  "timezone": "Asia/Jakarta",
+  "repository": "Maulanahbb/SilidiStudio-Lab",
+  "production_branch": "studio/madeverse",
+  "source_commit": "24e79e917dd23550ef59bdeea6ace2f6c5298be5",
+  "macro_visual_source_commit": "59c5609183af62fb6963a30db8336284cdd5c492",
+  "source_manifest": "manifests/source-lock.json",
+  "episode_input_manifest": "manifests/ep001-lock.json",
+  "runtime_root": "engine/remotion",
+  "runtime_entry": "src/crane-index.tsx",
+  "composition": "MadeverseCranePortrait",
+  "default_episode": "EP001-crane",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "aspect": "9:16",
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "native_resolution": true,
+    "variant": "C",
+    "look": "ao"
+  },
+  "voice": {
+    "language": "id",
+    "voice_id": "F1",
+    "model": "Supertonic",
+    "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+    "atempo": 1,
+    "sample_rate": 44100,
+    "channels": 1
+  },
+  "callout": {
+    "chain": [
+      "object marker",
+      "continuous leader",
+      "explanatory text bar"
+    ],
+    "placement": "local variable",
+    "allowed_edges": [
+      "L",
+      "R",
+      "T",
+      "B"
+    ],
+    "limited_structure_overlap_allowed": true
+  },
+  "render_backend": {
+    "stack": [
+      "Remotion",
+      "React Three Fiber",
+      "Three.js",
+      "Blender GLB",
+      "Rapier cached contact proxy"
+    ],
+    "node": "22",
+    "runner": "ubuntu-24.04",
+    "gl": "swangle",
+    "crf": 17,
+    "concurrency_per_chunk": 1,
+    "max_parallel_chunks": 3
+  },
+  "known_scope": "Crane replay verified in original location; new topic needs its own scene adapter. Folder migration validation recorded in production/STATUS.json.",
+  "approved_master_sha256": "9d36a5cfcfd863e47d7b28f0f412b678553d878b28d0e47399e77cbee7bf8fa9"
+}

@@ -1,0 +1,32 @@
+# Mulai / lanjut MADEVERSE
+
+## Baca urutannya
+
+1. Baca [AGENTS.md](AGENTS.md), [ENGINE_LOCK.json](ENGINE_LOCK.json), dan [production/STATUS.json](production/STATUS.json).
+2. Baca [episodes/registry.json](episodes/registry.json) dan manifest episode yang sedang dikerjakan.
+3. Baca [docs/DECISIONS.md](docs/DECISIONS.md), lalu [docs/PRODUCTION.md](docs/PRODUCTION.md) untuk eksekusi.
+
+**Lokasi kerja:** [studio/madeverse](https://github.com/Maulanahbb/SilidiStudio-Lab/tree/studio/madeverse). Periksa nama cabang sebelum mengedit. Checkout cabang ini di direktori terpisah dari pekerjaan channel lain.
+
+**Baseline aktif:** MADEVERSE Hybrid 1.0.0. **Episode resmi terakhir:** MADEVERSE-001 / crane, disetujui Maul pada 9 Desember 2026. **Episode berikutnya:** 02; topik belum dipilih.
+
+## Prompt untuk chat baru
+
+> Gunakan skill madeverse-production untuk melanjutkan MADEVERSE. Buka repository Maulanahbb/SilidiStudio-Lab, cabang studio/madeverse, lalu baca START_HERE.md, ENGINE_LOCK.json, production/STATUS.json, dan katalog episode. Gunakan Episode 01 crane yang sudah disetujui sebagai baseline. Kerjakan hanya produksi MADEVERSE. Pertahankan 1080×1920/60 fps, narasi Indonesia, dan callout objek–garis–bar teks yang posisinya variatif. Laporkan status nyata, lalu lanjutkan pekerjaan yang diminta.
+
+Skill adalah petunjuk memilih source dan workflow. Skill tidak otomatis menyalin riwayat chat, menjalankan render di latar belakang, atau memberi akses akun baru.
+
+## Cek cepat
+
+```bash
+git clone --single-branch --branch studio/madeverse https://github.com/Maulanahbb/SilidiStudio-Lab.git madeverse-studio
+cd madeverse-studio
+python3 tools/verify_workspace.py
+python3 tools/prepare_episode.py --episode EP001-crane
+cd engine/remotion
+npm ci --ignore-scripts --no-audit --no-fund
+npx --no-install tsc -p tsconfig.crane.json
+npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
+```
+
+Lihat PRODUCTION.md untuk preview dan render. Selalu gunakan props hasil prepare; default hardcoded renderer memiliki 3360 frame, sedangkan Episode 01 memakai **3380** frame hasil pengukuran suara.

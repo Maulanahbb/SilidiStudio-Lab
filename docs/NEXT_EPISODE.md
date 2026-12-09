@@ -1,0 +1,15 @@
+# Episode berikutnya
+
+**Nomor berikutnya: 02. Topik belum dipilih.**
+
+1. Ambil topik dari Maul atau usulkan satu pilihan relevan dari bank ide yang terverifikasi. Jangan mengarang kode PB/arsip ide.
+2. Tentukan pertanyaan utama, payoff visual, dan sumber fakta primer. Buat naskah Indonesia yang bisa dibayar oleh visual.
+3. Buat folder episode baru; pisahkan script, sources, assets, input, plan, QA dan status dari EP001.
+4. Ukur VO asli sebelum menetapkan timeline60fps. Pertahankan karakter suara/style yang diterima; uji bila memerlukan pengganti.
+5. Bangun model dan mekanisme yang cocok dengan topik. Pakai core tipografi/callout/visual MADEVERSE; jangan sekadar mengganti teks pada adegan crane.
+6. Buat preview representatif, cek gerak/kamera/line-to-text/legibility dan audio, kemudian render final saat diizinkan.
+7. Simpan MP4, source, input, QA dan checksum; catat biaya/runtime jika terukur. Pisahkan approval editorial dari izin publikasi.
+
+## Peningkatan engine
+
+Beri versi kandidat, catat perubahan dan dampak waktu render. Bandingkan dengan baseline Episode01. Perubahan yang lolos teknis masih perlu diterima Maul sebelum mengganti baseline visual. Jangan menunda produksi hanya untuk mengejar framework generik yang belum dibutuhkan.

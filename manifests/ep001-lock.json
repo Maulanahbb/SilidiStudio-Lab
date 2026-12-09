@@ -1,0 +1,406 @@
+{
+  "episode_id": "MADEVERSE-001",
+  "approved_source_commit": "24e79e917dd23550ef59bdeea6ace2f6c5298be5",
+  "files": [
+    {
+      "path": "episodes/EP001-crane/assets/assets.sha256",
+      "sha256": "50142a09090d8e580e26641b6fc0a6feb6c4917d33e72ee5e1b816ebeeb17f6a",
+      "bytes": 897
+    },
+    {
+      "path": "episodes/EP001-crane/assets/blender-audit.json",
+      "sha256": "16ea01f1799d56d8a3b43d20acc6a2811b869d92d77b9ed957b4e8d0c4c2f230",
+      "bytes": 483
+    },
+    {
+      "path": "episodes/EP001-crane/assets/cage.glb",
+      "sha256": "bb06c9758e885238341e3b1acd195b25f7f88eea5398ea187f598d7af80de6e7",
+      "bytes": 283348
+    },
+    {
+      "path": "episodes/EP001-crane/assets/concrete-diff.jpg",
+      "sha256": "046c0e2aebe31e6043a6bc074e779f6a345f1d823d0ca1c69446c5cabadefa8a",
+      "bytes": 543902
+    },
+    {
+      "path": "episodes/EP001-crane/assets/concrete-normal.jpg",
+      "sha256": "298a0e93040c9d76d239a894bdf28a9787755ea5f22baa068ffa8075369ee428",
+      "bytes": 114447
+    },
+    {
+      "path": "episodes/EP001-crane/assets/concrete-rough.jpg",
+      "sha256": "0dc74e17295160cf2fc214bf22a57fddc68f261e2cbacebb706f5b3fa5d07458",
+      "bytes": 215714
+    },
+    {
+      "path": "episodes/EP001-crane/assets/environment.hdr",
+      "sha256": "808d615bfa3cf8836810a4379c5007a060db283434005b41939b4b4bbc5ae7a7",
+      "bytes": 1640864
+    },
+    {
+      "path": "episodes/EP001-crane/assets/head.glb",
+      "sha256": "47eaeb9c6d8e9aa16ec3ef64ddf3c33cdac6c1bc22e1a91ee6af64f7adc8bdf6",
+      "bytes": 653124
+    },
+    {
+      "path": "episodes/EP001-crane/assets/mast.glb",
+      "sha256": "2817d8dd10c14b2d07a6619702185f1a4292f330b1150ed3da677309149b624f",
+      "bytes": 471400
+    },
+    {
+      "path": "episodes/EP001-crane/assets/physics-audit.json",
+      "sha256": "89527aac4c114ccc8fcce01a9362fc1b68836649cf56c0566e1518fbc4409624",
+      "bytes": 475
+    },
+    {
+      "path": "episodes/EP001-crane/assets/polyhaven-audit.json",
+      "sha256": "fa0da6dcd5511dfa11f369688d7c9fc921a78caa0edc3aac305e7b57eef7e260",
+      "bytes": 1529
+    },
+    {
+      "path": "episodes/EP001-crane/assets/settle.json",
+      "sha256": "20c03b77b450ed8d17c6921e32f2321e11e6afc06e5117398bdf972799d5b3a5",
+      "bytes": 1478
+    },
+    {
+      "path": "episodes/EP001-crane/input/alignment-audit.json",
+      "sha256": "6ff190a4697b9670df26d536b6d79c71f36ea75263cf409cf5894e48de3a36a4",
+      "bytes": 23587
+    },
+    {
+      "path": "episodes/EP001-crane/input/ambience.wav",
+      "sha256": "01f666862c1532ad84faabf79d65e95e2055b3396270964034d5a68d7cf4e5f4",
+      "bytes": 4968644
+    },
+    {
+      "path": "episodes/EP001-crane/input/audio-audit.json",
+      "sha256": "4b7cfb88b1e7d413bfb0f8eeb111e75932493fe202e8c04bbb1ca66ad30933fc",
+      "bytes": 22754
+    },
+    {
+      "path": "episodes/EP001-crane/input/audio-packets.sha256",
+      "sha256": "88546af91592193a5dab659eba2207a365c02133de36e42330b7cd534f9b5f48",
+      "bytes": 72
+    },
+    {
+      "path": "episodes/EP001-crane/input/captions.srt",
+      "sha256": "036c2f932a38ddf68196683bc236d584c334f3a976593ee022703332a4d43aac",
+      "bytes": 1906
+    },
+    {
+      "path": "episodes/EP001-crane/input/casting.json",
+      "sha256": "16c70300c208e5156968e429b24097a0329d2c33717758f9172787a3062bad3c",
+      "bytes": 5755
+    },
+    {
+      "path": "episodes/EP001-crane/input/dry.wav",
+      "sha256": "ab0b3fc7ffd20832b3718ffc20ef08ec6c4482a5ef47e6924decc1e98b54a695",
+      "bytes": 4968644
+    },
+    {
+      "path": "episodes/EP001-crane/input/input.sha256",
+      "sha256": "39d881b91d8746d9f368cfc0ca0aede740d91797a0182ac5a73e89745bb3afb3",
+      "bytes": 1352
+    },
+    {
+      "path": "episodes/EP001-crane/input/mix.wav",
+      "sha256": "6130c0b5d93096b941d6ea4a48c05673f8e77fc197adfa0df0fafac803bdcfd6",
+      "bytes": 4968644
+    },
+    {
+      "path": "episodes/EP001-crane/input/music.wav",
+      "sha256": "cfa72d4b648949d6457ce5f2ef1c77e5f07964e90ac0248ef8a1355f9837f855",
+      "bytes": 4968644
+    },
+    {
+      "path": "episodes/EP001-crane/input/props.json",
+      "sha256": "9531be4d328ef2b0bc76d416589a5f133ff28e3038cb1c4883a67cdc9f782afe",
+      "bytes": 174
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/01_continuous.wav",
+      "sha256": "f05eb3dfbdbb3777950dda303b47c7dc51e90e370c708d477872157336205e19",
+      "bytes": 848526
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/01_phrases.wav",
+      "sha256": "3d1ad68271358e093ed55edabc370384d61a2d480172236bbe515fa51233ee1d",
+      "bytes": 771786
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/02_continuous.wav",
+      "sha256": "314afcfa29febeef0cacc0d4e1b53a08ef3bfd18667378fb5c89710994d0376f",
+      "bytes": 748860
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/02_phrases.wav",
+      "sha256": "70eb78291a73aac069cab8b690b2fbf1b98aad52b45473e9343aad2f59490014",
+      "bytes": 717546
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/03_continuous.wav",
+      "sha256": "6d77b7ecc43c1ae266bca5fc255ad7c719eb05477db4eb8d9023f3308b81faf3",
+      "bytes": 870576
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/03_phrases.wav",
+      "sha256": "115dcb2c17f8bc6f4b56934e9a55824d86c565356f1fb6e1f836d3cf2efe4437",
+      "bytes": 752382
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/04_continuous.wav",
+      "sha256": "50f61484a16ebccca392c929791eb34a1b5ae1b55ec2d7994c0b6f85ada7eda9",
+      "bytes": 893508
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/04_phrases.wav",
+      "sha256": "802c280bce87013ef8bcaed8e820ed1ad3b643f917c93287f3547e624ef1baef",
+      "bytes": 824268
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/05_continuous.wav",
+      "sha256": "4c3efda793c6e86d0e41e8d61c08e8e6d744c81c40d555dd008ff37703b21e91",
+      "bytes": 882924
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/05_phrases.wav",
+      "sha256": "dcca5ce5ad11a1ec24d2acbcf70b055b641df093276be34792105ad6ee108155",
+      "bytes": 852492
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/06_continuous.wav",
+      "sha256": "ea0fef46faf304a857252577c67e21dcc0248174604b0f5c10587019236c5f94",
+      "bytes": 884688
+    },
+    {
+      "path": "episodes/EP001-crane/input/raw/06_phrases.wav",
+      "sha256": "cc5aa1750a979c88acd48b3e01304855d987217847fa716adb5b5a9428e3cdd3",
+      "bytes": 833970
+    },
+    {
+      "path": "episodes/EP001-crane/input/script.json",
+      "sha256": "ef47c4392500c8dd9d992625b3db8e6a8faa3ff99fb37d5c88edd4deb030937c",
+      "bytes": 2965
+    },
+    {
+      "path": "episodes/EP001-crane/input/sfx.wav",
+      "sha256": "db3700007fb321bac7bf86c0b1a5b23d4858d9cd1baa104b9d76c030d916696c",
+      "bytes": 4968644
+    },
+    {
+      "path": "episodes/EP001-crane/input/timeline.json",
+      "sha256": "8853d2bdc8e34e303dd3d44bca2c55fe81a9bbd5d0a26666a4a495f3f958f727",
+      "bytes": 8637
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice/01.wav",
+      "sha256": "64ef48fb3e89d84c40f91dfe04cf8655e483a9117345b868db696f7e23707f9f",
+      "bytes": 771356
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice/02.wav",
+      "sha256": "738afce95354b2994c8d451716ea60374530d0d894a131855a8cff47460f14bd",
+      "bytes": 747752
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice/03.wav",
+      "sha256": "c6ba340dc5cbc5496cd2f2c3bf063cc9352888e43f9a2ccb5ff5f8130f3692ad",
+      "bytes": 870252
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice/04.wav",
+      "sha256": "c11cd1250a0723546ed3e3456ab5a6a7c44589c26800bc8006c2e49fc043cd33",
+      "bytes": 824026
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice/05.wav",
+      "sha256": "7c772c9a0e9ee17df0387f56242578326aaa3ed379a82b917b8a0c2b71498ca8",
+      "bytes": 850114
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice/06.wav",
+      "sha256": "c7203003c387992b528c81f0ca78284e536bb5c523b9dad9262ab2f84f058e17",
+      "bytes": 833410
+    },
+    {
+      "path": "episodes/EP001-crane/input/voice-mix.m4a",
+      "sha256": "c44b7cb415fa5b5423f91dcc7c5613817bd30e34c819ade32bcf6ea937f3c701",
+      "bytes": 1336845
+    },
+    {
+      "path": "episodes/EP001-crane/plan/benchmark.json",
+      "sha256": "86f18a6751bad23a0442ec1c3d1d4e0136679ea0894802d756511cf35ce42066",
+      "bytes": 782
+    },
+    {
+      "path": "episodes/EP001-crane/plan/detail-callout-audit.json",
+      "sha256": "5651b068f764aef55ae24181c203756c78c63d034e0410722c02858dd305fb70",
+      "bytes": 8243
+    },
+    {
+      "path": "episodes/EP001-crane/plan/detail-callouts.json",
+      "sha256": "04e27c22a2cdf4c1d91b01eeef5b9278c7772f23cd3e80cf57aa4ec80a148ebe",
+      "bytes": 779194
+    },
+    {
+      "path": "episodes/EP001-crane/plan/detail-props.json",
+      "sha256": "caa7c096e9a9393f5cbdc7067bd4b8d11a55dd57446b72f4e082b67aff32e38b",
+      "bytes": 152
+    },
+    {
+      "path": "episodes/EP001-crane/plan/detail.sha256",
+      "sha256": "29cf3ddb278f1ea7ac505d93f46c52124556876668de5597de9f55ff2db020e7",
+      "bytes": 426
+    },
+    {
+      "path": "episodes/EP001-crane/plan/geometry-C.json",
+      "sha256": "fccfc7d2b6b307da23e810ab006ae6e9cdd05847b8574a0512cfc52d3b5ea79a",
+      "bytes": 844
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/MADEVERSE_CONNECTED_CALLOUT_FINISH.md",
+      "sha256": "00cbd334f1cf7185bafe29dacd4f3ff19eb558ad473d958437696e607db5ecca",
+      "bytes": 1911
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/MADEVERSE_CRANE_DETAIL_DIRECTOR.md",
+      "sha256": "7861268266bd123c2ceabab6d89cc6bdb7bb11496fa467eece8832f68052bd7c",
+      "bytes": 2261
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/MADEVERSE_KINETIC_CALLOUT_FINISH.md",
+      "sha256": "dc75f22dd41f10b51b99ebabb6a64ec469a915a4147270423595d345052b840b",
+      "bytes": 1717
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/MADEVERSE_VARIED_CALLOUT.md",
+      "sha256": "006d3d9157bfdb7b8ec9f76c118ce030c21d9046c649cd31084c48c25ec3fcba",
+      "bytes": 1501
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/alignment-audit.json",
+      "sha256": "6ff190a4697b9670df26d536b6d79c71f36ea75263cf409cf5894e48de3a36a4",
+      "bytes": 23587
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/assets.sha256",
+      "sha256": "50142a09090d8e580e26641b6fc0a6feb6c4917d33e72ee5e1b816ebeeb17f6a",
+      "bytes": 897
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/audio-audit.json",
+      "sha256": "4b7cfb88b1e7d413bfb0f8eeb111e75932493fe202e8c04bbb1ca66ad30933fc",
+      "bytes": 22754
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/audio-packets.sha256",
+      "sha256": "88546af91592193a5dab659eba2207a365c02133de36e42330b7cd534f9b5f48",
+      "bytes": 72
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/blender-audit.json",
+      "sha256": "16ea01f1799d56d8a3b43d20acc6a2811b869d92d77b9ed957b4e8d0c4c2f230",
+      "bytes": 483
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/captions.srt",
+      "sha256": "036c2f932a38ddf68196683bc236d584c334f3a976593ee022703332a4d43aac",
+      "bytes": 1906
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/casting.json",
+      "sha256": "16c70300c208e5156968e429b24097a0329d2c33717758f9172787a3062bad3c",
+      "bytes": 5755
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/contact-sheet.jpg",
+      "sha256": "21667aeafe7607b600581031c29dd5bd93abda936ff53b4fb020f6d54c9c4b2d",
+      "bytes": 158847
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/crane_varied_recovery_02.md",
+      "sha256": "1948b62259d1506a85f9db9a9527561cca0426db1f5317b0d1aea1503e47e5cc",
+      "bytes": 1427
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/ffprobe.json",
+      "sha256": "0ba691bebeab4a6c2a3fead6bb3c1ea8164eee3ca27a4d0667e643e2b061d23c",
+      "bytes": 4451
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/loudness-measurement.log",
+      "sha256": "4399b00f831ffa0d95c08111fe0970ca829e3ffc2afeb7743718ee7a5005b9c9",
+      "bytes": 1880
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/physics-audit.json",
+      "sha256": "89527aac4c114ccc8fcce01a9362fc1b68836649cf56c0566e1518fbc4409624",
+      "bytes": 475
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/polyhaven-audit.json",
+      "sha256": "fa0da6dcd5511dfa11f369688d7c9fc921a78caa0edc3aac305e7b57eef7e260",
+      "bytes": 1529
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/script.json",
+      "sha256": "ef47c4392500c8dd9d992625b3db8e6a8faa3ff99fb37d5c88edd4deb030937c",
+      "bytes": 2965
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/temporal-audit.json",
+      "sha256": "3529bc97cb53467c1331e3f605700c982ed4638a1a2544bc617140df37c3a95f",
+      "bytes": 250
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/timeline.json",
+      "sha256": "8853d2bdc8e34e303dd3d44bca2c55fe81a9bbd5d0a26666a4a495f3f958f727",
+      "bytes": 8637
+    },
+    {
+      "path": "episodes/EP001-crane/qa-approved/video.sha256",
+      "sha256": "fb21a70cb537cff3374949b51b648354bc18a9c2c6cc534382bcb6fd1bda0782",
+      "bytes": 134
+    },
+    {
+      "path": "episodes/EP001-crane/authoring-reference/connected/benchmark.json",
+      "sha256": "86f18a6751bad23a0442ec1c3d1d4e0136679ea0894802d756511cf35ce42066",
+      "bytes": 782
+    },
+    {
+      "path": "episodes/EP001-crane/authoring-reference/connected/detail-callout-audit.json",
+      "sha256": "2b49c7a64636307d291ed3391cb3de95fe748126c90dc4582c0015b5c2e47bcc",
+      "bytes": 7116
+    },
+    {
+      "path": "episodes/EP001-crane/authoring-reference/connected/detail-callouts.json",
+      "sha256": "d80a2c347a1c5322f2a1b4b62f4e59a60427e9730a926aeaeef9b6ee882b844b",
+      "bytes": 793069
+    },
+    {
+      "path": "episodes/EP001-crane/authoring-reference/connected/detail-props.json",
+      "sha256": "caa7c096e9a9393f5cbdc7067bd4b8d11a55dd57446b72f4e082b67aff32e38b",
+      "bytes": 152
+    },
+    {
+      "path": "episodes/EP001-crane/authoring-reference/connected/detail.sha256",
+      "sha256": "75159ae7895a4064404429731534ee87796ecc0218bc257c2cbc7c00e8ceff3b",
+      "bytes": 426
+    },
+    {
+      "path": "episodes/EP001-crane/authoring-reference/connected/geometry-C.json",
+      "sha256": "fccfc7d2b6b307da23e810ab006ae6e9cdd05847b8574a0512cfc52d3b5ea79a",
+      "bytes": 844
+    },
+    {
+      "path": "episodes/EP001-crane/matrix.json",
+      "sha256": "ee378e64ca7be77ac7bbfd84ea912a6153f58692fb3304120f93e5490e19acdd",
+      "bytes": 635
+    },
+    {
+      "path": "episodes/EP001-crane/matrix-original.json",
+      "sha256": "300803538fd94863a431bf3550b8b52af1628416da6ae77df4f84e51a83902af",
+      "bytes": 735
+    }
+  ]
+}
