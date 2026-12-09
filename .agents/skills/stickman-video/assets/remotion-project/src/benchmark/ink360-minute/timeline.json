@@ -1,0 +1,1679 @@
+{
+  "fps": 30,
+  "frames": 1800,
+  "durationInFrames": 1800,
+  "duration": 60.0,
+  "episode": {
+    "episode_id": "INK360_SHORTCUT_01",
+    "title": "The Courier Who Tried to Finish Early",
+    "content_status": "original_fiction",
+    "lab_id": "SHORTS",
+    "content_format": "SHORTS",
+    "channel_id": null,
+    "language": "en",
+    "voice": "M1",
+    "target_frames": 1800,
+    "fps": 30,
+    "timing_status": "beat_weights_only_pending_measured_voice"
+  },
+  "shots": [
+    {
+      "key": "shortcut",
+      "world": "street",
+      "text": "This courier guessed the labels so he could finish early.",
+      "weight": 1.05,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.7,
+          "gain": 0.45
+        }
+      ],
+      "line": "This courier guessed the labels so he could finish early.",
+      "startFrame": 0,
+      "endFrame": 86,
+      "durationFrames": 86,
+      "start": 0.0,
+      "end": 2.8666666666666667,
+      "voiceStartFrame": 2,
+      "speech_start": 0.06666666666666667,
+      "speech_end": 2.6666666666666665,
+      "speech_samples": 124800,
+      "minimumFrames": 84,
+      "voiceStem": "cue-00-shortcut.wav"
+    },
+    {
+      "key": "destinations",
+      "world": "street",
+      "text": "One parcel belonged north. The other belonged south.",
+      "weight": 0.85,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.28,
+          "gain": 0.25
+        },
+        {
+          "type": "tap",
+          "at": 0.72,
+          "gain": 0.25
+        }
+      ],
+      "line": "One parcel belonged north. The other belonged south.",
+      "startFrame": 86,
+      "endFrame": 185,
+      "durationFrames": 99,
+      "start": 2.8666666666666667,
+      "end": 6.166666666666667,
+      "voiceStartFrame": 88,
+      "speech_start": 2.933333333333333,
+      "speech_end": 5.963333333333333,
+      "speech_samples": 145440,
+      "minimumFrames": 97,
+      "voiceStem": "cue-01-destinations.wav"
+    },
+    {
+      "key": "unchecked",
+      "world": "street",
+      "text": "The loose labels looked right. He never checked the numbers.",
+      "weight": 1.0,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.3,
+          "gain": 0.35
+        }
+      ],
+      "line": "The loose labels looked right. He never checked the numbers.",
+      "startFrame": 185,
+      "endFrame": 281,
+      "durationFrames": 96,
+      "start": 6.166666666666667,
+      "end": 9.366666666666667,
+      "voiceStartFrame": 187,
+      "speech_start": 6.233333333333333,
+      "speech_end": 9.143333333333333,
+      "speech_samples": 139680,
+      "minimumFrames": 94,
+      "voiceStem": "cue-02-unchecked.wav"
+    },
+    {
+      "key": "load_follow",
+      "world": "street",
+      "text": "He loaded the van and headed for the driver's door.",
+      "weight": 1.5,
+      "min_frames": 135,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "box_set",
+          "at": 0.2,
+          "gain": 0.5
+        },
+        {
+          "type": "footsteps",
+          "at": 0.55,
+          "gain": 0.4
+        }
+      ],
+      "line": "He loaded the van and headed for the driver's door.",
+      "startFrame": 281,
+      "endFrame": 420,
+      "durationFrames": 139,
+      "start": 9.366666666666667,
+      "end": 14.0,
+      "voiceStartFrame": 283,
+      "speech_start": 9.433333333333334,
+      "speech_end": 11.683333333333334,
+      "speech_samples": 108000,
+      "minimumFrames": 135,
+      "voiceStem": "cue-03-load_follow.wav"
+    },
+    {
+      "key": "stop",
+      "world": "van",
+      "text": "Then his supervisor raised one hand.",
+      "weight": 0.7,
+      "tail_seconds": 0.16,
+      "events": [
+        {
+          "type": "step_stop",
+          "at": 0.6,
+          "gain": 0.35
+        }
+      ],
+      "line": "Then his supervisor raised one hand.",
+      "startFrame": 420,
+      "endFrame": 481,
+      "durationFrames": 61,
+      "start": 14.0,
+      "end": 16.033333333333335,
+      "voiceStartFrame": 422,
+      "speech_start": 14.066666666666666,
+      "speech_end": 15.796666666666667,
+      "speech_samples": 83040,
+      "minimumFrames": 59,
+      "voiceStem": "cue-04-stop.wav"
+    },
+    {
+      "key": "backwards",
+      "world": "van",
+      "text": "Those destinations are backwards.",
+      "weight": 0.65,
+      "tail_seconds": 0.18,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.3,
+          "gain": 0.25
+        }
+      ],
+      "line": "Those destinations are backwards.",
+      "startFrame": 481,
+      "endFrame": 536,
+      "durationFrames": 55,
+      "start": 16.033333333333335,
+      "end": 17.866666666666667,
+      "voiceStartFrame": 483,
+      "speech_start": 16.1,
+      "speech_end": 17.6,
+      "speech_samples": 72000,
+      "minimumFrames": 53,
+      "voiceStem": "cue-05-backwards.wav"
+    },
+    {
+      "key": "closing_time",
+      "world": "van",
+      "text": "The courier glanced at the clock. Nearly closing time.",
+      "weight": 0.95,
+      "tail_seconds": 0.1,
+      "events": [
+        {
+          "type": "clock_tick",
+          "at": 0.75,
+          "gain": 0.18
+        }
+      ],
+      "line": "The courier glanced at the clock. Nearly closing time.",
+      "startFrame": 536,
+      "endFrame": 630,
+      "durationFrames": 94,
+      "start": 17.866666666666667,
+      "end": 21.0,
+      "voiceStartFrame": 538,
+      "speech_start": 17.933333333333334,
+      "speech_end": 20.813333333333333,
+      "speech_samples": 138240,
+      "minimumFrames": 92,
+      "voiceStem": "cue-06-closing_time.wav"
+    },
+    {
+      "key": "turn_box",
+      "world": "van",
+      "text": "So he turned the first box around.",
+      "weight": 0.9,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "cardboard",
+          "at": 0.55,
+          "gain": 0.45
+        }
+      ],
+      "line": "So he turned the first box around.",
+      "startFrame": 630,
+      "endFrame": 684,
+      "durationFrames": 54,
+      "start": 21.0,
+      "end": 22.8,
+      "voiceStartFrame": 632,
+      "speech_start": 21.066666666666666,
+      "speech_end": 22.596666666666668,
+      "speech_samples": 73440,
+      "minimumFrames": 52,
+      "voiceStem": "cue-07-turn_box.wav"
+    },
+    {
+      "key": "false_relief",
+      "world": "van",
+      "text": "The wrong label disappeared. Problem solved.",
+      "weight": 0.75,
+      "tail_seconds": 0.14,
+      "events": [
+        {
+          "type": "box_set",
+          "at": 0.35,
+          "gain": 0.4
+        }
+      ],
+      "line": "The wrong label disappeared. Problem solved.",
+      "startFrame": 684,
+      "endFrame": 766,
+      "durationFrames": 82,
+      "start": 22.8,
+      "end": 25.533333333333335,
+      "voiceStartFrame": 686,
+      "speech_start": 22.866666666666667,
+      "speech_end": 25.286666666666665,
+      "speech_samples": 116160,
+      "minimumFrames": 80,
+      "voiceStem": "cue-08-false_relief.wav"
+    },
+    {
+      "key": "stamp_reveal",
+      "world": "van",
+      "text": "Except the number was stamped on the other side.",
+      "weight": 1.25,
+      "min_frames": 105,
+      "tail_seconds": 0.14,
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.75,
+          "gain": 0.3
+        }
+      ],
+      "line": "Except the number was stamped on the other side.",
+      "startFrame": 766,
+      "endFrame": 874,
+      "durationFrames": 108,
+      "start": 25.533333333333335,
+      "end": 29.133333333333333,
+      "voiceStartFrame": 768,
+      "speech_start": 25.6,
+      "speech_end": 27.84,
+      "speech_samples": 107520,
+      "minimumFrames": 105,
+      "voiceStem": "cue-09-stamp_reveal.wav"
+    },
+    {
+      "key": "second_stamp",
+      "world": "van",
+      "text": "He covered it, then noticed another stamp underneath.",
+      "weight": 0.95,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "tap",
+          "at": 0.3,
+          "gain": 0.35
+        },
+        {
+          "type": "cardboard",
+          "at": 0.72,
+          "gain": 0.35
+        }
+      ],
+      "line": "He covered it, then noticed another stamp underneath.",
+      "startFrame": 874,
+      "endFrame": 952,
+      "durationFrames": 78,
+      "start": 29.133333333333333,
+      "end": 31.733333333333334,
+      "voiceStartFrame": 876,
+      "speech_start": 29.2,
+      "speech_end": 31.53,
+      "speech_samples": 111840,
+      "minimumFrames": 76,
+      "voiceStem": "cue-10-second_stamp.wav"
+    },
+    {
+      "key": "hands_full",
+      "world": "van",
+      "text": "Now both hands were hiding the evidence.",
+      "weight": 0.8,
+      "tail_seconds": 0.12,
+      "events": [],
+      "line": "Now both hands were hiding the evidence.",
+      "startFrame": 952,
+      "endFrame": 1018,
+      "durationFrames": 66,
+      "start": 31.733333333333334,
+      "end": 33.93333333333333,
+      "voiceStartFrame": 954,
+      "speech_start": 31.8,
+      "speech_end": 33.72,
+      "speech_samples": 92160,
+      "minimumFrames": 64,
+      "voiceStem": "cue-11-hands_full.wav"
+    },
+    {
+      "key": "parcel_slide",
+      "world": "van",
+      "text": "And the second parcel started sliding.",
+      "weight": 0.8,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "slide",
+          "at": 0.45,
+          "gain": 0.45
+        }
+      ],
+      "line": "And the second parcel started sliding.",
+      "startFrame": 1018,
+      "endFrame": 1082,
+      "durationFrames": 64,
+      "start": 33.93333333333333,
+      "end": 36.06666666666667,
+      "voiceStartFrame": 1020,
+      "speech_start": 34.0,
+      "speech_end": 35.84,
+      "speech_samples": 88320,
+      "minimumFrames": 62,
+      "voiceStem": "cue-12-parcel_slide.wav"
+    },
+    {
+      "key": "double_catch",
+      "world": "van",
+      "text": "He lunged after it. His supervisor caught the first.",
+      "weight": 1.2,
+      "min_frames": 90,
+      "tail_seconds": 0.18,
+      "events": [
+        {
+          "type": "catch",
+          "at": 0.48,
+          "gain": 0.6
+        },
+        {
+          "type": "catch",
+          "at": 0.72,
+          "gain": 0.48
+        }
+      ],
+      "line": "He lunged after it. His supervisor caught the first.",
+      "startFrame": 1082,
+      "endFrame": 1175,
+      "durationFrames": 93,
+      "start": 36.06666666666667,
+      "end": 39.166666666666664,
+      "voiceStartFrame": 1084,
+      "speech_start": 36.13333333333333,
+      "speech_end": 38.81333333333333,
+      "speech_samples": 128640,
+      "minimumFrames": 90,
+      "voiceStem": "cue-13-double_catch.wav"
+    },
+    {
+      "key": "caught_pause",
+      "world": "van",
+      "text": "For a moment, neither of them moved.",
+      "weight": 0.65,
+      "tail_seconds": 0.28,
+      "events": [],
+      "line": "For a moment, neither of them moved.",
+      "startFrame": 1175,
+      "endFrame": 1234,
+      "durationFrames": 59,
+      "start": 39.166666666666664,
+      "end": 41.13333333333333,
+      "voiceStartFrame": 1177,
+      "speech_start": 39.233333333333334,
+      "speech_end": 40.74333333333333,
+      "speech_samples": 72480,
+      "minimumFrames": 57,
+      "voiceStem": "cue-14-caught_pause.wav"
+    },
+    {
+      "key": "admit_return",
+      "world": "street",
+      "text": "Then he stopped pretending and pointed at the loose labels.",
+      "weight": 1.45,
+      "min_frames": 135,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.25,
+          "gain": 0.3
+        },
+        {
+          "type": "footsteps",
+          "at": 0.55,
+          "gain": 0.35
+        }
+      ],
+      "line": "Then he stopped pretending and pointed at the loose labels.",
+      "startFrame": 1234,
+      "endFrame": 1372,
+      "durationFrames": 138,
+      "start": 41.13333333333333,
+      "end": 45.733333333333334,
+      "voiceStartFrame": 1236,
+      "speech_start": 41.2,
+      "speech_end": 43.84,
+      "speech_samples": 126720,
+      "minimumFrames": 135,
+      "voiceStem": "cue-15-admit_return.wav"
+    },
+    {
+      "key": "book_match",
+      "world": "office",
+      "text": "Together, they matched each parcel to the dispatch book.",
+      "weight": 1.0,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "page",
+          "at": 0.25,
+          "gain": 0.4
+        },
+        {
+          "type": "tap",
+          "at": 0.66,
+          "gain": 0.3
+        }
+      ],
+      "line": "Together, they matched each parcel to the dispatch book.",
+      "startFrame": 1372,
+      "endFrame": 1460,
+      "durationFrames": 88,
+      "start": 45.733333333333334,
+      "end": 48.666666666666664,
+      "voiceStartFrame": 1374,
+      "speech_start": 45.8,
+      "speech_end": 48.44,
+      "speech_samples": 126720,
+      "minimumFrames": 86,
+      "voiceStem": "cue-16-book_match.wav"
+    },
+    {
+      "key": "secure_labels",
+      "world": "office",
+      "text": "The courier tied the correct labels on securely.",
+      "weight": 0.9,
+      "tail_seconds": 0.12,
+      "events": [
+        {
+          "type": "paper",
+          "at": 0.38,
+          "gain": 0.35
+        }
+      ],
+      "line": "The courier tied the correct labels on securely.",
+      "startFrame": 1460,
+      "endFrame": 1538,
+      "durationFrames": 78,
+      "start": 48.666666666666664,
+      "end": 51.266666666666666,
+      "voiceStartFrame": 1462,
+      "speech_start": 48.733333333333334,
+      "speech_end": 51.053333333333335,
+      "speech_samples": 111360,
+      "minimumFrames": 76,
+      "voiceStem": "cue-17-secure_labels.wav"
+    },
+    {
+      "key": "check_then_load",
+      "world": "street",
+      "text": "This time, he checked the numbers before loading.",
+      "weight": 1.15,
+      "min_frames": 105,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "box_set",
+          "at": 0.7,
+          "gain": 0.45
+        }
+      ],
+      "line": "This time, he checked the numbers before loading.",
+      "startFrame": 1538,
+      "endFrame": 1646,
+      "durationFrames": 108,
+      "start": 51.266666666666666,
+      "end": 54.86666666666667,
+      "voiceStartFrame": 1540,
+      "speech_start": 51.333333333333336,
+      "speech_end": 53.623333333333335,
+      "speech_samples": 109920,
+      "minimumFrames": 105,
+      "voiceStem": "cue-18-check_then_load.wav"
+    },
+    {
+      "key": "keys",
+      "world": "van",
+      "text": "His supervisor finally handed him the van keys.",
+      "weight": 0.85,
+      "tail_seconds": 0.15,
+      "events": [
+        {
+          "type": "keys",
+          "at": 0.6,
+          "gain": 0.45
+        }
+      ],
+      "line": "His supervisor finally handed him the van keys.",
+      "startFrame": 1646,
+      "endFrame": 1725,
+      "durationFrames": 79,
+      "start": 54.86666666666667,
+      "end": 57.5,
+      "voiceStartFrame": 1648,
+      "speech_start": 54.93333333333333,
+      "speech_end": 57.25333333333333,
+      "speech_samples": 111360,
+      "minimumFrames": 77,
+      "voiceStem": "cue-19-keys.wav"
+    },
+    {
+      "key": "payoff",
+      "world": "van",
+      "text": "His shortcut had taken longer than doing it right.",
+      "weight": 0.95,
+      "tail_seconds": 0.18,
+      "events": [
+        {
+          "type": "door_latch",
+          "at": 0.7,
+          "gain": 0.4
+        }
+      ],
+      "line": "His shortcut had taken longer than doing it right.",
+      "startFrame": 1725,
+      "endFrame": 1800,
+      "durationFrames": 75,
+      "start": 57.5,
+      "end": 60.0,
+      "voiceStartFrame": 1727,
+      "speech_start": 57.56666666666667,
+      "speech_end": 59.71666666666667,
+      "speech_samples": 103200,
+      "minimumFrames": 73,
+      "voiceStem": "cue-20-payoff.wav"
+    }
+  ],
+  "captions": [
+    [
+      0.06666666666666667,
+      0.9466666666666667,
+      "This courier guessed"
+    ],
+    [
+      0.9466666666666667,
+      1.7666666666666666,
+      "the labels so"
+    ],
+    [
+      1.7666666666666666,
+      2.266666666666667,
+      "he could finish"
+    ],
+    [
+      2.266666666666667,
+      2.646666666666667,
+      "early."
+    ],
+    [
+      2.933333333333333,
+      3.973333333333333,
+      "One parcel belonged"
+    ],
+    [
+      3.973333333333333,
+      5.133333333333333,
+      "north. The other"
+    ],
+    [
+      5.133333333333333,
+      5.873333333333333,
+      "belonged south."
+    ],
+    [
+      6.233333333333333,
+      6.993333333333333,
+      "The loose labels"
+    ],
+    [
+      6.993333333333333,
+      7.973333333333334,
+      "looked right. He"
+    ],
+    [
+      7.973333333333334,
+      8.713333333333333,
+      "never checked the"
+    ],
+    [
+      8.713333333333333,
+      8.933333333333334,
+      "numbers."
+    ],
+    [
+      9.433333333333334,
+      10.093333333333334,
+      "He loaded the"
+    ],
+    [
+      10.093333333333334,
+      10.673333333333334,
+      "van and headed"
+    ],
+    [
+      10.673333333333334,
+      11.433333333333334,
+      "for the driver's"
+    ],
+    [
+      11.433333333333334,
+      11.653333333333334,
+      "door."
+    ],
+    [
+      14.066666666666666,
+      14.886666666666667,
+      "Then his supervisor"
+    ],
+    [
+      14.886666666666667,
+      15.766666666666666,
+      "raised one hand."
+    ],
+    [
+      16.1,
+      17.12,
+      "Those destinations are"
+    ],
+    [
+      17.12,
+      17.42,
+      "backwards."
+    ],
+    [
+      17.933333333333334,
+      18.813333333333333,
+      "The courier glanced"
+    ],
+    [
+      18.813333333333333,
+      19.453333333333333,
+      "at the clock."
+    ],
+    [
+      19.793333333333333,
+      20.793333333333333,
+      "Nearly closing time."
+    ],
+    [
+      21.066666666666666,
+      21.546666666666667,
+      "So he turned"
+    ],
+    [
+      21.546666666666667,
+      22.126666666666665,
+      "the first box"
+    ],
+    [
+      22.126666666666665,
+      22.566666666666666,
+      "around."
+    ],
+    [
+      22.866666666666667,
+      23.62666666666667,
+      "The wrong label"
+    ],
+    [
+      23.62666666666667,
+      25.186666666666667,
+      "disappeared. Problem solved."
+    ],
+    [
+      25.6,
+      26.400000000000002,
+      "Except the number"
+    ],
+    [
+      26.400000000000002,
+      27.1,
+      "was stamped on"
+    ],
+    [
+      27.1,
+      27.82,
+      "the other side."
+    ],
+    [
+      29.2,
+      29.96,
+      "He covered it,"
+    ],
+    [
+      30.099999999999998,
+      30.74,
+      "then noticed another"
+    ],
+    [
+      30.74,
+      31.4,
+      "stamp underneath."
+    ],
+    [
+      31.8,
+      32.54,
+      "Now both hands"
+    ],
+    [
+      32.54,
+      33.26,
+      "were hiding the"
+    ],
+    [
+      33.26,
+      33.480000000000004,
+      "evidence."
+    ],
+    [
+      34.0,
+      34.6,
+      "And the second"
+    ],
+    [
+      34.6,
+      35.66,
+      "parcel started sliding."
+    ],
+    [
+      36.13333333333333,
+      36.913333333333334,
+      "He lunged after"
+    ],
+    [
+      36.913333333333334,
+      37.85333333333333,
+      "it. His supervisor"
+    ],
+    [
+      37.85333333333333,
+      38.79333333333334,
+      "caught the first."
+    ],
+    [
+      39.233333333333334,
+      39.833333333333336,
+      "For a moment,"
+    ],
+    [
+      39.99333333333333,
+      40.45333333333333,
+      "neither of them"
+    ],
+    [
+      40.45333333333333,
+      40.71333333333333,
+      "moved."
+    ],
+    [
+      41.2,
+      41.86,
+      "Then he stopped"
+    ],
+    [
+      41.86,
+      42.78,
+      "pretending and pointed"
+    ],
+    [
+      42.78,
+      43.34,
+      "at the loose"
+    ],
+    [
+      43.34,
+      43.64,
+      "labels."
+    ],
+    [
+      45.8,
+      46.779999999999994,
+      "Together, they matched"
+    ],
+    [
+      46.779999999999994,
+      47.66,
+      "each parcel to"
+    ],
+    [
+      47.66,
+      48.419999999999995,
+      "the dispatch book."
+    ],
+    [
+      48.733333333333334,
+      49.513333333333335,
+      "The courier tied"
+    ],
+    [
+      49.513333333333335,
+      50.27333333333333,
+      "the correct labels"
+    ],
+    [
+      50.27333333333333,
+      50.913333333333334,
+      "on securely."
+    ],
+    [
+      51.333333333333336,
+      52.093333333333334,
+      "This time, he"
+    ],
+    [
+      52.093333333333334,
+      52.77333333333333,
+      "checked the numbers"
+    ],
+    [
+      52.77333333333333,
+      53.45333333333333,
+      "before loading."
+    ],
+    [
+      54.93333333333333,
+      56.03333333333333,
+      "His supervisor finally"
+    ],
+    [
+      56.03333333333333,
+      56.71333333333333,
+      "handed him the"
+    ],
+    [
+      56.71333333333333,
+      57.17333333333333,
+      "van keys."
+    ],
+    [
+      57.56666666666667,
+      58.34666666666667,
+      "His shortcut had"
+    ],
+    [
+      58.34666666666667,
+      59.04666666666667,
+      "taken longer than"
+    ],
+    [
+      59.04666666666667,
+      59.68666666666667,
+      "doing it right."
+    ]
+  ],
+  "caption_details": [
+    {
+      "start": 0.06666666666666667,
+      "end": 0.9466666666666667,
+      "text": "This courier guessed",
+      "cue": "shortcut",
+      "startFrame": 2,
+      "endFrame": 29,
+      "alignment": "asr"
+    },
+    {
+      "start": 0.9466666666666667,
+      "end": 1.7666666666666666,
+      "text": "the labels so",
+      "cue": "shortcut",
+      "startFrame": 28,
+      "endFrame": 53,
+      "alignment": "asr"
+    },
+    {
+      "start": 1.7666666666666666,
+      "end": 2.266666666666667,
+      "text": "he could finish",
+      "cue": "shortcut",
+      "startFrame": 53,
+      "endFrame": 69,
+      "alignment": "asr"
+    },
+    {
+      "start": 2.266666666666667,
+      "end": 2.646666666666667,
+      "text": "early.",
+      "cue": "shortcut",
+      "startFrame": 68,
+      "endFrame": 80,
+      "alignment": "asr"
+    },
+    {
+      "start": 2.933333333333333,
+      "end": 3.973333333333333,
+      "text": "One parcel belonged",
+      "cue": "destinations",
+      "startFrame": 88,
+      "endFrame": 120,
+      "alignment": "asr"
+    },
+    {
+      "start": 3.973333333333333,
+      "end": 5.133333333333333,
+      "text": "north. The other",
+      "cue": "destinations",
+      "startFrame": 119,
+      "endFrame": 154,
+      "alignment": "asr"
+    },
+    {
+      "start": 5.133333333333333,
+      "end": 5.873333333333333,
+      "text": "belonged south.",
+      "cue": "destinations",
+      "startFrame": 154,
+      "endFrame": 177,
+      "alignment": "asr"
+    },
+    {
+      "start": 6.233333333333333,
+      "end": 6.993333333333333,
+      "text": "The loose labels",
+      "cue": "unchecked",
+      "startFrame": 187,
+      "endFrame": 210,
+      "alignment": "asr"
+    },
+    {
+      "start": 6.993333333333333,
+      "end": 7.973333333333334,
+      "text": "looked right. He",
+      "cue": "unchecked",
+      "startFrame": 209,
+      "endFrame": 240,
+      "alignment": "asr"
+    },
+    {
+      "start": 7.973333333333334,
+      "end": 8.713333333333333,
+      "text": "never checked the",
+      "cue": "unchecked",
+      "startFrame": 239,
+      "endFrame": 262,
+      "alignment": "asr"
+    },
+    {
+      "start": 8.713333333333333,
+      "end": 8.933333333333334,
+      "text": "numbers.",
+      "cue": "unchecked",
+      "startFrame": 261,
+      "endFrame": 268,
+      "alignment": "asr"
+    },
+    {
+      "start": 9.433333333333334,
+      "end": 10.093333333333334,
+      "text": "He loaded the",
+      "cue": "load_follow",
+      "startFrame": 283,
+      "endFrame": 303,
+      "alignment": "asr"
+    },
+    {
+      "start": 10.093333333333334,
+      "end": 10.673333333333334,
+      "text": "van and headed",
+      "cue": "load_follow",
+      "startFrame": 302,
+      "endFrame": 321,
+      "alignment": "asr"
+    },
+    {
+      "start": 10.673333333333334,
+      "end": 11.433333333333334,
+      "text": "for the driver's",
+      "cue": "load_follow",
+      "startFrame": 320,
+      "endFrame": 343,
+      "alignment": "asr"
+    },
+    {
+      "start": 11.433333333333334,
+      "end": 11.653333333333334,
+      "text": "door.",
+      "cue": "load_follow",
+      "startFrame": 343,
+      "endFrame": 350,
+      "alignment": "asr"
+    },
+    {
+      "start": 14.066666666666666,
+      "end": 14.886666666666667,
+      "text": "Then his supervisor",
+      "cue": "stop",
+      "startFrame": 422,
+      "endFrame": 447,
+      "alignment": "asr"
+    },
+    {
+      "start": 14.886666666666667,
+      "end": 15.766666666666666,
+      "text": "raised one hand.",
+      "cue": "stop",
+      "startFrame": 446,
+      "endFrame": 473,
+      "alignment": "asr"
+    },
+    {
+      "start": 16.1,
+      "end": 17.12,
+      "text": "Those destinations are",
+      "cue": "backwards",
+      "startFrame": 483,
+      "endFrame": 514,
+      "alignment": "asr"
+    },
+    {
+      "start": 17.12,
+      "end": 17.42,
+      "text": "backwards.",
+      "cue": "backwards",
+      "startFrame": 513,
+      "endFrame": 523,
+      "alignment": "asr"
+    },
+    {
+      "start": 17.933333333333334,
+      "end": 18.813333333333333,
+      "text": "The courier glanced",
+      "cue": "closing_time",
+      "startFrame": 538,
+      "endFrame": 565,
+      "alignment": "asr"
+    },
+    {
+      "start": 18.813333333333333,
+      "end": 19.453333333333333,
+      "text": "at the clock.",
+      "cue": "closing_time",
+      "startFrame": 564,
+      "endFrame": 584,
+      "alignment": "asr"
+    },
+    {
+      "start": 19.793333333333333,
+      "end": 20.793333333333333,
+      "text": "Nearly closing time.",
+      "cue": "closing_time",
+      "startFrame": 593,
+      "endFrame": 624,
+      "alignment": "asr"
+    },
+    {
+      "start": 21.066666666666666,
+      "end": 21.546666666666667,
+      "text": "So he turned",
+      "cue": "turn_box",
+      "startFrame": 632,
+      "endFrame": 647,
+      "alignment": "asr"
+    },
+    {
+      "start": 21.546666666666667,
+      "end": 22.126666666666665,
+      "text": "the first box",
+      "cue": "turn_box",
+      "startFrame": 646,
+      "endFrame": 664,
+      "alignment": "asr"
+    },
+    {
+      "start": 22.126666666666665,
+      "end": 22.566666666666666,
+      "text": "around.",
+      "cue": "turn_box",
+      "startFrame": 663,
+      "endFrame": 677,
+      "alignment": "asr"
+    },
+    {
+      "start": 22.866666666666667,
+      "end": 23.62666666666667,
+      "text": "The wrong label",
+      "cue": "false_relief",
+      "startFrame": 686,
+      "endFrame": 709,
+      "alignment": "asr"
+    },
+    {
+      "start": 23.62666666666667,
+      "end": 25.186666666666667,
+      "text": "disappeared. Problem solved.",
+      "cue": "false_relief",
+      "startFrame": 708,
+      "endFrame": 756,
+      "alignment": "asr"
+    },
+    {
+      "start": 25.6,
+      "end": 26.400000000000002,
+      "text": "Except the number",
+      "cue": "stamp_reveal",
+      "startFrame": 768,
+      "endFrame": 793,
+      "alignment": "asr"
+    },
+    {
+      "start": 26.400000000000002,
+      "end": 27.1,
+      "text": "was stamped on",
+      "cue": "stamp_reveal",
+      "startFrame": 792,
+      "endFrame": 813,
+      "alignment": "asr"
+    },
+    {
+      "start": 27.1,
+      "end": 27.82,
+      "text": "the other side.",
+      "cue": "stamp_reveal",
+      "startFrame": 813,
+      "endFrame": 835,
+      "alignment": "asr"
+    },
+    {
+      "start": 29.2,
+      "end": 29.96,
+      "text": "He covered it,",
+      "cue": "second_stamp",
+      "startFrame": 876,
+      "endFrame": 899,
+      "alignment": "asr"
+    },
+    {
+      "start": 30.099999999999998,
+      "end": 30.74,
+      "text": "then noticed another",
+      "cue": "second_stamp",
+      "startFrame": 902,
+      "endFrame": 923,
+      "alignment": "asr"
+    },
+    {
+      "start": 30.74,
+      "end": 31.4,
+      "text": "stamp underneath.",
+      "cue": "second_stamp",
+      "startFrame": 922,
+      "endFrame": 942,
+      "alignment": "asr"
+    },
+    {
+      "start": 31.8,
+      "end": 32.54,
+      "text": "Now both hands",
+      "cue": "hands_full",
+      "startFrame": 954,
+      "endFrame": 977,
+      "alignment": "asr"
+    },
+    {
+      "start": 32.54,
+      "end": 33.26,
+      "text": "were hiding the",
+      "cue": "hands_full",
+      "startFrame": 976,
+      "endFrame": 998,
+      "alignment": "asr"
+    },
+    {
+      "start": 33.26,
+      "end": 33.480000000000004,
+      "text": "evidence.",
+      "cue": "hands_full",
+      "startFrame": 997,
+      "endFrame": 1005,
+      "alignment": "asr"
+    },
+    {
+      "start": 34.0,
+      "end": 34.6,
+      "text": "And the second",
+      "cue": "parcel_slide",
+      "startFrame": 1020,
+      "endFrame": 1038,
+      "alignment": "asr"
+    },
+    {
+      "start": 34.6,
+      "end": 35.66,
+      "text": "parcel started sliding.",
+      "cue": "parcel_slide",
+      "startFrame": 1038,
+      "endFrame": 1070,
+      "alignment": "asr"
+    },
+    {
+      "start": 36.13333333333333,
+      "end": 36.913333333333334,
+      "text": "He lunged after",
+      "cue": "double_catch",
+      "startFrame": 1084,
+      "endFrame": 1108,
+      "alignment": "asr"
+    },
+    {
+      "start": 36.913333333333334,
+      "end": 37.85333333333333,
+      "text": "it. His supervisor",
+      "cue": "double_catch",
+      "startFrame": 1107,
+      "endFrame": 1136,
+      "alignment": "asr"
+    },
+    {
+      "start": 37.85333333333333,
+      "end": 38.79333333333334,
+      "text": "caught the first.",
+      "cue": "double_catch",
+      "startFrame": 1135,
+      "endFrame": 1164,
+      "alignment": "asr"
+    },
+    {
+      "start": 39.233333333333334,
+      "end": 39.833333333333336,
+      "text": "For a moment,",
+      "cue": "caught_pause",
+      "startFrame": 1177,
+      "endFrame": 1195,
+      "alignment": "asr"
+    },
+    {
+      "start": 39.99333333333333,
+      "end": 40.45333333333333,
+      "text": "neither of them",
+      "cue": "caught_pause",
+      "startFrame": 1199,
+      "endFrame": 1214,
+      "alignment": "asr"
+    },
+    {
+      "start": 40.45333333333333,
+      "end": 40.71333333333333,
+      "text": "moved.",
+      "cue": "caught_pause",
+      "startFrame": 1213,
+      "endFrame": 1222,
+      "alignment": "asr"
+    },
+    {
+      "start": 41.2,
+      "end": 41.86,
+      "text": "Then he stopped",
+      "cue": "admit_return",
+      "startFrame": 1236,
+      "endFrame": 1256,
+      "alignment": "asr"
+    },
+    {
+      "start": 41.86,
+      "end": 42.78,
+      "text": "pretending and pointed",
+      "cue": "admit_return",
+      "startFrame": 1255,
+      "endFrame": 1284,
+      "alignment": "asr"
+    },
+    {
+      "start": 42.78,
+      "end": 43.34,
+      "text": "at the loose",
+      "cue": "admit_return",
+      "startFrame": 1283,
+      "endFrame": 1301,
+      "alignment": "asr"
+    },
+    {
+      "start": 43.34,
+      "end": 43.64,
+      "text": "labels.",
+      "cue": "admit_return",
+      "startFrame": 1300,
+      "endFrame": 1310,
+      "alignment": "asr"
+    },
+    {
+      "start": 45.8,
+      "end": 46.779999999999994,
+      "text": "Together, they matched",
+      "cue": "book_match",
+      "startFrame": 1374,
+      "endFrame": 1404,
+      "alignment": "asr"
+    },
+    {
+      "start": 46.779999999999994,
+      "end": 47.66,
+      "text": "each parcel to",
+      "cue": "book_match",
+      "startFrame": 1403,
+      "endFrame": 1430,
+      "alignment": "asr"
+    },
+    {
+      "start": 47.66,
+      "end": 48.419999999999995,
+      "text": "the dispatch book.",
+      "cue": "book_match",
+      "startFrame": 1429,
+      "endFrame": 1453,
+      "alignment": "asr"
+    },
+    {
+      "start": 48.733333333333334,
+      "end": 49.513333333333335,
+      "text": "The courier tied",
+      "cue": "secure_labels",
+      "startFrame": 1462,
+      "endFrame": 1486,
+      "alignment": "asr"
+    },
+    {
+      "start": 49.513333333333335,
+      "end": 50.27333333333333,
+      "text": "the correct labels",
+      "cue": "secure_labels",
+      "startFrame": 1485,
+      "endFrame": 1509,
+      "alignment": "asr"
+    },
+    {
+      "start": 50.27333333333333,
+      "end": 50.913333333333334,
+      "text": "on securely.",
+      "cue": "secure_labels",
+      "startFrame": 1508,
+      "endFrame": 1528,
+      "alignment": "asr"
+    },
+    {
+      "start": 51.333333333333336,
+      "end": 52.093333333333334,
+      "text": "This time, he",
+      "cue": "check_then_load",
+      "startFrame": 1540,
+      "endFrame": 1563,
+      "alignment": "asr"
+    },
+    {
+      "start": 52.093333333333334,
+      "end": 52.77333333333333,
+      "text": "checked the numbers",
+      "cue": "check_then_load",
+      "startFrame": 1562,
+      "endFrame": 1584,
+      "alignment": "asr"
+    },
+    {
+      "start": 52.77333333333333,
+      "end": 53.45333333333333,
+      "text": "before loading.",
+      "cue": "check_then_load",
+      "startFrame": 1583,
+      "endFrame": 1604,
+      "alignment": "asr"
+    },
+    {
+      "start": 54.93333333333333,
+      "end": 56.03333333333333,
+      "text": "His supervisor finally",
+      "cue": "keys",
+      "startFrame": 1648,
+      "endFrame": 1681,
+      "alignment": "asr"
+    },
+    {
+      "start": 56.03333333333333,
+      "end": 56.71333333333333,
+      "text": "handed him the",
+      "cue": "keys",
+      "startFrame": 1681,
+      "endFrame": 1702,
+      "alignment": "asr"
+    },
+    {
+      "start": 56.71333333333333,
+      "end": 57.17333333333333,
+      "text": "van keys.",
+      "cue": "keys",
+      "startFrame": 1701,
+      "endFrame": 1716,
+      "alignment": "asr"
+    },
+    {
+      "start": 57.56666666666667,
+      "end": 58.34666666666667,
+      "text": "His shortcut had",
+      "cue": "payoff",
+      "startFrame": 1727,
+      "endFrame": 1751,
+      "alignment": "asr"
+    },
+    {
+      "start": 58.34666666666667,
+      "end": 59.04666666666667,
+      "text": "taken longer than",
+      "cue": "payoff",
+      "startFrame": 1750,
+      "endFrame": 1772,
+      "alignment": "asr"
+    },
+    {
+      "start": 59.04666666666667,
+      "end": 59.68666666666667,
+      "text": "doing it right.",
+      "cue": "payoff",
+      "startFrame": 1771,
+      "endFrame": 1791,
+      "alignment": "asr"
+    }
+  ],
+  "events": [
+    {
+      "type": "paper",
+      "at": 0.7,
+      "gain": 0.45,
+      "cue": "shortcut",
+      "frame": 59,
+      "time": 1.9666666666666666
+    },
+    {
+      "type": "tap",
+      "at": 0.28,
+      "gain": 0.25,
+      "cue": "destinations",
+      "frame": 113,
+      "time": 3.7666666666666666
+    },
+    {
+      "type": "tap",
+      "at": 0.72,
+      "gain": 0.25,
+      "cue": "destinations",
+      "frame": 157,
+      "time": 5.233333333333333
+    },
+    {
+      "type": "paper",
+      "at": 0.3,
+      "gain": 0.35,
+      "cue": "unchecked",
+      "frame": 213,
+      "time": 7.1
+    },
+    {
+      "type": "box_set",
+      "at": 0.2,
+      "gain": 0.5,
+      "cue": "load_follow",
+      "frame": 309,
+      "time": 10.3
+    },
+    {
+      "type": "footsteps",
+      "at": 0.55,
+      "gain": 0.4,
+      "cue": "load_follow",
+      "frame": 357,
+      "time": 11.9
+    },
+    {
+      "type": "step_stop",
+      "at": 0.6,
+      "gain": 0.35,
+      "cue": "stop",
+      "frame": 456,
+      "time": 15.2
+    },
+    {
+      "type": "paper",
+      "at": 0.3,
+      "gain": 0.25,
+      "cue": "backwards",
+      "frame": 497,
+      "time": 16.566666666666666
+    },
+    {
+      "type": "clock_tick",
+      "at": 0.75,
+      "gain": 0.18,
+      "cue": "closing_time",
+      "frame": 606,
+      "time": 20.2
+    },
+    {
+      "type": "cardboard",
+      "at": 0.55,
+      "gain": 0.45,
+      "cue": "turn_box",
+      "frame": 659,
+      "time": 21.966666666666665
+    },
+    {
+      "type": "box_set",
+      "at": 0.35,
+      "gain": 0.4,
+      "cue": "false_relief",
+      "frame": 712,
+      "time": 23.733333333333334
+    },
+    {
+      "type": "tap",
+      "at": 0.75,
+      "gain": 0.3,
+      "cue": "stamp_reveal",
+      "frame": 846,
+      "time": 28.2
+    },
+    {
+      "type": "tap",
+      "at": 0.3,
+      "gain": 0.35,
+      "cue": "second_stamp",
+      "frame": 897,
+      "time": 29.9
+    },
+    {
+      "type": "cardboard",
+      "at": 0.72,
+      "gain": 0.35,
+      "cue": "second_stamp",
+      "frame": 929,
+      "time": 30.966666666666665
+    },
+    {
+      "type": "slide",
+      "at": 0.45,
+      "gain": 0.45,
+      "cue": "parcel_slide",
+      "frame": 1046,
+      "time": 34.86666666666667
+    },
+    {
+      "type": "catch",
+      "at": 0.48,
+      "gain": 0.6,
+      "cue": "double_catch",
+      "frame": 1126,
+      "time": 37.53333333333333
+    },
+    {
+      "type": "catch",
+      "at": 0.72,
+      "gain": 0.48,
+      "cue": "double_catch",
+      "frame": 1148,
+      "time": 38.266666666666666
+    },
+    {
+      "type": "paper",
+      "at": 0.25,
+      "gain": 0.3,
+      "cue": "admit_return",
+      "frame": 1268,
+      "time": 42.266666666666666
+    },
+    {
+      "type": "footsteps",
+      "at": 0.55,
+      "gain": 0.35,
+      "cue": "admit_return",
+      "frame": 1309,
+      "time": 43.63333333333333
+    },
+    {
+      "type": "page",
+      "at": 0.25,
+      "gain": 0.4,
+      "cue": "book_match",
+      "frame": 1394,
+      "time": 46.46666666666667
+    },
+    {
+      "type": "tap",
+      "at": 0.66,
+      "gain": 0.3,
+      "cue": "book_match",
+      "frame": 1429,
+      "time": 47.63333333333333
+    },
+    {
+      "type": "paper",
+      "at": 0.38,
+      "gain": 0.35,
+      "cue": "secure_labels",
+      "frame": 1489,
+      "time": 49.63333333333333
+    },
+    {
+      "type": "box_set",
+      "at": 0.7,
+      "gain": 0.45,
+      "cue": "check_then_load",
+      "frame": 1613,
+      "time": 53.766666666666666
+    },
+    {
+      "type": "keys",
+      "at": 0.6,
+      "gain": 0.45,
+      "cue": "keys",
+      "frame": 1693,
+      "time": 56.43333333333333
+    },
+    {
+      "type": "door_latch",
+      "at": 0.7,
+      "gain": 0.4,
+      "cue": "payoff",
+      "frame": 1777,
+      "time": 59.233333333333334
+    }
+  ],
+  "voice": "Supertonic 3 M1 en; SDK 1.3.1; speed 1.08; atempo 1.0; 10 steps"
+}

@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "status": "approved_routine_sync_revision",
+  "source_timeline_sha256": "6d5e8dd3bfb85d827ca87df65d9834a6039c616a79be09be9154eac6de24ae11",
+  "source_acting_sha256": "b3951c8b4f2a4262b95be01701b4844a55206b95c9fbf5c2d1008103c983dac1",
+  "timing_rule": "frame = shot.startFrame + round(at * (shot.durationFrames - 1)); at=1 is the final included frame",
+  "provenance": "Normalized contact anchors confirmed by minute_world_runtime after the numeric acting repair. No narration, shot length or caption changes.",
+  "replace_by_cue": {
+    "load_follow": [
+      {
+        "type": "footsteps",
+        "at": 0.43,
+        "gain": 0.36,
+        "action": "Courier carries parcel 17 during the tracking shot"
+      },
+      {
+        "type": "box_set",
+        "at": 0.96,
+        "gain": 0.5,
+        "action": "Parcel 17 reaches the van cargo surface"
+      }
+    ],
+    "stop": [
+      {
+        "type": "step_stop",
+        "at": 0.68,
+        "gain": 0.35,
+        "action": "Courier finishes his stop"
+      }
+    ],
+    "backwards": [
+      {
+        "type": "cardboard",
+        "at": 0.62,
+        "gain": 0.28,
+        "action": "Hands reach parcel 17 before lifting it"
+      }
+    ],
+    "closing_time": [
+      {
+        "type": "footsteps",
+        "at": 0.44,
+        "gain": 0.32,
+        "action": "Courier carries parcel 17 back toward the cart"
+      },
+      {
+        "type": "clock_tick",
+        "at": 0.75,
+        "gain": 0.18,
+        "action": "Clock insert"
+      },
+      {
+        "type": "box_set",
+        "at": 1.0,
+        "gain": 0.38,
+        "action": "Parcel 17 returns to the cart on the last included frame"
+      }
+    ],
+    "turn_box": [
+      {
+        "type": "cardboard",
+        "at": 0.6,
+        "gain": 0.45,
+        "action": "Parcel 17 turns under the courier's hands"
+      },
+      {
+        "type": "box_set",
+        "at": 0.88,
+        "gain": 0.35,
+        "action": "Turn finishes and the parcel settles"
+      }
+    ],
+    "false_relief": [],
+    "second_stamp": [
+      {
+        "type": "cardboard",
+        "at": 0.5,
+        "gain": 0.32,
+        "action": "Parcel tilts to expose the underside"
+      }
+    ],
+    "parcel_slide": [
+      {
+        "type": "slide",
+        "at": 0.1,
+        "gain": 0.45,
+        "action": "Parcel 42 slides toward the cart edge before falling"
+      }
+    ],
+    "double_catch": [
+      {
+        "type": "catch",
+        "at": 0.2,
+        "gain": 0.6,
+        "action": "Courier catches parcel 42"
+      },
+      {
+        "type": "catch",
+        "at": 0.44,
+        "gain": 0.48,
+        "action": "Supervisor catches parcel 17"
+      }
+    ],
+    "admit_return": [
+      {
+        "type": "footsteps",
+        "at": 0.55,
+        "gain": 0.35,
+        "action": "Both carry one parcel each through the office doorway"
+      }
+    ],
+    "book_match": [
+      {
+        "type": "box_set",
+        "at": 0.65,
+        "gain": 0.58,
+        "action": "Both parcels settle on the dispatch desk"
+      },
+      {
+        "type": "page",
+        "at": 0.78,
+        "gain": 0.36,
+        "action": "They inspect the dispatch record after setting down the parcels"
+      },
+      {
+        "type": "tap",
+        "at": 0.9,
+        "gain": 0.24,
+        "action": "Courier traces the matching record"
+      }
+    ],
+    "secure_labels": [
+      {
+        "type": "paper",
+        "at": 0.35,
+        "gain": 0.35,
+        "action": "Parcel 42 label tie completes"
+      },
+      {
+        "type": "paper",
+        "at": 0.75,
+        "gain": 0.35,
+        "action": "Parcel 17 label tie completes"
+      }
+    ],
+    "check_then_load": [
+      {
+        "type": "footstep",
+        "at": 0.43,
+        "gain": 0.3,
+        "action": "Walking resumes after the deliberate travel cut"
+      },
+      {
+        "type": "footstep",
+        "at": 0.54,
+        "gain": 0.28,
+        "action": "Both approach the van"
+      },
+      {
+        "type": "footstep",
+        "at": 0.63,
+        "gain": 0.28,
+        "action": "Final approach before loading parcel 17"
+      },
+      {
+        "type": "box_set",
+        "at": 0.86,
+        "gain": 0.43,
+        "action": "Supervisor loads parcel 17"
+      },
+      {
+        "type": "footstep",
+        "at": 0.88,
+        "gain": 0.24,
+        "action": "Courier makes his final step and supervisor steps clear"
+      },
+      {
+        "type": "box_set",
+        "at": 1.0,
+        "gain": 0.45,
+        "action": "Courier loads parcel 42 on the last included frame"
+      }
+    ],
+    "keys": [
+      {
+        "type": "keys",
+        "at": 0.65,
+        "gain": 0.45,
+        "action": "Key handoff completes"
+      }
+    ],
+    "payoff": [
+      {
+        "type": "door_latch",
+        "at": 0.45,
+        "gain": 0.4,
+        "action": "Cargo door finishes closing"
+      }
+    ]
+  },
+  "extra_events": [
+    {
+      "cue": "hands_full",
+      "type": "tap",
+      "at": 0.52,
+      "gain": 0.18,
+      "action": "Parcel 42 begins moving as the courier shifts beside it"
+    }
+  ]
+}
+

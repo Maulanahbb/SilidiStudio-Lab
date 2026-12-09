@@ -1,0 +1,84 @@
+name: Ink360 minute visual preview
+on:
+  push:
+    branches: [experiment/ink360-minute-20261209]
+    paths:
+      - '.github/workflows/ink360-minute-preview.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/**'
+      - '!.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/production/**'
+      - '!.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/native-trigger.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ink360-minute-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 48220448325
+          name: ink360-minute-voice
+          path: .agents/skills/stickman-video/assets/remotion-project/minute-input
+      - name: Preserve source and measured audio
+        run: |
+          mkdir -p minute-out/source minute-out/audio minute-out/voice
+          cp src/benchmark/ink360-minute/*.ts src/benchmark/ink360-minute/*.tsx src/benchmark/ink360-minute/*.json minute-out/source/
+          cp minute-input/audio/mix.wav minute-input/audio/mix_report.json minute-input/audio/props.json minute-out/audio/
+          cp minute-input/voice/timeline.json minute-input/voice/captions.srt minute-input/voice/voice_report.json minute-out/voice/
+          git rev-parse HEAD > minute-out/source/commit.txt
+      - name: Install exact renderer
+        timeout-minutes: 8
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Stage verified narration and maps
+        timeout-minutes: 8
+        run: |
+          mkdir -p public/ink360-minute public/ink360
+          timeout 420 python -u src/benchmark/ink360-minute/fetch_textures.py public/ink360
+          cp -a public/ink360 minute-out/textures
+          python -m pip install imageio-ffmpeg==0.6.0 numpy==2.4.6 soundfile==0.14.0
+      - name: Align Foley with physical contact while retaining measured voice
+        run: |
+          python src/benchmark/ink360-minute/sync_audio.py --voice-dir minute-input/voice --out minute-remix --events src/benchmark/ink360-minute/audio-events.json --mixer src/benchmark/ink360-minute/production/mix_minute.py --acting src/benchmark/ink360-minute/acting.ts
+          cp minute-remix/audio/mix.wav public/ink360-minute/mix.wav
+          cp minute-remix/audio/mix.wav minute-remix/audio/mix_report.json minute-remix/audio/props.json minute-remix/audio/events.json minute-out/audio/
+          cp minute-remix/voice_input/timeline.json minute-out/voice/timeline.json
+          cp minute-remix/sync_report.json minute-out/audio/
+      - name: Inspect first look at critical beats
+        run: |
+          mkdir -p minute-out/first-look
+          for frame in 56 450 809 1215 1340 1490 1690; do
+            npx --no-install remotion still src/benchmark/ink360-minute/index.tsx Ink360MinutePreview "minute-out/first-look/frame-$frame.png" --frame="$frame" --props=minute-remix/audio/props.json --gl=swangle
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ink360-minute-first-look
+          path: .agents/skills/stickman-video/assets/remotion-project/minute-out/first-look/
+          retention-days: 7
+      - name: Render complete 432 by 768 visual proof
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render src/benchmark/ink360-minute/index.tsx Ink360MinutePreview minute-out/Ink360_Minute_Preview.mp4 --props=minute-remix/audio/props.json --gl=swangle --concurrency=1 --codec=h264 --crf=20 --pixel-format=yuv420p --log=verbose 2>&1 | tee minute-out/render.log
+      - name: Decode and sample every story beat
+        run: |
+          python src/benchmark/ink360-minute/qa_video.py --video minute-out/Ink360_Minute_Preview.mp4 --timeline minute-remix/voice_input/timeline.json --out minute-out/qa --width 432 --height 768
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-minute-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/minute-out/
+          retention-days: 7
+          if-no-files-found: warn

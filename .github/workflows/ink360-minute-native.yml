@@ -1,0 +1,133 @@
+name: Ink360 minute native 1080p
+on:
+  push:
+    branches: [experiment/ink360-minute-20261209]
+    paths:
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360-minute/native-trigger.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ink360-minute-native
+  cancel-in-progress: false
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - part: 0
+            frames: '0-899'
+          - part: 1
+            frames: '900-1799'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read reviewed preview
+        id: proof
+        run: |
+          node -e 'const fs=require("fs"),p=require("./src/benchmark/ink360-minute/native-trigger.json");fs.appendFileSync(process.env.GITHUB_OUTPUT,"run_id="+p.previewRun+"\n");'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.proof.outputs.run_id }}
+          name: ink360-minute-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/preview-proof
+      - name: Match source to reviewed preview and stage assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          root=Path('src/benchmark/ink360-minute')
+          for name in ['core.ts','scene.ts','acting.ts','camera.ts','index.tsx','timeline.json']:
+              a=(root/name).read_bytes();b=(Path('preview-proof/source')/name).read_bytes()
+              assert hashlib.sha256(a).digest()==hashlib.sha256(b).digest(),name+' changed after preview'
+          p=json.loads(Path('preview-proof/audio/props.json').read_text());p['silent']=True
+          Path('silent-props.json').write_text(json.dumps(p))
+          PY
+          mkdir -p public/ink360 public/ink360-minute native-out
+          cp -a preview-proof/textures/. public/ink360/
+          cp preview-proof/audio/mix.wav public/ink360-minute/
+          git rev-parse HEAD > native-out/commit.txt
+      - name: Install exact renderer
+        timeout-minutes: 8
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Render native contiguous frames
+        run: |
+          set -euo pipefail
+          npx --no-install remotion render src/benchmark/ink360-minute/index.tsx Ink360Minute native-out/part-${{ matrix.part }}.mp4 --frames=${{ matrix.frames }} --props=silent-props.json --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee native-out/part-${{ matrix.part }}.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-minute-part-${{ matrix.part }}
+          path: .agents/skills/stickman-video/assets/remotion-project/native-out/
+          retention-days: 7
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ink360-minute-part-*
+          merge-multiple: true
+          path: .agents/skills/stickman-video/assets/remotion-project/parts
+      - name: Read reviewed preview audio
+        id: proof
+        run: |
+          node -e 'const fs=require("fs"),p=require("./src/benchmark/ink360-minute/native-trigger.json");fs.appendFileSync(process.env.GITHUB_OUTPUT,"run_id="+p.previewRun+"\n");'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.proof.outputs.run_id }}
+          name: ink360-minute-preview
+          path: .agents/skills/stickman-video/assets/remotion-project/voice-input
+      - name: Install media inspection tools
+        run: |
+          python -m pip install imageio-ffmpeg==0.6.0
+          npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Join frames and mux measured narration in BT709
+        run: |
+          python - <<'PY'
+          import subprocess,json,hashlib
+          from pathlib import Path
+          import imageio_ffmpeg
+          ff=imageio_ffmpeg.get_ffmpeg_exe();out=Path('minute-final');out.mkdir(exist_ok=True)
+          listing=Path('parts/concat.txt');listing.write_text("file 'part-0.mp4'\nfile 'part-1.mp4'\n")
+          subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-f','concat','-safe','0','-i',str(listing),'-c','copy',str(out/'joined.mp4')],check=True)
+          subprocess.run([ff,'-hide_banner','-loglevel','error','-y','-i',str(out/'joined.mp4'),'-i','voice-input/audio/mix.wav','-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-t','60','-bsf:v','h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-movflags','+faststart',str(out/'Ink360_One_Minute_1080p.mp4')],check=True)
+          (out/'joined.mp4').unlink()
+          PY
+      - name: Verify native video, every cue and encoded audio
+        run: |
+          python src/benchmark/ink360-minute/qa_video.py --video minute-final/Ink360_One_Minute_1080p.mp4 --timeline voice-input/voice/timeline.json --out minute-final/qa --width 1080 --height 1920
+          cp voice-input/voice/captions.srt voice-input/voice/timeline.json voice-input/voice/voice_report.json voice-input/audio/mix_report.json minute-final/
+          cp src/benchmark/ink360-minute/production/director.md minute-final/
+          cp src/benchmark/ink360-minute/native-trigger.json minute-final/
+          cp parts/*.log minute-final/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ink360-minute-native-final
+          path: .agents/skills/stickman-video/assets/remotion-project/minute-final/
+          retention-days: 7
