@@ -1,0 +1,124 @@
+name: MADEVERSE - EP002 R09 temporal stability proof
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP002-tunnel/candidates/R09/**'
+      - '.github/workflows/madeverse-ep002-r09-stability.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-r09-proof-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Validate frozen baseline and all 3327 frames
+        run: |
+          set -euo pipefail
+          bash episodes/EP002-tunnel/candidates/R09/prepare.sh
+          bash episodes/EP002-tunnel/candidates/R09/stage.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r09-input
+          path: native-input/
+          retention-days: 7
+          if-no-files-found: warn
+  proof:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {id: dock-side, start: 600, count: 48, compare: false}
+          - {id: dock-orbit, start: 715, count: 72, compare: false}
+          - {id: dock-front, start: 885, count: 48, compare: false}
+          - {id: hook, start: 257, count: 48, compare: true}
+          - {id: dredging, start: 1175, count: 48, compare: true}
+          - {id: towing, start: 1377, count: 48, compare: true}
+          - {id: immersion, start: 1658, count: 48, compare: true}
+          - {id: joining, start: 2000, count: 48, compare: true}
+          - {id: pressure, start: 2417, count: 48, compare: true}
+          - {id: backfill, start: 3199, count: 48, compare: true}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+      COMPARE: ${{ matrix.compare }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore exact input and build
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep002-r09-input --dir native-input
+          bash episodes/EP002-tunnel/candidates/R09/stage.sh
+      - name: Preflight pinned browser with bounded retry
+        run: |
+          set -euo pipefail
+          cd engine/remotion
+          for attempt in 1 2 3; do
+            if npx --no-install remotion browser ensure; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Render spatial supersampling and verify native 1080p60
+        run: |
+          set -euo pipefail
+          mkdir -p r09-proof
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/candidates/R09/render_native.py" --props "$GITHUB_WORKSPACE/native-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/r09-proof/$ID.mp4" </dev/null
+      - name: Local temporal comparison and native frame evidence
+        run: |
+          set -euo pipefail
+          python3 -m venv .qa-venv
+          .qa-venv/bin/pip install 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88'
+          args=()
+          if [ "$COMPARE" = true ]; then
+            gh run download 48400215767 --name "madeverse-ep002-r08-$ID" --dir baseline
+            python3 - <<'PY'
+          import hashlib,json,os
+          from pathlib import Path
+          p=Path('baseline')/(os.environ['ID']+'.mp4');j=json.loads(p.with_suffix('.json').read_text())
+          assert hashlib.sha256(p.read_bytes()).hexdigest()==j['sha256']
+          assert j['logical_start']==int(os.environ['START']) and j['frames']==int(os.environ['COUNT'])
+          PY
+            args=(--baseline "baseline/$ID.mp4")
+          fi
+          .qa-venv/bin/python episodes/EP002-tunnel/candidates/R09/temporal_scan.py "r09-proof/$ID.mp4" "${args[@]}" --out "r09-proof/$ID-temporal.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          p=Path('r09-proof');id=os.environ['ID'];j=json.loads((p/(id+'-temporal.json')).read_text())
+          candidates=sorted(set(f for x in j['candidate']['worst'][:3] for f in (x['frame']-1,x['frame'],x['frame']+1)))
+          for f in candidates:
+            subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i',str(p/(id+'.mp4')),'-vf',f'select=eq(n\\,{f})','-frames:v','1',str(p/f'candidate-{f:03}.png')],check=True,stdin=subprocess.DEVNULL)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r09-${{ matrix.id }}
+          path: r09-proof/
+          retention-days: 7
+          if-no-files-found: warn

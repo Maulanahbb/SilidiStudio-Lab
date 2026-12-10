@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-09",
+  "updated_date": "2026-12-10",
   "timezone": "Asia/Jakarta",
   "active_engine_version": "1.0.0",
   "current_episode": "MADEVERSE-002",
@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review native R08 proofs and compare complete dry dock against R07",
-    "Correct remaining visual defects before full R08 native candidate"
+    "Inspect R09 native samples and local temporal comparisons, including actual orbit",
+    "Full native candidate only after proof review"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,7 +22,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R08 — orbit reveal and stabilized action graphics; Hybrid 1.0.0 unchanged",
+  "candidate_engine_feature": "EP002 R09 stabilization candidate; Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -37,7 +37,7 @@
     "url": "https://github.com/Maulanahbb/SilidiStudio-Lab/actions/runs/48242791020",
     "artifact_id": 16256986584
   },
-  "editorial_feedback": "Maul requests continuous orbit side-to-front and helper stickers/arrows; quality-first further refinement.",
+  "editorial_feedback": "Maul reports residual flicker and blinking. Fix before final; quality first.",
   "ep002_r02": {
     "status": "rendered_comparison_not_approved",
     "base_commit": "a462a880f9eb8fc07bed9dc3fd22dff5a73e79d4",
@@ -238,11 +238,11 @@
       "commit": "c3586b8a5facfb4f2576d95da00146b9c2953067",
       "run_id": 48399184045,
       "scope": "preserved approved R07 cinematography gate; separate workflow; render source unchanged",
-      "status": "workflow queued at inspection"
+      "status": "completed_success"
     }
   },
   "ep002_r08": {
-    "status": "candidate_source_pending_native_proof",
+    "status": "partial_native_proof_dry_dock_browser_timeout_editorial_revision_required",
     "base_commit": "c3586b8a5facfb4f2576d95da00146b9c2953067",
     "path": "episodes/EP002-tunnel/candidates/R08/",
     "scope": "side-to-frontal orbit, full face ray/framing gate, stable helper graphics across all 8 scenes; towing direction corrected",
@@ -253,6 +253,71 @@
       "full_episode_frames": 3327,
       "proof_frames": 758
     },
-    "gate": "unchanged camera-qa thresholds and tests, face and helper checks, actual native motion review"
+    "gate": "unchanged camera-qa thresholds and tests, face and helper checks, actual native motion review",
+    "proof": {
+      "run_id": 48400215767,
+      "prepare": "pass",
+      "camera_tests": 25,
+      "front_face_frames": 118,
+      "front_face_rays": 2950,
+      "front_face_blocked": 0,
+      "completed_windows": 7,
+      "rendered_frames": 336,
+      "dry_dock": "failed before render: Chrome Headless Shell download ETIMEDOUT",
+      "artifacts": {
+        "joining": 16334386282,
+        "hook": 16334045423,
+        "dredging": 16333985074,
+        "pressure": 16333855532,
+        "towing": 16333740808,
+        "immersion": 16333645467,
+        "backfill": 16333532428
+      }
+    },
+    "local_audit": {
+      "verified_frames": 192,
+      "method": "motion compensated grayscale triplet reversal, 540x960, 48px tiles, >15 luma with neighbors within 10",
+      "windows": [
+        {
+          "scene": "joining",
+          "start": 2000,
+          "peak_fraction": 0.08203125
+        },
+        {
+          "scene": "towing",
+          "start": 1377,
+          "peak_fraction": 0.06944444444444445
+        },
+        {
+          "scene": "immersion",
+          "start": 1658,
+          "peak_fraction": 0.08984375
+        },
+        {
+          "scene": "backfill",
+          "start": 3199,
+          "peak_fraction": 0.06336805555555555
+        }
+      ],
+      "observations": "thin winch/rail/arrow edges; motion and flow errors can be false positives; specific z-fighting not proven"
+    }
+  },
+  "ep002_r09": {
+    "status": "stabilization_candidate_pending_ci",
+    "base_commit": "1eb63d3d2f9a262fa7cb1512fac9742c41ffe853",
+    "path": "episodes/EP002-tunnel/candidates/R09/",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ],
+      "proof_frames": 504,
+      "episode_frames": 3327
+    },
+    "scope": "temporal stability; camera/voice/timeline/GLBs fixed",
+    "gate": "25 camera and 7 helper tests, all-frame geometry, 10 native samples, local triplet comparison for 7 matching R08 windows; editorial review"
   }
 }

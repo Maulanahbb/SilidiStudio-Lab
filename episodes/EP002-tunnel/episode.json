@@ -69,7 +69,7 @@
   "script": "script.json",
   "director_plan": "director.md",
   "renderer": "renderer/index.tsx",
-  "approval": "EP001 approved; EP002 R07 rendered but not approved; R08 in development.",
+  "approval": "EP001 approved; EP002 still revision required; no publication.",
   "geometry": "procedural Three.js draft, not Blender GLB or structural simulation",
   "revision": {
     "version": "R02",
@@ -259,7 +259,7 @@
   },
   "orbit_development": {
     "id": "R08",
-    "status": "candidate_source_pending_native_proof",
+    "status": "partial_native_proof_dry_dock_browser_timeout_editorial_revision_required",
     "base_commit": "c3586b8a5facfb4f2576d95da00146b9c2953067",
     "path": "episodes/EP002-tunnel/candidates/R08/",
     "scope": "side-to-frontal orbit, full face ray/framing gate, stable helper graphics across all 8 scenes; towing direction corrected",
@@ -270,6 +270,72 @@
       "full_episode_frames": 3327,
       "proof_frames": 758
     },
-    "gate": "unchanged camera-qa thresholds and tests, face and helper checks, actual native motion review"
+    "gate": "unchanged camera-qa thresholds and tests, face and helper checks, actual native motion review",
+    "proof": {
+      "run_id": 48400215767,
+      "prepare": "pass",
+      "camera_tests": 25,
+      "front_face_frames": 118,
+      "front_face_rays": 2950,
+      "front_face_blocked": 0,
+      "completed_windows": 7,
+      "rendered_frames": 336,
+      "dry_dock": "failed before render: Chrome Headless Shell download ETIMEDOUT",
+      "artifacts": {
+        "joining": 16334386282,
+        "hook": 16334045423,
+        "dredging": 16333985074,
+        "pressure": 16333855532,
+        "towing": 16333740808,
+        "immersion": 16333645467,
+        "backfill": 16333532428
+      }
+    },
+    "local_audit": {
+      "verified_frames": 192,
+      "method": "motion compensated grayscale triplet reversal, 540x960, 48px tiles, >15 luma with neighbors within 10",
+      "windows": [
+        {
+          "scene": "joining",
+          "start": 2000,
+          "peak_fraction": 0.08203125
+        },
+        {
+          "scene": "towing",
+          "start": 1377,
+          "peak_fraction": 0.06944444444444445
+        },
+        {
+          "scene": "immersion",
+          "start": 1658,
+          "peak_fraction": 0.08984375
+        },
+        {
+          "scene": "backfill",
+          "start": 3199,
+          "peak_fraction": 0.06336805555555555
+        }
+      ],
+      "observations": "thin winch/rail/arrow edges; motion and flow errors can be false positives; specific z-fighting not proven"
+    }
+  },
+  "stability_development": {
+    "id": "R09",
+    "status": "stabilization_candidate_pending_ci",
+    "base_commit": "1eb63d3d2f9a262fa7cb1512fac9742c41ffe853",
+    "path": "episodes/EP002-tunnel/candidates/R09/",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ],
+      "proof_frames": 504,
+      "episode_frames": 3327
+    },
+    "scope": "temporal stability; camera/voice/timeline/GLBs fixed",
+    "gate": "25 camera and 7 helper tests, all-frame geometry, 10 native samples, local triplet comparison for 7 matching R08 windows; editorial review"
   }
 }
