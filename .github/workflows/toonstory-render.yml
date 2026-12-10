@@ -32,10 +32,62 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    if: github.ref == 'refs/heads/studio/toonstory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Checkout ToonStory branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up isolated Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify and extract ToonStory source
+        run: python toonstory-ci/runner.py prepare
+
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import importlib.util, PIL, edge_tts; assert importlib.util.find_spec('bpy') is None, 'Standalone bpy must not shadow Blender CLI'; print('Pillow', PIL.__version__)"
+          ffmpeg -version
+
+      - name: Test quality gate and partitioning
+        run: python -m unittest discover -s toonstory-ci -p 'test_*.py' -v
+
+      - name: Freeze narration and timeline once
+        id: plan
+        run: python toonstory-ci/production.py plan
+
+      - name: Upload immutable production plan
+        if: steps.plan.outputs.mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-plan-${{ github.run_attempt }}
+          path: toonstory/jobs/ci/
+          if-no-files-found: error
+          retention-days: 7
+
   render:
+    needs: plan
     if: github.ref == 'refs/heads/studio/toonstory'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       PYTHONUNBUFFERED: '1'
       LIBGL_ALWAYS_SOFTWARE: '1'
@@ -85,31 +137,121 @@ jobs:
           echo "BLENDER=$RUNNER_TEMP/toonstory-blender/blender-ci" >> "$GITHUB_ENV"
           "$RUNNER_TEMP/toonstory-blender/blender-ci" -b --factory-startup --python-expr "import bpy, bmesh, mathutils; bm=bmesh.new(); bmesh.ops.create_cube(bm, size=1); assert len(bm.verts)==8; bm.free(); print('FULL BLENDER GEOMETRY PREFLIGHT OK', bpy.app.version_string)"
 
+      - name: Download frozen production inputs
+        if: needs.plan.outputs.mode != 'check'
+        uses: actions/download-artifact@v4
+        with:
+          name: toonstory-plan-${{ github.run_attempt }}
+          path: toonstory/jobs/ci/
+
       - name: Render ToonStory
+        env:
+          SHARD_ID: ${{ matrix.id }}
         run: |
           set -o pipefail
-          python toonstory-ci/runner.py render 2>&1 | tee toonstory-render.log
+          if [ '${{ needs.plan.outputs.mode }}' = check ]; then
+            python toonstory-ci/runner.py render 2>&1 | tee toonstory-render.log
+          else
+            python toonstory-ci/production.py shard 2>&1 | tee toonstory-render.log
+          fi
 
-      - name: Validate output
+      - name: Validate smoke test
+        if: needs.plan.outputs.mode == 'check'
         run: python toonstory-ci/runner.py qa
 
-      - name: Upload ToonStory artifacts
-        if: always()
+      - name: Upload smoke-test outputs
+        if: always() && needs.plan.outputs.mode == 'check'
         uses: actions/upload-artifact@v4
         with:
-          name: toonstory-${{ github.run_id }}-${{ github.run_attempt }}
+          name: toonstory-check-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 7
           if-no-files-found: warn
           path: |
             toonstory-render.log
+            toonstory/jobs/ci/
+
+      - name: Upload render shard
+        if: success() && needs.plan.outputs.mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-shard-${{ matrix.id }}-${{ github.run_attempt }}
+          path: toonstory-shard/
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+
+      - name: Upload shard diagnostics
+        if: always() && needs.plan.outputs.mode != 'check'
+        uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-log-${{ matrix.id }}-${{ github.run_attempt }}
+          path: toonstory-render.log
+          retention-days: 7
+          if-no-files-found: warn
+
+  assemble:
+    needs: [plan, render]
+    if: needs.plan.outputs.mode != 'check'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Checkout ToonStory branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up isolated Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify and extract ToonStory source
+        run: python toonstory-ci/runner.py prepare
+
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import importlib.util, PIL, edge_tts; assert importlib.util.find_spec('bpy') is None, 'Standalone bpy must not shadow Blender CLI'; print('Pillow', PIL.__version__)"
+          ffmpeg -version
+
+      - name: Download frozen inputs
+        uses: actions/download-artifact@v4
+        with:
+          name: toonstory-plan-${{ github.run_attempt }}
+          path: toonstory/jobs/ci/
+
+      - name: Download all render shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: toonstory-shard-*-${{ github.run_attempt }}
+          path: toonstory-shards/
+
+      - name: Verify and assemble full video
+        run: |
+          set -o pipefail
+          python toonstory-ci/production.py assemble 2>&1 | tee toonstory-assemble.log
+
+      - name: Upload video and review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-review-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            toonstory-assemble.log
+            toonstory/jobs/ci/preview.mp4
+            toonstory/jobs/ci/final.mp4
             toonstory/jobs/ci/story.json
             toonstory/jobs/ci/words.json
             toonstory/jobs/ci/timeline.json
+            toonstory/jobs/ci/plan.json
             toonstory/jobs/ci/qa.json
+            toonstory/jobs/ci/review.json
+            toonstory/jobs/ci/contact-sheet.jpg
             toonstory/jobs/ci/captions.json
             toonstory/jobs/ci/vo.mp3
-            toonstory/jobs/ci/preview.mp4
-            toonstory/jobs/ci/final.mp4
-            toonstory/jobs/ci/stills/
-            toonstory/jobs/ci/scene.blend
-            toonstory/jobs/ci/tex/
