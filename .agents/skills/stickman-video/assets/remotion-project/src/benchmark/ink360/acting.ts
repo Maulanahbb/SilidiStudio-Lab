@@ -9,7 +9,7 @@ const phase=(t:number,a:number,b:number)=>ease((t-a)/(b-a));
 export type Limb={mesh:T.Mesh;radius:number;hand:T.Group};
 export type MotionActor={root:T.Group;torso:T.Group;head:T.Group;arms:Limb[];legs:Limb[]};
 export type MotionCart={label:T.Mesh;base:V;colliders:SolidCollider[]};
-export type Profile={id:string;shoulderOut:number;poleX:number;poleY:number;approachX:number};
+export type Profile={id:string;shoulderOut:number;poleX:number;poleY:number;approachX:number;poleTrack?:number[][]};
 export const profiles:Profile[]=[
  {id:"A-rounded",shoulderOut:.176,poleX:.45,poleY:.12,approachX:.42},
  {id:"B-outward",shoulderOut:.178,poleX:.42,poleY:.12,approachX:.42},
@@ -78,7 +78,7 @@ function bentLeg(l:Limb,a:V,b:V,c:V){
  const path=new T.CatmullRomCurve3([a,a.clone().lerp(b,.58),b,b.clone().lerp(c,.6),c],false,"centripetal");
  setTube(l,path,c,18);
 }
-export function applyActing(scene:T.Scene,a:MotionActor,cart:MotionCart,profile:Profile,f:number){
+export function applyActing(scene:T.Scene,a:MotionActor,cart:MotionCart,profile:Profile,f:number,overridePole?:V){
  const t=f/30;
  const anticipation=phase(t,0,.14)*(1-phase(t,.14,.34));
  const reach=phase(t,.08,.66)*(1-phase(t,1.12,1.64));
@@ -119,7 +119,8 @@ export function applyActing(scene:T.Scene,a:MotionActor,cart:MotionCart,profile:
   // Counter-arm opens slightly on surprise; never pinned to the waist or chest.
   const handTarget=i===1?wanted:v(-.225-.05*shock,.60+.065*anticipation+.10*shock,.095+.07*shock);
   a.arms[i].hand.rotation.set(0,0,i===1?0:s*.06);
-  const pole=i===1?v(profile.poleX,profile.poleY,1):v(-.78,-.52,.43);
+  const tracked=profile.poleTrack?.[f];
+  const pole=i===1?(overridePole??(tracked?new T.Vector3().fromArray(tracked):v(profile.poleX,profile.poleY,1))):v(-.78,-.52,.43);
   const sol=solve(shoulder,handTarget,.255,.265,pole);
   roundedArm(a.arms[i],socket,shoulder,sol.b,sol.end);
   joints.push({shoulder,elbow:sol.b,wrist:sol.end});

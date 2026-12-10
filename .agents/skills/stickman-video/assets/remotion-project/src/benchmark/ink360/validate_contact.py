@@ -85,6 +85,8 @@ def main():
     collision_frames, collision_hits = [], []
     arm_frames, arm_failures, arm_steps, arm_angles = [], [], [], []
     last_arms = None
+    last_last_arms = None
+    arm_acceleration = []
     expected_solids = {"cart.top", "parcel.body", "parcel.tape", "parcel.paper", "sidewalk"}
     expected_parts = {"arm.0.tube", "arm.0.end.0", "arm.0.end.1", "arm.1.tube", "arm.1.end.0", "arm.1.end.1", "leg.0.tube", "leg.0.end.0", "leg.1.tube", "leg.1.end.0"}
     for frame in sorted(rows):
@@ -131,6 +133,13 @@ def main():
                     arm_steps.append({"f":frame,"side":side,"jointStepsM":steps,"angleStepDeg":da})
                     if steps[0]>.05 or steps[1]>.14 or steps[2]>.12 or da>35:
                         arm_failures.append({"f":frame,"side":side,"reason":"joint continuity","stepsM":steps,"angleStepDeg":da})
+                    if last_last_arms is not None and frame-2 in rows:
+                        older = last_last_arms[side][0]
+                        ea, wa = [math.sqrt(sum((x-2*y+z)**2 for x,y,z in zip(points[j],old[j],older[j]))) for j in (1,2)]
+                        arm_acceleration.append({"f":frame,"side":side,"elbowVelocityChangeMPerFrame":ea,"wristVelocityChangeMPerFrame":wa})
+                        if ea>.10 or wa>.10:
+                            arm_failures.append({"f":frame,"side":side,"reason":"joint acceleration","elbow":ea,"wrist":wa})
+            last_last_arms = last_arms
             last_arms = current
             arm_frames.append(frame)
         except (KeyError,ValueError,TypeError,ZeroDivisionError) as error:
@@ -181,6 +190,8 @@ def main():
         "worstArmWristStep":max(arm_steps,key=lambda x:x["jointStepsM"][2],default=None),
         "worstArmElbowStep":max(arm_steps,key=lambda x:x["jointStepsM"][1],default=None),
         "worstArmAngleStep":max(arm_steps,key=lambda x:x["angleStepDeg"],default=None),
+        "worstElbowVelocityChange":max(arm_acceleration,key=lambda x:x["elbowVelocityChangeMPerFrame"],default=None),
+        "worstWristVelocityChange":max(arm_acceleration,key=lambda x:x["wristVelocityChangeMPerFrame"],default=None),
         "worstCollision":max(collision_frames,key=lambda x:x["maxPenetrationM"],default=None),
         "collisionHits":collision_hits,
         "scope":"world-space attachment, reach, trajectory continuity; not artistic approval",
