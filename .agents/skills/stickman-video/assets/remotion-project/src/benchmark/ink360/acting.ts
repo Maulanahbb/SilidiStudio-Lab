@@ -50,7 +50,7 @@ export function makeCartRig(scene:T.Scene,m:{oak:T.Material;steel:T.Material;car
  reg("parcel.paper",label,.0015);
  return {label,base:v(x+.005,.982,z+.02),colliders};
 }
-function solve(a:V,target:V,L:number,M:number,pole:V){
+export function solve(a:V,target:V,L:number,M:number,pole:V){
  const delta=target.clone().sub(a),d=delta.length(),n=delta.normalize();
  const r=Math.min(L+M-.001,Math.max(Math.abs(L-M)+.001,d));
  const end=a.clone().addScaledVector(n,r),side=pole.clone().addScaledVector(n,-pole.dot(n));
@@ -65,7 +65,7 @@ function setTube(l:Limb,curve:T.Curve<V>,end:V,segments:number){
 }
 // Explicit C1 fillet at the elbow: no Catmull-Rom kink, overshoot, or floppy
 // "broken" elbow. The small shoulder root blends into the actual garment.
-function roundedArm(l:Limb,socket:V,a:V,b:V,c:V){
+export function roundedArm(l:Limb,socket:V,a:V,b:V,c:V){
  const u=a.clone().sub(b).normalize(),w=c.clone().sub(b).normalize();
  const trim=Math.min(.075,a.distanceTo(b)*.30,c.distanceTo(b)*.30);
  const p=b.clone().addScaledVector(u,trim),q=b.clone().addScaledVector(w,trim);
@@ -74,7 +74,7 @@ function roundedArm(l:Limb,socket:V,a:V,b:V,c:V){
  path.add(new T.QuadraticBezierCurve3(p,b,q));path.add(new T.LineCurve3(q,c));
  setTube(l,path,c,24);
 }
-function bentLeg(l:Limb,a:V,b:V,c:V){
+export function bentLeg(l:Limb,a:V,b:V,c:V){
  const path=new T.CatmullRomCurve3([a,a.clone().lerp(b,.58),b,b.clone().lerp(c,.6),c],false,"centripetal");
  setTube(l,path,c,18);
 }

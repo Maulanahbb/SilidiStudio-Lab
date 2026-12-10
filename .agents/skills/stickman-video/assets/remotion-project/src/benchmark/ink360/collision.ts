@@ -56,8 +56,8 @@ function torsoClearance(part:Part,inverse:T.Matrix4){
   }
  }return min;
 }
-export function auditCollisionFrame(actor:Actor,registered:SolidCollider[]){
- if(registered.length!==12||new Set(registered.map(c=>c.name)).size!==12)throw Error("Incomplete/duplicate interaction collider registration");
+export function auditCollisionFrame(actor:Actor,registered:SolidCollider[],expectedCount=12){
+ if(registered.length!==expectedCount||new Set(registered.map(c=>c.name)).size!==expectedCount)throw Error("Incomplete/duplicate interaction collider registration");
  const solids=registered.map(c=>{const bounds=new T.Box3().setFromObject(c.object,true);if(c.thickness)bounds.min.y-=c.thickness;return {name:c.name,bounds}});
  solids.push({name:"sidewalk",bounds:ground});
  const parts:Part[]=[];

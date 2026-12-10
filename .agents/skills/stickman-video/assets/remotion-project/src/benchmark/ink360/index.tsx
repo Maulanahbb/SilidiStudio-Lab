@@ -1,6 +1,7 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {AbsoluteFill,Composition,registerRoot,useCurrentFrame,useVideoConfig,delayRender,continueRender,cancelRender,staticFile} from "remotion";
 import * as T from "three";
+import {applyFullBody,getMotion,FRAMES,type BendReference} from "./fullbody/motions";
 import {makeActingRig,makeCartRig,applyActing,CART_X,type MotionActor,type Profile} from "./acting";
 type V=T.Vector3;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -236,5 +237,35 @@ const Gate:React.FC=()=>{
  useLayoutEffect(()=>{if(!rt)return;try{pose(rt,f);rt.r.render(rt.scene,rt.camera);if(!released.current||f%15===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty render");console.log("INK360_FRAME_OK",f,bins.size,rt.r.info.render.triangles)}if(!released.current){released.current=true;continueRender(handle)}}catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
  return <AbsoluteFill><canvas ref={ref} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/></AbsoluteFill>
 };
-const Root:React.FC=()=> <Composition id="Ink360ArtReset" component={Gate} width={1080} height={1920} fps={30} durationInFrames={120}/>;
+
+// Separate showcase composition; approved Acting Upgrade remains available.
+type FullBodyPlan={clips:{id:string;title:string}[];framesPerClip:number};
+const BodyGate:React.FC=()=>{
+ const f=useCurrentFrame(),{width,height}=useVideoConfig(),canvasRef=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Fullbody stage and verified motion bank")),[rt,setRt]=useState<{r:T.WebGLRenderer;scene:T.Scene;camera:T.PerspectiveCamera;a:Actor;plan:FullBodyPlan;ref:BendReference}|null>(null),released=useRef(false);
+ useEffect(()=>{let alive=true,r:T.WebGLRenderer|undefined;(async()=>{
+  const get=async<T,>(name:string)=>{const q=await fetch(staticFile("ink360/"+name));if(!q.ok)throw Error("Missing "+name);return q.json() as Promise<T>};
+  const [m,plan,ref]=await Promise.all([materials(),get<FullBodyPlan>("fullbody-plan.json"),get<BendReference>("bend-reference.json")]);if(!alive)return;
+  if(plan.clips.length!==6||plan.framesPerClip!==FRAMES||!canvasRef.current)throw Error("Invalid tested fullbody plan");
+  r=new T.WebGLRenderer({canvas:canvasRef.current,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(width,height,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
+  const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
+  const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
+  world(scene,m);const a=actor(scene);scene.updateMatrixWorld(true);
+  setRt({r,scene,camera:new T.PerspectiveCamera(38,width/height,.04,70),a,plan,ref});
+ })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
+ useLayoutEffect(()=>{if(!rt)return;try{
+  const idx=Math.floor(f/FRAMES),local=f%FRAMES,clip=rt.plan.clips[idx],spec=getMotion(clip.id),result=applyFullBody(rt.scene,rt.a,spec,local,rt.ref),e=result.expression;
+  paintFace(rt.a.face,e.shock,e.focus,e.smile,e.glance,e.blink);rt.a.map.needsUpdate=true;
+  const target=result.center.clone().add(v(0,.82,0));
+  // Three-quarter / side profiles deliberately expose hip, knee and neck mechanics.
+  const az=idx%3===0?1.12:idx%3===1?.68:.32;
+  rt.camera.position.copy(target).add(v(3.15*Math.sin(az),.53,3.15*Math.cos(az)));rt.camera.lookAt(target);rt.camera.fov=39;rt.camera.updateProjectionMatrix();rt.r.render(rt.scene,rt.camera);
+  console.log("INK360_FULLBODY",JSON.stringify({globalFrame:f,row:result.row}));
+  if(!released.current||f%15===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty body render");console.log("INK360_BODY_FRAME_OK",f,bins.size)}
+  if(!released.current){released.current=true;continueRender(handle)}
+ }catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
+ const clip=rt?.plan.clips[Math.floor(f/FRAMES)];
+ return <AbsoluteFill><canvas ref={canvasRef} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,right:48,bottom:70,color:"#fff",fontFamily:"sans-serif",fontWeight:700,fontSize:34,textShadow:"0 2px 8px #000"}}>{clip?clip.title:""}</div></AbsoluteFill>
+};
+const Root:React.FC=()=> <><Composition id="Ink360ArtReset" component={Gate} width={1080} height={1920} fps={30} durationInFrames={120}/><Composition id="Ink360FullBodyReel" component={BodyGate} width={1080} height={1920} fps={30} durationInFrames={6*FRAMES}/></>;
 registerRoot(Root);

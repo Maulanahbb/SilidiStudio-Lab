@@ -1,0 +1,85 @@
+name: Ink360 full-body motion library and native reel
+on:
+  push:
+    branches: [experiment/ink360-fullbody-library-20261210]
+    paths:
+      - '.github/workflows/ink360-fullbody-library.yml'
+      - '.agents/skills/stickman-video/assets/remotion-project/src/benchmark/ink360/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ink360-fullbody-library
+  cancel-in-progress: true
+jobs:
+  body:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/experiment/ink360-fullbody-library-20261210'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: .agents/skills/stickman-video/assets/remotion-project
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Archive candidate and reference catalog
+        run: |
+          set -euo pipefail
+          mkdir -p body-out/source body-out/reference-bank public/ink360
+          cp -a src/benchmark/ink360/. body-out/source/
+      - name: Fetch pinned CMU motion reference bank
+        timeout-minutes: 8
+        run: python3 src/benchmark/ink360/fullbody/fetch_reference_bank.py src/benchmark/ink360/fullbody/reference-catalog.json body-out/reference-bank
+      - name: Install frozen renderer dependencies
+        timeout-minutes: 8
+        run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Measure real bending reference and test every motion
+        timeout-minutes: 6
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types src/benchmark/ink360/fullbody/study_bends.ts body-out/reference-bank public/ink360 | tee body-out/bend-study.log
+          node --experimental-strip-types src/benchmark/ink360/fullbody/preflight.ts body-out public/ink360 | tee body-out/preflight.log
+          cp public/ink360/bend-reference.json body-out/
+      - name: Verify media tools and licensed material maps
+        timeout-minutes: 8
+        run: |
+          set -euo pipefail
+          ff="$(find node_modules/@remotion -type f -name ffmpeg -print -quit)"
+          fp="$(find node_modules/@remotion -type f -name ffprobe -print -quit)"
+          test -n "$ff" && test -n "$fp"
+          echo "BODY_FFMPEG=$(realpath "$ff")" >> "$GITHUB_ENV"
+          echo "BODY_FFPROBE=$(realpath "$fp")" >> "$GITHUB_ENV"
+          python3 src/benchmark/ink360/fetch_textures.py public/ink360
+          cp public/ink360/manifest.json body-out/texture-manifest.json
+      - name: Render six independently screened actions (native 360 frames)
+        run: |
+          set -euo pipefail
+          for f in 29 89 149 209 269 329; do
+            npx --no-install remotion still src/benchmark/ink360/index.tsx Ink360FullBodyReel "body-out/pose-$f.png" --frame="$f" --gl=swangle
+          done
+          npx --no-install remotion render src/benchmark/ink360/index.tsx Ink360FullBodyReel body-out/raw.mp4 --gl=swangle --concurrency=1 --codec=h264 --crf=18 --pixel-format=yuv420p --log=verbose 2>&1 | tee body-out/render.log
+          "$BODY_FFMPEG" -v error -y -i body-out/raw.mp4 -c copy -bsf:v h264_metadata=colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -movflags +faststart body-out/Ink360_FullBody_Reel_1080p.mp4
+          rm body-out/raw.mp4
+      - name: Final frame, geometry and identity QA
+        run: |
+          set -euo pipefail
+          v=body-out/Ink360_FullBody_Reel_1080p.mp4
+          "$BODY_FFPROBE" -v error -count_frames -select_streams v:0 -show_entries stream=width,height,r_frame_rate,nb_read_frames -of json "$v" > body-out/probe.json
+          node -e 'const s=require("./body-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==360)throw Error("Incorrect output")'
+          "$BODY_FFMPEG" -v error -xerror -i "$v" -an -c:v rawvideo -f null -
+          python3 src/benchmark/ink360/fullbody/validate_render.py body-out
+          sha256sum "$v" > body-out/checksum.txt
+      - name: Preserve actual results, source and reference manifests
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ink360-fullbody-library
+          path: |
+            .agents/skills/stickman-video/assets/remotion-project/body-out/
+            !.agents/skills/stickman-video/assets/remotion-project/body-out/reference-bank/raw/**
+          retention-days: 7
+          if-no-files-found: warn
