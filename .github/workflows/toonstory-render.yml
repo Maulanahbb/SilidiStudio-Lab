@@ -1,0 +1,91 @@
+name: ToonStory | Isolated Animation Render
+
+on:
+  push:
+    branches:
+      - studio/toonstory
+    paths:
+      - 'toonstory.zip'
+      - 'toonstory-ci/render-config.json'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Render mode (check = stills; preview or final = video)
+        type: choice
+        options: [check, preview, final]
+        default: check
+      story:
+        description: JSON filename inside stories/
+        type: string
+        default: jam_kantor.json
+      samples:
+        description: Cycles samples (0 = mode default)
+        type: number
+        default: 0
+
+permissions:
+  contents: read
+
+concurrency:
+  group: toonstory-render-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    if: github.ref == 'refs/heads/studio/toonstory'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - name: Checkout ToonStory branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up isolated Python runtime
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify and extract ToonStory source
+        run: python toonstory-ci/runner.py prepare
+
+      - name: Install render dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import bpy, PIL, edge_tts; print('Blender', bpy.app.version_string); print('Pillow', PIL.__version__)"
+          ffmpeg -version | head -n 1
+
+      - name: Render ToonStory
+        run: |
+          set -o pipefail
+          python toonstory-ci/runner.py render 2>&1 | tee toonstory-render.log
+
+      - name: Validate output
+        run: python toonstory-ci/runner.py qa
+
+      - name: Upload ToonStory artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            toonstory-render.log
+            toonstory/jobs/ci/story.json
+            toonstory/jobs/ci/words.json
+            toonstory/jobs/ci/timeline.json
+            toonstory/jobs/ci/qa.json
+            toonstory/jobs/ci/captions.json
+            toonstory/jobs/ci/vo.mp3
+            toonstory/jobs/ci/preview.mp4
+            toonstory/jobs/ci/final.mp4
+            toonstory/jobs/ci/stills/
+            toonstory/jobs/ci/scene.blend
+            toonstory/jobs/ci/tex/
