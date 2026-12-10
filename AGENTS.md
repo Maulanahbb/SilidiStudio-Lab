@@ -1,3 +1,13 @@
+# MADEVERSE — Engineering Radar / R&D
+
+**WORKSPACE OVERRIDE:** current workspace is `research/madeverse`. Read `docs/ROOM_GOVERNANCE.md` first. Treat `studio/madeverse` as a read-only reference. Its inherited instructions below describe production, not authorization to write there. Research credible engineering sources and propose topics, concepts and isolated prototypes. Do not claim official episode numbers, modify shared production or dispatch production workflows.
+
+Do not follow inherited production commands as a write authorization. Read latest production status for context only; never auto-sync, merge, render, or promote. Approval must identify the specific action and destination. Use the approved baseline only as a frozen reference.
+
+---
+
+## Inherited production reference (read-only)
+
 # MADEVERSE — aturan kerja cabang ini
 
 ## Scope dan sumber keputusan
