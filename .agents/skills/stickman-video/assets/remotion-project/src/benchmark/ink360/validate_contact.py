@@ -128,11 +128,11 @@ def main():
                 current.append((points,angle))
             if last_arms is not None and frame-1 in rows:
                 for side, ((points,angle),(old,old_angle)) in enumerate(zip(current,last_arms)):
-                    steps = [distance(a,b) for a,b in zip(points,old)]
+                    joint_steps = [distance(a,b) for a,b in zip(points,old)]
                     da = abs(angle-old_angle)
-                    arm_steps.append({"f":frame,"side":side,"jointStepsM":steps,"angleStepDeg":da})
-                    if steps[0]>.05 or steps[1]>.14 or steps[2]>.12 or da>35:
-                        arm_failures.append({"f":frame,"side":side,"reason":"joint continuity","stepsM":steps,"angleStepDeg":da})
+                    arm_steps.append({"f":frame,"side":side,"jointStepsM":joint_steps,"angleStepDeg":da})
+                    if joint_steps[0]>.05 or joint_steps[1]>.14 or joint_steps[2]>.12 or da>35:
+                        arm_failures.append({"f":frame,"side":side,"reason":"joint continuity","stepsM":joint_steps,"angleStepDeg":da})
                     if last_last_arms is not None and frame-2 in rows:
                         older = last_last_arms[side][0]
                         ea, wa = [math.sqrt(sum((x-2*y+z)**2 for x,y,z in zip(points[j],old[j],older[j]))) for j in (1,2)]
