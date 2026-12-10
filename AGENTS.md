@@ -1,3 +1,13 @@
+# MADEVERSE — Independent QA & Engineering Audit
+
+**WORKSPACE OVERRIDE:** current workspace is `qa/madeverse`. Read `docs/ROOM_GOVERNANCE.md` first. Treat `studio/madeverse` as a read-only reference. Its inherited instructions below describe production, not authorization to write there. Audit approved or candidate artifacts and propose test/QA patches. Do not produce competing full episode revisions, edit official registry or dispatch production workflows without separately scoped permission.
+
+Do not follow inherited production commands as a write authorization. Read latest production status for context only; never auto-sync, merge, render, or promote. Approval must identify the specific action and destination. Use the approved baseline only as a frozen reference.
+
+---
+
+## Inherited production reference (read-only)
+
 # MADEVERSE — aturan kerja cabang ini
 
 ## Scope dan sumber keputusan
