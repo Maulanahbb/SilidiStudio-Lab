@@ -1,7 +1,7 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {AbsoluteFill,Composition,registerRoot,useCurrentFrame,useVideoConfig,delayRender,continueRender,cancelRender,staticFile} from "remotion";
 import * as T from "three";
-import {auditCollisionFrame, type SolidCollider} from "./collision";
+import {makeActingRig,makeCartRig,applyActing,CART_X,type MotionActor,type Profile} from "./acting";
 type V=T.Vector3;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const clamp=(a:number)=>Math.max(0,Math.min(1,a));
@@ -34,19 +34,17 @@ function paintFace(c:HTMLCanvasElement,shock:number,focus:number,smile:number,gl
  for(const s of [-1,1]){
   const x=s*103,eyeY=-13,browY=-120-58*shock+s*focus*11;
   stroke(g,23,p=>{p.moveTo(x-32,browY-s*focus*8);p.quadraticCurveTo(x-3,browY-10-14*shock,x+33,browY+s*focus*7)});
-  if(blink>.7 && shock<.4)stroke(g,14,p=>{p.moveTo(x-37,eyeY-10);p.quadraticCurveTo(x,eyeY+1,x+36,eyeY-8)});
-  else if(shock>.36){
-   const rx=37+13*shock,ry=37+17*shock;
-   fill(g,"#fffefa",p=>p.ellipse(x,eyeY,rx,ry,0,0,Math.PI*2));stroke(g,11,p=>p.ellipse(x,eyeY,rx,ry,0,0,Math.PI*2));
-   fill(g,INK,p=>p.ellipse(x+10*glance,eyeY+5,10,13,0,0,Math.PI*2));
-  }else{
-   fill(g,INK,p=>p.ellipse(x+10*glance,eyeY+7,21,34-5*focus,s*.05,0,Math.PI*2));
-   stroke(g,14,p=>{p.moveTo(x-37,eyeY-25-s*focus*7);p.quadraticCurveTo(x,eyeY-23,x+37,eyeY-25+s*focus*7)});
-  }
+  // Smooth expression transition: iris/lid contour evolves instead of a discrete swap.
+  const open=smooth((shock-.16)/.64),lid=Math.max(.10,1-.91*blink*(1-open));
+  if(open>.001){g.save();g.globalAlpha=open;const rx=37+13*open,ry=(37+17*open)*lid;fill(g,"#fffefa",p=>p.ellipse(x,eyeY,rx,ry,0,0,Math.PI*2));stroke(g,11,p=>p.ellipse(x,eyeY,rx,ry,0,0,Math.PI*2));g.restore()}
+  fill(g,INK,p=>p.ellipse(x+10*glance,eyeY+7,lerp(21,10,open),Math.max(2.5,lerp(34-5*focus,13,open)*lid),s*.05,0,Math.PI*2));
+  if(open<.999){g.save();g.globalAlpha=1-open;const y=eyeY-25*lid;stroke(g,14,p=>{p.moveTo(x-37,y-s*focus*7*lid);p.quadraticCurveTo(x,y-2*lid,x+37,y+s*focus*7*lid)});g.restore()}
  }
- if(shock>.52)stroke(g,12,p=>{p.moveTo(-64,101);for(let i=0;i<7;i++)p.lineTo(-48+i*18,101+(i%2===0?14:-9))});
- else stroke(g,14,p=>{p.moveTo(-36,99);p.quadraticCurveTo(0,84-14*focus+51*smile,42,93-12*smile)});
- if(shock>.78){fill(g,"#91c7dc",p=>{p.moveTo(261,-92);p.bezierCurveTo(277,-62,302,-33,275,-19);p.bezierCurveTo(242,-8,241,-49,261,-92)});stroke(g,5,p=>{p.moveTo(261,-92);p.bezierCurveTo(277,-62,302,-33,275,-19);p.bezierCurveTo(242,-8,241,-49,261,-92)})}
+ const worry=smooth((shock-.20)/.58);
+ stroke(g,14-2*worry,p=>{
+  for(let i=0;i<=8;i++){const u=i/8,xx=lerp(-36+78*u,-64+128*u,worry),normal=99+((84-14*focus+51*smile)-99)*4*u*(1-u)-12*smile*u,zig=101+(i%2===0?11:-8),yy=lerp(normal,zig,worry);if(i===0)p.moveTo(xx,yy);else p.lineTo(xx,yy);}
+ });
+ const sweat=smooth((shock-.60)/.25);if(sweat>.001){g.save();g.globalAlpha=sweat;fill(g,"#91c7dc",p=>{p.moveTo(261,-92);p.bezierCurveTo(277,-62,302,-33,275,-19);p.bezierCurveTo(242,-8,241,-49,261,-92)});stroke(g,5,p=>{p.moveTo(261,-92);p.bezierCurveTo(277,-62,302,-33,275,-19);p.bezierCurveTo(242,-8,241,-49,261,-92)});g.restore()}
  g.restore();
 }
 function torsoTexture(){
@@ -70,44 +68,17 @@ function loft(rings:number[][],segments=64){
  for(let j=0;j<rings.length-1;j++)for(let i=0;i<segments;i++){const a=j*(segments+1)+i,b=a+segments+1;idx.push(a,a+1,b,b,a+1,b+1)}
  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
 }
-type Limb={mesh:T.Mesh;radius:number;hand:T.Group};
-function makeLimb(p:T.Object3D,radius:number,hand:boolean):Limb{
- const m=mesh(p,new T.BufferGeometry(),ink);m.frustumCulled=false;
- const group=new T.Group();p.add(group);
- if(hand){
-  sphere(group,0,0,0,.039,.047,.031,ink);
-  sphere(group,.030,-.011,.008,.023,.027,.021,ink);
- }else{
-  const shoe=sphere(group,0,-.005,.025,.022,.016,.058,ink);shoe.castShadow=true;
- }
- return {mesh:m,radius,hand:group}
-}
-function bend(l:Limb,a:V,b:V,c:V){
- const curve=new T.CatmullRomCurve3([a,a.clone().lerp(b,.58),b,b.clone().lerp(c,.6),c],false,"centripetal");
- const geom=new T.TubeGeometry(curve,18,l.radius,10,false);
- l.mesh.geometry.dispose();l.mesh.geometry=geom;
- l.hand.position.copy(c);
-}
-function solve(a:V,target:V,len1:number,len2:number,pole:V){
- const delta=target.clone().sub(a),d=delta.length(),n=delta.normalize(),r=Math.min(len1+len2-.001,Math.max(Math.abs(len1-len2)+.001,d));
- const end=a.clone().addScaledVector(n,r),side=pole.clone().addScaledVector(n,-pole.dot(n)).normalize();
- const along=(len1*len1-len2*len2+r*r)/(2*r);
- return {b:a.clone().addScaledVector(n,along).addScaledVector(side,Math.sqrt(Math.max(0,len1*len1-along*along))),end,error:Math.abs(d-r)}
-}
-type Actor={root:T.Group;torso:T.Group;head:T.Group;face:HTMLCanvasElement;map:T.CanvasTexture;arms:Limb[];legs:Limb[];sleeves:T.Mesh[]}
+type Actor=MotionActor&{face:HTMLCanvasElement;map:T.CanvasTexture};
 function actor(scene:T.Scene):Actor{
- const root=new T.Group();scene.add(root);const torso=new T.Group();root.add(torso);
+ const rig=makeActingRig(scene,ink);const {root,torso,head}=rig;
  const cloth=new T.MeshBasicMaterial({map:torsoTexture(),toneMapped:false});
  const body=mesh(torso,loft([[0,.100,.077],[.02,.144,.104],[.13,.165,.113],[.32,.157,.106],[.40,.149,.093],[.48,.082,.057],[.51,.048,.041]]),cloth);
  const bodyOutline=mesh(torso,loft([[0,.112,.089],[.02,.156,.116],[.13,.177,.125],[.32,.169,.118],[.40,.161,.105],[.48,.094,.069],[.51,.060,.053]]),outlineMat);bodyOutline.castShadow=false;
  sphere(torso,0,.515,0,.047,.050,.042,ivory);
- const head=new T.Group();head.position.set(0,.805,.012);torso.add(head);
  const face=canvas(2048,1024);paintFace(face,0,0,0,0,0);const map=texture(face);
  const skull=mesh(head,new T.SphereGeometry(1,64,48),new T.MeshBasicMaterial({map,toneMapped:false}));
  skull.scale.set(.292,.309,.288);hull(skull,1.047);
- const sleeves:T.Mesh[]=[];
- const arms=[makeLimb(root,.016,true),makeLimb(root,.016,true)],legs=[makeLimb(root,.0125,false),makeLimb(root,.0125,false)];
- return {root,torso,head,face,map,arms,legs,sleeves}
+ return {...rig,face,map}
 }
 type Materials={paving:T.MeshStandardMaterial;brick:T.MeshStandardMaterial};
 function sign(p:T.Object3D,x:number,y:number,z:number,w:number,h:number,txt:string,bg="#243b40"){
@@ -225,26 +196,12 @@ function world(scene:T.Scene,m:Materials){
 }
 
 function parcelCart(scene:T.Scene){
- const oak=solid("#8e6745"),steel=solid("#425259",.6,.25),card=solid("#b59064"),tape=solid("#debf89"),rubber=solid("#27282c");
- const x=.70,z=.06;
- const colliders:SolidCollider[]=[];
- const register=(name:string,o:T.Mesh,thickness=0)=>{colliders.push({name,object:o,thickness});return o};
- register("cart.top",box(scene,x,.69,z,.94,.095,.63,oak));
- for(const dx of [-.39,.39])for(const dz of [-.245,.245]){
-  register("cart.leg."+dx+"."+dz,box(scene,x+dx,.34,z+dz,.055,.60,.055,steel));
-  const wheel=mesh(scene,new T.CylinderGeometry(.075,.075,.06,18),rubber,x+dx,.09,z+dz);wheel.rotation.x=Math.PI/2;register("cart.wheel."+dx+"."+dz,wheel);
- }
- register("parcel.body",box(scene,x,.85,z,.48,.24,.39,card));
- register("parcel.tape",box(scene,x,.973,z,.07,.006,.39,tape));
- const label=sign(scene,x+.005,.982,z+.02,.26,.15,"NORTH","#f3ebd7");label.rotation.x=-Math.PI/2;
- // dark readable lettering on real paper, independent of the package identity.
  const c=canvas(512,256),g=c.getContext("2d")!;g.fillStyle="#fbf6e6";g.fillRect(0,0,512,256);g.fillStyle="#293b3d";g.font="bold 90px Arial";g.textAlign="center";g.fillText("NORTH",256,113);for(let i=0;i<22;i++){g.fillRect(45+i*18,145,3+(i%4)*2,70)}
- (label.material as T.MeshBasicMaterial).map=texture(c);
- const proof=sign(scene,x,.835,z+.199,.29,.082,"D-104","#394c50");
- register("parcel.paper",label,.0015);
- return {label,proof,base:v(x+.005,.982,z+.02),colliders};
+ const rig=makeCartRig(scene,{oak:solid("#8e6745"),steel:solid("#425259",.6,.25),card:solid("#b59064"),tape:solid("#debf89"),rubber:solid("#27282c"),paper:new T.MeshBasicMaterial({map:texture(c),toneMapped:false})});
+ const proof=sign(scene,CART_X,.835,.259,.29,.082,"D-104","#394c50");
+ return {...rig,proof};
 }
-type Runtime={r:T.WebGLRenderer;scene:T.Scene;camera:T.PerspectiveCamera;a:Actor;cart:ReturnType<typeof parcelCart>}
+type Runtime={r:T.WebGLRenderer;scene:T.Scene;camera:T.PerspectiveCamera;a:Actor;cart:ReturnType<typeof parcelCart>;profile:Profile}
 async function materials(){
  const entries=await (await fetch(staticFile("ink360/manifest.json"))).json() as {asset:string;type:string;file:string}[];
  const loader=new T.TextureLoader();
@@ -255,79 +212,26 @@ async function materials(){
  return {paving:await make("brick_pavement",16,3.3),brick:await make("brick_wall_001",1.4,2.0)};
 }
 function pose(rt:Runtime,f:number){
- const a=rt.a,t=f/30;
- const acquire=smooth((t-.03)/.37),returnHome=smooth((t-.76)/.50);
- const reach=acquire*(1-returnHome),contactActive=t>=.40&&t<=.76;
- const shock=smooth((t-.80)/.12)*(1-smooth((t-1.60)/.29));
- const glance=smooth((t-2.03)/.28)*(1-smooth((t-2.62)/.29));
- const smile=smooth((t-2.76)/.27),focus=(1-shock)*(1-.85*smile);
- const base=v(-.02,0,.015),yaw=.28;
- a.root.position.copy(base).add(v(-.035*shock,0,-.040*shock));a.root.rotation.y=yaw;
- a.torso.position.set(0,.69-.075*reach+.014*shock+.003*Math.sin(t*5),0);
- a.torso.rotation.set(.30*reach-.11*shock,.08*glance,-.34*reach-.035*smile);
- a.head.rotation.set(-.21*reach+.045*shock,.46*glance-.08*focus,.21*reach-.06*shock+.045*smile);
- a.root.updateMatrixWorld(true);
- const blink=Math.max(0,1-Math.abs(t-3.19)/.065);
- paintFace(a.face,shock,focus,smile,.50*focus+.65*glance,blink);a.map.needsUpdate=true;
- // Authored pickup, physical release, then gravity. Recoil begins after detachment.
- const lift=t<=.76?.075*smooth((t-.40)/.19):Math.max(0,.075-4.905*(t-.76)*(t-.76));
- rt.cart.label.position.copy(rt.cart.base).add(v(0,lift,0));rt.cart.label.rotation.set(-Math.PI/2,0,0);rt.cart.label.updateMatrixWorld(true);
- // Contact is at the underside tangent of the actual dark palm, not inside the paper.
- const grabLocal=v(-.105,.018,0),gripLocal=v(0,-.047,0);
- const propGrip=rt.cart.label.localToWorld(grabLocal.clone());
- const releaseGrip=rt.cart.base.clone().add(v(-.105,.075,-.018));
- const footAnchors:V[]=[],footActual:V[]=[];
- let rightResidual=0;
- for(let i=0;i<2;i++){
-  const s=i===0?-1:1,hand=a.arms[i].hand;
-  hand.rotation.set(0,0,i===1?0:s*.06);
-  const shoulder=a.root.worldToLocal(a.torso.localToWorld(v(s*.151,.39,0)));
-  let rest=v(s*.219,.69-.035*reach+.15*shock,.052+.04*shock);
-  let want:V;
-  if(i===1){
-   // Wrist starts on the actor side of the tabletop, rises outside the parcel,
-   // reaches across ABOVE the lid, then retracts above the parcel before lowering.
-   // All waypoints are world-space to preserve clearance during torso recoil.
-   rest=v(.135,.69-.035*reach+.15*shock,.16+.04*shock);
-   const approach=v(.405,1.075,.135);
-   const onProp=propGrip.clone().sub(gripLocal);
-   const released=releaseGrip.clone().sub(gripLocal);
-   if(t<=.20)want=rest.clone().lerp(a.root.worldToLocal(approach.clone()),smooth(t/.20));
-   else if(t<=.40)want=a.root.worldToLocal(approach.clone().lerp(onProp,smooth((t-.20)/.20)));
-   else if(t<=.76)want=a.root.worldToLocal(onProp);
-   else if(t<=.96)want=a.root.worldToLocal(released.lerp(approach,smooth((t-.76)/.20)));
-   else want=a.root.worldToLocal(approach.clone()).lerp(rest,smooth((t-.96)/.30));
-  }else want=rest.clone().add(v(-.018*focus,.055*shock,-.01));
-  // Positive-Z elbow pole makes the complete arm stay in front of the carton.
-  const sol=solve(shoulder,want,.255,.265,i===1?v(.12,.28,1):v(s*.82,-.32,-.12));
-  bend(a.arms[i],shoulder,sol.b,sol.end);if(i===1)rightResidual=sol.error;
-  // Root/torso can recoil while the planted shoe centres stay fixed in world space.
-  const anchor=v(s*.112,.025,.035+s*.025).applyAxisAngle(v(0,1,0),yaw).add(base);footAnchors.push(anchor);
-  const hip=a.root.worldToLocal(a.torso.localToWorld(v(s*.088,0,0))),foot=a.root.worldToLocal(anchor.clone());
-  const leg=solve(hip,foot,.355,.355,v(s*.12,0,1));bend(a.legs[i],hip,leg.b,leg.end);a.legs[i].hand.rotation.y=s*.08;
- }
- // Three purposeful shots: pickup, label evidence, expression and a glance down the street.
+ const t=f/30,result=applyActing(rt.scene,rt.a,rt.cart,rt.profile,f),e=result.expression;
+ paintFace(rt.a.face,e.shock,e.focus,e.smile,e.glance,e.blink);rt.a.map.needsUpdate=true;
+ // Editorial cuts remain deliberate. A restrained track makes the read and recoil legible.
  let p:V,q:V,fov:number;
- if(t<1.40){p=v(1.45,1.55,3.55);q=v(.23,.93,.10);fov=38;}
- else if(t<1.85){p=v(1.08,1.32,1.32);q=v(.70,.875,.10);fov=36;}
- else{p=v(1.23,1.58,2.83);q=v(-.015,1.16,.025);fov=37;}
+ if(t<1.40){p=v(1.45+.04*result.reach,1.55-.025*result.reach,3.55-.08*result.reach);q=v(.27,.93,.10);fov=38;}
+ else if(t<1.85){p=v(1.17,1.32,1.32);q=v(CART_X,.875,.10);fov=36;}
+ else{p=v(1.18-.04*result.glance,1.57,3.02);q=v(.065,1.12,.025);fov=37;}
  rt.camera.position.copy(p);rt.camera.lookAt(q);rt.camera.fov=fov;rt.camera.updateProjectionMatrix();rt.camera.updateMatrixWorld(true);
- rt.scene.updateMatrixWorld(true);
- for(const leg of a.legs)footActual.push(leg.hand.getWorldPosition(v()));
- const gripWorld=a.arms[1].hand.localToWorld(gripLocal.clone());
- const collision=auditCollisionFrame(a,rt.cart.colliders);
- console.log("INK360_CONTACT",JSON.stringify({f,contactActive,gripWorld:gripWorld.toArray(),propGripWorld:propGrip.toArray(),palmReachError:rightResidual,footWorld:footActual.map(x=>x.toArray()),footAnchorWorld:footAnchors.map(x=>x.toArray()),collision}));
+ console.log("INK360_CONTACT",JSON.stringify(result.row));
 }
 const Gate:React.FC=()=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig(),ref=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Ink360 real WebGL and licensed textures")),[rt,setRt]=useState<Runtime|null>(null),released=useRef(false);
  useEffect(()=>{let alive=true,r:T.WebGLRenderer|undefined;(async()=>{
-  const m=await materials();if(!alive)return;if(!ref.current)throw Error("No canvas");
+  const [m,profile]=await Promise.all([materials(),fetch(staticFile("ink360/motion-profile.json")).then(r=>{if(!r.ok)throw Error("Missing tested motion profile");return r.json() as Promise<Profile>})]);if(!alive)return;if(!ref.current)throw Error("No canvas");
   r=new T.WebGLRenderer({canvas:ref.current,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(width,height,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
   const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
   const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
   world(scene,m);const cart=parcelCart(scene),a=actor(scene);scene.updateMatrixWorld(true);
-  setRt({r,scene,camera:new T.PerspectiveCamera(39,width/height,.04,70),a,cart});
+  setRt({r,scene,camera:new T.PerspectiveCamera(39,width/height,.04,70),a,cart,profile});
  })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
  useLayoutEffect(()=>{if(!rt)return;try{pose(rt,f);rt.r.render(rt.scene,rt.camera);if(!released.current||f%15===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty render");console.log("INK360_FRAME_OK",f,bins.size,rt.r.info.render.triangles)}if(!released.current){released.current=true;continueRender(handle)}}catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
  return <AbsoluteFill><canvas ref={ref} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/></AbsoluteFill>

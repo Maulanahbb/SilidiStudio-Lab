@@ -34,6 +34,13 @@ jobs:
       - name: Install exact baseline renderer without Ubuntu apt
         timeout-minutes: 8
         run: npm ci --no-audit --no-fund --fetch-retries=2 --fetch-timeout=60000
+      - name: Exact Three.js acting and collision preflight
+        timeout-minutes: 4
+        run: |
+          set -euo pipefail
+          node --experimental-strip-types src/benchmark/ink360/preflight.ts ink-out public/ink360 | tee ink-out/preflight-console.log
+          python3 src/benchmark/ink360/validate_contact.py ink-out/preflight.log --frames 120 --out ink-out/preflight-QA.json
+          test -s public/ink360/motion-profile.json
       - name: Verify bundled Remotion FFmpeg and FFprobe
         run: |
           set -euo pipefail
@@ -80,7 +87,7 @@ jobs:
           if ! "$INK_FFMPEG" -v error -i "$v" -vf "fps=3,scale=180:320,tile=4x3" -frames:v 1 ink-out/contact-sheet.jpg; then
             echo "Bundled FFmpeg lacks contact-sheet support; review the five original PNG stills." | tee ink-out/contact-sheet-warning.txt
           fi
-          echo "Silent art reset test, original story, CC0 maps by Poly Haven. Technical QA does not imply artistic approval." >> "$GITHUB_STEP_SUMMARY"
+          echo "Silent acting and collision gate: original story, CC0 maps by Poly Haven. Preflight and native-render QA must pass; human artistic review remains required." >> "$GITHUB_STEP_SUMMARY"
       - name: Preserve actual render and source
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
