@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Inspect R09 native samples and local temporal comparisons, including actual orbit",
-    "Full native candidate only after proof review"
+    "Investigate orbit head motion vs local flicker without weakening gate; review joining and pressure hotspots",
+    "Only after verification, render full candidate with frozen audio"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -303,7 +303,7 @@
     }
   },
   "ep002_r09": {
-    "status": "stabilization_candidate_pending_ci",
+    "status": "proof_rendered_partial_gate_pass_editorial_revision_required",
     "base_commit": "1eb63d3d2f9a262fa7cb1512fac9742c41ffe853",
     "path": "episodes/EP002-tunnel/candidates/R09/",
     "target": {
@@ -318,6 +318,48 @@
       "episode_frames": 3327
     },
     "scope": "temporal stability; camera/voice/timeline/GLBs fixed",
-    "gate": "25 camera and 7 helper tests, all-frame geometry, 10 native samples, local triplet comparison for 7 matching R08 windows; editorial review"
+    "gate": "25 camera and 7 helper tests, all-frame geometry, 10 native samples, local triplet comparison for 7 matching R08 windows; editorial review",
+    "proof": {
+      "run_id": 48443858727,
+      "status": "9_of_10_jobs_passed_orbit_gate_failed",
+      "rendered_frames": 504,
+      "passed_frames": 432,
+      "prepare": "success",
+      "helper_tracks_passed": 13,
+      "helper_tracks_total": 13,
+      "max_helper_opacity_step": 0.085,
+      "frozen_input_hash_checks": 9,
+      "local_download_verification": {
+        "clips": 4,
+        "frames": 216,
+        "checks": "SHA256, full decode, frame count, 1080x1920/60fps, sampled decoded contact sheets"
+      },
+      "comparison_mean_ratio": {
+        "backfill": 0.4935301253538213,
+        "immersion": 0.5682318415260454,
+        "towing": 0.6586964222458377,
+        "pressure": 0.833827893175074,
+        "dredging": 0.8715300193673338,
+        "hook": 0.8944963655244029,
+        "joining": 1.0192346628872242
+      },
+      "comparison_caveat": "Local motion-compensated reversal proxy, not measured percentage of visible flicker eliminated; pressure p95 rises 14.4%, joining mean rises 1.9%.",
+      "orbit": {
+        "artifact_id": 16351684812,
+        "frames": 72,
+        "sha256": "145bfd5c2961997e082cdf2d2c9de483f38adebff4765e108ccf2736d8f0c4ba",
+        "first_frame_gate": false,
+        "max_head_mad": 10.264978111319575,
+        "limit": 10,
+        "observation": "All sampled logical frames show geometry; rapid camera motion is a possible contributor; no final determination or relaxed gate."
+      },
+      "front": {
+        "artifact_id": 16354665177,
+        "frames": 48,
+        "first_frame_gate": true,
+        "observation": "Frontal bulkhead visible without foreground pillar in reviewed frames; bracket and fixed card present during planned interval."
+      },
+      "editorial": "not approved"
+    }
   }
 }
