@@ -379,5 +379,32 @@
       },
       "editorial": "not approved"
     }
+  },
+  "focused_development": {
+    "id": "R10",
+    "status": "focused_candidate_pending_ci",
+    "base_commit": "98ff06d71b60e8256f6be0556a3a091950a1ef8f",
+    "path": "episodes/EP002-tunnel/candidates/R10/",
+    "scope": "dry dock orbit speed, joining and pressure helper clearance, single gasket ring geometry",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ],
+      "proof_frames": 312,
+      "episode_frames": 3327
+    },
+    "preflight": {
+      "old_dock_peak_speed": 12.6739883683,
+      "new_dock_peak_speed": 10.3326652668,
+      "old_dock_peak_angular_deg_s": 39.211321161,
+      "new_dock_peak_angular_deg_s": 30.9101147585,
+      "existing_callout_docks_overlap_px": 0,
+      "scope": "analytic camera and card proxy only"
+    },
+    "gate": "R09 thresholds preserved, stricter dock speed 11 units/s and 33 deg/s, 6 real windows, compare 5 R09 exact windows, editorial review"
   }
 }

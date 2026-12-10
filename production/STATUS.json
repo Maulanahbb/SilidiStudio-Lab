@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Investigate orbit head motion vs local flicker without weakening gate; review joining and pressure hotspots",
-    "Only after verification, render full candidate with frozen audio"
+    "Verify R10 prepare and real proof; compare orbit head and joint local reversal metrics to R09",
+    "Review full motion then assemble full native candidate using exact frozen inputs; no publication"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -22,7 +22,7 @@
   "validation_commit": "60ba22b48b0d197dc8849c1e637750c25d951da5",
   "validation_report": "production/validation.json",
   "active_episode_manifest": "episodes/EP002-tunnel/episode.json",
-  "candidate_engine_feature": "EP002 R09 stabilization candidate; Hybrid 1.0.0 unchanged",
+  "candidate_engine_feature": "EP002 R10 — focused orbital stability and gasket clarity candidate; approved Hybrid 1.0.0 unchanged",
   "ep002_first_run": {
     "id": 48241984147,
     "conclusion": "failure",
@@ -361,5 +361,31 @@
       },
       "editorial": "not approved"
     }
+  },
+  "ep002_r10": {
+    "status": "focused_candidate_pending_ci",
+    "base_commit": "98ff06d71b60e8256f6be0556a3a091950a1ef8f",
+    "path": "episodes/EP002-tunnel/candidates/R10/",
+    "scope": "dry dock orbit speed, joining and pressure helper clearance, single gasket ring geometry",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ],
+      "proof_frames": 312,
+      "episode_frames": 3327
+    },
+    "preflight": {
+      "old_dock_peak_speed": 12.6739883683,
+      "new_dock_peak_speed": 10.3326652668,
+      "old_dock_peak_angular_deg_s": 39.211321161,
+      "new_dock_peak_angular_deg_s": 30.9101147585,
+      "existing_callout_docks_overlap_px": 0,
+      "scope": "analytic camera and card proxy only"
+    },
+    "gate": "R09 thresholds preserved, stricter dock speed 11 units/s and 33 deg/s, 6 real windows, compare 5 R09 exact windows, editorial review"
   }
 }
