@@ -1,0 +1,434 @@
+name: Cartoon Room - portable neural runtime
+on:
+  push:
+    branches: [lab/cartoon-room-voice-v096]
+    paths: ['.github/workflows/cartoon-room-portable-voice.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cartoon-room-portable-voice-v096
+  cancel-in-progress: true
+jobs:
+  export:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cartoon-room-voice-qa
+          run-id: '48804524195'
+          repository: Maulanahbb/SilidiStudio-Lab
+          github-token: ${{ github.token }}
+          path: verified-qa
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Prepare Linux CPython 3.13 offline wheels and verified public model data
+        shell: bash
+        run: |
+          python -m pip install huggingface_hub
+          mkdir -p pack/wheels pack/tts pack/asr transfer
+          python -m pip download --only-binary=:all: --dest pack/wheels supertonic==1.3.1 faster-whisper==1.2.1 soundfile==0.13.1 scipy
+          (cd pack/wheels && echo '0079c9d4166008b8a6eeae95f20c092148786b7232192dd3dd9f358960c6c077  supertonic-1.3.1-py3-none-any.whl' | sha256sum -c -)
+          python - <<'PY'
+          import pathlib, json, hashlib
+          from huggingface_hub import HfApi,snapshot_download
+          P=pathlib.Path('pack')
+          qa=json.loads(pathlib.Path('verified-qa/voice_qa.json').read_text())
+          src=json.loads(pathlib.Path('verified-qa/source_manifest.json').read_text())
+          assert qa['source_artifact_id']==16487800278
+          assert src['revision']=='feb60dc71302ce7b6144d8e4d514790a6fbf17ca'
+          assert qa['asr_revision']=='536b0662742c02347bc0e980a01041f333bce120'
+          snapshot_download(repo_id=src['model'],revision=src['revision'],local_dir=P/'tts',
+            allow_patterns=['onnx/*','voice_styles/*','LICENSE','README.md'])
+          for name,h in src['model_sha256'].items():
+              p=P/'tts'/name
+              assert p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest()==h,name
+          snapshot_download(repo_id=qa['asr_model'],revision=qa['asr_revision'],local_dir=P/'asr',
+            allow_patterns=['model.bin','config.json','tokenizer.json','vocabulary*','preprocessor_config.json','README.md','LICENSE*'])
+          info=HfApi().model_info(qa['asr_model'],revision=qa['asr_revision'],files_metadata=True)
+          assert info.sha==qa['asr_revision']
+          for f in info.siblings:
+              p=P/'asr'/f.rfilename
+              if not p.is_file():continue
+              data=p.read_bytes()
+              if f.lfs: assert hashlib.sha256(data).hexdigest()==f.lfs.sha256,f.rfilename
+              else: assert hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()==f.blob_id,f.rfilename
+          assert (P/'asr/model.bin').is_file()
+          (P/'voice_qa.json').write_text(json.dumps(qa))
+          (P/'source_manifest.json').write_text(json.dumps(src))
+          for folder in ('tts','asr'):
+              import shutil
+              shutil.rmtree(P/folder/'.cache',ignore_errors=True)
+          files=[dict(path=str(p.relative_to(P)),bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(P.rglob('*')) if p.is_file()]
+          (P/'offline_manifest.json').write_text(json.dumps(dict(files=files,python='3.13',platform='linux_x86_64',status='public_models_only_no_private_episode'),indent=2))
+          print('OFFLINE_RUNTIME_BYTES',sum(f['bytes'] for f in files),flush=True)
+          PY
+          cp pack/tts/LICENSE transfer/runtime-LICENSE.txt
+          tar -C pack -cf - . | gzip -1 | split -b 64m -d -a 2 - transfer/runtime-
+          python - <<'PY'
+          import pathlib, hashlib,json,re
+          root=pathlib.Path('transfer')
+          files=[p for p in sorted(root.glob('runtime-*')) if re.fullmatch(r'runtime-\d\d',p.name)]
+          assert 1<=len(files)<=32, len(files)
+          rows=[dict(name=p.name,bytes=p.stat().st_size,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in files]
+          (root/'runtime-manifest.json').write_text(json.dumps(rows,indent=2))
+          print('TRANSFER_PARTS',json.dumps(rows),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-00') != '' }}
+        with:
+          name: cartoon-runtime-00
+          path: |
+            transfer/runtime-00
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-01') != '' }}
+        with:
+          name: cartoon-runtime-01
+          path: |
+            transfer/runtime-01
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-02') != '' }}
+        with:
+          name: cartoon-runtime-02
+          path: |
+            transfer/runtime-02
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-03') != '' }}
+        with:
+          name: cartoon-runtime-03
+          path: |
+            transfer/runtime-03
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-04') != '' }}
+        with:
+          name: cartoon-runtime-04
+          path: |
+            transfer/runtime-04
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-05') != '' }}
+        with:
+          name: cartoon-runtime-05
+          path: |
+            transfer/runtime-05
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-06') != '' }}
+        with:
+          name: cartoon-runtime-06
+          path: |
+            transfer/runtime-06
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-07') != '' }}
+        with:
+          name: cartoon-runtime-07
+          path: |
+            transfer/runtime-07
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-08') != '' }}
+        with:
+          name: cartoon-runtime-08
+          path: |
+            transfer/runtime-08
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-09') != '' }}
+        with:
+          name: cartoon-runtime-09
+          path: |
+            transfer/runtime-09
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-10') != '' }}
+        with:
+          name: cartoon-runtime-10
+          path: |
+            transfer/runtime-10
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-11') != '' }}
+        with:
+          name: cartoon-runtime-11
+          path: |
+            transfer/runtime-11
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-12') != '' }}
+        with:
+          name: cartoon-runtime-12
+          path: |
+            transfer/runtime-12
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-13') != '' }}
+        with:
+          name: cartoon-runtime-13
+          path: |
+            transfer/runtime-13
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-14') != '' }}
+        with:
+          name: cartoon-runtime-14
+          path: |
+            transfer/runtime-14
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-15') != '' }}
+        with:
+          name: cartoon-runtime-15
+          path: |
+            transfer/runtime-15
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-16') != '' }}
+        with:
+          name: cartoon-runtime-16
+          path: |
+            transfer/runtime-16
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-17') != '' }}
+        with:
+          name: cartoon-runtime-17
+          path: |
+            transfer/runtime-17
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-18') != '' }}
+        with:
+          name: cartoon-runtime-18
+          path: |
+            transfer/runtime-18
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-19') != '' }}
+        with:
+          name: cartoon-runtime-19
+          path: |
+            transfer/runtime-19
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-20') != '' }}
+        with:
+          name: cartoon-runtime-20
+          path: |
+            transfer/runtime-20
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-21') != '' }}
+        with:
+          name: cartoon-runtime-21
+          path: |
+            transfer/runtime-21
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-22') != '' }}
+        with:
+          name: cartoon-runtime-22
+          path: |
+            transfer/runtime-22
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-23') != '' }}
+        with:
+          name: cartoon-runtime-23
+          path: |
+            transfer/runtime-23
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-24') != '' }}
+        with:
+          name: cartoon-runtime-24
+          path: |
+            transfer/runtime-24
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-25') != '' }}
+        with:
+          name: cartoon-runtime-25
+          path: |
+            transfer/runtime-25
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-26') != '' }}
+        with:
+          name: cartoon-runtime-26
+          path: |
+            transfer/runtime-26
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-27') != '' }}
+        with:
+          name: cartoon-runtime-27
+          path: |
+            transfer/runtime-27
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-28') != '' }}
+        with:
+          name: cartoon-runtime-28
+          path: |
+            transfer/runtime-28
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-29') != '' }}
+        with:
+          name: cartoon-runtime-29
+          path: |
+            transfer/runtime-29
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-30') != '' }}
+        with:
+          name: cartoon-runtime-30
+          path: |
+            transfer/runtime-30
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+      - uses: actions/upload-artifact@v4
+        if: ${{ hashFiles('transfer/runtime-31') != '' }}
+        with:
+          name: cartoon-runtime-31
+          path: |
+            transfer/runtime-31
+            transfer/runtime-manifest.json
+            transfer/runtime-LICENSE.txt
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 2
+
