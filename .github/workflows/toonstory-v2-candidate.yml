@@ -1,0 +1,237 @@
+name: ToonStory V2 | Creative Candidate C01
+on:
+  push:
+    branches: [experiment/toonstory-v2]
+    paths:
+      - 'toonstory-v2/**'
+      - '.github/workflows/toonstory-v2-candidate.yml'
+permissions:
+  contents: read
+concurrency:
+  group: toonstory-v2-candidate
+  cancel-in-progress: false
+jobs:
+  character-master:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-v2
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - name: Install official Blender CLI with bmesh
+        run: |
+          set -euo pipefail
+          version=4.3.2
+          filename="blender-${version}-linux-x64.tar.xz"
+          base=https://download.blender.org/release/Blender4.3
+          cd "$RUNNER_TEMP"
+          curl --fail --show-error --silent --location --retry 3 --retry-all-errors "$base/$filename" -o "$filename"
+          curl --fail --show-error --silent --location --retry 3 --retry-all-errors "$base/blender-$version.sha256" -o blender.sha256
+          awk -v f="$filename" '$2 == f || $2 == "*" f {print $1 "  " f; n++} END {if (n != 1) exit 1}' blender.sha256 > blender-linux.sha256
+          sha256sum -c blender-linux.sha256
+          mkdir -p "$RUNNER_TEMP/toonstory-blender"
+          tar -xJf "$filename" --strip-components=1 -C "$RUNNER_TEMP/toonstory-blender"
+          rm "$filename"
+          cat > "$RUNNER_TEMP/toonstory-blender/blender-ci" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          exec "$(dirname "$0")/blender" --python-exit-code 1 "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/toonstory-blender/blender-ci"
+          echo "BLENDER=$RUNNER_TEMP/toonstory-blender/blender-ci" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/toonstory-blender/blender-ci" -b --factory-startup --python-expr "import bpy, bmesh, mathutils; bm=bmesh.new(); bmesh.ops.create_cube(bm, size=1); assert len(bm.verts)==8; bm.free(); print('FULL BLENDER GEOMETRY PREFLIGHT OK', bpy.app.version_string)"
+
+      - name: Render 360-degree character and expression master
+        run: |
+          set -o pipefail
+          "$BLENDER" -b --factory-startup --python toonstory-v2/scene.py -- --task master --out v2-out 2>&1 | tee character-master.log
+          python toonstory-v2/pilot.py master-sheet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toonstory-v2-character-master-${{ github.run_attempt }}
+          path: |
+            v2-out/*.png
+            v2-out/character-master-sheet.jpg
+            character-master.log
+          retention-days: 14
+          if-no-files-found: warn
+
+  audio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-v2
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - name: Generate real narration and original sound cues
+        run: python toonstory-v2/pilot.py audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-v2-audio-${{ github.run_attempt }}
+          path: v2-out/
+          if-no-files-found: error
+          retention-days: 14
+
+  render:
+    needs: [character-master, audio]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {id: 1, start: 1, end: 60}
+          - {id: 2, start: 61, end: 120}
+          - {id: 3, start: 121, end: 180}
+          - {id: 4, start: 181, end: 240}
+          - {id: 5, start: 241, end: 300}
+          - {id: 6, start: 301, end: 360}
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-v2
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - name: Install official Blender CLI with bmesh
+        run: |
+          set -euo pipefail
+          version=4.3.2
+          filename="blender-${version}-linux-x64.tar.xz"
+          base=https://download.blender.org/release/Blender4.3
+          cd "$RUNNER_TEMP"
+          curl --fail --show-error --silent --location --retry 3 --retry-all-errors "$base/$filename" -o "$filename"
+          curl --fail --show-error --silent --location --retry 3 --retry-all-errors "$base/blender-$version.sha256" -o blender.sha256
+          awk -v f="$filename" '$2 == f || $2 == "*" f {print $1 "  " f; n++} END {if (n != 1) exit 1}' blender.sha256 > blender-linux.sha256
+          sha256sum -c blender-linux.sha256
+          mkdir -p "$RUNNER_TEMP/toonstory-blender"
+          tar -xJf "$filename" --strip-components=1 -C "$RUNNER_TEMP/toonstory-blender"
+          rm "$filename"
+          cat > "$RUNNER_TEMP/toonstory-blender/blender-ci" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          exec "$(dirname "$0")/blender" --python-exit-code 1 "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/toonstory-blender/blender-ci"
+          echo "BLENDER=$RUNNER_TEMP/toonstory-blender/blender-ci" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/toonstory-blender/blender-ci" -b --factory-startup --python-expr "import bpy, bmesh, mathutils; bm=bmesh.new(); bmesh.ops.create_cube(bm, size=1); assert len(bm.verts)==8; bm.free(); print('FULL BLENDER GEOMETRY PREFLIGHT OK', bpy.app.version_string)"
+
+      - name: Render creative pilot shard
+        env:
+          FIRST: ${{ matrix.start }}
+          LAST: ${{ matrix.end }}
+        run: |
+          set -o pipefail
+          "$BLENDER" -b --factory-startup --python toonstory-v2/scene.py -- --task frames --start "$FIRST" --end "$LAST" --out v2-shard 2>&1 | tee pilot-shard.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: toonstory-v2-shard-${{ matrix.id }}-${{ github.run_attempt }}
+          path: v2-shard/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toonstory-v2-log-${{ matrix.id }}-${{ github.run_attempt }}
+          path: pilot-shard.log
+          retention-days: 7
+          if-no-files-found: warn
+
+  assemble:
+    needs: [render, audio]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-v2
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: toonstory-v2-audio-${{ github.run_attempt }}
+          path: v2-out/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: toonstory-v2-shard-*-${{ github.run_attempt }}
+          path: v2-shards/
+      - name: Assemble and validate creative pilot
+        run: |
+          set -o pipefail
+          python toonstory-v2/pilot.py assemble 2>&1 | tee assembly.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toonstory-v2-C01-review-${{ github.run_attempt }}
+          path: |
+            v2-out/ToonStory-V2-C01-Pilot.mp4
+            v2-out/pilot-contact-sheet.jpg
+            v2-out/proofs/
+            v2-out/qa.json
+            v2-out/motion-report.json
+            v2-out/audio-timing.json
+            v2-out/captions.ass
+            v2-out/narration.wav
+            v2-out/mix.wav
+            assembly.log
+          retention-days: 14
+          if-no-files-found: warn
