@@ -315,7 +315,7 @@ def face(a,t,mood,gaze=0):
         points=[(.135*(i-8)/8,-.211,-.205+(.046 if mood=="smug" else .018)*((i-8)/8)**2) for i in range(17)]
     path_update(a["mouth"],points); a["sweat"].hide_render=mood not in ("worried","shock")
 
-def pose_graphic(a,loc,yaw,t,mood,lean=0,turn=0,pitch=0,hand_world=None,react=0):
+def pose_graphic(a,loc,yaw,t,mood,lean=0,turn=0,pitch=0,hand_world=None,react=0,contact_weight=1):
     root=a["root"]; body=a["body"]; head=a["head"]
     root.location=loc; root.rotation_euler.z=yaw
     body.rotation_euler.x=lean; body.location.z=1.11+.014*sin(t*3.1)
@@ -324,10 +324,8 @@ def pose_graphic(a,loc,yaw,t,mood,lean=0,turn=0,pitch=0,hand_world=None,react=0)
     inv=root.matrix_world.inverted(); errors=[]
     for side,arm,hand in a["arms"]:
         shoulder=inv@(body.matrix_world@Vector((side*.205,0,.31)))
-        if side==1 and hand_world is not None:
-            target=inv@Vector(hand_world)
-        else:
-            target=Vector((side*(.30+.31*react),-.06-.19*react,.91+.73*react+.025*sin(3*t+side)))
+        rest=Vector((side*(.30+.31*react),-.06-.19*react,.91+.73*react+.025*sin(3*t+side)))
+        target=rest.lerp(inv@Vector(hand_world),contact_weight) if side==1 and hand_world is not None else rest
         e,end,err=ik(shoulder,target,.49,.46,(side*.44,.28,-.30))
         path_update(arm,[shoulder,e,end]); hand.location=end
         errors.append(err)
@@ -413,7 +411,7 @@ else:
         mood="smug" if t<1.33 else "worried" if t<3.78 else "shock"
         error=pose_graphic(B,(-1.24,.32,0),yaw,t,mood,
              lean=.18-.21*react,turn=-.56-.37*react,pitch=.10-.16*react,
-             hand_world=hold,react=react)
+             hand_world=hand_target,react=react,contact_weight=1-react)
         if f<73:
             shot=1
             aim(C,(.92-.20*ease(t/2.4),-3.20+.16*ease(t/2.4),2.32),
