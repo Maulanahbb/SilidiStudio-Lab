@@ -1,0 +1,123 @@
+name: MADEVERSE - EP002 R11 infographic and joint proofs
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - '.github/workflows/madeverse-ep002-r11-proof.yml'
+      - 'episodes/EP002-tunnel/candidates/R11/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep002-r11-proof-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Verify engine baseline and exact successful R10 proof inputs
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download 48595888459 --name madeverse-ep002-r10-input --dir native-input
+          (cd native-input && sha256sum -c frozen.sha256)
+          echo "7f6cfc5512ce916ad00083f37d5133868b9ce1c1aadb2ce8b64890ccfaf72703  native-input/props.json" | sha256sum -c -
+          echo "d2eda945ec326b40de1ea826b5052e5dd784fa1f81392e5f46a6971839eb592c  native-input/voice-mix.m4a" | sha256sum -c -
+          echo "ee551cc4ef3d564b0109d1f52132e8fc74f971003156f02634eaedb00da5fa7b  native-input/grab-jaw.glb" | sha256sum -c -
+          echo "5c653bcfa161e7c6f1ca8c97156c8aed72a8037148cd8dbb9aa8df132d9fc2ce  native-input/grab-head.glb" | sha256sum -c -
+          echo "49a24f227dfc0b279b82caf5a519feb74953e92885fb9f5607324d82af5d39ac  native-input/dredger-vessel.glb" | sha256sum -c -
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('native-input')
+          rows=json.loads((p/'matrix.json').read_text())['include']
+          assert len(rows)==24
+          pos=0
+          for r in rows:
+              assert r['start']==pos and 8<=r['count']<=160
+              pos+=r['count']
+          assert pos==3327
+          assert (p/'audio-packets.sha256').read_text().strip()=='SHA256=4635bfe9a6b79f88dc9981e9b7f3f2b91f27dbda074ca96ddb2ae116d0f2bcb6'
+          PY
+      - name: Verify scoped camera, layout and renderer
+        run: bash episodes/EP002-tunnel/candidates/R11/stage.sh
+      - id: matrix
+        run: echo 'matrix={"include":[{"id":"hook-question","start":30,"count":72,"compare":false},{"id":"hook-reveal","start":242,"count":96,"compare":false},{"id":"dock","start":810,"count":48,"compare":false},{"id":"dredge","start":1030,"count":48,"compare":false},{"id":"tow","start":1400,"count":48,"compare":false},{"id":"immersion","start":1700,"count":48,"compare":false},{"id":"joint","start":2216,"count":80,"compare":true},{"id":"pressure","start":2714,"count":80,"compare":true},{"id":"backfill","start":3030,"count":48,"compare":false}]}' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r11-proof-input
+          path: native-input/
+          retention-days: 7
+          if-no-files-found: warn
+  chunk:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore exact input
+        run: gh run download "$GITHUB_RUN_ID" --name madeverse-ep002-r11-proof-input --dir native-input
+      - name: Build and validate
+        run: bash episodes/EP002-tunnel/candidates/R11/stage.sh
+      - name: Ensure pinned browser with bounded retry
+        run: |
+          set -euo pipefail
+          cd engine/remotion
+          for attempt in 1 2 3; do
+            if npx --no-install remotion browser ensure; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Render native frames with supersampling and exact preroll discard
+        run: |
+          set -euo pipefail
+          mkdir -p native-chunk
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP002-tunnel/candidates/R11/render_native.py" --props "$GITHUB_WORKSPACE/native-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/native-chunk/$ID.mp4" </dev/null
+      - name: Compare exact logical window with the verified R10 full candidate
+        if: matrix.compare
+        run: |
+          set -euo pipefail
+          gh run download 48699753684 --name madeverse-ep002-r10-full-candidate --dir r10-baseline
+          BASE=r10-baseline/MADEVERSE_EP02_R10_Native_Candidate_1080p60.mp4
+          echo "dc854faa5eabf906401427b6f9079183064609c8de81f7cd6d46882ddb0fbbe4  $BASE" | sha256sum -c -
+          END=$((START+COUNT))
+          ffmpeg -nostdin -v error -i "$BASE" -map 0:v:0 -vf "trim=start_frame=$START:end_frame=$END,setpts=PTS-STARTPTS" -c:v libx264 -crf 0 -an "native-chunk/$ID-r10.mp4"
+          python3 -m venv .qa-venv
+          .qa-venv/bin/pip install 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88'
+          .qa-venv/bin/python episodes/EP002-tunnel/candidates/R11/temporal_scan.py "native-chunk/$ID.mp4" --baseline "native-chunk/$ID-r10.mp4" --out "native-chunk/$ID-temporal.json"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); assert not r["local_regression_review_required"], "Local reversal metric regression requires review"' "native-chunk/$ID-temporal.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep002-r11-proof-chunk-${{ matrix.id }}
+          path: native-chunk/
+          retention-days: 7
+          if-no-files-found: warn

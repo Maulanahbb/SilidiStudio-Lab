@@ -482,5 +482,16 @@
         "publication": "not published"
       }
     }
+  },
+  "infographic_development": {
+    "status": "candidate_source_pending_proof",
+    "path": "episodes/EP002-tunnel/candidates/R11/",
+    "base_commit": "fdf6166e81e76b381c3a941d9e52d989791b541e",
+    "scope": "EP002 animated infographic, editorial opening beats, gasket and rim clearance",
+    "preserve_r10": true,
+    "preserve_ep001": true,
+    "editorial_approval": "not approved",
+    "full_render": "not requested by proof workflow",
+    "workflow": ".github/workflows/madeverse-ep002-r11-proof.yml"
   }
 }

@@ -12,8 +12,8 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review full R10 with Maul; investigate residual gasket-edge flicker at frames 2248 and 2747 without relaxing gates",
-    "Preserve R10 and frozen engine; no publication until approval"
+    "Review R11 native proof windows and actual narration alignment, compare matching joint/pressure windows against full R10; preserve all prior gates",
+    "Do not promote or publish until editorial approval"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -463,5 +463,16 @@
         "publication": "not published"
       }
     }
+  },
+  "ep002_r11": {
+    "status": "candidate_source_pending_proof",
+    "path": "episodes/EP002-tunnel/candidates/R11/",
+    "base_commit": "fdf6166e81e76b381c3a941d9e52d989791b541e",
+    "scope": "EP002 animated infographic, editorial opening beats, gasket and rim clearance",
+    "preserve_r10": true,
+    "preserve_ep001": true,
+    "editorial_approval": "not approved",
+    "full_render": "not requested by proof workflow",
+    "workflow": ".github/workflows/madeverse-ep002-r11-proof.yml"
   }
 }
