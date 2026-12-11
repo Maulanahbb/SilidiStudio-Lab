@@ -5,7 +5,7 @@ W,H,N,FPS=270,480,144,30
 SIZE=W*H
 
 def decode(video,ffmpeg):
-    proc=subprocess.run([ffmpeg,'-v','error','-xerror','-i',str(video),'-map','0:v:0','-an','-vf','scale=270:480:flags=area,format=gray','-fps_mode','passthrough','-f','rawvideo','-pix_fmt','gray','-'],check=True,stdout=subprocess.PIPE)
+    proc=subprocess.run([ffmpeg,'-v','error','-xerror','-i',str(video),'-map','0:v:0','-an','-vf','scale=270:480:flags=area,format=gray','-fps_mode','passthrough','-c:v','rawvideo','-f','rawvideo','-pix_fmt','gray','-'],check=True,stdout=subprocess.PIPE)
     raw=proc.stdout
     if len(raw)%SIZE: raise ValueError('partial decoded frame')
     return [raw[i:i+SIZE] for i in range(0,len(raw),SIZE)]

@@ -45,6 +45,17 @@ jobs:
           test -n "$ff" && test -n "$fp"
           echo "WALK_FFMPEG=$(realpath "$ff")" >> "$GITHUB_ENV"
           echo "WALK_FFPROBE=$(realpath "$fp")" >> "$GITHUB_ENV"
+          # The Remotion compositor build lacks the rawvideo muxer. Keep its
+          # pinned binaries for native render and use runner media tools for QA.
+          qa_ff="$(command -v ffmpeg)"
+          qa_fp="$(command -v ffprobe)"
+          "$qa_ff" -version > walk-out/temporal-tool-versions.txt
+          "$qa_fp" -version >> walk-out/temporal-tool-versions.txt
+          # Fail before the expensive render if the exact QA decode path is unavailable.
+          bytes="$("$qa_ff" -v error -xerror -f lavfi -i color=c=black:s=540x960:r=30 -frames:v 1 -an -vf scale=270:480:flags=area,format=gray -fps_mode passthrough -c:v rawvideo -f rawvideo -pix_fmt gray - | wc -c)"
+          test "$bytes" -eq 129600
+          echo "WALK_QA_FFMPEG=$(realpath "$qa_ff")" >> "$GITHUB_ENV"
+          echo "WALK_QA_FFPROBE=$(realpath "$qa_fp")" >> "$GITHUB_ENV"
           python3 src/benchmark/ink360/fetch_textures.py public/ink360
           cp public/ink360/manifest.json walk-out/texture-manifest.json
       - name: Native 1080 by 1920 review, two static views of the same 144 frames
@@ -61,7 +72,7 @@ jobs:
           node -e 'const s=require("./walk-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==288)throw Error("Incorrect output")'
           "$WALK_FFMPEG" -v error -xerror -i "$v" -an -c:v rawvideo -f null -
           python3 src/benchmark/ink360/stage3a/validate_render.py walk-out
-          python3 src/benchmark/ink360/stage3a/temporal_qa.py walk-out "$WALK_FFMPEG" "$WALK_FFPROBE"
+          python3 src/benchmark/ink360/stage3a/temporal_qa.py walk-out "$WALK_QA_FFMPEG" "$WALK_QA_FFPROBE"
           sha256sum "$v" > walk-out/checksum.txt
       - name: Preserve actual outputs and failures
         if: always()
