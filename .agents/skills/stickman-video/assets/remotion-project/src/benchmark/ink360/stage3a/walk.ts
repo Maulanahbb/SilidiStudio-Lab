@@ -58,7 +58,10 @@ export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
  const cycle=lateral/load;
  // The pelvis is a continuous authored trajectory, not the nonsmooth minimum
  // of two independently moving IK reach envelopes. Both anchors are tested.
- const yaw=.075*Math.sin(phase)*active,roll=-.040*cycle,lean=.036*active;
+ // R7: retain the R6 pelvis socket trajectory exactly, but rotate the
+ // shoulder girdle in opposition rather than turning the whole body as one block.
+ const hipYaw=.075*Math.sin(phase)*active,yaw=-hipYaw,roll=-.040*cycle,lean=.036*active;
+ const hipRotation=new T.Quaternion().setFromEuler(new T.Euler(lean,hipYaw,roll));
  a.root.position.set(lateral,0,z);a.root.rotation.set(0,0,0);
  const gaitBob=.007*active*(.5-.5*Math.cos(2*phase));
  a.torso.rotation.set(lean,yaw,roll);a.torso.position.set(0,.728-.035*active-gaitBob,0);a.head.rotation.set(-lean*.7,-yaw*.60,-roll*.65);
@@ -76,7 +79,7 @@ export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
   const arm=solve(shoulder,wrist,.255,.265,v(s*.8,-.24,-.25).applyQuaternion(a.torso.quaternion));
   a.arms[i].hand.rotation.set(-.18*active+s*.07*Math.sin(phase)*active,0,s*.05);
   roundedArm(a.arms[i],socket,shoulder,arm.b,arm.end);
-  const hip=a.root.worldToLocal(a.torso.localToWorld(v(s*.088,0,0))),target=a.root.worldToLocal(feet[i].target.clone());
+  const hip=v(s*.088,0,0).applyQuaternion(hipRotation).add(a.torso.position),target=a.root.worldToLocal(feet[i].target.clone());
   const leg=solve(hip,target,LEG,LEG,v(s*.055,0,1));bentLeg(a.legs[i],hip,leg.b,leg.end);
   a.legs[i].hand.rotation.set(feet[i].pitch,0,0);
   const w=(x:T.Vector3)=>a.root.localToWorld(x.clone()).toArray();
