@@ -45,17 +45,36 @@ jobs:
           test -n "$ff" && test -n "$fp"
           echo "WALK_FFMPEG=$(realpath "$ff")" >> "$GITHUB_ENV"
           echo "WALK_FFPROBE=$(realpath "$fp")" >> "$GITHUB_ENV"
-          # The Remotion compositor build lacks the rawvideo muxer. Keep its
-          # pinned binaries for native render and use runner media tools for QA.
-          qa_ff="$(command -v ffmpeg)"
-          qa_fp="$(command -v ffprobe)"
-          "$qa_ff" -version > walk-out/temporal-tool-versions.txt
-          "$qa_fp" -version >> walk-out/temporal-tool-versions.txt
-          # Fail before the expensive render if the exact QA decode path is unavailable.
-          bytes="$("$qa_ff" -v error -xerror -f lavfi -i color=c=black:s=540x960:r=30 -frames:v 1 -an -vf scale=270:480:flags=area,format=gray -fps_mode passthrough -c:v rawvideo -f rawvideo -pix_fmt gray - | wc -c)"
-          test "$bytes" -eq 129600
-          echo "WALK_QA_FFMPEG=$(realpath "$qa_ff")" >> "$GITHUB_ENV"
-          echo "WALK_QA_FFPROBE=$(realpath "$qa_fp")" >> "$GITHUB_ENV"
+          # R13: explicitly provision the free Ubuntu system package if absent.
+          # R12 exited before version evidence, so do not assume PATH tools exist.
+          # Preserve pinned Remotion render binaries and all existing QA gates.
+          mkdir -p walk-out/decoder-smoke
+          qa_ff=/usr/bin/ffmpeg
+          qa_fp=/usr/bin/ffprobe
+          (
+            set -euo pipefail
+            echo "PATH lookup:"
+            command -v ffmpeg || true
+            command -v ffprobe || true
+            if ! test -x "$qa_ff" || ! test -x "$qa_fp"; then
+              echo "System decoder absent; provisioning Ubuntu ffmpeg package"
+              sudo apt-get update
+              sudo apt-get install -y --no-install-recommends ffmpeg
+            fi
+            test -x "$qa_ff" && test -x "$qa_fp"
+            "$qa_ff" -version
+            "$qa_fp" -version
+            dpkg-query -W ffmpeg
+            # Exercise actual encoded input, exact grayscale pipeline and PTS.
+            smoke=walk-out/decoder-smoke
+            "$qa_ff" -v error -xerror -y -f lavfi -i color=c=black:s=540x960:r=30 -frames:v 3 -an -c:v mpeg4 -pix_fmt yuv420p "$smoke/qa-smoke.mp4"
+            "$qa_ff" -v error -xerror -i "$smoke/qa-smoke.mp4" -map 0:v:0 -an -vf scale=270:480:flags=area,format=gray -fps_mode passthrough -c:v rawvideo -f rawvideo -pix_fmt gray - > "$smoke/qa-smoke.gray"
+            "$qa_fp" -v error -select_streams v:0 -show_frames -show_entries frame=best_effort_timestamp_time -of json "$smoke/qa-smoke.mp4" > "$smoke/qa-smoke-pts.json"
+            python3 -c 'import pathlib,json,sys; p=pathlib.Path(sys.argv[1]); raw=(p/"qa-smoke.gray").read_bytes(); ts=[float(x["best_effort_timestamp_time"]) for x in json.loads((p/"qa-smoke-pts.json").read_text())["frames"]]; assert len(raw)==3*270*480 and len(ts)==3 and all(abs(t-i/30)<.0001 for i,t in enumerate(ts)); print("decoder capability PASS",len(raw),ts)' "$smoke"
+            rm "$smoke/qa-smoke.gray"
+          ) 2>&1 | tee walk-out/temporal-tool-versions.txt
+          echo "WALK_QA_FFMPEG=$qa_ff" >> "$GITHUB_ENV"
+          echo "WALK_QA_FFPROBE=$qa_fp" >> "$GITHUB_ENV"
           python3 src/benchmark/ink360/fetch_textures.py public/ink360
           cp public/ink360/manifest.json walk-out/texture-manifest.json
       - name: Native 1080 by 1920 review, two static views of the same 144 frames
