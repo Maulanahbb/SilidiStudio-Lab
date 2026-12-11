@@ -284,7 +284,9 @@ const Walk3AGate:React.FC=()=>{
   paintFace(rt.a.face,e.shock,e.focus,e.smile,e.glance,e.blink);rt.a.map.needsUpdate=true;
   const h=view===0?3.60:2.85,az=view===0?Math.PI/2:.78,target=v(0,.94,0);const cam=rt.camera;
   cam.left=-h*width/height/2;cam.right=h*width/height/2;cam.top=h/2;cam.bottom=-h/2;// Orthographic framing is unchanged along the view axis. At radius 5 the 3/4 view starts inside the rotated storefront; use the unobstructed sidewalk corridor.
-  cam.position.copy(target).add(v(5*Math.sin(az),.28,5*Math.cos(az)).multiplyScalar(.63));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
+  // R6: keep azimuth, horizontal distance, target and ortho size fixed; elevate only review camera.
+  // R5 near-plane bottom was below the pavement, causing sky to show through lower image.
+  cam.position.copy(target).add(v(3.15*Math.sin(az),1.20,3.15*Math.cos(az)));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
   // Every frame must keep actual actor landmarks within the review image, with no world mesh in front.
   const points=[result.row.headWorld,result.row.hipWorld,...result.row.joints.map(j=>j.ankle)];
   const ray=new T.Raycaster();
@@ -296,7 +298,25 @@ const Walk3AGate:React.FC=()=>{
    const hit=ray.intersectObjects(rt.blockers,true)[0];
    if(hit)throw Error("Review landmark occluded by world mesh "+k+" at "+f+" distance="+hit.distance.toFixed(3));
   }
-  rt.r.render(rt.scene,cam);console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0}}));
+  // Coverage audit: lower-edge rays must begin above the pavement and hit actual world geometry.
+  let nearMinY=Infinity,covered=0;
+  for(const x of [-.96,-.48,0,.48,.96]){
+   const o=new T.Vector3(x,-.98,-1).unproject(cam),end=new T.Vector3(x,-.98,1).unproject(cam);
+   nearMinY=Math.min(nearMinY,o.y);
+   if(o.y<=.02)throw Error("Review foreground near plane below ground "+f);
+   ray.set(o,end.clone().sub(o).normalize());ray.near=0;ray.far=end.distanceTo(o);
+   if(!ray.intersectObjects(rt.blockers,true).length)throw Error("Review foreground misses world "+f+" "+x);
+   covered++;
+  }
+  rt.r.render(rt.scene,cam);
+  // Independent pixel-level foreground check on every native frame, bottom 48 rows.
+  // Saturated blue sky is invalid here (R5: 100% of these pixels on both views).
+  const gl=rt.r.getContext(),lowerRows=48,lower=new Uint8Array(width*lowerRows*4);
+  gl.readPixels(0,0,width,lowerRows,gl.RGBA,gl.UNSIGNED_BYTE,lower);
+  let skyPixels=0;for(let i=0;i<lower.length;i+=4){const r=lower[i],g=lower[i+1],b=lower[i+2];if(b>r+65&&b>g+40&&b>140)skyPixels++;}
+  const skyFraction=skyPixels/(width*lowerRows);
+  if(skyFraction>.01)throw Error("Review foreground sky leak "+f+" fraction="+skyFraction);
+  console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0},foreground:{checked:5,covered,nearMinY,lowerRows,skyFraction}}));
   if(!released.current||f%15===0||f%WALK_FRAMES===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));console.log("INK360_WALK3A_VISUAL",f,bins.size,rt.r.info.render.triangles);if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty review render: frame="+f+" bins="+bins.size+" triangles="+rt.r.info.render.triangles)}
   if(!released.current){released.current=true;continueRender(handle)}
  }catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
