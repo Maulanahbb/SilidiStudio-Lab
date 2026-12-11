@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {solve, roundedArm, bentLeg, type MotionActor} from '../acting.ts';
 import {auditCollisionFrame} from '../collision.ts';
+import {lateralRoot} from './balance.ts';
 export const FPS=30, FRAMES=144;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const sat=(n:number)=>Math.max(0,Math.min(1,n));
@@ -62,7 +63,8 @@ export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
  // shoulder girdle in opposition rather than turning the whole body as one block.
  const hipYaw=.075*Math.sin(phase)*active,yaw=-hipYaw,roll=-.040*cycle,lean=.036*active;
  const hipRotation=new T.Quaternion().setFromEuler(new T.Euler(lean,hipYaw,roll));
- a.root.position.set(lateral,0,z);a.root.rotation.set(0,0,0);
+ // R8: only lateral translation changes; retain R7 roll/yaw and foot timing.
+ a.root.position.set(lateralRoot(t),0,z);a.root.rotation.set(0,0,0);
  const gaitBob=.007*active*(.5-.5*Math.cos(2*phase));
  a.torso.rotation.set(lean,yaw,roll);a.torso.position.set(0,.728-.035*active-gaitBob,0);a.head.rotation.set(-lean*.7,-yaw*.60,-roll*.65);
  a.root.updateMatrixWorld(true);
