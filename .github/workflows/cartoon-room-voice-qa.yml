@@ -1,0 +1,148 @@
+name: Cartoon Room - voice casting QA
+on:
+  push:
+    branches: [lab/cartoon-room-voice-v096]
+    paths: ['.github/workflows/cartoon-room-voice-qa.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: cartoon-room-voice-qa-v096
+  cancel-in-progress: true
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cartoon-room-id-voice-cast
+          run-id: '48714136883'
+          repository: Maulanahbb/SilidiStudio-Lab
+          github-token: ${{ github.token }}
+          path: casting
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install faster-whisper==1.2.1 soundfile==0.13.1 scipy==1.15.3 numpy==1.26.4
+      - name: Verify and evaluate the existing audition clips
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, pathlib, hashlib, re, itertools, math, importlib.metadata
+          import numpy as np
+          import soundfile as sf
+          from scipy.signal import resample_poly, find_peaks, correlate
+          from faster_whisper import WhisperModel
+          from huggingface_hub import HfApi
+          root=pathlib.Path('casting')
+          out=pathlib.Path('casting-qa'); out.mkdir()
+          manifest=json.loads((root/'manifest.json').read_text())
+          assert manifest['language']=='id'
+          assert manifest['revision']=='feb60dc71302ce7b6144d8e4d514790a6fbf17ca'
+          assert len(manifest['clips'])==15
+          license_text=(root/'MODEL_LICENSE.txt').read_text()
+          assert license_text.strip()
+          print('TTS LICENSE EXCERPT:', license_text[:700].replace('\n',' '))
+          info=HfApi().model_info('Systran/faster-whisper-small')
+          asr=WhisperModel('Systran/faster-whisper-small',revision=info.sha,device='cpu',
+                            compute_type='int8',cpu_threads=2,num_workers=1)
+          def tokens(s): return re.findall(r"[^\W_]+",s.casefold(),flags=re.UNICODE)
+          def edits(a,b):
+              row=list(range(len(b)+1))
+              for x in a:
+                  new=[row[0]+1]
+                  for j,y in enumerate(b,1):
+                      new.append(min(new[-1]+1,row[j]+1,row[j-1]+(x!=y)))
+                  row=new
+              return row[-1]
+          def pitch_stats(a,sr):
+              # Autocorrelation estimate, not a validated voice-age classifier.
+              y=resample_poly(a,16000, sr)
+              pitches=[]
+              size=800
+              for i in range(0,len(y)-size,160):
+                  w=y[i:i+size]; w=w-w.mean()
+                  if np.sqrt(np.mean(w*w))<.008: continue
+                  ac=correlate(w,w,mode='full',method='fft')[size-1:]
+                  if ac[0]<=0: continue
+                  ac=ac/ac[0]
+                  peaks,_=find_peaks(ac)
+                  peaks=[p for p in peaks if 40<=p<=230 and ac[p]>.50]
+                  if not peaks: continue
+                  best=max(ac[p] for p in peaks)
+                  p=next(p for p in peaks if ac[p]>=best*.85)
+                  pitches.append(16000/p)
+              if len(pitches)<8: return None,None,len(pitches)
+              p10,p50,p90=np.percentile(pitches,[10,50,90])
+              return float(p50),float(12*np.log2(p90/p10)),len(pitches)
+          rows=[]
+          for c in manifest['clips']:
+              p=root/c['file']
+              assert hashlib.sha256(p.read_bytes()).hexdigest()==c['sha256'],p.name
+              a,sr=sf.read(p,dtype='float32')
+              assert a.ndim==1 and np.isfinite(a).all() and sr==44100
+              assert abs(len(a)/sr-c['duration_s'])<1/sr
+              segs,_=asr.transcribe(str(p),language='id',beam_size=5,temperature=0,
+                  condition_on_previous_text=False,vad_filter=False,word_timestamps=True)
+              segs=list(segs)
+              transcript=' '.join(s.text.strip() for s in segs)
+              reference=tokens(c['text'])
+              err=edits(reference,tokens(transcript))/max(len(reference),1)
+              words=[dict(word=w.word.strip(),start=w.start,end=w.end,probability=w.probability)
+                     for s in segs for w in (s.words or [])]
+              f0,span,n=pitch_stats(a,sr)
+              row=dict(role=c['role'],preset=c['preset'],file=c['file'],
+                       duration_s=round(len(a)/sr,4),words_per_second=round(len(reference)/(len(a)/sr),3),
+                       wer=round(err,4),transcript=transcript,reference=c['text'],
+                       f0_median_hz=round(f0,1) if f0 else None,
+                       pitch_span_semitones=round(span,2) if span is not None else None,
+                       voiced_pitch_frames=n,word_timing_method='whisper_estimated_word_timestamps',words=words,
+                       peak=float(np.max(np.abs(a))),clipped_samples=int(np.sum(np.abs(a)>=.999)))
+              rows.append(row)
+              print('VOICE_QA',json.dumps({k:v for k,v in row.items() if k!='words'},ensure_ascii=False),flush=True)
+          assert len({(r['role'],r['preset']) for r in rows})==15
+          # Prefer intelligibility, then role-fit heuristics. No acoustic metric implies naturalness or age.
+          roles=['narrator','young_character','older_character']
+          def cost(r):
+              pitch=r['f0_median_hz']; span=r['pitch_span_semitones']
+              # Relative preference rather than purported age or identity recognition.
+              if pitch is None or span is None: return 100+r['wer']*10
+              target={'narrator':3.0,'young_character':3.2,'older_character':2.65}[r['role']]
+              pterm={'narrator':abs(pitch-145)/160,'young_character':max(0,160-pitch)/140,
+                     'older_character':max(0,pitch-115)/140}[r['role']]
+              return 8*r['wer']+abs(r['words_per_second']-target)*.6+.25*pterm-.015*min(span,12)
+          combos=[c for c in itertools.product(*[[r for r in rows if r['role']==role and r['clipped_samples']==0] for role in roles])
+                  if len({r['preset'] for r in c})==3]
+          assert combos
+          ranked=sorted(combos,key=lambda c:sum(cost(r) for r in c))
+          selected={r['role']:r['preset'] for r in ranked[0]}
+          status='provisional_machine_shortlist_requires_human_listening'
+          result=dict(status=status,source_artifact_id=16487800278,
+             asr_model='Systran/faster-whisper-small',asr_revision=info.sha,
+             asr_version=importlib.metadata.version('faster-whisper'),
+             limitations=['ASR WER is a proxy, not a human intelligibility score.',
+                          'Pitch and speed are heuristic casting cues, not naturalness or age evidence.',
+                          'Word timestamps are not phoneme alignment.'],
+             shortlisted=selected,
+             top3=[{r['role']:r['preset'] for r in c} for c in ranked[:3]],rows=rows)
+          (out/'voice_qa.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          (out/'MODEL_LICENSE.txt').write_text(license_text)
+          (out/'source_manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2))
+          for role in roles:
+              r=next(r for r in ranked[0] if r['role']==role)
+              (out/('candidate_'+role+'_'+r['preset']+'.wav')).write_bytes((root/r['file']).read_bytes())
+          print('VOICE_SHORTLIST',json.dumps(selected),status,flush=True)
+          PY
+          python -m pip freeze > casting-qa/environment.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-room-voice-qa
+          path: casting-qa/
+          if-no-files-found: error
+          retention-days: 3
