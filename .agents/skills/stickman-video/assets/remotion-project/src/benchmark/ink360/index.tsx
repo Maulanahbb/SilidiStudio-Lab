@@ -275,7 +275,7 @@ const Walk3AGate:React.FC=()=>{
   const m=await materials();if(!alive)return;if(!ref.current)throw Error("No review canvas");
   r=new T.WebGLRenderer({canvas:ref.current,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(width,height,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
-  const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
+  const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;sun.shadow.intensity=.45;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
   const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
   const start=scene.children.length;world(scene,m);const blockers=scene.children.slice(start);const a=actor(scene);scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a,blockers});
  })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
@@ -316,7 +316,18 @@ const Walk3AGate:React.FC=()=>{
   let skyPixels=0;for(let i=0;i<lower.length;i+=4){const r=lower[i],g=lower[i+1],b=lower[i+2];if(b>r+65&&b>g+40&&b>140)skyPixels++;}
   const skyFraction=skyPixels/(width*lowerRows);
   if(skyFraction>.01)throw Error("Review foreground sky leak "+f+" fraction="+skyFraction);
-  console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0},foreground:{checked:5,covered,nearMinY,lowerRows,skyFraction}}));
+  // R10: static pavement patches measured on every R9 decoded frame.
+  // Preserve lit reference exposure; reduce cast-shadow contrast, not blur or recolor the actor.
+  const [x0,x1,sy0,sy1,ly0,ly1]=view===0?[.04,.14,.45,.50,.65,.70]:[.03,.12,.56,.60,.80,.84];
+  const patch=(y0:number,y1:number)=>{
+   const x=Math.floor(x0*width),endX=Math.floor(x1*width),top=Math.floor(y0*height),bottom=Math.floor(y1*height),pw=endX-x,ph=bottom-top;
+   const b=new Uint8Array(pw*ph*4);gl.readPixels(x,height-bottom,pw,ph,gl.RGBA,gl.UNSIGNED_BYTE,b);
+   let sum=0;for(let i=0;i<b.length;i+=4)sum+=.2126*b[i]+.7152*b[i+1]+.0722*b[i+2];
+   return {mean:sum/(pw*ph),samples:pw*ph};
+  };
+  const shadow=patch(sy0,sy1),lit=patch(ly0,ly1),ratio=shadow.mean/lit.mean;
+  const lighting={shadow:shadow.mean,lit:lit.mean,ratio,shadowSamples:shadow.samples,litSamples:lit.samples};
+  console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0},foreground:{checked:5,covered,nearMinY,lowerRows,skyFraction},lighting}));
   if(!released.current||f%15===0||f%WALK_FRAMES===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));console.log("INK360_WALK3A_VISUAL",f,bins.size,rt.r.info.render.triangles);if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty review render: frame="+f+" bins="+bins.size+" triangles="+rt.r.info.render.triangles)}
   if(!released.current){released.current=true;continueRender(handle)}
  }catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);

@@ -12,6 +12,22 @@ good={'checked':5,'covered':5,'lowerRows':48,'nearMinY':.4773,'skyFraction':0}
 # Explicit negative controls for the R5 failure, missing evidence and raster leak.
 negative={'missing':not foreground_good(None),'belowGround':not foreground_good(dict(good,nearMinY=-.6471)),'rayMiss':not foreground_good(dict(good,covered=4)),'skyStrip':not foreground_good(dict(good,skyFraction=1.0))}
 if not foreground_good(good) or not all(negative.values()):errors.append('Foreground gate self-test failed')
+# R10 fixed-review pavement readability. Decoded R9 reference lit means:
+# side 63.68, 3/4 59.50, shadow-to-lit ratios .2794/.2889 (8-bit luma).
+# Conservative lit tolerance accounts for raw-versus-H264 differences.
+def light_good(a,view):
+ if not isinstance(a,dict) or view not in (0,1):return False
+ shadow,lit,ratio=(a.get(k) for k in ('shadow','lit','ratio'))
+ if any(type(v) not in (int,float) or not math.isfinite(v) for v in (shadow,lit,ratio)):return False
+ low,high=(56,71) if view==0 else (52,67)
+ if not (low<=lit<=high and 0<=shadow<=255 and .55<=ratio<=.95 and abs(ratio-shadow/lit)<1e-8):return False
+ for key in ('shadowSamples','litSamples'):
+  n=a.get(key)
+  if type(n) is not int or n<6500:return False
+ return True
+light_positive={'shadow':44,'lit':64,'ratio':44/64,'shadowSamples':10368,'litSamples':10368}
+light_negative={'missing':not light_good(None,0),'R9Harsh':not light_good(dict(light_positive,shadow=17.79,lit=63.68,ratio=17.79/63.68),0),'flat':not light_good(dict(light_positive,shadow=64,ratio=1),0),'overexposed':not light_good(dict(light_positive,lit=150,shadow=100,ratio=100/150),0),'badRatio':not light_good(dict(light_positive,ratio=.8),0),'missingPixels':not light_good(dict(light_positive,shadowSamples=0),0)}
+if not light_good(light_positive,0) or not all(light_negative.values()):errors.append('Lighting gate self-test failed')
 if pre['status']!='technical-pass':errors.append('Preflight failed')
 for l in (p/'render.log').read_text(errors='replace').splitlines():
  if tag not in l:continue
@@ -20,6 +36,7 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
   if not isinstance(g,int) or not 0<=g<expected or a['f']!=f or r['view']!=view:raise ValueError('frame/view identity')
   if r.get('visibility')!={'checked':4,'occluded':0,'outside':0}:raise ValueError('missing or failing camera visibility audit')
   if not foreground_good(r.get('foreground')):raise ValueError('missing or failing foreground coverage/raster audit')
+  if not light_good(r.get('lighting'),view):raise ValueError('missing or failing pavement lighting audit')
   if a['collision']['hits'] or a['collision']['maxPenetrationM']>.0005:raise ValueError('collision')
   if a['collision']['parts']!=b['collision']['parts'] or a['collision']['checkedPairs']!=b['collision']['checkedPairs']:raise ValueError('collision coverage')
   for key in ('hipWorld','headWorld'):
@@ -34,5 +51,5 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
  except Exception as e:errors.append(str(e))
 missing=sorted(set(range(expected))-rows.keys())
 if missing:errors.append(f'missing {len(missing)} frames')
-report={'status':'fail' if errors else 'pass','expectedFrames':expected,'observedFrames':len(rows),'missingFrames':missing,'errors':errors[:50],'foregroundNegativeControls':negative,'maxForegroundSkyFraction':max((r['foreground']['skyFraction'] for r in rows.values()),default=None),'minForegroundNearY':min((r['foreground']['nearMinY'] for r in rows.values()),default=None),'scope':'Two static unobstructed camera views of same preflight-screened pose; four projected landmarks checked for world occlusion, five foreground coverage rays and bottom 48 native raster rows checked each frame; ground and self collision plus sagittal stance roll, no prop contact, dynamic balance, or artistic approval.'}
+report={'status':'fail' if errors else 'pass','expectedFrames':expected,'observedFrames':len(rows),'missingFrames':missing,'errors':errors[:50],'foregroundNegativeControls':negative,'lightingNegativeControls':light_negative,'lightingByView':{str(v):{'frames':sum(r['view']==v for r in rows.values()),'minRatio':min((r['lighting']['ratio'] for r in rows.values() if r['view']==v),default=None),'maxRatio':max((r['lighting']['ratio'] for r in rows.values() if r['view']==v),default=None)} for v in (0,1)},'maxForegroundSkyFraction':max((r['foreground']['skyFraction'] for r in rows.values()),default=None),'minForegroundNearY':min((r['foreground']['nearMinY'] for r in rows.values()),default=None),'scope':'Two static unobstructed camera views of same preflight-screened pose; four projected landmarks checked for world occlusion, five foreground coverage rays and bottom 48 native raster rows and two static pavement luma patches checked each frame; ground and self collision plus sagittal stance roll, no prop contact, dynamic balance, or artistic approval.'}
 (p/'render-QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2));sys.exit(bool(errors))
