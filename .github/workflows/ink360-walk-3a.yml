@@ -61,6 +61,7 @@ jobs:
           node -e 'const s=require("./walk-out/probe.json").streams[0];if(s.width!==1080||s.height!==1920||s.r_frame_rate!=="30/1"||Number(s.nb_read_frames)!==288)throw Error("Incorrect output")'
           "$WALK_FFMPEG" -v error -xerror -i "$v" -an -c:v rawvideo -f null -
           python3 src/benchmark/ink360/stage3a/validate_render.py walk-out
+          python3 src/benchmark/ink360/stage3a/temporal_qa.py walk-out "$WALK_FFMPEG" "$WALK_FFPROBE"
           sha256sum "$v" > walk-out/checksum.txt
       - name: Preserve actual outputs and failures
         if: always()
