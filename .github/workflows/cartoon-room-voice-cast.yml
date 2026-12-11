@@ -1,0 +1,113 @@
+name: Cartoon Room - Indonesian voice casting
+on:
+  push:
+    branches: [lab/cartoon-room-voice-v096]
+    paths: ['.github/workflows/cartoon-room-voice-cast.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cartoon-room-voice-v096
+  cancel-in-progress: true
+jobs:
+  audition:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install pinned voice SDK
+        run: |
+          python -m pip download --no-deps --only-binary=:all: supertonic==1.3.1 -d /tmp/cartoon-sdk
+          cd /tmp/cartoon-sdk
+          echo '0079c9d4166008b8a6eeae95f20c092148786b7232192dd3dd9f358960c6c077  supertonic-1.3.1-py3-none-any.whl' | sha256sum -c -
+          python -m pip install ./supertonic-1.3.1-py3-none-any.whl
+      - name: Audition built-in presets, no cloning
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib, importlib.metadata, time
+          import numpy as np
+          import soundfile as sf
+          from huggingface_hub import HfApi, snapshot_download
+          from supertonic import TTS
+
+          model_id = "Supertone/supertonic-3"
+          revision = "feb60dc71302ce7b6144d8e4d514790a6fbf17ca"
+          start = time.monotonic()
+          out = pathlib.Path("cartoon-room-voice-cast")
+          out.mkdir()
+          root = pathlib.Path(snapshot_download(repo_id=model_id, revision=revision,
+                     local_dir="model", allow_patterns=["onnx/*","voice_styles/*","LICENSE","README.md"]))
+          info = HfApi().model_info(model_id, revision=revision, files_metadata=True)
+          assert info.sha == revision, "Unexpected model revision"
+          files = {}
+          for entry in info.siblings:
+              name = entry.rfilename
+              if not (name.startswith(("onnx/","voice_styles/")) or name in ("LICENSE","README.md")):
+                  continue
+              p = root / name
+              assert p.is_file(), f"Missing model file: {name}"
+              data = p.read_bytes()
+              digest = hashlib.sha256(data).hexdigest()
+              if entry.lfs:
+                  assert digest == entry.lfs.sha256, f"LFS hash mismatch: {name}"
+              elif entry.blob_id:
+                  git_hash = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
+                  assert git_hash == entry.blob_id, f"Git blob mismatch: {name}"
+              else:
+                  raise RuntimeError(f"No upstream integrity metadata: {name}")
+              files[name] = digest
+          assert files and (root / "LICENSE").is_file()
+          (out / "MODEL_LICENSE.txt").write_bytes((root / "LICENSE").read_bytes())
+          tts = TTS(model="supertonic-3", model_dir=root.resolve(), auto_download=False)
+          sr = int(tts.sample_rate)
+          lines = {
+              "narrator": ("Semua orang mengira alat itu akan gagal. Tapi, lihat apa yang terjadi setelahnya!", 1.13),
+              "young_character": ("Tunggu sebentar, Pak! Kali ini pasti berhasil. Lihat saja!", 1.12),
+              "older_character": ("Hmm. Bagus juga. Tapi kenapa harus serumit itu?", 1.02),
+          }
+          clips = []
+          for role, (line, speed) in lines.items():
+              reel = []
+              for name in ("M1","M2","M3","M4","M5"):
+                  np.random.seed(4200)
+                  style = tts.get_voice_style(voice_name=name)
+                  wav, _ = tts.synthesize(line, voice_style=style, lang="id", speed=speed, total_steps=10)
+                  a = np.asarray(wav, dtype=np.float32).squeeze()
+                  assert a.ndim == 1 and a.size > sr * .3 and a.size < sr * 25
+                  assert np.isfinite(a).all()
+                  peak = float(np.max(np.abs(a)))
+                  rms = float(np.sqrt(np.mean(a*a)))
+                  assert peak > .001 and rms > .0001
+                  # Equalize playback level for comparison; retain the raw peak/RMS in manifest.
+                  gain = min(.88/peak, .10/rms)
+                  a = a * gain
+                  p = out / f"{role}_{name}.wav"
+                  sf.write(p, a, sr, subtype="PCM_16")
+                  check, sample_rate = sf.read(p)
+                  assert len(check) == len(a) and sample_rate == sr
+                  clips.append(dict(role=role, preset=name, text=line, speed=speed,
+                      duration_s=len(a)/sr, raw_peak=peak, raw_rms=rms,
+                      playback_gain=gain, file=p.name, sha256=hashlib.sha256(p.read_bytes()).hexdigest()))
+                  reel.extend([a, np.zeros(int(sr*.65), dtype=np.float32)])
+              sf.write(out / f"{role}_M1-to-M5.wav", np.concatenate(reel), sr, subtype="PCM_16")
+          manifest = dict(status="audition_only_not_cast_approved", language="id",
+              sdk=importlib.metadata.version("supertonic"), model=model_id, revision=revision,
+              model_sha256=files, sample_rate=sr, clips=clips, elapsed_s=time.monotonic()-start)
+          (out/"manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+          print(f"Created {len(clips)} audition WAVs at {sr} Hz")
+          PY
+          python -m pip freeze > cartoon-room-voice-cast/environment.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-room-id-voice-cast
+          path: cartoon-room-voice-cast/
+          if-no-files-found: error
+          retention-days: 3
