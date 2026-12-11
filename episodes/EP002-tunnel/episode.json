@@ -69,7 +69,7 @@
   "script": "script.json",
   "director_plan": "director.md",
   "renderer": "renderer/index.tsx",
-  "approval": "EP001 approved; EP002 still revision required; no publication.",
+  "approval": "EP001 approved; EP002 R10 proofs verified; full candidate requested, not approved or published.",
   "geometry": "procedural Three.js draft, not Blender GLB or structural simulation",
   "revision": {
     "version": "R02",
@@ -382,7 +382,7 @@
   },
   "focused_development": {
     "id": "R10",
-    "status": "focused_candidate_pending_ci",
+    "status": "six_proofs_verified_full_candidate_requested",
     "base_commit": "98ff06d71b60e8256f6be0556a3a091950a1ef8f",
     "path": "episodes/EP002-tunnel/candidates/R10/",
     "scope": "dry dock orbit speed, joining and pressure helper clearance, single gasket ring geometry",
@@ -405,6 +405,59 @@
       "existing_callout_docks_overlap_px": 0,
       "scope": "analytic camera and card proxy only"
     },
-    "gate": "R09 thresholds preserved, stricter dock speed 11 units/s and 33 deg/s, 6 real windows, compare 5 R09 exact windows, editorial review"
+    "gate": "R09 thresholds preserved, stricter dock speed 11 units/s and 33 deg/s, 6 real windows, compare 5 R09 exact windows, editorial review",
+    "proof": {
+      "run_id": 48595888459,
+      "status": "all_six_proof_jobs_passed",
+      "proof_frames": 312,
+      "downloaded_clips": 6,
+      "checks": "Independent SHA256, native dimensions, fps, frame counts, full decode; 18 sampled actual frames reviewed",
+      "frozen_hashes_verified": 9,
+      "camera_audit_pass": true,
+      "helper_tracks_passed": 13,
+      "orbit_head_mad": 8.423045653533459,
+      "previous_orbit_head_mad": 10.264978111319575,
+      "unchanged_head_limit": 10,
+      "comparison_mean_ratio": {
+        "pressure": 0.7402135231316728,
+        "joining": 0.9197457290425108,
+        "dock_side": 0.9662772172065853,
+        "dock_front": 1,
+        "dock_orbit": 1.0404932996698386
+      },
+      "comparison_caveat": "Local reversal metric; orbit mean increased 4%, all five comparisons within tolerance. Not zero-flicker guarantee.",
+      "review_reel": {
+        "frames": 312,
+        "duration": 5.2,
+        "audio": false,
+        "sha256": "e47dd999b40e760ccbc47a1890a713227475964539292d130e8f96835865d7ca"
+      },
+      "artifacts": {
+        "dock_side": 16427898846,
+        "dock_orbit": 16430340639,
+        "dock_front": 16429257212,
+        "joining": 16428889020,
+        "pressure": 16429143158,
+        "macro_compression": 16430766771,
+        "input": 16429442426
+      }
+    },
+    "full_candidate": {
+      "status": "workflow_requested",
+      "source_commit": "3e95bcbbd2d27f9f1018d970d232b038c4b4fdda",
+      "frames": 3327,
+      "chunks": 24,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ],
+      "input_run": 48595888459,
+      "audio_packet_sha256": "4635bfe9a6b79f88dc9981e9b7f3f2b91f27dbda074ca96ddb2ae116d0f2bcb6",
+      "workflow": ".github/workflows/madeverse-ep002-r10-full.yml",
+      "approval": "not approved"
+    }
   }
 }
