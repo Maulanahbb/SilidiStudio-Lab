@@ -19,7 +19,7 @@
       "production_id": "EP002-tunnel",
       "episode_number": 2,
       "title": "Bagaimana Terowongan Dibangun di Bawah Laut Tanpa Air Masuk?",
-      "status": "r10_proofs_verified_full_candidate_requested",
+      "status": "r10_full_rendered_technical_pass_editorial_review_required",
       "manifest": "episodes/EP002-tunnel/episode.json",
       "publication_status": "not_published"
     }

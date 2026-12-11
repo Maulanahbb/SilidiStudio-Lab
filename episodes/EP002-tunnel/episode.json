@@ -69,7 +69,7 @@
   "script": "script.json",
   "director_plan": "director.md",
   "renderer": "renderer/index.tsx",
-  "approval": "EP001 approved; EP002 R10 proofs verified; full candidate requested, not approved or published.",
+  "approval": "EP001 approved; EP002 R10 full candidate technical pass, editorial review and localized stability fix pending.",
   "geometry": "procedural Three.js draft, not Blender GLB or structural simulation",
   "revision": {
     "version": "R02",
@@ -382,7 +382,7 @@
   },
   "focused_development": {
     "id": "R10",
-    "status": "six_proofs_verified_full_candidate_requested",
+    "status": "rendered_technical_pass_editorial_review_required",
     "base_commit": "98ff06d71b60e8256f6be0556a3a091950a1ef8f",
     "path": "episodes/EP002-tunnel/candidates/R10/",
     "scope": "dry dock orbit speed, joining and pressure helper clearance, single gasket ring geometry",
@@ -443,7 +443,7 @@
       }
     },
     "full_candidate": {
-      "status": "workflow_requested",
+      "status": "rendered_technical_pass_editorial_review_required",
       "source_commit": "3e95bcbbd2d27f9f1018d970d232b038c4b4fdda",
       "frames": 3327,
       "chunks": 24,
@@ -457,7 +457,30 @@
       "input_run": 48595888459,
       "audio_packet_sha256": "4635bfe9a6b79f88dc9981e9b7f3f2b91f27dbda074ca96ddb2ae116d0f2bcb6",
       "workflow": ".github/workflows/madeverse-ep002-r10-full.yml",
-      "approval": "not approved"
+      "approval": "not approved",
+      "run_id": 48699753684,
+      "artifact_id": 16488524680,
+      "filename": "MADEVERSE_EP02_R10_Native_Candidate_1080p60.mp4",
+      "sha256": "dc854faa5eabf906401427b6f9079183064609c8de81f7cd6d46882ddb0fbbe4",
+      "bytes": 38513665,
+      "duration_video": 55.45,
+      "duration_container": 55.5,
+      "chunk_jobs_passed": 24,
+      "chunk_jobs_total": 24,
+      "independent_decode": "pass",
+      "audio_packet_match": true,
+      "camera_audit": "pass",
+      "helper_tracks_passed": 13,
+      "blank_candidates": 0,
+      "unplanned_large_luma_transitions": 0,
+      "intentional_cuts": 8,
+      "local_screened_triplets": 3309,
+      "review": {
+        "scope": "Actual decoded contact sheet and selected local triplets, independent full decode; audio packet check, not listening review",
+        "remaining_defect": "Fine transient stripe pattern at gasket edge visible in sampled frames 2247-2249 and 2746-2748, particularly 2248 and 2747; investigate material/depth/geometry overlap. Cause not confirmed. Human full-motion/audio review pending.",
+        "approval": "not approved",
+        "publication": "not published"
+      }
     }
   }
 }
