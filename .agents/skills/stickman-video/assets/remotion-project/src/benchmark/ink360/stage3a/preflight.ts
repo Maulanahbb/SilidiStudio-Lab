@@ -51,5 +51,23 @@ const reciprocalQA=reciprocal(rows);
 const transformed=(kind:string)=>rows.map(r=>({...r,joints:r.joints.map((j:any,i:number)=>({...j,wrist:[j.wrist[0],j.wrist[1],j.shoulder[2]+(kind==='freeze'?0:r.joints[1-i].wrist[2]-r.joints[1-i].shoulder[2])]}))}));
 const negativeControls={mirrored:!reciprocal(transformed('mirror')).pass,frozen:!reciprocal(transformed('freeze')).pass};
 if(!reciprocalQA.pass||!negativeControls.mirrored||!negativeControls.frozen)issues.push({kind:'reciprocal_swing',reciprocalQA,negativeControls});
-const summary={reciprocalQA,negativeControls,status:issues.length?'fail':'technical-pass',frames:rows.length,neutralKneeDeg:[neutralMin,neutralMax],minWalkingKneeDeg:kneeMin,maxPenetrationM:maxDepth,maxFootErrorM:maxFootError,maxPlantedFootSlipM:maxSlip,maxStanceRollResidualMPerFrame:maxRollSlip,maxGroundContactErrorM:maxContactError,maxSwingClearanceM:maxSwingClearance,rollFootFrames:rollFrames,maxRootSpeedMps:maxSpeed,midWalkSpeedMps:[midMin,midMax],maxRootAccelerationMps2:maxAccel,maxRootJerkMps3:maxJerk,maxJointStepM:maxJointStep,maxPelvisVerticalAccelerationMps2:maxPelvisVertAccel,maxPelvisLateralAccelerationMps2:maxPelvisLatAccel,maxPelvisStepM:maxPelvisStep,issueCount:issues.length,issues:issues.slice(0,30),scope:'Actual Three.js posed mesh checks on empty stage/self/ground, anchored feet, kinematic root motion; sagittal ellipsoid stance roll; reciprocal sagittal arm opposition with negative controls; no dynamic balance/COM, artistic approval pending.'};
+// R5: lateral support-alignment proxy, not a dynamic balance or mass model.
+// 0.112 m is the existing stance half-width. Require load to begin before
+// the first swing and to remain on the correct side throughout single support.
+function supportLoad(samples:any[]){
+ const single=samples.flatMap(r=>r.feet.flatMap((ft:any,i:number)=>ft.planted&&!r.feet[1-i].planted?[{r,i}]:[]));
+ const n=single.length,errors=single.map(({r,i})=>Math.abs(r.hipWorld[0]-r.footWorld[i][0]));
+ const mean=errors.reduce((s,x)=>s+x,0)/Math.max(1,n),max=Math.max(...errors);
+ const correct=single.filter(({r,i})=>r.hipWorld[0]*r.footWorld[i][0]>0).length;
+ const first=single[0],before=first?samples[Math.max(0,first.r.f-2)]:null;
+ const sign=first?Math.sign(first.r.footWorld[first.i][0]):0;
+ const firstLoad=first?first.r.hipWorld[0]*sign:0,preload=before?before.hipWorld[0]*sign:0;
+ const trunkMean=single.reduce((s,{r,i})=>s+Math.abs((r.hipWorld[0]+r.headWorld[0])/2-r.footWorld[i][0]),0)/Math.max(1,n);
+ return {samples:n,meanPelvisOffsetM:mean,maxPelvisOffsetM:max,correctSide:correct,firstLiftLoadM:firstLoad,preLiftLoadM:preload,trunkMidpointMeanOffsetM:trunkMean,pass:n>=50&&correct===n&&mean<=.065&&max<=.09&&firstLoad>=.045&&preload>=.035};
+}
+const supportQA=supportLoad(rows);
+const transformLoad=(factor:number)=>rows.map(r=>({...r,hipWorld:[r.hipWorld[0]*factor,...r.hipWorld.slice(1)],headWorld:[r.headWorld[0]*factor,...r.headWorld.slice(1)]}));
+const supportNegativeControls={noLoad:!supportLoad(transformLoad(0)).pass,wrongSide:!supportLoad(transformLoad(-1)).pass};
+if(!supportQA.pass||!supportNegativeControls.noLoad||!supportNegativeControls.wrongSide)issues.push({kind:'support_alignment_proxy',supportQA,supportNegativeControls});
+const summary={supportQA,supportNegativeControls,reciprocalQA,negativeControls,status:issues.length?'fail':'technical-pass',frames:rows.length,neutralKneeDeg:[neutralMin,neutralMax],minWalkingKneeDeg:kneeMin,maxPenetrationM:maxDepth,maxFootErrorM:maxFootError,maxPlantedFootSlipM:maxSlip,maxStanceRollResidualMPerFrame:maxRollSlip,maxGroundContactErrorM:maxContactError,maxSwingClearanceM:maxSwingClearance,rollFootFrames:rollFrames,maxRootSpeedMps:maxSpeed,midWalkSpeedMps:[midMin,midMax],maxRootAccelerationMps2:maxAccel,maxRootJerkMps3:maxJerk,maxJointStepM:maxJointStep,maxPelvisVerticalAccelerationMps2:maxPelvisVertAccel,maxPelvisLateralAccelerationMps2:maxPelvisLatAccel,maxPelvisStepM:maxPelvisStep,issueCount:issues.length,issues:issues.slice(0,30),scope:'Actual Three.js posed mesh checks on empty stage/self/ground, anchored feet, kinematic root motion; sagittal ellipsoid stance roll; reciprocal sagittal arm opposition and lateral support-alignment proxy with negative controls; no dynamic balance/COM, artistic approval pending.'};
 fs.writeFileSync(path.join(out,'walk-QA.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'walk-rows.ndjson'),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');console.log(JSON.stringify(summary,null,2));process.exitCode=issues.length?1:0;

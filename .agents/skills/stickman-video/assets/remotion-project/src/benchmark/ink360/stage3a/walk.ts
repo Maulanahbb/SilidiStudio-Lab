@@ -49,8 +49,13 @@ export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
  // Motion-aware lateral weight transfer: load the supporting foot before lift,
  // then return continuously toward neutral through double support.
  const active=rise(t,.37,1.03)*(1-rise(t,3.01,3.79));
- const phase=2*Math.PI*(t-.955)/1.10,cycle=Math.cos(phase)*active;
- const lateral=.047*cycle;
+ const phase=2*Math.PI*(t-.955)/1.10;
+ // R5: load the actual support side before swing. Quintic keyframes through
+ // measured stance midpoints, continuous through neutral double-support.
+ const load=.065,keys=[{t:.12,x:0},...events.map(e=>({t:(e.a+e.b)/2,x:e.side===0?load:-load})),{t:3.88,x:0}];
+ let lateral=0;
+ for(let k=1;k<keys.length;k++){const a=keys[k-1],b=keys[k];if(t>=a.t&&t<=b.t){lateral=a.x+(b.x-a.x)*rise(t,a.t,b.t);break;}}
+ const cycle=lateral/load;
  // The pelvis is a continuous authored trajectory, not the nonsmooth minimum
  // of two independently moving IK reach envelopes. Both anchors are tested.
  const yaw=.075*Math.sin(phase)*active,roll=-.040*cycle,lean=.036*active;
