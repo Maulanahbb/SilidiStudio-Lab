@@ -1,4 +1,4 @@
-name: ToonStory V2 | Creative Candidate C01
+name: ToonStory V2 | Creative Candidate C02
 on:
   push:
     branches: [experiment/toonstory-v2]
@@ -275,9 +275,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: toonstory-v2-C01-review-${{ github.run_attempt }}
+          name: toonstory-v2-C02-review-${{ github.run_attempt }}
           path: |
-            v2-out/ToonStory-V2-C01-Pilot.mp4
+            v2-out/ToonStory-V2-C02-Pilot.mp4
             v2-out/pilot-contact-sheet.jpg
             v2-out/proofs/
             v2-out/qa.json

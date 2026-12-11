@@ -1,6 +1,7 @@
 """ToonStory V2 original creative candidate. Blender 4.3.2; deterministic per-frame posing."""
 import bpy, math, json, sys, argparse, os
 from mathutils import Vector
+from bpy_extras.object_utils import world_to_camera_view
 from pathlib import Path
 from math import sin, cos, pi, sqrt
 P=argparse.ArgumentParser()
@@ -17,12 +18,17 @@ S.cycles.use_denoising=True
 S.render.fps=30; S.frame_start=1; S.frame_end=360
 S.render.image_settings.file_format="PNG"; S.render.image_settings.color_mode="RGB"
 S.render.resolution_percentage=100
+S.render.resolution_x=540; S.render.resolution_y=960
 S.view_settings.view_transform="Standard"; S.view_settings.look="None"
-S.view_settings.exposure=-.3; S.view_settings.gamma=1
+S.view_settings.exposure=-.12; S.view_settings.gamma=1
 S.world=bpy.data.worlds.new("Street daylight")
 S.world.use_nodes=True
-S.world.node_tree.nodes["Background"].inputs[0].default_value=(.16,.23,.34,1)
-S.world.node_tree.nodes["Background"].inputs[1].default_value=.28
+wn=S.world.node_tree.nodes; wl=S.world.node_tree.links
+ambient=wn["Background"]; ambient.inputs[0].default_value=(.30,.43,.64,1); ambient.inputs[1].default_value=.38
+sky=wn.new("ShaderNodeBackground"); sky.inputs[0].default_value=(.11,.31,.67,1); sky.inputs[1].default_value=.95
+rays=wn.new("ShaderNodeLightPath"); mix=wn.new("ShaderNodeMixShader")
+wl.new(rays.outputs["Is Camera Ray"],mix.inputs[0]); wl.new(ambient.outputs[0],mix.inputs[1])
+wl.new(sky.outputs[0],mix.inputs[2]); wl.new(mix.outputs[0],wn["World Output"].inputs["Surface"])
 def lin(v): return v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4
 def mat(n,h,rough=.72,metal=0):
     m=bpy.data.materials.new(n); m.diffuse_color=tuple(lin(int(h[i:i+2],16)/255) for i in (0,2,4))+(1,)
@@ -31,8 +37,8 @@ def mat(n,h,rough=.72,metal=0):
     p.inputs["Roughness"].default_value=rough; p.inputs["Metallic"].default_value=metal
     return m
 M={n:mat(n,h,r,m) for n,h,r,m in [
-("ink","252633",.8,0),("hair","362C32",.7,0),("hair2","66504B",.76,0),
-("skin","F6DBAF",.83,0),("cheek","D8947B",.8,0),("white","FFF3D7",.7,0),
+("ink","20232C",.86,0),("hair","302A2C",.84,0),("hair2","58443B",.86,0),
+("skin","F8E9D9",.88,0),("cheek","D8A294",.88,0),("white","FFFDF5",.85,0),
 ("shirt","E8E6D6",.82,0),("vest","BC663F",.8,0),("vestdark","82402E",.8,0),
 ("tie","256D72",.7,0),("pants","34445D",.82,0),("shoe","29303B",.7,0),
 ("boss","235B62",.78,0),("bossdark","17444D",.8,0),
@@ -41,8 +47,13 @@ M={n:mat(n,h,r,m) for n,h,r,m in [
 ("glass","5E8B9C",.23,.12),("glassdark","344B5D",.24,.15),
 ("wood","70544B",.8,0),("green","537C51",.91,0),("leaf","72964B",.91,0),
 ("leafdark","395D46",.91,0),("yellow","E1A841",.7,0),
-("car","547B72",.37,.12),("metal","B5C4C6",.3,.35),("red","B74536",.65,0),
+("car","397C9F",.4,.12),("metal","B5C4C6",.3,.35),("red","B74536",.65,0),
 ("paper","EDE3C9",.83,0),("clock","EEE3C3",.7,0),("studio","83919A",.88,0)]}
+# Modest graphic face fill preserves soft shadows without the waxy toy look.
+for key in ("skin","white"):
+    p=M[key].node_tree.nodes.get("Principled BSDF")
+    p.inputs["Emission Color"].default_value=M[key].diffuse_color
+    p.inputs["Emission Strength"].default_value=.18
 def setmat(o,m): o.data.materials.append(M[m] if isinstance(m,str) else m); return o
 def parent(o,p): 
     if p: o.parent=p
@@ -120,6 +131,11 @@ def hair_cap(p,style):
     o=bpy.data.objects.new("Asymmetric sculpted hair",mesh); S.collection.objects.link(o)
     parent(o,p); setmat(smooth(o),"hair"); sol=o.modifiers.new("Hair thickness","SOLIDIFY"); sol.thickness=.016
     if style=="Budi":
+        # Layered rear/side strand arcs, following the fitted scalp.
+        for j in range(7):
+            az=.12+j*.46
+            pts=[(.581*sin(t)*cos(az+.11*sin(t)),.414*sin(t)*sin(az+.11*sin(t)),.635*cos(t)+.04) for t in [ .28+k*.112 for k in range(13)]]
+            tube("Rear combed strand",pts,.010,"hair2",p)
         for i in range(4):
             tuft=ell("Swept fringe",(-.22+i*.105,-.295,.39-i*.034),(.23,.095,.15),"hair",p)
             tuft.rotation_euler.y=-.45
@@ -130,6 +146,7 @@ def hair_cap(p,style):
             ell("Side hair",(x,-.045,.12),(.18,.36,.40),"hair",p)
 def actor(n,coat,boss=False):
     root=empty(n); body=empty(n+" body",root); head=empty(n+" head",body,(0,-.005,2.21))
+    head.scale.y=.77
     ell("Head contour",(0,0,0),(.568,.398,.625),"ink",head)
     ell("Warm face plane",(0,-.039,-.016),(.544,.383,.599),"skin",head)
     for x in (-.552,.552):
@@ -140,14 +157,14 @@ def actor(n,coat,boss=False):
     for side in (-1,1):
         x=side*.197
         eye=empty("Eye controller",head,(x,-.385,.057)); eyes.append(eye)
-        ell("Eye ink rim",(0,0,0),(.107,.023,.133),"ink",eye)
-        ell("Eye white",(0,-.012,0),(.091,.022,.113),"white",eye)
-        pup=ell("Pupil",(0,-.034,.002),(.043,.018,.061),"ink",eye); pupils.append(pup)
-        ell("Eye glint",(-.012,-.049,.023),(.011,.008,.015),"white",eye)
+        ell("Eye ink rim",(0,0,0),(.098,.015,.113),"ink",eye)
+        ell("Eye white",(0,-.010,0),(.087,.013,.102),"white",eye)
+        pup=ell("Pupil",(0,-.024,.002),(.039,.010,.052),"ink",eye); pupils.append(pup)
+        ell("Eye glint",(-.010,-.033,.018),(.008,.004,.011),"white",eye)
         br=empty("Brow controller",head,(x,-.375,.256)); brows.append(br)
         tube("Expressive brow",[(-.1,0,-.006),(-.04,-.018,.025),(.035,-.018,.027),(.09,0,.004)],.025,"ink",br)
-        ell("Cheek accent",(side*.32,-.326,-.12),(.065,.016,.032),"cheek",head)
-    ell("Nose",(0,-.417,-.09),(.061,.064,.066),"skin",head)
+        ell("Subtle cheek accent",(side*.32,-.326,-.12),(.037,.008,.013),"cheek",head)
+    ell("Graphic nose",(0,-.417,-.09),(.043,.031,.043),"skin",head)
     mouth=tube("Mouth expression",[(0,0,0)]*11,.023,"ink",head)
     if boss:
         for side in (-1,1):
@@ -169,90 +186,106 @@ def actor(n,coat,boss=False):
     box("Chest pocket",(-.22,-.217,1.39),(.126,.035,.074),coat,body,.014)
     tube("Pocket seam",[(-.28,-.242,1.42),(-.16,-.242,1.42)],.008,"ink",body)
     ell("Trouser hip",(0,.025,.93),(.275,.203,.19),"pants",body)
-    arms=[]; legs=[]
+    tube("Back seam",[(0,.251,1.12),(0,.264,1.35),(0,.23,1.63)],.010,"ink",body)
+    arms=[]; legs=[]; watch_dial=None
     for side in (-1,1):
-        upper=segment("Tailored sleeve",.107,coat,body)
-        elbow=ell("Elbow seam",(0,0,0),(.109,.109,.109),coat,body)
-        fore=segment("Shirt forearm",.082,"shirt",body)
-        cuff=segment("Cuff",.094,"white",body)
+        upper=segment("Tailored sleeve",.086,coat,body)
+        elbow=ell("Elbow seam",(0,0,0),(.088,.088,.088),coat,body)
+        fore=segment("Shirt forearm",.065,"shirt",body)
+        cuff=segment("Cuff",.079,"white",body)
         hand=empty("Hand contact target",body)
         ell("Palm",(0,0,.03),(.091,.064,.125),"skin",hand)
         for k in range(3):
             ell("Finger silhouette",((k-1)*.043,-.014,.115),(.028,.037,.066),"skin",hand)
         ell("Thumb",(-side*.077,-.025,.033),(.044,.04,.072),"skin",hand)
-        if side==-1:
+        if side==-1 and boss:
             band=cyl("Watch strap",.092,.055,"ink",hand,loc=(0,0,-.082))
             face=cyl("Watch face",.068,.025,"metal",hand,loc=(0,-.099,-.082)); face.rotation_euler.x=pi/2
             dial=cyl("Watch dial",.054,.028,"white",hand,loc=(0,-.117,-.082)); dial.rotation_euler.x=pi/2
-            tube("Watch hands",[(0,-.136,-.043),(0,-.136,-.082),(.029,-.136,-.082)],.007,"ink",hand)
+            watch_dial=dial
+            tube("Watch hands",[(0,-.136,-.043),(0,-.136,-.082),(-.035,-.136,-.082)],.006,"ink",hand)
+            for k in range(12):
+                ang=2*pi*k/12
+                tube("Watch dial tick",[(.043*sin(ang),-.137,-.082+.043*cos(ang)),(.049*sin(ang),-.137,-.082+.049*cos(ang))],.0025,"ink",hand)
         arms.append((side,upper,elbow,fore,cuff,hand))
-        thigh=segment("Trouser thigh",.103,"pants",body)
-        knee=ell("Trouser knee",(0,0,0),(.103,.103,.103),"pants",body)
-        shin=segment("Tapered trouser shin",.085,"pants",body)
+        thigh=segment("Trouser thigh",.081,"pants",body)
+        knee=ell("Trouser knee",(0,0,0),(.083,.083,.083),"pants",body)
+        shin=segment("Tapered trouser shin",.065,"pants",body)
         foot=empty("Foot plant",body)
         ell("Shoe upper",(0,-.065,.005),(.124,.202,.081),"shoe",foot)
         box("Sole",(0,-.064,-.052),(.23,.36,.051),"ink",foot,.025)
         for k in range(2):
             tube("Shoe stitch",[(-.068,-.09+k*.05,.063),(.068,-.09+k*.05,.063)],.007,"metal",foot)
         legs.append((side,thigh,knee,shin,foot))
-    return dict(root=root,body=body,head=head,eyes=eyes,pupils=pupils,brows=brows,mouth=mouth,arms=arms,legs=legs)
-def pose(a,loc,yaw,t,walk=0,gesture="idle",emotion="neutral",phase=0):
+    return dict(root=root,body=body,head=head,eyes=eyes,pupils=pupils,brows=brows,mouth=mouth,arms=arms,legs=legs,watch=watch_dial,foot_contacts=[])
+def pose(a,loc,yaw,t,walk=0,gesture="idle",emotion="neutral",phase=0,gait_distance=None,head_pitch=None,head_yaw=0):
     root,body,head=a["root"],a["body"],a["head"]
     root.location=loc; root.rotation_euler.z=yaw
     # All body segments solved by two-bone IK, with invariant segment lengths.
-    bob=.025*sin(2*pi*phase*2)*walk+.007*sin(t*3)
+    gait_phase=gait_distance/.74 if gait_distance is not None else phase
+    bob=.016*sin(2*pi*gait_phase*2)*walk+.004*sin(t*3)
     body.location.z=bob
     head.rotation_euler=(.03*sin(t*2),.025*sin(t*2.2),.025*sin(t*1.7))
-    if gesture=="watch": head.rotation_euler.x=-.24
-    if gesture=="point": head.rotation_euler.x=.13
-    if gesture=="react": head.rotation_euler.y=.10*sin(t*4)
+    if gesture=="watch": head.rotation_euler.x=.24
+    if gesture=="point": head.rotation_euler.x=-.24
+    if gesture=="react": head.rotation_euler.y=.075*sin(t*4)
+    if head_pitch is not None: head.rotation_euler.x=head_pitch
+    head.rotation_euler.z+=head_yaw
     blink=1
     for center in (.82,3.18,5.76,8.9,11.2):
         blink=min(blink,.10+.90*min(1,abs(t-center)/.085))
     gaze_x=.032 if gesture in ("point","react") else 0
-    gaze_z=-.038 if gesture=="watch" else .024 if gesture=="point" else 0
+    gaze_z=-.034 if gesture=="watch" else .025 if gesture in ("point","look_up") else 0
     for side,eye,pup,br in zip((-1,1),a["eyes"],a["pupils"],a["brows"]):
-        eye.scale.z=blink*(1.17 if emotion=="surprised" else .83 if emotion=="stern" else 1)
+        eye.scale.z=blink*(1.15+.045*sin(t*5) if emotion=="surprised" else .72 if emotion=="stern" else .80 if emotion=="confused" and side==1 else 1)
         pup.location.x=gaze_x; pup.location.z=gaze_z
-        br.location.z=.275 if emotion=="surprised" else .23 if emotion=="stern" else .247
-        br.rotation_euler.y=side*(-.24 if emotion=="stern" else .19 if emotion=="surprised" else -.07)
+        br.location.z=(.275+.013*sin(t*5+side) if emotion=="surprised" else .23 if emotion=="stern" else .275 if emotion=="confused" and side==-1 else .247)
+        br.rotation_euler.y=side*(-.30 if emotion=="stern" else .20 if emotion=="surprised" else .33 if emotion=="confused" else -.07)
     # Face changes are expressive but narrator is off-screen; not fake dialogue lip sync.
     mouth=[]
     for k in range(11):
         u=(k-5)/5
         if emotion=="surprised":
-            mouth.append((.082*cos(k*2*pi/10),-.406,-.245+.056*sin(k*2*pi/10)))
+            mouth.append(((.070+.012*sin(t*5))*cos(k*2*pi/10),-.406,-.245+(.042+.014*sin(t*4))*sin(k*2*pi/10)))
         else:
-            mouth.append((u*.12,-.404,-.233+(.045 if emotion=="happy" else -.034 if emotion=="stern" else .012)*u*u))
+            mouth.append((u*.12,-.404,-.233+(.058 if emotion=="happy" else -.042 if emotion=="stern" else .008)*u*u+(.028*u if emotion=="confused" else 0)))
     path_update(a["mouth"],mouth)
     errs=[]
     for side,upper,elbow,fore,cuff,hand in a["arms"]:
         start=Vector((side*.355,0,1.56))
-        default=Vector((side*.40,-.09+.22*walk*sin(2*pi*phase+side*pi/2),.87+.04*walk))
+        default=Vector((side*.40,-.09+.21*walk*sin(2*pi*gait_phase+side*pi/2),.87+.035*walk))
         target=default
         if gesture=="watch":
             target=blend(default,(side*.23,-.49,1.36 if side==-1 else 1.21),ease(phase))
         elif gesture=="point" and side==1:
             target=blend(default,(.52,-.26,2.05),phase)
-        elif gesture=="show" and side==-1:
-            target=blend(default,(-.42,-.54,1.49),phase)
+        elif gesture=="show":
+            target=blend(default,(-.14,-.49,1.57) if side==-1 else (.035,-.43,1.43),phase)
+        elif gesture=="hesitate" and side==1:
+            target=blend(default,(.39,-.33,1.55+.04*sin(t*4)),phase)
         elif gesture=="react":
-            target=blend(default,(side*.68,-.38,1.48+.04*sin(t*6+side)),phase)
+            target=blend(default,(side*.56,-.37,1.29+.07*sin(t*5+side)),phase)
         e,end,err=ik(start,target,.37,.355,(side*.48,.34,-.23))
         place_seg(upper,start,e); elbow.location=e; place_seg(fore,e,end)
         direction=(end-e).normalized(); place_seg(cuff,end-direction*.066,end+direction*.018)
         hand.location=end; hand.rotation_mode="QUATERNION"; hand.rotation_quaternion=direction.to_track_quat("Z","Y")
         errs.append(err)
+    contacts=[]
     for side,thigh,knee,shin,foot in a["legs"]:
-        p=(phase+(0 if side==-1 else .5))%1
-        stride=.36; footy=walk*(-stride+2*stride*p) if p<.60 else walk*(stride*.2-1.2*stride*ease((p-.6)/.4))
-        lift=walk*.14*sin(pi*(p-.60)/.40) if p>.60 else 0
+        step=gait_phase+(0 if side==-1 else .5); cycle=math.floor(step); p=step-cycle
+        # Stance displacement is the negative of forward travel in local coordinates.
+        # With fixed walking yaw and full walk weight, this holds the foot in world space.
+        stride=.74; extent=.60*stride/2
+        footy=walk*(-extent+stride*p) if p<.60 else walk*(extent-2*extent*ease((p-.60)/.40))
+        lift=walk*.13*sin(pi*(p-.60)/.40) if p>.60 else 0
         target=(side*.15,footy,.081-bob+lift)
         start=(side*.15,.015,.96)
-        e,end,err=ik(start,target,.48,.48,(0,-1,.07))
+        e,end,err=ik(start,target,.46,.46,(0,-1,.07))
         place_seg(thigh,start,e); knee.location=e; place_seg(shin,e,end)
-        foot.location=end; foot.rotation_euler.x=-.22*sin(pi*(p-.60)/.40)*walk if p>.60 else 0
+        foot.location=end; foot.rotation_euler.x=-.17*sin(pi*(p-.60)/.40)*walk if p>.60 else 0
         errs.append(err)
+        contacts.append((side,foot,cycle,bool(gait_distance is not None and walk>.999 and p<.60)))
+    a["foot_contacts"]=contacts
     return max(errs)
 def light(n,kind,loc,power,color,size=5,target=(0,0,1.5)):
     data=bpy.data.lights.new(n,kind); data.energy=power; data.color=color
@@ -295,6 +328,18 @@ def street():
     for x in range(-14,15,3):
         box("Road dashed stripe",(x,-6,.001),(1.7,.12,.012),"yellow",bevel=0)
     bmat=brick_material()
+    box("Opposite sidewalk",(0,-12.6,-.10),(32,3.2,.2),"pave")
+    for j,x in enumerate((-12,-6,0,6,12)):
+        h=4.9+.55*(j%3)
+        box("Far street building",(x,-15,h/2),(5.9,2.5,h),bmat if j%2 else "trim",bevel=.03)
+        box("Far roof cornice",(x,-13.69,h-.16),(5.95,.31,.24),"wood")
+        for dx in (-1.75,0,1.75):
+            for z in (1.4,h-.95):
+                box("Far window frame",(x+dx,-13.69,z),(1.18,.12,1.32),"trim")
+                box("Far glazing",(x+dx,-13.59,z),(.96,.08,1.10),"glassdark")
+                box("Far mullion",(x+dx,-13.53,z),(.045,.05,1.1),"trim")
+        box("Far shop awning",(x,-13.35,2.26),(3.25,.80,.18),"red" if j%2 else "boss")
+        for dx in (-1.2,-.4,.4,1.2): box("Awning stripe",(x+dx,-12.93,2.26),(.32,.04,.18),"white",bevel=.005)
     for x in (-8,-2,4,10):
         box("Masonry facade",(x,4.45,3.35),(5.92,2.65,6.7),bmat,bevel=.02)
         box("Foundation",(x,3.04,.28),(5.9,.22,.56),"trim")
@@ -349,9 +394,9 @@ def render(path,w,h,samples):
     S.render.resolution_x=w; S.render.resolution_y=h; S.cycles.samples=samples
     S.render.filepath=str(path); bpy.ops.render.render(write_still=True)
 C=camera()
-light("Warm sunlight","SUN",(-6,-7,9),2.4,(1,.84,.67),target=(0,0,0))
-light("Sky fill","AREA",(5,-5,7),380,(.71,.84,1),size=7)
-light("Warm bounce","AREA",(-5,2,5),160,(1,.68,.46),size=5)
+light("Directional daylight","SUN",(-6,-7,9),2.65,(1,.94,.83),target=(0,0,0))
+light("Sky fill","AREA",(5,-5,7),300,(.68,.82,1),size=7)
+light("Warm bounce","AREA",(-5,2,5),125,(1,.78,.61),size=5)
 B=actor("Budi","vest")
 if A.task=="master":
     box("Studio cyclorama",(0,0,-.09),(200,200,.16),"studio")
@@ -367,29 +412,70 @@ if A.task=="master":
 else:
     street(); boss=actor("Supervisor","boss",True)
     records=[]
+    BPOS=(-1.73,.02,0); BOSS=(-2.98,.28,0)
+    CUTS=(76,121,169,241,301,328)
     def direct(f):
-        t=(f-1)/30; shot=min(2,int(t/4)); u=t-shot*4
+        t=(f-1)/30; shot=sum(f>=cut for cut in CUTS)
         S.frame_set(f)
+        focus={}
+        hidden=(-2,3.5,0)
         if shot==0:
-            walk=1-ease((u-1.65)/.45); x=-4.0+2.15*ease(u/2.1)
-            g="watch" if u>=2.2 else "idle"; ph=ease((u-2.2)/.7) if g=="watch" else u*1.9
-            yaw=pi/2-(pi/2+.16)*ease((u-1.65)/.55)
-            e=pose(B,(x,-.05,0),yaw,t,walk,g,"happy" if u<2.5 else "neutral",ph)
-            pose(boss,(-2,3.5,0),0,t,emotion="neutral")
-            aim(C,(x+2.5,-6.6+ .45*ease(u/4),2.7),(x+.25,.2,1.6),40)
+            z=max(0,min(1,(t-2.2)/.30))
+            d=1.2*(min(t,2.2)+.30*(z-z*z/2))
+            x=-4.55+d
+            yaw=pi/2+(3.30-pi/2)*ease(z)
+            walk=1-ease(z)
+            e=pose(B,(x,.02,0),yaw,t,walk,"idle","happy",gait_distance=d,head_yaw=.10*ease((t-1)/.7))
+            e=max(e,pose(boss,hidden,0,t))
+            aim(C,(x+2.7,-4.8+.35*ease(t/2.5),2.50),(x+.30,.20,1.53),35)
+            focus={"Budi_head":B["head"]}
         elif shot==1:
-            e=pose(B,(-1.85,.08,0),.30,t,0,"point","surprised",ease(u/.65))
-            pose(boss,(-2,3.5,0),0,t)
-            aim(C,(-.15-.38*ease(u/4),-6.1+.6*ease(u/4),2.9),(-2,1.18,2.52),38)
+            u=t-2.5
+            e=pose(B,BPOS,3.30,t,0,"look_up","happy",head_pitch=-.36*ease(u/.5))
+            e=max(e,pose(boss,hidden,0,t))
+            aim(C,(-.15-.20*ease(u/1.5),-3.45,2.55),(-1.96,1.50,2.83),41)
+            focus={"office_clock":Vector((-2,2.74,3.91)),"Budi_head":B["head"]}
+        elif shot==2:
+            u=t-4
+            e=pose(B,BPOS,3.30,t,0,"look_up","confused",head_pitch=-.36)
+            e=max(e,pose(boss,hidden,0,t))
+            aim(C,(-1.62,-.28+.20*ease(u/1.6),4.04),(-2,2.74,3.91),68)
+            focus={"office_clock":Vector((-2,2.74,3.91))}
+        elif shot==3:
+            u=t-5.6
+            e=pose(B,BPOS,3.30,t,0,"hesitate","confused",ease(u/.7),head_pitch=-.26+.18*ease(u/1.2),head_yaw=-.20*ease((u-1.2)/.8))
+            e=max(e,pose(boss,hidden,0,t))
+            aim(C,(-2.36+.15*ease(u/2.4),2.31,2.46),(-1.73,.02,2.14),51)
+            focus={"Budi_head":B["head"]}
+        elif shot in (4,5):
+            u=t-8
+            e=pose(B,BPOS,-.70,t,0,"hesitate","confused",.40,head_pitch=.12,head_yaw=-.10)
+            e=max(e,pose(boss,BOSS,.60,t,0,"show","stern",ease(u/.60),head_pitch=.18))
+            if shot==4:
+                aim(C,(-2.25+.13*ease(u/2),-4.6,2.14),(-2.31,.12,1.76),39)
+                focus={"Budi_head":B["head"],"Boss_head":boss["head"]}
+            else:
+                bpy.context.view_layer.update()
+                dial=boss["watch"]; center=dial.matrix_world.translation.copy()
+                normal=dial.matrix_world.to_quaternion() @ Vector((0,0,1)); normal.normalize()
+                aim(C,center+normal*.55+Vector((0,0,.026)),center,64)
+                focus={"watch_dial":dial}
         else:
-            bx=-2.7+.68*ease(u/.8)
-            pose(boss,(bx,1.26-.52*ease(u/.8),0),-.21,t,.6*(1-ease(u/.8)),"show","stern" if u<2 else "happy",ease(u/.9))
-            e=pose(B,(-.86,-.12,0),.35,t,0,"react","surprised",ease((u-.42)/.65))
-            aim(C,(1.2-.32*ease(u/4),-6.15+.48*ease(u/4),2.58),(-1.46,.1,1.65),43)
-        return {"frame":f,"shot":shot+1,"camera":list(C.location),"rotation":list(C.rotation_euler.to_quaternion()),"focal_mm":C.data.lens,"max_actor_ik_clamp_m":e}
+            u=t-10.9
+            e=pose(B,BPOS,-.32,t,0,"react","surprised",ease(u/.30),head_pitch=.04-.09*ease(u/.35),head_yaw=.12*sin(u*4))
+            e=max(e,pose(boss,BOSS,.60,t,0,"show","stern",1,head_pitch=.18))
+            aim(C,(-1.42,-2.68+.10*ease(u/1.1),2.41),(-1.73,.02,2.16),52)
+            focus={"Budi_head":B["head"]}
+        bpy.context.view_layer.update()
+        proj={}
+        for name,subject in focus.items():
+            world=subject if isinstance(subject,Vector) else subject.matrix_world.translation
+            proj[name]=list(world_to_camera_view(S,C,world))
+        feet=[{"side":side,"cycle":cycle,"stance":stance,"world":list(foot.matrix_world.translation)} for side,foot,cycle,stance in B["foot_contacts"]]
+        return {"frame":f,"shot":shot+1,"camera":list(C.location),"rotation":list(C.rotation_euler.to_quaternion()),"focal_mm":C.data.lens,"max_actor_ik_clamp_m":e,"focus":proj,"feet":feet}
     for f in range(A.start,A.end+1):
         rec=direct(f); records.append(rec)
-        render(OUT/f"{f:04d}.png",432,768,4)
-        if f in (45,98,154,210,268,332):
-            render(OUT/f"proof_{f:04d}.png",540,960,12)
+        render(OUT/f"{f:04d}.png",540,960,8)
+        if f in (38,98,145,205,270,314,343):
+            render(OUT/f"proof_{f:04d}.png",720,1280,16)
     (OUT/"motion.json").write_text(json.dumps(records,indent=2))
