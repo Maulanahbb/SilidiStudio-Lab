@@ -2,6 +2,7 @@ import * as T from 'three';
 import {solve, roundedArm, bentLeg, type MotionActor} from '../acting.ts';
 import {auditCollisionFrame} from '../collision.ts';
 import {lateralRoot} from './balance.ts';
+import {swingClearance} from './swing.ts';
 export const FPS=30, FRAMES=144;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const sat=(n:number)=>Math.max(0,Math.min(1,n));
@@ -10,7 +11,7 @@ const rise=(t:number,a:number,b:number)=>ease((t-a)/(b-a));
 const smoothInt=(u:number)=>u**4*(2.5-3*u+u*u);
 // Five sequential steps with deliberate double-support intervals, no root position
 // derived from the swing foot. The last foot closes to the other foot.
-const events=[{a:.75,b:1.16,side:0,z:.21},{a:1.29,b:1.71,side:1,z:.50},{a:1.84,b:2.26,side:0,z:.79},{a:2.39,b:2.81,side:1,z:1.08},{a:2.94,b:3.35,side:0,z:1.08}];
+export const events=[{a:.75,b:1.16,side:0,z:.21},{a:1.29,b:1.71,side:1,z:.50},{a:1.84,b:2.26,side:0,z:.79},{a:2.39,b:2.81,side:1,z:1.08},{a:2.94,b:3.35,side:0,z:1.08}];
 const TRAVEL=1.08, OFFSET=-TRAVEL/2, GROUND=.004, FOOT_Y=.025, LEG=.355, STANCE=.112;
 // Integrated quintic speed: C2 starts/stops, constant mid-journey speed.
 const START=.60, ACCEL=.65, CRUISE=1.56, DECEL=.75;
@@ -38,7 +39,7 @@ function foot(t:number,i:number){
   if(t<e.b){const u=sat((t-e.a)/(e.b-e.a)),q=ease(u);pitch=TOE+(HEEL-TOE)*q;
    // Ankle trajectory joins the stance-roll endpoints, not a moving foot midpoint.
    z+=(e.z-z)*q+(1-q)*rollZ(TOE)+q*rollZ(HEEL)-rollZ(pitch);
-   clearance=.070*Math.sin(Math.PI*u)**2;mode='swing';swing=u;break;}
+   clearance=swingClearance(u);mode='swing';swing=u;break;}
   z=e.z;
   if(t<e.b+SETTLE){pitch=HEEL*(1-rise(t,e.b,e.b+SETTLE));mode='heel';break;}
  }
