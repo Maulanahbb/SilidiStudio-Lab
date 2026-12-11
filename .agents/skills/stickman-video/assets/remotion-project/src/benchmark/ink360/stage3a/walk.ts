@@ -62,7 +62,11 @@ export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
  for(let i=0;i<2;i++){
   const s=i===0?-1:1,socket=a.root.worldToLocal(a.torso.localToWorld(v(s*.151,.37,0))),shoulder=a.root.worldToLocal(a.torso.localToWorld(v(s*.179,.37,0)));
   // Opposition to leg travel, small stagger instead of mirrored pulse gestures.
-  const lag=.13*Math.sin(phase+s*Math.PI/2)*active;
+  // Drive reciprocal swing by actual sagittal foot separation instead of the
+  // lateral-loading oscillator (which was nearly 90 degrees out of phase).
+  // Ankle paths are C2 at step transitions; bound the response smoothly.
+  const separation=feet[0].target.z-feet[1].target.z;
+  const lag=s*.15*Math.tanh(separation/.27)*active;
   const wrist=a.root.worldToLocal(a.torso.localToWorld(v(s*.245,-.103+.018*active,.035+lag)));
   const arm=solve(shoulder,wrist,.255,.265,v(s*.8,-.24,-.25).applyQuaternion(a.torso.quaternion));
   a.arms[i].hand.rotation.set(-.18*active+s*.07*Math.sin(phase)*active,0,s*.05);

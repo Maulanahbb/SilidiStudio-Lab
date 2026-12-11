@@ -1,0 +1,7 @@
+# Stage 3A candidate log (2026-12-11)
+- Frozen originals: Refined 1ccfde494e37b6c115538f701950074dfc546bf3; Full Body 35bb0e03a937a3ef52c8d0e9efe80f7b464af7f1. No merge.
+- R2 299bc042d89047008a59613bb93961773f636bd1: run 48699077477 failed frame 150.
+- R3 b2947c2d7c1d2c87bdbc4feeb6a3dc70e0d9bef1: run 48699809989 succeeded; artifact 16481140861, 288/288 at 1080x1920 30 fps, SHA256 a8407497eefdbda35391133404a8eec6c81825a1465c3e5468d3a9d2919a904c independently matched and decoded. Contact sheet sampled every 0.5 s confirms character visible in both views; gait still needs refinement. Side-view background appears clipped/flat; review stage only. Not final artistic approval.
+- R3 motion trace: 63 frames with sagittal ankle separation > 0.08 m. Relative wrist-to-shoulder opposition only 32/63 (50.8%), Pearson r=-0.0051. Timing was linked to lateral-loading oscillator rather than reciprocal leg separation.
+- R4: change only sagittal arm-swing driver, not camera, feet, character or root path. Local actual Three.js preflight (locked runtime): 144 frames, zero issues, 63/63 opposition, r=-0.9973, minimum relative swing 0.0866 m, zero detected collisions. Added executable reciprocal gate (r<=-0.85, >=95% opposition, min 0.04 m, >=40 frames), mirrored and frozen negative controls. Native verification pending.
+- Next: inspect R4 run + artifact; evaluate pelvis/weight transfer and torso counter-rotation separately before progressing to 3B. Kinematic opposition is not dynamic balance or artistic proof.

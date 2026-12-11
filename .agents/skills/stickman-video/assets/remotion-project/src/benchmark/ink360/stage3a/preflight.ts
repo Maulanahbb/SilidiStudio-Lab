@@ -37,5 +37,19 @@ for(let f=0;f<FRAMES;f++){
   maxPelvisStep=Math.max(maxPelvisStep,dist(r.hipWorld,p.hipWorld));if(f>1){const q=rows[f-2];maxPelvisVertAccel=Math.max(maxPelvisVertAccel,Math.abs(r.hipWorld[1]-2*p.hipWorld[1]+q.hipWorld[1])*FPS**2);maxPelvisLatAccel=Math.max(maxPelvisLatAccel,Math.abs(r.hipWorld[0]-2*p.hipWorld[0]+q.hipWorld[0])*FPS**2);if(maxPelvisVertAccel>1.5||maxPelvisLatAccel>3.0)issues.push({f,kind:"pelvis_acceleration",vertical:maxPelvisVertAccel,lateral:maxPelvisLatAccel});}
   prevVel=vel;prevAcc=acc;}
 }
-const summary={status:issues.length?'fail':'technical-pass',frames:rows.length,neutralKneeDeg:[neutralMin,neutralMax],minWalkingKneeDeg:kneeMin,maxPenetrationM:maxDepth,maxFootErrorM:maxFootError,maxPlantedFootSlipM:maxSlip,maxStanceRollResidualMPerFrame:maxRollSlip,maxGroundContactErrorM:maxContactError,maxSwingClearanceM:maxSwingClearance,rollFootFrames:rollFrames,maxRootSpeedMps:maxSpeed,midWalkSpeedMps:[midMin,midMax],maxRootAccelerationMps2:maxAccel,maxRootJerkMps3:maxJerk,maxJointStepM:maxJointStep,maxPelvisVerticalAccelerationMps2:maxPelvisVertAccel,maxPelvisLateralAccelerationMps2:maxPelvisLatAccel,maxPelvisStepM:maxPelvisStep,issueCount:issues.length,issues:issues.slice(0,30),scope:'Actual Three.js posed mesh checks on empty stage/self/ground, anchored feet, kinematic root motion; sagittal ellipsoid stance roll; no dynamic balance/COM, artistic approval pending.'};
+// Assess relative wrist-to-shoulder sagittal motion against actual ankle separation.
+function reciprocal(samples:any[]){
+ const p=samples.map(r=>{const [a,b]=r.joints;return {x:a.ankle[2]-b.ankle[2],y:(a.wrist[2]-a.shoulder[2])-(b.wrist[2]-b.shoulder[2])}}).filter(p=>Math.abs(p.x)>.08);
+ const n=p.length, mx=p.reduce((s,p)=>s+p.x,0)/n,my=p.reduce((s,p)=>s+p.y,0)/n;
+ const cov=p.reduce((s,p)=>s+(p.x-mx)*(p.y-my),0),vx=p.reduce((s,p)=>s+(p.x-mx)**2,0),vy=p.reduce((s,p)=>s+(p.y-my)**2,0);
+ const correlation=cov/Math.sqrt(vx*vy),opposition=p.filter(p=>p.x*p.y<0).length/n,minSwing=Math.min(...p.map(p=>Math.abs(p.y)));
+ return {samples:n,correlation,opposition,minSwing,pass:n>=40&&Number.isFinite(correlation)&&correlation<=-.85&&opposition>=.95&&minSwing>=.04};
+}
+const reciprocalQA=reciprocal(rows);
+// Negative controls: swap the relative wrist trajectories, and eliminate swing.
+// Both must fail the very same gate; guard against a vacuous or sign-inverted test.
+const transformed=(kind:string)=>rows.map(r=>({...r,joints:r.joints.map((j:any,i:number)=>({...j,wrist:[j.wrist[0],j.wrist[1],j.shoulder[2]+(kind==='freeze'?0:r.joints[1-i].wrist[2]-r.joints[1-i].shoulder[2])]}))}));
+const negativeControls={mirrored:!reciprocal(transformed('mirror')).pass,frozen:!reciprocal(transformed('freeze')).pass};
+if(!reciprocalQA.pass||!negativeControls.mirrored||!negativeControls.frozen)issues.push({kind:'reciprocal_swing',reciprocalQA,negativeControls});
+const summary={reciprocalQA,negativeControls,status:issues.length?'fail':'technical-pass',frames:rows.length,neutralKneeDeg:[neutralMin,neutralMax],minWalkingKneeDeg:kneeMin,maxPenetrationM:maxDepth,maxFootErrorM:maxFootError,maxPlantedFootSlipM:maxSlip,maxStanceRollResidualMPerFrame:maxRollSlip,maxGroundContactErrorM:maxContactError,maxSwingClearanceM:maxSwingClearance,rollFootFrames:rollFrames,maxRootSpeedMps:maxSpeed,midWalkSpeedMps:[midMin,midMax],maxRootAccelerationMps2:maxAccel,maxRootJerkMps3:maxJerk,maxJointStepM:maxJointStep,maxPelvisVerticalAccelerationMps2:maxPelvisVertAccel,maxPelvisLateralAccelerationMps2:maxPelvisLatAccel,maxPelvisStepM:maxPelvisStep,issueCount:issues.length,issues:issues.slice(0,30),scope:'Actual Three.js posed mesh checks on empty stage/self/ground, anchored feet, kinematic root motion; sagittal ellipsoid stance roll; reciprocal sagittal arm opposition with negative controls; no dynamic balance/COM, artistic approval pending.'};
 fs.writeFileSync(path.join(out,'walk-QA.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'walk-rows.ndjson'),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');console.log(JSON.stringify(summary,null,2));process.exitCode=issues.length?1:0;
