@@ -10,6 +10,7 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
  try:
   raw=re.sub(r'\x1b\[[0-9;]*m','',l.split(tag,1)[1]);r=json.JSONDecoder().raw_decode(raw[raw.index('{'):])[0];g=r['globalFrame'];view=g//pre['frames'];f=g%pre['frames'];a=r['row'];b=refs[f]
   if not isinstance(g,int) or not 0<=g<expected or a['f']!=f or r['view']!=view:raise ValueError('frame/view identity')
+  if r.get('visibility')!={'checked':4,'occluded':0,'outside':0}:raise ValueError('missing or failing camera visibility audit')
   if a['collision']['hits'] or a['collision']['maxPenetrationM']>.0005:raise ValueError('collision')
   if a['collision']['parts']!=b['collision']['parts'] or a['collision']['checkedPairs']!=b['collision']['checkedPairs']:raise ValueError('collision coverage')
   for key in ('hipWorld','headWorld'):
@@ -24,5 +25,5 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
  except Exception as e:errors.append(str(e))
 missing=sorted(set(range(expected))-rows.keys())
 if missing:errors.append(f'missing {len(missing)} frames')
-report={'status':'fail' if errors else 'pass','expectedFrames':expected,'observedFrames':len(rows),'missingFrames':missing,'errors':errors[:50],'scope':'Two static camera views of same preflight-screened pose; ground and self collision plus sagittal stance roll, no prop contact, dynamic balance, or artistic approval.'}
+report={'status':'fail' if errors else 'pass','expectedFrames':expected,'observedFrames':len(rows),'missingFrames':missing,'errors':errors[:50],'scope':'Two static unobstructed camera views of same preflight-screened pose; four projected landmarks checked for world occlusion each frame; ground and self collision plus sagittal stance roll, no prop contact, dynamic balance, or artistic approval.'}
 (p/'render-QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2));sys.exit(bool(errors))

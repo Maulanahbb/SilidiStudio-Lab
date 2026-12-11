@@ -270,22 +270,34 @@ const BodyGate:React.FC=()=>{
 };
 // Isolated 3A review. Original actor, textures and previous compositions are untouched.
 const Walk3AGate:React.FC=()=>{
- const f=useCurrentFrame(),{width,height}=useVideoConfig(),ref=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Ink360 Stage 3A fixed-camera review")),released=useRef(false),[rt,setRt]=useState<{r:T.WebGLRenderer;scene:T.Scene;camera:T.OrthographicCamera;a:Actor}|null>(null);
+ const f=useCurrentFrame(),{width,height}=useVideoConfig(),ref=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Ink360 Stage 3A fixed-camera review")),released=useRef(false),[rt,setRt]=useState<{r:T.WebGLRenderer;scene:T.Scene;camera:T.OrthographicCamera;a:Actor;blockers:T.Object3D[]}|null>(null);
  useEffect(()=>{let alive=true,r:T.WebGLRenderer|undefined;(async()=>{
   const m=await materials();if(!alive)return;if(!ref.current)throw Error("No review canvas");
   r=new T.WebGLRenderer({canvas:ref.current,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(width,height,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
   const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
   const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
-  world(scene,m);const a=actor(scene);scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a});
+  const start=scene.children.length;world(scene,m);const blockers=scene.children.slice(start);const a=actor(scene);scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a,blockers});
  })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
  useLayoutEffect(()=>{if(!rt)return;try{
   const view=Math.floor(f/WALK_FRAMES),local=f%WALK_FRAMES,result=applyWalk(rt.scene,rt.a,local),e=result.expression;
   paintFace(rt.a.face,e.shock,e.focus,e.smile,e.glance,e.blink);rt.a.map.needsUpdate=true;
   const h=view===0?3.60:2.85,az=view===0?Math.PI/2:.78,target=v(0,.94,0);const cam=rt.camera;
-  cam.left=-h*width/height/2;cam.right=h*width/height/2;cam.top=h/2;cam.bottom=-h/2;cam.position.copy(target).add(v(5*Math.sin(az),.28,5*Math.cos(az)));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
-  rt.r.render(rt.scene,cam);console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h}}));
-  if(!released.current||f%15===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty review render")}
+  cam.left=-h*width/height/2;cam.right=h*width/height/2;cam.top=h/2;cam.bottom=-h/2;// Orthographic framing is unchanged along the view axis. At radius 5 the 3/4 view starts inside the rotated storefront; use the unobstructed sidewalk corridor.
+  cam.position.copy(target).add(v(5*Math.sin(az),.28,5*Math.cos(az)).multiplyScalar(.63));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
+  // Every frame must keep actual actor landmarks within the review image, with no world mesh in front.
+  const points=[result.row.headWorld,result.row.hipWorld,...result.row.joints.map(j=>j.ankle)];
+  const ray=new T.Raycaster();
+  for(let k=0;k<points.length;k++){
+   const p=new T.Vector3().fromArray(points[k]),ndc=p.clone().project(cam);
+   if(Math.abs(ndc.x)>.95||Math.abs(ndc.y)>.95||Math.abs(ndc.z)>1)throw Error("Review landmark outside frame "+k+" "+f);
+   const origin=new T.Vector3(ndc.x,ndc.y,-1).unproject(cam),delta=p.clone().sub(origin);
+   ray.set(origin,delta.clone().normalize());ray.near=0;ray.far=Math.max(0,delta.length()-.012);
+   const hit=ray.intersectObjects(rt.blockers,true)[0];
+   if(hit)throw Error("Review landmark occluded by world mesh "+k+" at "+f+" distance="+hit.distance.toFixed(3));
+  }
+  rt.r.render(rt.scene,cam);console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0}}));
+  if(!released.current||f%15===0||f%WALK_FRAMES===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));console.log("INK360_WALK3A_VISUAL",f,bins.size,rt.r.info.render.triangles);if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty review render: frame="+f+" bins="+bins.size+" triangles="+rt.r.info.render.triangles)}
   if(!released.current){released.current=true;continueRender(handle)}
  }catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
  return <AbsoluteFill><canvas ref={ref} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,top:54,color:"white",background:"rgba(20,27,35,.80)",padding:"15px 24px",fontFamily:"sans-serif",fontWeight:600,fontSize:28}}>{f<WALK_FRAMES?"SIDE / STAND - WALK - STOP":"3/4 / SAME PERFORMANCE"}</div></AbsoluteFill>;
