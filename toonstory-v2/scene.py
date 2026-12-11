@@ -249,7 +249,7 @@ def pose(a,loc,yaw,t,walk=0,gesture="idle",emotion="neutral",phase=0):
         lift=walk*.14*sin(pi*(p-.60)/.40) if p>.60 else 0
         target=(side*.15,footy,.081-bob+lift)
         start=(side*.15,.015,.96)
-        e,end,err=ik(start,target,.46,.46,(0,-1,.07))
+        e,end,err=ik(start,target,.48,.48,(0,-1,.07))
         place_seg(thigh,start,e); knee.location=e; place_seg(shin,e,end)
         foot.location=end; foot.rotation_euler.x=-.22*sin(pi*(p-.60)/.40)*walk if p>.60 else 0
         errs.append(err)
@@ -371,9 +371,10 @@ else:
         t=(f-1)/30; shot=min(2,int(t/4)); u=t-shot*4
         S.frame_set(f)
         if shot==0:
-            walk=1-ease((u-1.75)/.65); x=-4.0+2.15*ease(u/2.4)
+            walk=1-ease((u-1.65)/.45); x=-4.0+2.15*ease(u/2.1)
             g="watch" if u>=2.2 else "idle"; ph=ease((u-2.2)/.7) if g=="watch" else u*1.9
-            e=pose(B,(x,-.05,0),-.16,t,walk,g,"happy" if u<2.5 else "neutral",ph)
+            yaw=pi/2-(pi/2+.16)*ease((u-1.65)/.55)
+            e=pose(B,(x,-.05,0),yaw,t,walk,g,"happy" if u<2.5 else "neutral",ph)
             pose(boss,(-2,3.5,0),0,t,emotion="neutral")
             aim(C,(x+2.5,-6.6+ .45*ease(u/4),2.7),(x+.25,.2,1.6),40)
         elif shot==1:
