@@ -1,0 +1,3 @@
+# Ink360 Stage 3A R2: walking and sagittal shoe roll
+
+Frozen base 35bb0e03a937a3ef52c8d0e9efe80f7b464af7f1. Existing character and compositions unchanged. Isolated 144-frame performance, two fixed review cameras. Root follows continuous quintic trajectory. R2 adds heel settlement, toe push and support contact derived from exact existing shoe ellipsoid; sagittal no-slip ankle integration; independent checks for planted contact, flat slip, roll residual, clearance, reach, collision, knee, joint step and acceleration. Only a motion candidate; not a physical center of mass simulation, not artistic approval, no props or audio. Do not merge without Maul review.

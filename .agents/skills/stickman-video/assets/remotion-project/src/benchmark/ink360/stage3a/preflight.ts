@@ -1,0 +1,41 @@
+import * as T from 'three';
+import fs from 'node:fs';
+import path from 'node:path';
+const out=process.argv[2]??'walk-out';fs.mkdirSync(out,{recursive:true});
+import {makeActingRig} from '../acting.ts';
+import {applyWalk,FPS,FRAMES} from './walk.ts';
+const rigScene=new T.Scene(),rig=makeActingRig(rigScene,new T.MeshBasicMaterial({color:0x261722}));
+const rows:any[]=[],issues:any[]=[];
+const dist=(a:number[],b:number[])=>Math.hypot(...a.map((x,i)=>x-b[i]));
+function angle(a:number[],b:number[],c:number[]){const u=a.map((x,i)=>x-b[i]),v=c.map((x,i)=>x-b[i]);return Math.acos(Math.max(-1,Math.min(1,u.reduce((s,x,i)=>s+x*v[i],0)/(Math.hypot(...u)*Math.hypot(...v)))))*180/Math.PI;}
+let neutralMin=180,neutralMax=0,kneeMin=180,maxDepth=0,maxSlip=0,maxFootError=0,maxSpeed=0,maxAccel=0,maxJerk=0,maxJointStep=0,midMin=Infinity,midMax=0,prevVel=0,prevAcc=0,maxPelvisVertAccel=0,maxPelvisLatAccel=0,maxPelvisStep=0,maxRollSlip=0,maxContactError=0,maxSwingClearance=0,rollFrames=0;
+for(let f=0;f<FRAMES;f++){
+ const r=applyWalk(rigScene,rig,f).row,p=rows[f-1];rows.push(r);
+ maxDepth=Math.max(maxDepth,r.collision.maxPenetrationM);
+ if(r.collision.hits.length)issues.push({f,kind:'collision',hits:r.collision.hits});
+ if(r.feet.every(x=>!x.planted))issues.push({f,kind:'no_support'});
+ r.joints.forEach((j,i)=>{const k=angle(j.hip,j.knee,j.ankle);kneeMin=Math.min(kneeMin,k);if(f<=10||f>=120){neutralMin=Math.min(neutralMin,k);neutralMax=Math.max(neutralMax,k);if(k<155||k>177)issues.push({f,i,kind:'neutral_knee',k});}
+  const e=dist(r.feet[i].target,r.footWorld[i]);maxFootError=Math.max(e,maxFootError);if(e>.002||j.legResidualM>.002||j.armResidualM>.003)issues.push({f,i,kind:'reach',e,arm:j.armResidualM});
+  if(k<95||k>179.9)issues.push({f,i,kind:'walk_knee',k});
+  if(Math.abs(dist(j.hip,j.knee)-.355)>.0001||Math.abs(dist(j.knee,j.ankle)-.355)>.0001)issues.push({f,i,kind:'bone_length'});
+  const ft=r.feet[i],c=ft.contactOffset,world=r.footWorld[i];
+  const floor=world[1]+c[1]-.004;
+  if(ft.planted){maxContactError=Math.max(maxContactError,Math.abs(floor));if(Math.abs(floor)>.001)issues.push({f,i,kind:'stance_contact',floor});if(ft.mode!=='flat')rollFrames++;}
+  else{maxSwingClearance=Math.max(maxSwingClearance,floor);if(floor<-.0005)issues.push({f,i,kind:'swing_ground',floor});}
+  if(p){const old=p.feet[i];if(ft.planted&&old.planted){
+   if(ft.mode==='flat'&&old.mode==='flat'){const slip=dist(world,p.footWorld[i]);maxSlip=Math.max(maxSlip,slip);if(slip>.001)issues.push({f,i,kind:'foot_slip',slip});}
+   else{const dp=ft.pitch-old.pitch,dy=(c[1]+old.contactOffset[1])/2,dz=(c[2]+old.contactOffset[2])/2;
+    // Finite-difference approximation of the velocity of the material point at ground contact.
+    const rollSlip=Math.hypot(world[1]-p.footWorld[i][1]-dp*dz,world[2]-p.footWorld[i][2]+dp*dy);
+    maxRollSlip=Math.max(maxRollSlip,rollSlip);if(rollSlip>.001)issues.push({f,i,kind:'roll_slip',rollSlip});}
+  }
+   const step=Math.max(...['hip','knee','ankle','shoulder','elbow','wrist'].map(k=>dist(j[k],p.joints[i][k])));maxJointStep=Math.max(maxJointStep,step);if(step>.12)issues.push({f,i,kind:'joint_step',step});}
+ });
+ if(p){const vel=(r.rootZ-p.rootZ)*FPS,acc=(vel-prevVel)*FPS,jerk=(acc-prevAcc)*FPS;maxSpeed=Math.max(maxSpeed,vel);maxAccel=Math.max(maxAccel,Math.abs(acc));maxJerk=Math.max(maxJerk,Math.abs(jerk));
+  if(vel<-.0001||Math.abs(acc)>2.0||Math.abs(jerk)>16)issues.push({f,kind:'root_trajectory',vel,acc,jerk});
+  if(f>=39&&f<=82){midMin=Math.min(midMin,vel);midMax=Math.max(midMax,vel);if(vel<.32)issues.push({f,kind:'mid_walk_stall',vel});}
+  maxPelvisStep=Math.max(maxPelvisStep,dist(r.hipWorld,p.hipWorld));if(f>1){const q=rows[f-2];maxPelvisVertAccel=Math.max(maxPelvisVertAccel,Math.abs(r.hipWorld[1]-2*p.hipWorld[1]+q.hipWorld[1])*FPS**2);maxPelvisLatAccel=Math.max(maxPelvisLatAccel,Math.abs(r.hipWorld[0]-2*p.hipWorld[0]+q.hipWorld[0])*FPS**2);if(maxPelvisVertAccel>1.5||maxPelvisLatAccel>3.0)issues.push({f,kind:"pelvis_acceleration",vertical:maxPelvisVertAccel,lateral:maxPelvisLatAccel});}
+  prevVel=vel;prevAcc=acc;}
+}
+const summary={status:issues.length?'fail':'technical-pass',frames:rows.length,neutralKneeDeg:[neutralMin,neutralMax],minWalkingKneeDeg:kneeMin,maxPenetrationM:maxDepth,maxFootErrorM:maxFootError,maxPlantedFootSlipM:maxSlip,maxStanceRollResidualMPerFrame:maxRollSlip,maxGroundContactErrorM:maxContactError,maxSwingClearanceM:maxSwingClearance,rollFootFrames:rollFrames,maxRootSpeedMps:maxSpeed,midWalkSpeedMps:[midMin,midMax],maxRootAccelerationMps2:maxAccel,maxRootJerkMps3:maxJerk,maxJointStepM:maxJointStep,maxPelvisVerticalAccelerationMps2:maxPelvisVertAccel,maxPelvisLateralAccelerationMps2:maxPelvisLatAccel,maxPelvisStepM:maxPelvisStep,issueCount:issues.length,issues:issues.slice(0,30),scope:'Actual Three.js posed mesh checks on empty stage/self/ground, anchored feet, kinematic root motion; sagittal ellipsoid stance roll; no dynamic balance/COM, artistic approval pending.'};
+fs.writeFileSync(path.join(out,'walk-QA.json'),JSON.stringify(summary,null,2));fs.writeFileSync(path.join(out,'walk-rows.ndjson'),rows.map(r=>JSON.stringify(r)).join('\n')+'\n');console.log(JSON.stringify(summary,null,2));process.exitCode=issues.length?1:0;

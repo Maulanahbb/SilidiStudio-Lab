@@ -2,6 +2,7 @@ import React,{useEffect,useLayoutEffect,useRef,useState} from "react";
 import {AbsoluteFill,Composition,registerRoot,useCurrentFrame,useVideoConfig,delayRender,continueRender,cancelRender,staticFile} from "remotion";
 import * as T from "three";
 import {applyFullBody,getMotion,FRAMES,type BendReference} from "./fullbody/motions";
+import {applyWalk,FRAMES as WALK_FRAMES} from "./stage3a/walk";
 import {makeActingRig,makeCartRig,applyActing,CART_X,type MotionActor,type Profile} from "./acting";
 type V=T.Vector3;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -267,5 +268,27 @@ const BodyGate:React.FC=()=>{
  const clip=rt?.plan.clips[Math.floor(f/FRAMES)];
  return <AbsoluteFill><canvas ref={canvasRef} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,right:48,bottom:70,color:"#fff",fontFamily:"sans-serif",fontWeight:700,fontSize:34,textShadow:"0 2px 8px #000"}}>{clip?clip.title:""}</div></AbsoluteFill>
 };
-const Root:React.FC=()=> <><Composition id="Ink360ArtReset" component={Gate} width={1080} height={1920} fps={30} durationInFrames={120}/><Composition id="Ink360FullBodyReel" component={BodyGate} width={1080} height={1920} fps={30} durationInFrames={6*FRAMES}/></>;
+// Isolated 3A review. Original actor, textures and previous compositions are untouched.
+const Walk3AGate:React.FC=()=>{
+ const f=useCurrentFrame(),{width,height}=useVideoConfig(),ref=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Ink360 Stage 3A fixed-camera review")),released=useRef(false),[rt,setRt]=useState<{r:T.WebGLRenderer;scene:T.Scene;camera:T.OrthographicCamera;a:Actor}|null>(null);
+ useEffect(()=>{let alive=true,r:T.WebGLRenderer|undefined;(async()=>{
+  const m=await materials();if(!alive)return;if(!ref.current)throw Error("No review canvas");
+  r=new T.WebGLRenderer({canvas:ref.current,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(width,height,false);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
+  const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
+  const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
+  world(scene,m);const a=actor(scene);scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a});
+ })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
+ useLayoutEffect(()=>{if(!rt)return;try{
+  const view=Math.floor(f/WALK_FRAMES),local=f%WALK_FRAMES,result=applyWalk(rt.scene,rt.a,local),e=result.expression;
+  paintFace(rt.a.face,e.shock,e.focus,e.smile,e.glance,e.blink);rt.a.map.needsUpdate=true;
+  const h=view===0?3.60:2.85,az=view===0?Math.PI/2:.78,target=v(0,.94,0);const cam=rt.camera;
+  cam.left=-h*width/height/2;cam.right=h*width/height/2;cam.top=h/2;cam.bottom=-h/2;cam.position.copy(target).add(v(5*Math.sin(az),.28,5*Math.cos(az)));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
+  rt.r.render(rt.scene,cam);console.log("INK360_WALK3A "+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h}}));
+  if(!released.current||f%15===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty review render")}
+  if(!released.current){released.current=true;continueRender(handle)}
+ }catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
+ return <AbsoluteFill><canvas ref={ref} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,top:54,color:"white",background:"rgba(20,27,35,.80)",padding:"15px 24px",fontFamily:"sans-serif",fontWeight:600,fontSize:28}}>{f<WALK_FRAMES?"SIDE / STAND - WALK - STOP":"3/4 / SAME PERFORMANCE"}</div></AbsoluteFill>;
+};
+const Root:React.FC=()=> <><Composition id="Ink360ArtReset" component={Gate} width={1080} height={1920} fps={30} durationInFrames={120}/><Composition id="Ink360FullBodyReel" component={BodyGate} width={1080} height={1920} fps={30} durationInFrames={6*FRAMES}/><Composition id="Ink360Walk3A" component={Walk3AGate} width={1080} height={1920} fps={30} durationInFrames={2*WALK_FRAMES}/></>;
 registerRoot(Root);
