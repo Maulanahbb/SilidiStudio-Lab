@@ -55,8 +55,8 @@ def narration():
         start=max(0,raw[0]["start"]-.07); end=raw[-1]["end"]+.13
         speed=max(1,(end-start)/3.66)
         need(speed<=1.28,"Narration too long for shot: revise line")
-        cmd("ffmpeg","-v","error","-y","-i",mp3,"-ss",f"{start:.6f}","-t",f"{end-start:.6f}",
-            "-af",f"atempo={speed:.7f}","-ac","1","-ar",str(SR),"-c:a","pcm_s16le",wav)
+        cmd("ffmpeg","-v","error","-y","-i",mp3,
+            "-af",f"atrim=start={start:.6f}:end={end:.6f},asetpts=PTS-STARTPTS,atempo={speed:.7f}","-ac","1","-ar",str(SR),"-c:a","pcm_s16le",wav)
         v=read_wav(wav); offset=int((i*4+.17)*SR); need(offset+len(v)<=(i+1)*4*SR,"Voice exceeds shot boundary")
         voice[offset:offset+len(v)]=v
         for text,m in zip(expected,raw):
