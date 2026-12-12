@@ -46,7 +46,9 @@ function foot(t:number,i:number){
  const contact=support(pitch),y=GROUND-contact.y+clearance;
  return {target:v(i===0?-STANCE:STANCE,y,z+OFFSET+rollZ(pitch)),pitch,planted:mode!=='swing',swing,mode,contact};
 }
-export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
+// R14: reduce sustained knee flexion during stance. The optional drop is
+// used only by the same-rig preflight regression control; the native default is .020 m.
+export function applyWalk(scene:T.Scene,a:MotionActor,f:number,walkingDrop=.020){
  const t=Math.min(FRAMES-1,Math.max(0,f))/FPS,feet=[foot(t,0),foot(t,1)],z=trajectory(t)+OFFSET;
  // Motion-aware lateral weight transfer: load the supporting foot before lift,
  // then return continuously toward neutral through double support.
@@ -67,7 +69,7 @@ export function applyWalk(scene:T.Scene,a:MotionActor,f:number){
  // R8: only lateral translation changes; retain R7 roll/yaw and foot timing.
  a.root.position.set(lateralRoot(t),0,z);a.root.rotation.set(0,0,0);
  const gaitBob=.007*active*(.5-.5*Math.cos(2*phase));
- a.torso.rotation.set(lean,yaw,roll);a.torso.position.set(0,.728-.035*active-gaitBob,0);a.head.rotation.set(-lean*.7,-yaw*.60,-roll*.65);
+ a.torso.rotation.set(lean,yaw,roll);a.torso.position.set(0,.728-walkingDrop*active-gaitBob,0);a.head.rotation.set(-lean*.7,-yaw*.60,-roll*.65);
  a.root.updateMatrixWorld(true);
  const joints:any[]=[];
  for(let i=0;i<2;i++){
