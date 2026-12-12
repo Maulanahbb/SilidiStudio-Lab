@@ -276,7 +276,11 @@ def patch(n,pts,shape,m,p,offset=.005,rear=False):
     poly=[Vector((x,0,z)) for x,z in pts]; tris=tessellate_polygon([poly])
     assert tris, "Cannot triangulate "+n
     coords=[]
-    for tri in tris: subdiv_tri(*tri,3,coords)
+    for tri in tris:
+        # Blender versions can return vertex indices instead of Vector instances.
+        vertices = [poly[v] if isinstance(v, int) else v for v in tri]
+        assert len(vertices)==3 and all(isinstance(v,Vector) for v in vertices), ("Unexpected triangulation",tri)
+        subdiv_tri(*vertices,3,coords)
     verts=[map_surface(v.x,v.z,shape,offset,rear) for v in coords]
     return surface_mesh(n,verts,[(i,i+1,i+2) for i in range(0,len(verts),3)],m,p)
 def disk_coords(x,z,rx,rz,shape,offset,rear=False):
