@@ -76,13 +76,17 @@ function loft(rings:number[][],segments=64){
  const g=new T.BufferGeometry();g.setAttribute("position",new T.Float32BufferAttribute(pos,3));g.setAttribute("uv",new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();return g;
 }
 type Actor=MotionActor&{face:HTMLCanvasElement;map:T.CanvasTexture};
-function actor(scene:T.Scene):Actor{
+function actor(scene:T.Scene,blinkReadback=false):Actor{
  const rig=makeActingRig(scene,ink);const {root,torso,head}=rig;
  const cloth=new T.MeshBasicMaterial({map:torsoTexture(),toneMapped:false});
  const body=mesh(torso,loft([[0,.100,.077],[.02,.144,.104],[.13,.165,.113],[.32,.157,.106],[.40,.149,.093],[.48,.082,.057],[.51,.048,.041]]),cloth);
  const bodyOutline=mesh(torso,loft([[0,.112,.089],[.02,.156,.116],[.13,.177,.125],[.32,.169,.118],[.40,.161,.105],[.48,.094,.069],[.51,.060,.053]]),outlineMat);bodyOutline.castShadow=false;
  sphere(torso,0,.515,0,.047,.050,.042,ivory);
- const face=canvas(2048,1024);paintFace(face,0,0,0,0,0);const map=texture(face);
+ const face=canvas(2048,1024);
+ // D3: choose a stable readback-oriented 2D context before the first paint.
+ // Only the isolated blink proof uses this; original compositions retain defaults.
+ if(blinkReadback&&!face.getContext("2d",{willReadFrequently:true}))throw Error("Blink readback context unavailable");
+ paintFace(face,0,0,0,0,0);const map=texture(face);
  const skull=mesh(head,new T.SphereGeometry(1,64,48),new T.MeshBasicMaterial({map,toneMapped:false}));
  skull.scale.set(.292,.309,.288);hull(skull,1.047);
  return {...rig,face,map}
@@ -282,7 +286,7 @@ const FixedMotionGate:React.FC<{kind:"walk"|"squat"|"bend"|"gesture"|"head"|"bli
   const scene=new T.Scene();scene.background=new T.Color("#3879d5");scene.fog=new T.Fog("#81b4e0",45,100);
   const sun=new T.DirectionalLight("#fff1db",3.1);sun.position.set(-5,8,5);sun.target.position.set(0,.7,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:32});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.00015;sun.shadow.normalBias=.018;sun.shadow.intensity=.45;scene.add(sun,sun.target,new T.HemisphereLight("#dceaff","#82705d",.85));
   const fillLight=new T.DirectionalLight("#d9eaff",.90);fillLight.position.set(5,4,6);scene.add(fillLight);
-  const start=scene.children.length;world(scene,m);const blockers=scene.children.slice(start);const a=actor(scene);scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a,blockers});
+  const start=scene.children.length;world(scene,m);const blockers=scene.children.slice(start);const a=actor(scene,kind==="blink");scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a,blockers});
  })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
  useLayoutEffect(()=>{if(!rt)return;try{
   const view=Math.floor(f/WALK_FRAMES),local=f%WALK_FRAMES,result=(kind==="walk"?applyWalk:kind==="squat"?applySquat:kind==="bend"?applyBend:kind==="gesture"?applyGesture:kind==="blink"?applyBlink:applyHead)(rt.scene,rt.a,local),e=result.expression;
