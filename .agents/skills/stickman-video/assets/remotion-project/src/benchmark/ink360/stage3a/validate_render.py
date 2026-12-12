@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Fail if native WebGL pose/frames/camera differ from the screened candidate."""
 import json, math, pathlib, re, sys
-p=pathlib.Path(sys.argv[1]);pre=json.loads((p/'walk-QA.json').read_text())
-refs={r['f']:r for r in map(json.loads,(p/'walk-rows.ndjson').read_text().splitlines())}
-expected=2*pre['frames'];rows={};errors=[];camera={};tag='INK360_WALK3A '
+p=pathlib.Path(sys.argv[1]);motion=sys.argv[2] if len(sys.argv)>2 else 'walk'
+if motion not in ('walk','squat'):raise ValueError('unknown motion')
+pre=json.loads((p/(motion+'-QA.json')).read_text())
+refs={r['f']:r for r in map(json.loads,(p/(motion+'-rows.ndjson')).read_text().splitlines())}
+expected=2*pre['frames'];rows={};errors=[];camera={};tag='INK360_WALK3A ' if motion=='walk' else 'INK360_SQUAT3B '
+landmarks=4 if motion=='walk' else 8
 def foreground_good(a):
  if not isinstance(a,dict) or a.get('checked')!=5 or a.get('covered')!=5 or a.get('lowerRows')!=48:return False
  y=a.get('nearMinY');s=a.get('skyFraction')
@@ -34,7 +37,7 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
  try:
   raw=re.sub(r'\x1b\[[0-9;]*m','',l.split(tag,1)[1]);r=json.JSONDecoder().raw_decode(raw[raw.index('{'):])[0];g=r['globalFrame'];view=g//pre['frames'];f=g%pre['frames'];a=r['row'];b=refs[f]
   if not isinstance(g,int) or not 0<=g<expected or a['f']!=f or r['view']!=view:raise ValueError('frame/view identity')
-  if r.get('visibility')!={'checked':4,'occluded':0,'outside':0}:raise ValueError('missing or failing camera visibility audit')
+  if r.get('visibility')!={'checked':landmarks,'occluded':0,'outside':0}:raise ValueError('missing or failing camera visibility audit')
   if not foreground_good(r.get('foreground')):raise ValueError('missing or failing foreground coverage/raster audit')
   if not light_good(r.get('lighting'),view):raise ValueError('missing or failing pavement lighting audit')
   if a['collision']['hits'] or a['collision']['maxPenetrationM']>.0005:raise ValueError('collision')
@@ -51,5 +54,5 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
  except Exception as e:errors.append(str(e))
 missing=sorted(set(range(expected))-rows.keys())
 if missing:errors.append(f'missing {len(missing)} frames')
-report={'status':'fail' if errors else 'pass','expectedFrames':expected,'observedFrames':len(rows),'missingFrames':missing,'errors':errors[:50],'foregroundNegativeControls':negative,'lightingNegativeControls':light_negative,'lightingByView':{str(v):{'frames':sum(r['view']==v for r in rows.values()),'minRatio':min((r['lighting']['ratio'] for r in rows.values() if r['view']==v),default=None),'maxRatio':max((r['lighting']['ratio'] for r in rows.values() if r['view']==v),default=None)} for v in (0,1)},'maxForegroundSkyFraction':max((r['foreground']['skyFraction'] for r in rows.values()),default=None),'minForegroundNearY':min((r['foreground']['nearMinY'] for r in rows.values()),default=None),'scope':'Two static unobstructed camera views of same preflight-screened pose; four projected landmarks checked for world occlusion, five foreground coverage rays and bottom 48 native raster rows and two static pavement luma patches checked each frame; ground and self collision plus sagittal stance roll, no prop contact, dynamic balance, or artistic approval.'}
+report={'status':'fail' if errors else 'pass','expectedFrames':expected,'observedFrames':len(rows),'missingFrames':missing,'errors':errors[:50],'foregroundNegativeControls':negative,'lightingNegativeControls':light_negative,'lightingByView':{str(v):{'frames':sum(r['view']==v for r in rows.values()),'minRatio':min((r['lighting']['ratio'] for r in rows.values() if r['view']==v),default=None),'maxRatio':max((r['lighting']['ratio'] for r in rows.values() if r['view']==v),default=None)} for v in (0,1)},'maxForegroundSkyFraction':max((r['foreground']['skyFraction'] for r in rows.values()),default=None),'minForegroundNearY':min((r['foreground']['nearMinY'] for r in rows.values()),default=None),'scope':f'Two static unobstructed camera views of same preflight-screened {motion} pose; {landmarks} projected landmarks checked for world occlusion, five foreground coverage rays and bottom 48 native raster rows and two static pavement luma patches checked each frame; ground and self collision, no prop contact, validated dynamic balance, or artistic approval.'}
 (p/'render-QA.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2));sys.exit(bool(errors))
