@@ -49,3 +49,5 @@ report=dict(status="proof_ready_creative_review_required",master_images=len(mast
 (out/"proof-review.json").write_text(json.dumps(report,indent=2)); print(json.dumps(report,indent=2))
 need(report["contact_gate_pass"],"Card hand contact exceeds four centimeters")
 need(report["display_gate_pass"],"Display occluded or outside insert framing")
+insert=json.loads((out/"insert-camera.json").read_text())
+need(insert["gate_pass"] and insert["min_projected_width"]>=.35 and insert["min_projected_height"]>=.055,"Display readability gate failed")
