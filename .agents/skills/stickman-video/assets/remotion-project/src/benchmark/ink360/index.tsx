@@ -4,6 +4,7 @@ import * as T from "three";
 import {applyFullBody,getMotion,FRAMES,type BendReference} from "./fullbody/motions";
 import {applyWalk,FRAMES as WALK_FRAMES} from "./stage3a/walk";
 import {applySquat} from "./stage3b/squat";
+import {applyBend} from "./stage3b-hinge/bend";
 import {makeActingRig,makeCartRig,applyActing,CART_X,type MotionActor,type Profile} from "./acting";
 type V=T.Vector3;
 const v=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
@@ -270,7 +271,7 @@ const BodyGate:React.FC=()=>{
  return <AbsoluteFill><canvas ref={canvasRef} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,right:48,bottom:70,color:"#fff",fontFamily:"sans-serif",fontWeight:700,fontSize:34,textShadow:"0 2px 8px #000"}}>{clip?clip.title:""}</div></AbsoluteFill>
 };
 // Isolated 3A review. Original actor, textures and previous compositions are untouched.
-const FixedMotionGate:React.FC<{kind:"walk"|"squat"}>=({kind})=>{
+const FixedMotionGate:React.FC<{kind:"walk"|"squat"|"bend"}>=({kind})=>{
  const f=useCurrentFrame(),{width,height}=useVideoConfig(),ref=useRef<HTMLCanvasElement>(null),[handle]=useState(()=>delayRender("Ink360 Stage 3A fixed-camera review")),released=useRef(false),[rt,setRt]=useState<{r:T.WebGLRenderer;scene:T.Scene;camera:T.OrthographicCamera;a:Actor;blockers:T.Object3D[]}|null>(null);
  useEffect(()=>{let alive=true,r:T.WebGLRenderer|undefined;(async()=>{
   const m=await materials();if(!alive)return;if(!ref.current)throw Error("No review canvas");
@@ -281,7 +282,7 @@ const FixedMotionGate:React.FC<{kind:"walk"|"squat"}>=({kind})=>{
   const start=scene.children.length;world(scene,m);const blockers=scene.children.slice(start);const a=actor(scene);scene.updateMatrixWorld(true);setRt({r,scene,camera:new T.OrthographicCamera(-1,1,1,-1,.04,70),a,blockers});
  })().catch(e=>{if(alive)cancelRender(e instanceof Error?e:new Error(String(e)))});return()=>{alive=false;r?.dispose()}},[width,height]);
  useLayoutEffect(()=>{if(!rt)return;try{
-  const view=Math.floor(f/WALK_FRAMES),local=f%WALK_FRAMES,result=(kind==="walk"?applyWalk:applySquat)(rt.scene,rt.a,local),e=result.expression;
+  const view=Math.floor(f/WALK_FRAMES),local=f%WALK_FRAMES,result=(kind==="walk"?applyWalk:kind==="squat"?applySquat:applyBend)(rt.scene,rt.a,local),e=result.expression;
   paintFace(rt.a.face,e.shock,e.focus,e.smile,e.glance,e.blink);rt.a.map.needsUpdate=true;
   const h=view===0?3.60:2.85,az=view===0?Math.PI/2:.78,target=v(0,.94,0);const cam=rt.camera;
   cam.left=-h*width/height/2;cam.right=h*width/height/2;cam.top=h/2;cam.bottom=-h/2;// Orthographic framing is unchanged along the view axis. At radius 5 the 3/4 view starts inside the rotated storefront; use the unobstructed sidewalk corridor.
@@ -289,7 +290,7 @@ const FixedMotionGate:React.FC<{kind:"walk"|"squat"}>=({kind})=>{
   // R5 near-plane bottom was below the pavement, causing sky to show through lower image.
   cam.position.copy(target).add(v(3.15*Math.sin(az),1.20,3.15*Math.cos(az)));cam.lookAt(target);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
   // Every frame must keep actual actor landmarks within the review image, with no world mesh in front.
-  const points=[result.row.headWorld,result.row.hipWorld,...result.row.joints.map(j=>j.ankle),...(kind==="squat"?result.row.joints.flatMap(j=>[j.knee,j.wrist]):[])];
+  const points=[result.row.headWorld,result.row.hipWorld,...result.row.joints.map(j=>j.ankle),...(kind!=="walk"?result.row.joints.flatMap(j=>[j.knee,j.wrist]):[])];
   const ray=new T.Raycaster();
   for(let k=0;k<points.length;k++){
    const p=new T.Vector3().fromArray(points[k]),ndc=p.clone().project(cam);
@@ -328,13 +329,14 @@ const FixedMotionGate:React.FC<{kind:"walk"|"squat"}>=({kind})=>{
   };
   const shadow=patch(sy0,sy1),lit=patch(ly0,ly1),ratio=shadow.mean/lit.mean;
   const lighting={shadow:shadow.mean,lit:lit.mean,ratio,shadowSamples:shadow.samples,litSamples:lit.samples};
-  console.log((kind==="walk"?"INK360_WALK3A ":"INK360_SQUAT3B ")+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0},foreground:{checked:5,covered,nearMinY,lowerRows,skyFraction},lighting}));
+  console.log((kind==="walk"?"INK360_WALK3A ":kind==="squat"?"INK360_SQUAT3B ":"INK360_BEND3B ")+JSON.stringify({globalFrame:f,view,row:result.row,camera:{position:cam.position.toArray(),quaternion:cam.quaternion.toArray(),height:h},visibility:{checked:points.length,occluded:0,outside:0},foreground:{checked:5,covered,nearMinY,lowerRows,skyFraction},lighting}));
   if(!released.current||f%15===0||f%WALK_FRAMES===0){const gl=rt.r.getContext(),b=new Uint8Array(width*height*4),bins=new Set<number>();gl.finish();gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,b);for(let i=0;i<b.length;i+=44)bins.add((b[i]>>4)*256+(b[i+1]>>4)*16+(b[i+2]>>4));console.log("INK360_WALK3A_VISUAL",f,bins.size,rt.r.info.render.triangles);if(bins.size<40||rt.r.info.render.triangles<5000)throw Error("Empty review render: frame="+f+" bins="+bins.size+" triangles="+rt.r.info.render.triangles)}
   if(!released.current){released.current=true;continueRender(handle)}
  }catch(e){cancelRender(e instanceof Error?e:new Error(String(e)))}},[rt,f,width,height,handle]);
- return <AbsoluteFill><canvas ref={ref} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,top:54,color:"white",background:"rgba(20,27,35,.80)",padding:"15px 24px",fontFamily:"sans-serif",fontWeight:600,fontSize:28}}>{f<WALK_FRAMES?(kind==="walk"?"SIDE / STAND - WALK - STOP":"SIDE / SQUAT - HOLD - RISE"):"3/4 / SAME PERFORMANCE"}</div></AbsoluteFill>;
+ return <AbsoluteFill><canvas ref={ref} width={width} height={height} style={{display:"block",width:"100%",height:"100%"}}/><div style={{position:"absolute",left:48,top:54,color:"white",background:"rgba(20,27,35,.80)",padding:"15px 24px",fontFamily:"sans-serif",fontWeight:600,fontSize:28}}>{f<WALK_FRAMES?(kind==="walk"?"SIDE / STAND - WALK - STOP":kind==="squat"?"SIDE / SQUAT - HOLD - RISE":"SIDE / HINGE - HOLD - RECOVER"):"3/4 / SAME PERFORMANCE"}</div></AbsoluteFill>;
 };
 const Walk3AGate:React.FC=()=> <FixedMotionGate kind="walk"/>;
 const Squat3BGate:React.FC=()=> <FixedMotionGate kind="squat"/>;
-const Root:React.FC=()=> <><Composition id="Ink360ArtReset" component={Gate} width={1080} height={1920} fps={30} durationInFrames={120}/><Composition id="Ink360FullBodyReel" component={BodyGate} width={1080} height={1920} fps={30} durationInFrames={6*FRAMES}/><Composition id="Ink360Walk3A" component={Walk3AGate} width={1080} height={1920} fps={30} durationInFrames={2*WALK_FRAMES}/><Composition id="Ink360Squat3B" component={Squat3BGate} width={1080} height={1920} fps={30} durationInFrames={2*WALK_FRAMES}/></>;
+const Bend3BGate:React.FC=()=> <FixedMotionGate kind="bend"/>;
+const Root:React.FC=()=> <><Composition id="Ink360ArtReset" component={Gate} width={1080} height={1920} fps={30} durationInFrames={120}/><Composition id="Ink360FullBodyReel" component={BodyGate} width={1080} height={1920} fps={30} durationInFrames={6*FRAMES}/><Composition id="Ink360Walk3A" component={Walk3AGate} width={1080} height={1920} fps={30} durationInFrames={2*WALK_FRAMES}/><Composition id="Ink360Squat3B" component={Squat3BGate} width={1080} height={1920} fps={30} durationInFrames={2*WALK_FRAMES}/><Composition id="Ink360Bend3B" component={Bend3BGate} width={1080} height={1920} fps={30} durationInFrames={2*WALK_FRAMES}/></>;
 registerRoot(Root);

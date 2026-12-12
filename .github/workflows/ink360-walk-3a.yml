@@ -10,8 +10,8 @@ on:
       stage:
         description: Motion proof to render (one only)
         type: choice
-        options: [stage3a, stage3b]
-        default: stage3b
+        options: [stage3a, stage3b, stage3b-hinge]
+        default: stage3b-hinge
 permissions:
   contents: read
 concurrency:
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      INK_STAGE: ${{ inputs.stage || 'stage3b' }}
+      INK_STAGE: ${{ inputs.stage || 'stage3b-hinge' }}
     defaults:
       run:
         working-directory: .agents/skills/stickman-video/assets/remotion-project
@@ -47,6 +47,14 @@ jobs:
           case "$INK_STAGE" in
             stage3a) echo 'INK_MOTION=walk' >> "$GITHUB_ENV"; echo 'INK_COMP=Ink360Walk3A' >> "$GITHUB_ENV"; echo 'INK_VIDEO=Ink360_Walk3A_Roll_1080p.mp4' >> "$GITHUB_ENV" ;;
             stage3b) echo 'INK_MOTION=squat' >> "$GITHUB_ENV"; echo 'INK_COMP=Ink360Squat3B' >> "$GITHUB_ENV"; echo 'INK_VIDEO=Ink360_Squat3B_1080p.mp4' >> "$GITHUB_ENV"; node --experimental-strip-types src/benchmark/ink360/stage3a/preflight.ts walk-out/regression3a | tee walk-out/regression3a.log ;;
+            stage3b-hinge)
+              echo 'INK_MOTION=bend' >> "$GITHUB_ENV"
+              echo 'INK_COMP=Ink360Bend3B' >> "$GITHUB_ENV"
+              echo 'INK_VIDEO=Ink360_Bend3B_1080p.mp4' >> "$GITHUB_ENV"
+              node --experimental-strip-types src/benchmark/ink360/stage3a/preflight.ts walk-out/regression3a | tee walk-out/regression3a.log
+              node --experimental-strip-types src/benchmark/ink360/stage3b/preflight.ts walk-out/regression3b | tee walk-out/regression3b.log
+              printf '%s\n' '25b364bc1b22d7f401341f9f63c3014a19cdf3bb7f68d86d2974b67232651ea3  walk-out/regression3a/walk-rows.ndjson' '6ccc61a73ad9cafb34464eeff729474927656adb593ce8d41b58b29f93b7a06c  walk-out/regression3b/squat-rows.ndjson' | sha256sum -c -
+              ;;
             *) exit 2 ;;
           esac
           node --experimental-strip-types "src/benchmark/ink360/$INK_STAGE/preflight.ts" walk-out | tee walk-out/preflight.log
