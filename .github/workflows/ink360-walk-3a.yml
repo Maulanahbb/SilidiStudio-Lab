@@ -10,8 +10,8 @@ on:
       stage:
         description: Motion proof to render (one only)
         type: choice
-        options: [stage3a, stage3b, stage3b-hinge, stage3c, stage3d, stage3d-blink, stage3d-expression]
-        default: stage3d-expression
+        options: [stage3a, stage3b, stage3b-hinge, stage3c, stage3d, stage3d-blink, stage3d-expression, stage3d-gaze]
+        default: stage3d-gaze
 permissions:
   contents: read
 concurrency:
@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      INK_STAGE: ${{ inputs.stage || 'stage3d-expression' }}
+      INK_STAGE: ${{ inputs.stage || 'stage3d-gaze' }}
     defaults:
       run:
         working-directory: .agents/skills/stickman-video/assets/remotion-project
@@ -96,6 +96,19 @@ jobs:
               node --experimental-strip-types src/benchmark/ink360/stage3d/preflight.ts walk-out/regression3d | tee walk-out/regression3d.log
               node --experimental-strip-types src/benchmark/ink360/stage3d-blink/preflight.ts walk-out/regression3d-blink | tee walk-out/regression3d-blink.log
               printf '%s\n' '25b364bc1b22d7f401341f9f63c3014a19cdf3bb7f68d86d2974b67232651ea3  walk-out/regression3a/walk-rows.ndjson' '6ccc61a73ad9cafb34464eeff729474927656adb593ce8d41b58b29f93b7a06c  walk-out/regression3b/squat-rows.ndjson' '22ebee1737d94b4a8677bac7baacb445ae307f915182c83a82b3ea4413e46ecf  walk-out/regression3b-hinge/bend-rows.ndjson' 'fb90a83342e4873867bf7a76db3f26a92096abd7e40b7208585d8e694ebddf35  walk-out/regression3c/gesture-rows.ndjson' 'dbc17b1705ff09328cbe208b511ba33176b4c814800aa0958730da7d0858aac0  walk-out/regression3d/head-rows.ndjson' 'bb3bea0bbf0da1647afe9a334f8f07524bae982abc1792972e7dcbb93e40b990  walk-out/regression3d-blink/blink-rows.ndjson' | sha256sum -c -
+              ;;
+            stage3d-gaze)
+              echo 'INK_MOTION=gaze' >> "$GITHUB_ENV"
+              echo 'INK_COMP=Ink360Gaze3D' >> "$GITHUB_ENV"
+              echo 'INK_VIDEO=Ink360_Gaze3D_1080p.mp4' >> "$GITHUB_ENV"
+              node --experimental-strip-types src/benchmark/ink360/stage3a/preflight.ts walk-out/regression3a | tee walk-out/regression3a.log
+              node --experimental-strip-types src/benchmark/ink360/stage3b/preflight.ts walk-out/regression3b | tee walk-out/regression3b.log
+              node --experimental-strip-types src/benchmark/ink360/stage3b-hinge/preflight.ts walk-out/regression3b-hinge | tee walk-out/regression3b-hinge.log
+              node --experimental-strip-types src/benchmark/ink360/stage3c/preflight.ts walk-out/regression3c | tee walk-out/regression3c.log
+              node --experimental-strip-types src/benchmark/ink360/stage3d/preflight.ts walk-out/regression3d | tee walk-out/regression3d.log
+              node --experimental-strip-types src/benchmark/ink360/stage3d-blink/preflight.ts walk-out/regression3d-blink | tee walk-out/regression3d-blink.log
+              node --experimental-strip-types src/benchmark/ink360/stage3d-expression/preflight.ts walk-out/regression3d-expression | tee walk-out/regression3d-expression.log
+              printf '%s\n' '25b364bc1b22d7f401341f9f63c3014a19cdf3bb7f68d86d2974b67232651ea3  walk-out/regression3a/walk-rows.ndjson' '6ccc61a73ad9cafb34464eeff729474927656adb593ce8d41b58b29f93b7a06c  walk-out/regression3b/squat-rows.ndjson' '22ebee1737d94b4a8677bac7baacb445ae307f915182c83a82b3ea4413e46ecf  walk-out/regression3b-hinge/bend-rows.ndjson' 'fb90a83342e4873867bf7a76db3f26a92096abd7e40b7208585d8e694ebddf35  walk-out/regression3c/gesture-rows.ndjson' 'dbc17b1705ff09328cbe208b511ba33176b4c814800aa0958730da7d0858aac0  walk-out/regression3d/head-rows.ndjson' 'bb3bea0bbf0da1647afe9a334f8f07524bae982abc1792972e7dcbb93e40b990  walk-out/regression3d-blink/blink-rows.ndjson' 'dfadffc86bf6f6c4860435c6f78bf401e6e0e57fffd928aee1ade783c6b08a68  walk-out/regression3d-expression/expression-rows.ndjson' | sha256sum -c -
               ;;
             *) exit 2 ;;
           esac
