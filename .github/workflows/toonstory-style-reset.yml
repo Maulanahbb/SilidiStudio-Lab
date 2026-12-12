@@ -1,9 +1,9 @@
-name: ToonStory | Graphic Style Proof S02
+name: ToonStory | Graphic Style Proof S03
 on:
   push:
     branches: [experiment/toonstory-style-reset]
     paths:
-      - 'toonstory-style-s02/**'
+      - 'toonstory-style-s03/**'
       - '.github/workflows/toonstory-style-reset.yml'
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           python-version: '3.11'
       - name: Compile source and install verified dependencies
         run: |
-          python -m compileall -q toonstory-style-s02
+          python -m compileall -q toonstory-style-s03
           sudo apt-get update
           sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
           python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
@@ -86,20 +86,25 @@ jobs:
       - name: Render all-angle curved character master
         run: |
           set -o pipefail
-          "$BLENDER" -b --factory-startup --python toonstory-style-s02/scene.py -- --task master --out s02-out 2>&1 | tee character-master.log
+          "$BLENDER" -b --factory-startup --python toonstory-style-s03/scene.py -- --task master --out s03-out 2>&1 | tee character-master.log
       - name: Render six matching story proofs
         run: |
           set -o pipefail
-          "$BLENDER" -b --factory-startup --python toonstory-style-s02/scene.py -- --task proofs --out s02-out 2>&1 | tee scene-proof.log
-      - name: Verify proof set and report actual surface offsets
-        run: python toonstory-style-s02/proof.py
+          "$BLENDER" -b --factory-startup --python toonstory-style-s03/scene.py -- --task proofs --out s03-out 2>&1 | tee scene-proof.log
+      - name: Evaluate all 180 poses and display sightlines without rendering
+        run: |
+          set -o pipefail
+          "$BLENDER" -b --factory-startup --python toonstory-style-s03/scene.py -- --task check --out s03-out 2>&1 | tee pose-check.log
+      - name: Verify proof set, topology, contact and display visibility
+        run: python toonstory-style-s03/proof.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: toonstory-s02-style-proof-${{ github.run_attempt }}
+          name: toonstory-s03-style-proof-${{ github.run_attempt }}
           path: |
-            s02-out/
+            s03-out/
             character-master.log
             scene-proof.log
+            pose-check.log
           retention-days: 14
           if-no-files-found: warn
