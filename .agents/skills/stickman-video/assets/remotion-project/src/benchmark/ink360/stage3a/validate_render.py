@@ -2,11 +2,11 @@
 """Fail if native WebGL pose/frames/camera differ from the screened candidate."""
 import json, math, pathlib, re, sys
 p=pathlib.Path(sys.argv[1]);motion=sys.argv[2] if len(sys.argv)>2 else 'walk'
-if motion not in ('walk','squat','bend','gesture'):raise ValueError('unknown motion')
+if motion not in ('walk','squat','bend','gesture','head'):raise ValueError('unknown motion')
 pre=json.loads((p/(motion+'-QA.json')).read_text())
 refs={r['f']:r for r in map(json.loads,(p/(motion+'-rows.ndjson')).read_text().splitlines())}
-expected=2*pre['frames'];rows={};errors=[];camera={};tag={'walk':'INK360_WALK3A ','squat':'INK360_SQUAT3B ','bend':'INK360_BEND3B ','gesture':'INK360_GESTURE3C '}[motion]
-landmarks=4 if motion=='walk' else 10 if motion=='gesture' else 8
+expected=2*pre['frames'];rows={};errors=[];camera={};tag={'walk':'INK360_WALK3A ','squat':'INK360_SQUAT3B ','bend':'INK360_BEND3B ','gesture':'INK360_GESTURE3C ','head':'INK360_HEAD3D '}[motion]
+landmarks=4 if motion=='walk' else 11 if motion=='head' else 10 if motion=='gesture' else 8
 def foreground_good(a):
  if not isinstance(a,dict) or a.get('checked')!=5 or a.get('covered')!=5 or a.get('lowerRows')!=48:return False
  y=a.get('nearMinY');s=a.get('skyFraction')
@@ -44,6 +44,10 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
   if a['collision']['parts']!=b['collision']['parts'] or a['collision']['checkedPairs']!=b['collision']['checkedPairs']:raise ValueError('collision coverage')
   for key in ('hipWorld','headWorld'):
    if math.dist(a[key],b[key])>1e-6:raise ValueError('pose '+key)
+  if motion=='head':
+   for key,n in [('headQuaternion',4),('headForward',3)]:
+    x,y=a[key],b[key]
+    if len(x)!=n or len(y)!=n or not all(math.isfinite(t) for t in x+y) or math.dist(x,y)>1e-6:raise ValueError('head pose '+key)
   for i in range(2):
    if a['feet'][i]['mode']!=b['feet'][i]['mode'] or abs(a['feet'][i]['pitch']-b['feet'][i]['pitch'])>1e-8 or a['feet'][i]['planted']!=b['feet'][i]['planted'] or math.dist(a['footWorld'][i],b['footWorld'][i])>1e-6:raise ValueError('foot anchor')
    for k in ('hip','knee','ankle','shoulder','elbow','wrist'):
