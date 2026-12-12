@@ -1,0 +1,34 @@
+# MADEVERSE Research & Asset Bank
+
+Created 12 December 2026, Asia/Jakarta. Scope: Radar #001–003, 18 mentions consolidated into 16 unique research candidates. This is an archive of previous briefing claims and source leads, not fresh fact verification. No episode numbering or production approval assigned. The existing Cold Spray R02 is a separate candidate; the planned assets listed here are not claimed as built. Existing private idea banks are not replaced.
+
+## Catalogs
+- [Ideas](ideas.json): hooks, mechanism, maturity, camera beats, source leads, research gates and score provenance.
+- [Asset backlog](assets.json): deduplicated reusable model/mechanism requirements and reverse references.
+
+## Editorial priorities
+- Radar 001: Cold Spray (96/100), TBM accessible cutterhead (94/100), paper bottle (92/100).
+- Radar 002: Carpet Concrete (24/25), Linghang TBM (23/25), HDD (23/25).
+- Radar 003: Suparma reject system (24/25), accessible cutterhead (23/25), Teupin Mane (22/25).
+Scores are prior editorial judgments, not view forecasts or directly comparable across scales.
+
+## Index
+- RADAR-paper-bottle: Botol kertas tahan air — Radar 1
+- RADAR-accessible-cutterhead: Mengganti mata pemotong TBM dari dalam — Radar 1, 3
+- RADAR-tran-hung-dao: Penyambungan lengkungan baja Jembatan Tran Hung Dao — Radar 1, 3
+- RADAR-cold-spray: Logam disatukan tanpa peleburan massal — Radar 1
+- RADAR-mechanical-memory: Material menyimpan informasi secara mekanis — Radar 1
+- RADAR-linghang-tbm: TBM Linghang menembus terowongan Yangtze — Radar 2
+- RADAR-carpet-concrete: Serat karpet bekas memperkuat beton — Radar 2
+- RADAR-formosa-hdd: Kabel bawah pantai tanpa parit terbuka — Radar 2
+- RADAR-sanshandao-wind: Merakit turbin angin jauh dari pantai — Radar 2
+- RADAR-plasma-crystal: Plasma mengendalikan bentuk kristal — Radar 2
+- RADAR-slap-hydrogel: Mencetak hidrogel dengan cetakan sementara — Radar 2
+- RADAR-suparma-reject: Mesin pengolah limbah pabrik kertas Suparma — Radar 3
+- RADAR-teupin-mane: Membangun kembali Jembatan Teupin Mane — Radar 3
+- RADAR-methanol-membrane: Reaktor metanol dengan pemisahan air — Radar 3
+- RADAR-battery-geometry: Geometri partikel elektroda baterai — Radar 3
+- RADAR-soft-robot-circuit: Mencetak elektronik di permukaan robot lunak — Radar 3
+
+## Workflow
+Research gate -> source verification -> topic approval -> asset creation -> actual motion proof -> editorial approval. Keep the approved engine, EP001 and active EP002 untouched. Do not copy unlicensed reference images into the public repo. Source links are leads from the earlier briefings and require rechecking before scripting; missing UCL primary URL is explicit. Future radar entries should deduplicate by topic/event, append new milestone evidence and preserve existing records. No automatic publication/rendering.

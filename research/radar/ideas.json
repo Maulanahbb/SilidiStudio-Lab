@@ -1,0 +1,513 @@
+{
+  "schema_version": 1,
+  "ideas": [
+    {
+      "id": "RADAR-paper-bottle",
+      "radars": [
+        1
+      ],
+      "title": "Botol kertas tahan air",
+      "category": "Material / kemasan",
+      "event_date": "8–9 Des 2026",
+      "location": "UCL, Inggris",
+      "maturity": "Prototipe",
+      "mechanism": "Lapisan penghalang berbasis polimer biodegradable dan MOF; menghambat penetrasi air.",
+      "why_it_matters": "Kemasan berbasis kertas berpotensi mengurangi penggunaan plastik.",
+      "hook": "Botol kertas ini bisa menahan air hingga 28 hari dalam pengujian—bagaimana caranya?",
+      "animation_beats": "0–5 botol; 5–15 penampang kertas; 15–30 lapisan barrier; 30–45 air vs material; 45–55 hasil",
+      "asset_ids": [
+        "paper-shell",
+        "barrier-coating",
+        "micro-porosity",
+        "water-droplets"
+      ],
+      "research_gate": "Cari paper Advanced Science, verifikasi komposisi, uji 28 hari dan kekuatan sobek; URL primer belum tersimpan.",
+      "source_leads": [],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar1": 92
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-accessible-cutterhead",
+      "radars": [
+        1,
+        3
+      ],
+      "title": "Mengganti mata pemotong TBM dari dalam",
+      "category": "Konstruksi / TBM",
+      "event_date": "6 Des pembukaan; 7 & 11 Des laporan",
+      "location": "Hong Kong",
+      "maturity": "Proyek beroperasi",
+      "mechanism": "Disc cutter aus; akses internal dan isolasi bersegel memungkinkan servis komponen tertentu pada tekanan atmosfer.",
+      "why_it_matters": "Mengurangi kebutuhan intervensi hiperbarik dan downtime.",
+      "hook": "Bagaimana mengganti mata pemotong mesin terowongan jauh di bawah laut?",
+      "animation_beats": "0–6 kota; 6–18 cutter aus; 18–34 cutaway akses; 34–46 prinsip servis; 46–55 reveal",
+      "asset_ids": [
+        "tbm-shield",
+        "disc-cutter",
+        "sealed-service-chamber",
+        "precast-lining"
+      ],
+      "research_gate": "Verifikasi konfigurasi seal dan batas akses; detail pracetak bukan milestone baru tersendiri.",
+      "source_leads": [
+        "https://www.info.gov.hk/gia/general/202612/06/P2026120500532.htm",
+        "https://www.bouygues-construction.com/en/about-us/news/bouygues-construction-delivers-major-road-hong-kong-kowloon-bay",
+        "https://www.concreteconnect.co.uk/news/precast-construction-underpins-hong-kong-subsea-tunnel"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar1": 94,
+        "radar3": 23
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-tran-hung-dao",
+      "radars": [
+        1,
+        3
+      ],
+      "title": "Penyambungan lengkungan baja Jembatan Tran Hung Dao",
+      "category": "Konstruksi / jembatan",
+      "event_date": "8 Des kejadian; 9–10 Des laporan",
+      "location": "Hanoi, Vietnam",
+      "maturity": "Konstruksi",
+      "mechanism": "Fabrikasi segmen, crane lifting, alignment, penutupan lengkung dan pengelasan; pemuaian memengaruhi toleransi.",
+      "why_it_matters": "Menjelaskan presisi fabrikasi dan konstruksi.",
+      "hook": "Bagaimana dua potongan baja raksasa bertemu tepat di atas sungai?",
+      "animation_beats": "0–7 gap; 7–17 fabrikasi; 17–35 lifting; 35–46 alignment; 46–55 reveal",
+      "asset_ids": [
+        "steel-arch",
+        "closure-segment",
+        "crane-rig",
+        "thermal-expansion"
+      ],
+      "research_gate": "Konfirmasi desain aktual, geometri dan metode penyangga; angka proyek cek ulang.",
+      "source_leads": [
+        "https://happyvietnam.vnanet.vn/en/first-steel-arch-span-of-tran-hung-dao-bridge-in-hanoi-successfully-joined",
+        "https://www.vietnam.vn/en/ha-noi-hop-long-vom-thep-nhip-dau-tien-cau-tran-hung-dao"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar1": 89
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-cold-spray",
+      "radars": [
+        1
+      ],
+      "title": "Logam disatukan tanpa peleburan massal",
+      "category": "Manufaktur / material",
+      "event_date": "9 Des 2026",
+      "location": "Cornell, AS",
+      "maturity": "Riset peningkatan ikatan; metode industri sudah ada",
+      "mechanism": "Gas mempercepat serbuk; tumbukan dan deformasi plastis membentuk deposit; riset oksida dan heat treatment.",
+      "why_it_matters": "Perbaikan dan deposisi material tanpa peleburan massal.",
+      "hook": "Bagaimana logam bisa disatukan tanpa harus dilelehkan?",
+      "animation_beats": "0–5 hook; 5–12 mesin; 12–22 nozzle; 22–32 tumbukan; 32–45 oksida; 45–55 hasil",
+      "asset_ids": [
+        "de-laval-nozzle",
+        "powder-feeder",
+        "particle-impact",
+        "oxide-layer",
+        "metal-deposit"
+      ],
+      "research_gate": "Verifikasi paper Cornell dan kondisi 20 mikrometer/861 m/s/4x; bukan angka universal. Kandidat EP03 R02 terpisah.",
+      "source_leads": [
+        "https://news.cornell.edu/stories/2026/12/oxide-fragments-weaken-impact-bonded-metal-can-also-strengthen-it"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar1": 96
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-mechanical-memory",
+      "radars": [
+        1
+      ],
+      "title": "Material menyimpan informasi secara mekanis",
+      "category": "Material / komputasi",
+      "event_date": "8 Des 2026",
+      "location": "University of Michigan, AS",
+      "maturity": "Prototipe",
+      "mechanism": "Lattice bistabil menyimpan keadaan fisik; gelombang elastis membantu pengenalan pola.",
+      "why_it_matters": "Alternatif pemrosesan informasi fisik.",
+      "hook": "Bagaimana benda tanpa chip bisa menyimpan informasi lewat bentuknya?",
+      "animation_beats": "0–5 lattice; 5–15 bistabil; 15–28 tulis pola; 28–42 gelombang; 42–55 pembacaan",
+      "asset_ids": [
+        "bistable-cell",
+        "lattice-grid",
+        "elastic-wave"
+      ],
+      "research_gate": "Periksa ukuran 33x33 cm, 11x11 sel dan batas demonstrasi; aplikasi jembatan spekulatif.",
+      "source_leads": [
+        "https://doi.org/10.1126/sciadv.aeh9320"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar1": 86
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-linghang-tbm",
+      "radars": [
+        2
+      ],
+      "title": "TBM Linghang menembus terowongan Yangtze",
+      "category": "Konstruksi / megastruktur",
+      "event_date": "10 Des 2026",
+      "location": "Tiongkok",
+      "maturity": "Penggalian selesai",
+      "mechanism": "Slurry shield menyeimbangkan tekanan; cutter menggali, slurry mengangkut, jack mendorong, segmen beton dipasang.",
+      "why_it_matters": "Konektivitas kereta cepat di bawah sungai.",
+      "hook": "Bagaimana mesin 4.000 ton menggali di bawah sungai tanpa membanjiri terowongan?",
+      "animation_beats": "0–5 skala; 5–16 sungai; 16–30 slurry; 30–45 lining; 45–58 breakthrough",
+      "asset_ids": [
+        "tbm-shield",
+        "slurry-loop",
+        "hydraulic-jack",
+        "precast-lining"
+      ],
+      "research_gate": "Verifikasi 15,4 m, 13,2 km, 0,9 MPa; bukan jalur beroperasi.",
+      "source_leads": [
+        "https://www.xinhuanet.com/tech/20261210/d7a42e7f1195448ebf374f7ce37baa28/c.html",
+        "https://news.rthk.hk/rthk/en/component/k2/1881007-20261210.htm",
+        "https://tunnel.ita-aites.org/en/how-to-go-underground/construction-methods/mechanized-tunnelling/slurry-shield"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar2": 23
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-carpet-concrete",
+      "radars": [
+        2
+      ],
+      "title": "Serat karpet bekas memperkuat beton",
+      "category": "Material / daur ulang",
+      "event_date": "7 Des 2026",
+      "location": "Geelong, Australia",
+      "maturity": "Uji lapangan",
+      "mechanism": "Serat diproses dan dicampur beton; fiber bridging membantu menghambat bukaan retak.",
+      "why_it_matters": "Potensi mengurangi limbah tekstil dan meningkatkan durabilitas.",
+      "hook": "Jangan buang karpet bekas—seratnya bisa membantu beton menahan retakan.",
+      "animation_beats": "0–5 limbah; 5–15 proses; 15–25 cor; 25–42 macro retak; 42–52 trotoar",
+      "asset_ids": [
+        "carpet-fiber",
+        "concrete-mixer",
+        "crack-bridging",
+        "footpath"
+      ],
+      "research_gate": "Konfirmasi panjang/komposisi serat dan uji -34%/+40%; hasil lab bukan kinerja jangka panjang.",
+      "source_leads": [
+        "https://www.rmit.edu.au/news/all-news/2026/dec/carpet-concrete-geelong",
+        "https://concreteinstitute.com.au/world-first-concrete-trial-underfoot",
+        "https://link.springer.com/article/10.1186/s40069-025-00867-0"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar2": 24
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-formosa-hdd",
+      "radars": [
+        2
+      ],
+      "title": "Kabel bawah pantai tanpa parit terbuka",
+      "category": "Konstruksi / utilitas",
+      "event_date": "9 Des 2026 pengumuman",
+      "location": "Miaoli, Taiwan",
+      "maturity": "Saluran selesai",
+      "mechanism": "Pilot bore terarah, reaming, pullback pipa, kabel dipasang kemudian.",
+      "why_it_matters": "Mengurangi kebutuhan galian terbuka di pesisir.",
+      "hook": "Bagaimana kabel dari laut menyeberang ke daratan tanpa membongkar pantai?",
+      "animation_beats": "0–6 pantai; 6–13 rig; 13–26 lintasan; 26–40 reaming/pullback; 40–50 kabel",
+      "asset_ids": [
+        "hdd-rig",
+        "steerable-bore",
+        "reamer",
+        "cable-duct",
+        "coastal-cutaway"
+      ],
+      "research_gate": "Verifikasi lintasan, kedalaman 28 m dan panjang gabungan; bukan kabel sudah beroperasi.",
+      "source_leads": [
+        "https://ocean-energyresources.com/2026/12/09/formosa-4-completes-hdd-work-for-cable-landfall/",
+        "https://www.offshorewind.biz/2026/12/10/overall-construction-progress-on-formosa-4-reaches-30-pct-cable-landfall-drilling-completed"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar2": 23
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-sanshandao-wind",
+      "radars": [
+        2
+      ],
+      "title": "Merakit turbin angin jauh dari pantai",
+      "category": "Konstruksi / energi",
+      "event_date": "6 Des kejadian; 7 & 10 Des laporan",
+      "location": "Guangdong, Tiongkok",
+      "maturity": "Konstruksi",
+      "mechanism": "Fondasi tetap menyalurkan beban ke dasar laut; crane merakit menara, nacelle, bilah. Floating menggunakan daya apung dan tambat.",
+      "why_it_matters": "Pemanfaatan angin jauh dari pantai.",
+      "hook": "Bagaimana crane merakit turbin raksasa di tengah ombak?",
+      "animation_beats": "0–7 kapal; 7–17 fondasi; 17–30 menara; 30–44 bilah; 44–58 floating vs fixed",
+      "asset_ids": [
+        "offshore-crane",
+        "wind-turbine",
+        "fixed-foundation",
+        "floating-platform",
+        "mooring"
+      ],
+      "research_gate": "Verifikasi kapal dan metode pemasangan; unit floating masih rencana.",
+      "source_leads": [
+        "https://en.gdfao.gov.cn/2026-12/07/c_1234919.htm",
+        "https://www.offshorewind.biz/2026/12/10/first-turbine-installed-at-chinas-farthest-offshore-wind-project-under-construction"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {},
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-plasma-crystal",
+      "radars": [
+        2
+      ],
+      "title": "Plasma mengendalikan bentuk kristal",
+      "category": "Material / manufaktur",
+      "event_date": "8 Des paper; 9 Des rilis",
+      "location": "Jepang",
+      "maturity": "Laboratorium",
+      "mechanism": "Tetesan mannitol terpapar plasma nontermal; spesies reaktif dan elektrostatik berpotensi memengaruhi nukleasi dan polimorf.",
+      "why_it_matters": "Pengendalian polimorf material kristalin.",
+      "hook": "Bagaimana molekul yang sama menghasilkan kristal berbeda dengan plasma?",
+      "animation_beats": "0–6 kristal; 6–16 molekul; 16–30 plasma; 30–43 nukleasi; 43–50 hasil",
+      "asset_ids": [
+        "plasma-nozzle",
+        "droplet",
+        "crystal-lattice",
+        "nucleation"
+      ],
+      "research_gate": "Verifikasi kondisi ~95% fase delta dan mekanisme; bukan produksi obat.",
+      "source_leads": [
+        "https://www.nature.com/articles/s43246-026-01409-1",
+        "https://www.tohoku.ac.jp/japanese/2026/12/press20261209-01-plasma.html"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {},
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-slap-hydrogel",
+      "radars": [
+        2
+      ],
+      "title": "Mencetak hidrogel dengan cetakan sementara",
+      "category": "Manufaktur / material lunak",
+      "event_date": "Edisi Des 2026; laporan 9 Des",
+      "location": "Minnesota, AS",
+      "maturity": "Proof of concept",
+      "mechanism": "Cetak pola sementara, isi prekursor, ikatan silang, hilangkan cetakan.",
+      "why_it_matters": "Membuat bentuk gel lunak yang sulit dicetak langsung.",
+      "hook": "Bagaimana mencetak material yang terlalu lunak untuk mempertahankan bentuknya?",
+      "animation_beats": "0–6 gel runtuh; 6–17 cetakan; 17–27 pengisian; 27–40 crosslink/lepas; 40–48 reveal",
+      "asset_ids": [
+        "extrusion-printer",
+        "sacrificial-mold",
+        "hydrogel",
+        "soft-device"
+      ],
+      "research_gate": "Tanggal online pertama belum pasti; cek kondisi klaim 10x; bukan implan disetujui.",
+      "source_leads": [
+        "https://doi.org/10.1016/j.eml.2026.102544",
+        "https://experts.umn.edu/en/publications/3d-printed-functional-hydrogel-devices-via-sacrificial-layer-assi/"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {},
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-suparma-reject",
+      "radars": [
+        3
+      ],
+      "title": "Mesin pengolah limbah pabrik kertas Suparma",
+      "category": "Manufaktur / daur ulang",
+      "event_date": "11 Des pengumuman start-up",
+      "location": "Surabaya, Indonesia",
+      "maturity": "Start-up industri",
+      "mechanism": "Pulper memisahkan serat; ReCo screw press mengurangi air; ADuro P mencacah dengan pendorong hidrolik dan rotor; pemisahan lanjutan.",
+      "why_it_matters": "Mengurangi volume/berat reject dan membuka peluang pemulihan material.",
+      "hook": "Kardus bisa didaur ulang, tapi ke mana plastik dan sampah yang ikut masuk?",
+      "animation_beats": "0–5 kardus; 5–15 pulper; 15–28 screw press; 28–43 shredder; 43–56 lini",
+      "asset_ids": [
+        "drum-pulper",
+        "conveyor",
+        "screw-press",
+        "perforated-screen",
+        "hydraulic-pusher",
+        "shredder-rotor",
+        "metal-separation"
+      ],
+      "research_gate": "Konfirmasi urutan aktual, varian mesin, kapasitas desain 210 ton/hari bukan throughput audit.",
+      "source_leads": [
+        "https://www.andritz.com/newsroom-en/recycling/2026-12-11-suparma",
+        "https://www.paperfirst.info/suparma-successfully-starts-up-andritz-coarse-reject-treatment-system-in-indonesia/",
+        "https://www.andritz.com/products-en/newsroom/recycling/reject-compactor-reco",
+        "https://www.andritz.com/products-en/careers/recycling/aduro-p-shredder"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar3": 24
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-teupin-mane",
+      "radars": [
+        3
+      ],
+      "title": "Membangun kembali Jembatan Teupin Mane",
+      "category": "Konstruksi / Indonesia",
+      "event_date": "11 Des update",
+      "location": "Bireuen, Aceh",
+      "maturity": "Finishing",
+      "mechanism": "Bor fondasi, pasang cage dan cor, bangun penyangga, rakit truss; pelindung erosi sekitar pangkal.",
+      "why_it_matters": "Memulihkan konektivitas dan melindungi fondasi.",
+      "hook": "Mengapa membangun ulang jembatan perlu melindungi bagian yang tersembunyi di bawah sungai?",
+      "animation_beats": "0–6 sungai; 6–14 fondasi; 14–29 bored pile; 29–43 truss; 43–58 erosi",
+      "asset_ids": [
+        "bored-pile",
+        "rebar-cage",
+        "steel-truss",
+        "riverbed",
+        "scour-protection"
+      ],
+      "research_gate": "Laporan progres 95–96% vs 100%; verifikasi gambar dan status pembukaan; jangan klaim tahan banjir mutlak.",
+      "source_leads": [
+        "https://www.antaranews.com/berita/5915267/jembatan-teupin-mane-aceh-selesai-akhir-desember-dibuka-untuk-umum",
+        "https://binamarga.pu.go.id/balai-aceh/berita/pembangunan-jembatan-teupin-mane-ditargetkan-rampung-agustus-2026",
+        "https://www.ajnn.net/news/ditinggikan-1-5-meter-jembatan-teupin-mane-ditargetkan-berfungsi-akhir-desember/index.html"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {
+        "radar3": 22
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-methanol-membrane",
+      "radars": [
+        3
+      ],
+      "title": "Reaktor metanol dengan pemisahan air",
+      "category": "Manufaktur / kimia",
+      "event_date": "11 Des paper",
+      "location": "Korea Selatan",
+      "maturity": "Riset reaktor",
+      "mechanism": "CO2 dan H2 bereaksi dengan katalis; membran serat berongga memisahkan air dan mendorong pembentukan metanol.",
+      "why_it_matters": "Potensi meningkatkan produktivitas pemanfaatan CO2.",
+      "hook": "Kenapa membuang air saat reaksi berlangsung bisa meningkatkan produksi metanol?",
+      "animation_beats": "0–7 molekul; 7–18 reaktor; 18–33 bundel; 33–43 pemisahan; 43–50 hasil",
+      "asset_ids": [
+        "membrane-reactor",
+        "hollow-fiber",
+        "catalyst-bed",
+        "molecular-flow"
+      ],
+      "research_gate": "Cek kondisi 126 vs 219 g/kg katalis/jam; dampak lingkungan bergantung sumber H2/energi.",
+      "source_leads": [
+        "https://www.nature.com/articles/s41467-026-80449-0"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {},
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-battery-geometry",
+      "radars": [
+        3
+      ],
+      "title": "Geometri partikel elektroda baterai",
+      "category": "Material / energi",
+      "event_date": "10 Des paper dan rilis",
+      "location": "Swiss",
+      "maturity": "Riset dasar",
+      "mechanism": "Pola mikro V2O5 dibuat dengan focused ion beam; sinar-X mengamati distribusi litium dan tegangan akibat perubahan volume.",
+      "why_it_matters": "Pendekatan desain elektroda untuk mengurangi degradasi.",
+      "hook": "Bagaimana bentuk partikel bisa membantu merancang baterai lebih awet?",
+      "animation_beats": "0–5 baterai; 5–17 elektroda; 17–29 gradien; 29–40 pola; 40–52 banding",
+      "asset_ids": [
+        "battery-cell",
+        "electrode-particle",
+        "ion-distribution",
+        "micro-pattern"
+      ],
+      "research_gate": "Verifikasi pola, kondisi sampel dan hubungan tegangan; belum bukti umur baterai komersial.",
+      "source_leads": [
+        "https://www.psi.ch/en/news/media-releases/shaping-up-batteries",
+        "https://doi.org/10.1016/j.chempr.2026.103289"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {},
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-soft-robot-circuit",
+      "radars": [
+        3
+      ],
+      "title": "Mencetak elektronik di permukaan robot lunak",
+      "category": "Manufaktur / robotika",
+      "event_date": "5 Des paper",
+      "location": "Korea Selatan",
+      "maturity": "Proof of concept",
+      "mechanism": "Tinta partikel logam cair dideposit pada permukaan melengkung; kecepatan nozzle disesuaikan kemiringan; integrasi sensor.",
+      "why_it_matters": "Elektronik fleksibel mengikuti bentuk kompleks.",
+      "hook": "Bagaimana printer menggambar sirkuit pada robot yang bisa ditekuk?",
+      "animation_beats": "0–6 robot; 6–15 sirkuit kaku; 15–30 nozzle; 30–43 curved tracking; 43–54 sensor",
+      "asset_ids": [
+        "soft-robot",
+        "liquid-metal-ink",
+        "conformal-nozzle",
+        "stretchable-circuit"
+      ],
+      "research_gate": "Cek kondisi 60 derajat dan 1200% pada konduktor, bukan seluruh robot.",
+      "source_leads": [
+        "https://www.nature.com/articles/s41467-026-79808-8"
+      ],
+      "source_status": "archived_from_briefing_not_reverified",
+      "editorial_scores": {},
+      "status": "research_candidate",
+      "production_approval": false
+    }
+  ]
+}

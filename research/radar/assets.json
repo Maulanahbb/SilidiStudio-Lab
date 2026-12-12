@@ -1,0 +1,551 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "barrier-coating",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-paper-bottle"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "battery-cell",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-battery-geometry"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bistable-cell",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-mechanical-memory"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bored-pile",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-teupin-mane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "cable-duct",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-formosa-hdd"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "carpet-fiber",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-carpet-concrete"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "catalyst-bed",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-methanol-membrane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "closure-segment",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-tran-hung-dao"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "coastal-cutaway",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-formosa-hdd"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "concrete-mixer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-carpet-concrete"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "conformal-nozzle",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-soft-robot-circuit"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "conveyor",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "crack-bridging",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-carpet-concrete"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "crane-rig",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-tran-hung-dao"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "crystal-lattice",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-plasma-crystal"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "de-laval-nozzle",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-cold-spray"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "disc-cutter",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-accessible-cutterhead"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "droplet",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-plasma-crystal"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "drum-pulper",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "elastic-wave",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-mechanical-memory"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "electrode-particle",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-battery-geometry"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "extrusion-printer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-slap-hydrogel"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "fixed-foundation",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sanshandao-wind"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "floating-platform",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sanshandao-wind"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "footpath",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-carpet-concrete"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "hdd-rig",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-formosa-hdd"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "hollow-fiber",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-methanol-membrane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "hydraulic-jack",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-linghang-tbm"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "hydraulic-pusher",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "hydrogel",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-slap-hydrogel"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "ion-distribution",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-battery-geometry"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "lattice-grid",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-mechanical-memory"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "liquid-metal-ink",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-soft-robot-circuit"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "membrane-reactor",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-methanol-membrane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "metal-deposit",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-cold-spray"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "metal-separation",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "micro-pattern",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-battery-geometry"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "micro-porosity",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-paper-bottle"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "molecular-flow",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-methanol-membrane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "mooring",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sanshandao-wind"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "nucleation",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-plasma-crystal"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "offshore-crane",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sanshandao-wind"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "oxide-layer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-cold-spray"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "paper-shell",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-paper-bottle"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "particle-impact",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-cold-spray"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "perforated-screen",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "plasma-nozzle",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-plasma-crystal"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "powder-feeder",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-cold-spray"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "precast-lining",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-accessible-cutterhead",
+        "RADAR-linghang-tbm"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "reamer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-formosa-hdd"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rebar-cage",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-teupin-mane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "riverbed",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-teupin-mane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "sacrificial-mold",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-slap-hydrogel"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "scour-protection",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-teupin-mane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "screw-press",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "sealed-service-chamber",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-accessible-cutterhead"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "shredder-rotor",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-suparma-reject"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "slurry-loop",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-linghang-tbm"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "soft-device",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-slap-hydrogel"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "soft-robot",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-soft-robot-circuit"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "steel-arch",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-tran-hung-dao"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "steel-truss",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-teupin-mane"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "steerable-bore",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-formosa-hdd"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "stretchable-circuit",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-soft-robot-circuit"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "tbm-shield",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-accessible-cutterhead",
+        "RADAR-linghang-tbm"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "thermal-expansion",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-tran-hung-dao"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "water-droplets",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-paper-bottle"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "wind-turbine",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sanshandao-wind"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    }
+  ]
+}
