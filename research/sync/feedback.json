@@ -5,7 +5,7 @@
       "id": "EP002-R10-gasket-edge",
       "episode": "MADEVERSE-002",
       "candidate": "R10",
-      "status": "open_at_recorded_commit",
+      "status": "open_candidate_test_requested",
       "source_path": "episodes/EP002-tunnel/episode.json",
       "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
       "observation": "Fine transient stripe pattern at gasket edge in decoded sampled frames 2247–2249 and 2746–2748, especially 2248 and 2747. Manifest says cause not confirmed; R11 proof candidate exists.",
@@ -14,7 +14,93 @@
         "qa-gasket",
         "cam-orbit"
       ],
-      "resolution": "pending production evidence; reread latest manifest before acting",
+      "resolution": "Open: R11 geometry/infographic proof reviewed; joint temporal regression, pressure within tolerance. R12 controlled guide-mesh experiment requested; see EP002-R11-joint-regression. Cause still unconfirmed.",
+      "owner": "production",
+      "auto_apply": false,
+      "latest_evidence": {
+        "knowledge_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
+        "run_id": 48907416413,
+        "source_commit": "15a6f2f1a2aca4e11b6a31379f4b7ba03270c865"
+      }
+    },
+    {
+      "id": "EP002-R11-joint-regression",
+      "episode": "MADEVERSE-002",
+      "candidate": "R11",
+      "status": "open_candidate_test_requested",
+      "source_path": "episodes/EP002-tunnel/episode.json",
+      "source_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
+      "observation": "Worst R11 local triplet 2263-2265 (center 2264) lies around marker/card and adjacent seal; sampled R10 hotspot 2247-2249 shows thin transient stripe near seal; R11 changes geometry and graphic styling together. Root cause not isolated.",
+      "evidence": {
+        "run_id": 48907416413,
+        "artifact_id": 16587283853,
+        "sha256": "594a3cac0230d45fbe433a78a289cc5ecafde2b53072da17bb7781b09fcd1404",
+        "logical_start": 2216,
+        "frames": 80,
+        "mean_ratio_to_r10": 1.159278508101498,
+        "p95_ratio_to_r10": 1.3611747552593203,
+        "first_frame_gate": true,
+        "local_regression": true
+      },
+      "research_question": "Can a separate guide-ring mesh, contact-face depth, or changed marker/leader raster explain this local regression? Propose one-variable tests with identical logical windows and stable camera/audio.",
+      "linked_reference_ids": [
+        "qa-gasket",
+        "vfx-callout",
+        "tech-procedural",
+        "cam-orbit"
+      ],
+      "resolution": "R12 controlled omission of decorative guide mesh, compare exact R10 and R11 windows; other tests deferred until evidence.",
+      "owner": "production",
+      "auto_apply": false
+    },
+    {
+      "id": "EP002-R11-pressure-tail",
+      "episode": "MADEVERSE-002",
+      "candidate": "R11",
+      "status": "open_monitor_regression",
+      "source_path": "episodes/EP002-tunnel/episode.json",
+      "source_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
+      "observation": "Pressure macro window passes existing local tolerance, mean -0.62% but p95 +11.05% against R10. Sampled hotspots need visual review, not automatic clearance.",
+      "evidence": {
+        "run_id": 48907416413,
+        "artifact_id": 16588637541,
+        "sha256": "af28707b597d64ab7fc2661219516883d2a88a1574ddc232bc04c672fc0481ed",
+        "logical_start": 2714,
+        "frames": 80,
+        "mean_ratio_to_r10": 0.9937807722207824,
+        "p95_ratio_to_r10": 1.1104713925872616
+      },
+      "research_question": "How can we separate genuine narrow edge shimmer from motion-compensation error and retain readable seal compression and flow?",
+      "linked_reference_ids": [
+        "qa-gasket",
+        "cam-industrial-light"
+      ],
+      "resolution": "Macro R11 geometry unchanged by R12 guide trial; review pressure window before full candidate.",
+      "owner": "production",
+      "auto_apply": false
+    },
+    {
+      "id": "EP002-R11-opening-alignment",
+      "episode": "MADEVERSE-002",
+      "candidate": "R11",
+      "status": "open_editorial_validation",
+      "source_path": "episodes/EP002-tunnel/candidates/R11/editorial-beats.ts",
+      "source_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
+      "observation": "Opening transition at frame 250 is expressly an editorial estimate; R11 hook-reveal 96-frame clip passed head gate, but frozen narration has not been word-aligned or listened to in this check.",
+      "evidence": {
+        "run_id": 48907416413,
+        "artifact_id": 16588075508,
+        "sha256": "bf98b6dae83ce088ed14037e6e693efd7f15ae57cae4da599877b50b00f6fa4c",
+        "logical_start": 242,
+        "frames": 96
+      },
+      "research_question": "Find a reproducible word/phrase-alignment and actual audiovisual review method for action-first opening without changing frozen F1 audio.",
+      "linked_reference_ids": [
+        "edit-action-first",
+        "audio-f1",
+        "edit-scale-reveal"
+      ],
+      "resolution": "Defer timing edit until measured phrase alignment; retain R11 editorial candidate.",
       "owner": "production",
       "auto_apply": false
     }
