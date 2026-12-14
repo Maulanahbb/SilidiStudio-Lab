@@ -139,7 +139,7 @@
       "id": "EP003-R02-visual-depth",
       "episode": "MADEVERSE-003",
       "candidate": "R02",
-      "status": "open_preproduction_design",
+      "status": "candidate_implemented_pending_test",
       "source_path": "episodes/EP003-coldspray/candidates/R02/README.md",
       "source_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
       "observation": "Existing 4s micro proof independently verified, but sampled frames depict simplified sphere/flat substrate and old episode badge. New director needs industrial context, macro scale continuity, richer material/contact detail, measured VO and minimal header.",
@@ -159,9 +159,14 @@
         "tech-procedural",
         "audio-f1"
       ],
-      "resolution": "Preproduction v1 written; assets, measured VO and representative real-motion proofs pending.",
+      "resolution": "R03 source implements original industrial flange, robot and nozzle, macro impact, buildup, oxide and laboratory comparison, minimal header and measured F1 pipeline. Actual native proofs requested; no visual improvement claimed yet.",
       "owner": "production",
-      "auto_apply": false
+      "auto_apply": false,
+      "latest_evidence": {
+        "source_path": "episodes/EP003-coldspray/candidates/R03/",
+        "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
+        "workflow": ".github/workflows/madeverse-ep003-r03-proof.yml"
+      }
     }
   ]
 }

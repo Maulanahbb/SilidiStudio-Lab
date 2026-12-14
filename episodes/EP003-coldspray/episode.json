@@ -4,7 +4,7 @@
   "production_id": "EP003-coldspray",
   "episode_number": 3,
   "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
-  "status": "preproduction_director_v1_ready_pending_measured_vo_and_assets",
+  "status": "r03_candidate_source_workflow_requested",
   "selected_by": "Production selected existing Cold Spray candidate in response to Maul's next episode request 2026-12-14",
   "language": "id",
   "channel_id": null,
@@ -44,9 +44,51 @@
   "nominal_duration_seconds": 55.5,
   "nominal_frames": 3330,
   "measured_frames": null,
-  "voice_status": "not_generated",
-  "full_renderer_status": "not_built",
-  "render_status": "not_requested_for_full_episode",
+  "voice_status": "generation_requested",
+  "full_renderer_status": "candidate_source_implemented_unvalidated",
+  "render_status": "proof_requested_not_full_episode",
   "editorial_approval": "not approved",
-  "publication_status": "not_published"
+  "publication_status": "not_published",
+  "r03": {
+    "id": "R03",
+    "status": "source_implemented_workflow_requested",
+    "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
+    "knowledge_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
+    "path": "episodes/EP003-coldspray/candidates/R03/",
+    "workflow": ".github/workflows/madeverse-ep003-r03-proof.yml",
+    "director": "episodes/EP003-coldspray/preproduction/v1/director-plan.json",
+    "shots_implemented": 16,
+    "measured_timeline": null,
+    "voice_status": "generation_requested",
+    "asset_status": "blender_generation_requested",
+    "proof_windows": [
+      "opening",
+      "nozzle",
+      "impact",
+      "buildup",
+      "oxide",
+      "lab-result"
+    ],
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ]
+    },
+    "full_render_status": "not_requested_pending_actual_proof_review",
+    "approval": "not approved",
+    "header": {
+      "only": [
+        "logo",
+        "MADEVERSE"
+      ],
+      "source": "brand/candidates/header-v1",
+      "official_logo_verified": false,
+      "actual_render_verified": false
+    },
+    "limits": "Source implementation only until CI completes; ASR and analytic checks then actual motion and audio review."
+  }
 }

@@ -34,3 +34,6 @@ Lihat PRODUCTION.md untuk preview dan render. Selalu gunakan props hasil prepare
 
 ## 14 Desember — berikutnya
 EP002 R12 joint gate masih gagal; jangan anggap final. EP003 Cold Spray masuk preproduction, baca `episodes/EP003-coldspray/episode.json` dan `preproduction/v1/director.md`. Untuk kandidat baru gunakan header minimal (logo + MADEVERSE saja), lihat `brand/candidates/header-v1/manifest.json`. Tidak ada perubahan master historis atau engine. Baca registry untuk nomor slot berikutnya.
+
+## Episode 03 R03 production
+Candidate adapter and native proof workflow prepared from director v1. Check `episodes/EP003-coldspray/episode.json` and the R03 workflow before claiming measured voice, assets, or rendered MP4. Minimal header implemented in candidate; official logo and visual QA pending. EP002 remains a separate unresolved candidate.

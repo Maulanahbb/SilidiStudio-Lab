@@ -1,0 +1,29 @@
+{
+  "knowledge_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
+  "director": "episodes/EP003-coldspray/preproduction/v1/director-plan.json",
+  "reference_ids": [
+    "edit-action-first",
+    "edit-scale-reveal",
+    "cam-orbit",
+    "cam-industrial-light",
+    "vfx-exploded",
+    "vfx-callout",
+    "audio-f1",
+    "tech-procedural",
+    "qa-gasket"
+  ],
+  "scope": "candidate implementation only",
+  "feedback_ids": [
+    "EP003-R02-visual-depth",
+    "EP002-R11-opening-alignment",
+    "EP002-R11-joint-regression"
+  ],
+  "actual_render": "requested; proof results pending",
+  "full_render": "pending real visual review",
+  "preserve": [
+    "engine/",
+    "episodes/EP001-crane/",
+    "episodes/EP002-tunnel/",
+    "episodes/EP003-coldspray/candidates/R02/"
+  ]
+}

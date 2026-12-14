@@ -12,9 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "EP003 generate and listen to F1 by beat; measure phrase timeline; build episode-specific asset and motion adapter from director v1; integrate minimal header in candidate.",
-    "EP002 R12 joint remains failed; preserve R10 and all proofs. Investigate overlay/contact depth separately; review R12 actual video and record evidence before another full render.",
-    "No automatic promotion or publication."
+    "Verify R03 actual F1 timings, ASR evidence, Blender asset and typecheck/analytic gates",
+    "Review six native proof clips with voice and local temporal evidence; correct defects before full candidate render",
+    "Keep EP002 R12 open for separate joint diagnosis; preserve all approved masters"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -577,7 +577,7 @@
     "note": "Shared Git data, not automatic room invocation."
   },
   "ep003_preproduction": {
-    "status": "preproduction_director_v1_ready_pending_measured_vo_and_assets",
+    "status": "r03_candidate_source_workflow_requested",
     "path": "episodes/EP003-coldspray/episode.json",
     "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
     "knowledge_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
@@ -609,5 +609,48 @@
     "official_logo_verified": false,
     "applies_to": "next episode and later EP002 derivative; no old master mutation"
   },
-  "parallel_preproduction_episode": "MADEVERSE-003"
+  "parallel_preproduction_episode": "MADEVERSE-003",
+  "ep003_r03": {
+    "id": "R03",
+    "status": "source_implemented_workflow_requested",
+    "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
+    "knowledge_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
+    "path": "episodes/EP003-coldspray/candidates/R03/",
+    "workflow": ".github/workflows/madeverse-ep003-r03-proof.yml",
+    "director": "episodes/EP003-coldspray/preproduction/v1/director-plan.json",
+    "shots_implemented": 16,
+    "measured_timeline": null,
+    "voice_status": "generation_requested",
+    "asset_status": "blender_generation_requested",
+    "proof_windows": [
+      "opening",
+      "nozzle",
+      "impact",
+      "buildup",
+      "oxide",
+      "lab-result"
+    ],
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ]
+    },
+    "full_render_status": "not_requested_pending_actual_proof_review",
+    "approval": "not approved",
+    "header": {
+      "only": [
+        "logo",
+        "MADEVERSE"
+      ],
+      "source": "brand/candidates/header-v1",
+      "official_logo_verified": false,
+      "actual_render_verified": false
+    },
+    "limits": "Source implementation only until CI completes; ASR and analytic checks then actual motion and audio review."
+  },
+  "parallel_production_episode": "MADEVERSE-003"
 }
