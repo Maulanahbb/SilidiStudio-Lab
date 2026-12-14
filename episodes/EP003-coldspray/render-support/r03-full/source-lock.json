@@ -1,0 +1,102 @@
+{
+  "proof_source": "f21966378095e1665145e55dd384ef7c54cb9206",
+  "proof_run": 49316596646,
+  "files": [
+    {
+      "path": "brand/candidates/header-v1/BrandHeader.tsx",
+      "sha": "3a91408cbe7020803e604cb76f520c9ba86a6a56"
+    },
+    {
+      "path": "brand/candidates/header-v1/README.md",
+      "sha": "245ab15825d6528eb18fdd02a456a90812422a00"
+    },
+    {
+      "path": "brand/candidates/header-v1/manifest.json",
+      "sha": "741d3f81a7430e67ffc0e6f704e6f9a9deba29b9"
+    },
+    {
+      "path": "brand/candidates/header-v1/mark.webp",
+      "sha": "c138852b454a1a81a3d6af1da61aa0a2b9112fda"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/README.md",
+      "sha": "f4c3e97b533b018e97e4ba1007274d4c8fac5b0e"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/build-assets.py",
+      "sha": "31396c9a3c4196e173c943d17d4ed1823e75faba"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/camera-qa.ts",
+      "sha": "1a1361cdc33ac552ab9bc0d33e6acd0364e3dd5b"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/index.tsx",
+      "sha": "86124582089924ad134752b5958f65a5280840c9"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/knowledge-sync.json",
+      "sha": "7f4075324de3ef30d578d00fef0fddae1dac8c0f"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/model.ts",
+      "sha": "0a1f96929ced3f2dcf9bcbce0b84f2ec91c7c87a"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/overlay.tsx",
+      "sha": "0944c10befac85fe54208b4f406b3493b1527c1d"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/qa.ts",
+      "sha": "e78f9f06c517f17ca041bf446b8fafa0e58a5987"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/render_native.py",
+      "sha": "ee0727e703f4e03e450881f59874aa27a8be6738"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/stage.sh",
+      "sha": "14163e413fc7d455d2f6e3e84b761e0a3ea96828"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/temporal_scan.py",
+      "sha": "cc1e848ae4a9fc1182da62bbcf08820e37cac1da"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/voice.py",
+      "sha": "162d5fe11652b5382137ec9a6293ed7d1aaa9d61"
+    },
+    {
+      "path": "episodes/EP003-coldspray/candidates/R03/world.tsx",
+      "sha": "3d7945685c2976a808eec8aa710a12fdd48749f3"
+    },
+    {
+      "path": "episodes/EP003-coldspray/preproduction/v1/assets.json",
+      "sha": "7e8b4b6122f9302a871d3f05834328e442dcbd91"
+    },
+    {
+      "path": "episodes/EP003-coldspray/preproduction/v1/director-plan.json",
+      "sha": "d3a28898a9934e7e9d8de8be0e96d9f14e529113"
+    },
+    {
+      "path": "episodes/EP003-coldspray/preproduction/v1/director.md",
+      "sha": "4c7b811ac5bf800bb7d18f648ee6a20ff8001835"
+    },
+    {
+      "path": "episodes/EP003-coldspray/preproduction/v1/knowledge-sync.json",
+      "sha": "2c4ce3de25463a5d69a1256bf1ed87079986f7b8"
+    },
+    {
+      "path": "episodes/EP003-coldspray/preproduction/v1/script.json",
+      "sha": "41b05e06e0592ec3df1abc0f302c8cd9ddc4c5b5"
+    },
+    {
+      "path": "episodes/EP003-coldspray/preproduction/v1/sources.json",
+      "sha": "df784f8e01d5bb9b11c1fe280618ea082a4c6d5d"
+    },
+    {
+      "path": "episodes/EP003-coldspray/render-support/r03-recovery/verify_voice.py",
+      "sha": "0431f6573ae8dad397c30377d43060cfcb1689b7"
+    }
+  ]
+}

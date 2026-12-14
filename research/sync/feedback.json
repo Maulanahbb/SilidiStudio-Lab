@@ -139,7 +139,7 @@
       "id": "EP003-R02-visual-depth",
       "episode": "MADEVERSE-003",
       "candidate": "R02",
-      "status": "candidate_implemented_pending_test",
+      "status": "native_proofs_reviewed_full_candidate_requested",
       "source_path": "episodes/EP003-coldspray/candidates/R02/README.md",
       "source_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
       "observation": "Existing 4s micro proof independently verified, but sampled frames depict simplified sphere/flat substrate and old episode badge. New director needs industrial context, macro scale continuity, richer material/contact detail, measured VO and minimal header.",
@@ -159,20 +159,20 @@
         "tech-procedural",
         "audio-f1"
       ],
-      "resolution": "R03 source implements original industrial flange, robot and nozzle, macro impact, buildup, oxide and laboratory comparison, minimal header and measured F1 pipeline. Actual native proofs requested; no visual improvement claimed yet.",
+      "resolution": "R03 six native motion proofs decoded and sampled: workshop, nozzle, impact, buildup, oxide and test comparison; minimal header. Full candidate requested. Material/detail and motion review still pending.",
       "owner": "production",
       "auto_apply": false,
       "latest_evidence": {
-        "source_path": "episodes/EP003-coldspray/candidates/R03/",
-        "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
-        "workflow": ".github/workflows/madeverse-ep003-r03-proof.yml"
+        "run_id": 49316596646,
+        "source_commit": "f21966378095e1665145e55dd384ef7c54cb9206",
+        "proof_frames": 752
       }
     },
     {
       "id": "EP003-R03-ASR-word-boundary",
       "episode": "MADEVERSE-003",
       "candidate": "R03",
-      "status": "open_recovery_test_requested",
+      "status": "technical_recovery_pass_editorial_review_pending",
       "source_path": "episodes/EP003-coldspray/candidates/R03/voice.py",
       "source_commit": "741e0419f01c4b9b66213175422b1d0e607a4004",
       "observation": "Raw WER gate stopped native proof because B05 ASR merged two word boundaries. B06 split antarmuka twice. All original WAVs/mix/timeline and GLB exist and hashes verified. Exact character-preserving spacing normalization passes unchanged numeric thresholds. Human audio/alignment review remains required.",
@@ -207,7 +207,38 @@
         "audio-f1",
         "edit-action-first"
       ],
-      "resolution": "Recovery workflow reuses existing audio/GLB and unchanged renderer, records both raw and normalized WER; no full episode or approval until actual motion/audio review.",
+      "resolution": "Recovery run 49316596646: prepare and all six actual motion proofs succeeded. Original audio and timing retained; two interpolated phrase boundaries and manual listening remain open.",
+      "owner": "production",
+      "auto_apply": false,
+      "latest_evidence": {
+        "run_id": 49316596646,
+        "proof_frames": 752
+      }
+    },
+    {
+      "id": "EP003-R03-buildup-local-reversal",
+      "episode": "MADEVERSE-003",
+      "candidate": "R03",
+      "status": "open_full_candidate_review",
+      "source_path": "episodes/EP003-coldspray/candidates/R03/model.ts",
+      "source_commit": "f21966378095e1665145e55dd384ef7c54cb9206",
+      "observation": "Buildup proof local p95 .2110, peak .6688 at relative frame 62 / logical 1552. Native triplet shows fast falling sphere across screen; distinguish real temporal instability from optical-flow mismatch. Flange material also appears reflective/striped in sampled opening; cause not isolated.",
+      "evidence": {
+        "run_id": 49316596646,
+        "artifact_id": 16771836121,
+        "sha256": "da61a0281ba25feaa7b359e54cb5af73e94f7faaf8967c020fd7f69de4b64cb3",
+        "logical_start": 1490,
+        "frames": 120,
+        "p95": 0.21100260416666564,
+        "peak": 0.6688368055555556
+      },
+      "research_question": "Identify stable readable staged deposition and material normal/specular treatment; evaluate fast motion with trajectory-aware temporal screen without masking defects or weakening gates.",
+      "linked_reference_ids": [
+        "tech-procedural",
+        "qa-gasket",
+        "cam-industrial-light"
+      ],
+      "resolution": "Keep verified R03 source for complete review candidate requested by Maul; inspect actual full motion and test isolated refinements only after evidence.",
       "owner": "production",
       "auto_apply": false
     }

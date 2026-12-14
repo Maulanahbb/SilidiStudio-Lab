@@ -12,9 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Verify recovery workflow prepare and six actual native proof clips; retain original ASR results",
-    "Review F1 pronunciation and two interpolated phrase boundaries; evaluate measured 63.8s vs editorial budget",
-    "Full episode render only after motion proof review; EP002 remains separate"
+    "Verify 32 native chunks and full assembly, actual temporal candidates and exact audio",
+    "Review entire R03 video and narration, including buildup hotspots, flange material and two provisional phrase boundaries",
+    "EP002 remains separate; no promotion or publication"
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -577,7 +577,7 @@
     "note": "Shared Git data, not automatic room invocation."
   },
   "ep003_preproduction": {
-    "status": "voice_and_asset_recovered_motion_proofs_requested",
+    "status": "native_proofs_verified_full_candidate_requested",
     "path": "episodes/EP003-coldspray/episode.json",
     "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
     "knowledge_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
@@ -612,7 +612,7 @@
   "parallel_preproduction_episode": "MADEVERSE-003",
   "ep003_r03": {
     "id": "R03",
-    "status": "voice_and_asset_recovered_motion_proofs_requested",
+    "status": "native_proofs_verified_full_candidate_requested",
     "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
     "knowledge_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
     "path": "episodes/EP003-coldspray/candidates/R03/",
@@ -644,7 +644,7 @@
         2880
       ]
     },
-    "full_render_status": "not_requested_pending_actual_proof_review",
+    "full_render_status": "requested",
     "approval": "not approved",
     "header": {
       "only": [
@@ -653,7 +653,7 @@
       ],
       "source": "brand/candidates/header-v1",
       "official_logo_verified": false,
-      "actual_render_verified": false
+      "actual_render_verified": true
     },
     "limits": "Source implementation only until CI completes; ASR and analytic checks then actual motion and audio review.",
     "original_run": {
@@ -683,7 +683,7 @@
       "scope": "Both artifacts downloaded independently, all listed hashes matched, AAC full decode and packet hash matched. Local re-evaluation changes only word boundaries in transcript; voice unchanged. No human listening; original two interpolated phrase boundaries remain provisional. No new R03 MP4 exists in original run."
     },
     "recovery": {
-      "status": "recovery_workflow_requested",
+      "status": "completed_success",
       "source_commit": "741e0419f01c4b9b66213175422b1d0e607a4004",
       "workflow": ".github/workflows/madeverse-ep003-r03-recovery.yml",
       "input_reuse": true,
@@ -718,6 +718,105 @@
         "scope": "Both artifacts downloaded independently, all listed hashes matched, AAC full decode and packet hash matched. Local re-evaluation changes only word boundaries in transcript; voice unchanged. No human listening; original two interpolated phrase boundaries remain provisional. No new R03 MP4 exists in original run."
       },
       "scope": "Reuse verified original F1 and GLB; unchanged R03 renderer; actual motion proof and voice review pending."
+    },
+    "proof": {
+      "run_id": 49316596646,
+      "source_commit": "f21966378095e1665145e55dd384ef7c54cb9206",
+      "input_artifact": 16766637698,
+      "status": "six_of_six_motion_proofs_passed",
+      "frames": 752,
+      "independent_checks": "All six silent MP4 SHA matched, 1080x1920/60 fps, exact frame counts and full decode. All six muxed review excerpts decoded. 18 sampled decoded frames inspected, plus buildup hotspot triplet. No listening review.",
+      "analytic": {
+        "total_frames": 3828,
+        "camera": "pass",
+        "marker_frames": 2466,
+        "arrow_frames": 678,
+        "robot_rod_sightline_candidates": 0,
+        "particle_gap_min": 0,
+        "volume_proxy_error": 1.1102230246251565e-16,
+        "declared_cuts": 12
+      },
+      "clips": [
+        {
+          "id": "opening",
+          "artifact": 16766784490,
+          "start": 8,
+          "count": 120,
+          "sha256": "288e0c99cd3a9cc9a26ea5411d577ae03f9e8b36588961c1c9be7484de4abd9a",
+          "p95": 0.038628472222222224
+        },
+        {
+          "id": "nozzle",
+          "artifact": 16768139291,
+          "start": 604,
+          "count": 120,
+          "sha256": "aba64233f7f4dedc5d6b36f2918d1ca1b814066c27043d381e26de5a046cf40a",
+          "p95": 0.07384982638888889
+        },
+        {
+          "id": "impact",
+          "artifact": 16768988164,
+          "start": 871,
+          "count": 192,
+          "sha256": "dfef40532121fd3fe2ca1ab372ee44edbfb19269d96028069c0b887f16702e0d",
+          "p95": 0.05138888888888883
+        },
+        {
+          "id": "buildup",
+          "artifact": 16771836121,
+          "start": 1490,
+          "count": 120,
+          "sha256": "da61a0281ba25feaa7b359e54cb5af73e94f7faaf8967c020fd7f69de4b64cb3",
+          "p95": 0.21100260416666564,
+          "peak": 0.6688368055555556,
+          "review": "Strong local reversal at relative frame 62, logical frame 1552. Decoded triplet shows fast falling particle translating across screen; likely motion/flow ambiguity, not proven flicker. Track full candidate and review actual motion."
+        },
+        {
+          "id": "oxide",
+          "artifact": 16772830467,
+          "start": 2610,
+          "count": 100,
+          "sha256": "40c4c428ee25578a23bb865a351d5c64e03b954a8af26c41ac97fbe2a914e048",
+          "p95": 0.012065972222222178
+        },
+        {
+          "id": "lab-result",
+          "artifact": 16771735937,
+          "start": 3017,
+          "count": 100,
+          "sha256": "cd5a8021b7aaecfa2b8a35b1cd38f8802e1ddcee4cb1ea7c20917627e1dae31c",
+          "p95": 0
+        }
+      ],
+      "editorial_notes": [
+        "Minimal header rendered in sampled frames, provisional logo not verified official.",
+        "Flange looks very reflective with striped specular facets; investigate mesh normals/material in future controlled test if actual playback objection.",
+        "Micro approach starts near edge of frame, deposit remains illustrative discrete flattened particles; not a validated materials simulation.",
+        "Two phrase boundaries interpolated; manual voice sync review remains pending."
+      ],
+      "decision": "Maul requests one full episode. Render exact proofed source as review candidate; no source edits/promotion or claim editorial pass."
+    },
+    "full_candidate": {
+      "status": "full_candidate_requested",
+      "source_commit": "f21966378095e1665145e55dd384ef7c54cb9206",
+      "input_run": 49316596646,
+      "input_artifact": 16766637698,
+      "frames": 3828,
+      "duration_seconds": 63.8,
+      "shot_count": 16,
+      "chunk_count": 32,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ],
+      "audio_packet_sha256": "d2c04f72408065e515765d47059dfff1385ed87c03a1c818761d831151b8bb6d",
+      "workflow": ".github/workflows/madeverse-ep003-r03-full.yml",
+      "source_lock": "episodes/EP003-coldspray/render-support/r03-full/source-lock.json",
+      "approval": "not approved",
+      "publication": "not published"
     }
   },
   "parallel_production_episode": "MADEVERSE-003"

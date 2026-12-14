@@ -1,0 +1,127 @@
+name: MADEVERSE - EP003 R03 complete native candidate
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - '.github/workflows/madeverse-ep003-r03-full.yml'
+      - 'episodes/EP003-coldspray/render-support/r03-full/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep003-r03-full-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore exact successful proof inputs and verify protected source
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download 49316596646 --name madeverse-ep003-r03-recovery-input --dir ep003-input
+          python3 episodes/EP003-coldspray/render-support/r03-full/verify_full.py
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python3 episodes/EP003-coldspray/render-support/r03-recovery/verify_voice.py ep003-input
+          bash episodes/EP003-coldspray/candidates/R03/stage.sh
+      - id: matrix
+        run: echo "matrix=$(cat ep003-input/full-matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: madeverse-ep003-r03-full-input
+          path: ep003-input/
+          retention-days: 7
+          if-no-files-found: error
+  chunk:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore exact measured inputs and build
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep003-r03-full-input --dir ep003-input
+          python3 episodes/EP003-coldspray/render-support/r03-full/verify_full.py
+          bash episodes/EP003-coldspray/candidates/R03/stage.sh
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - name: Ensure pinned renderer browser
+        run: |
+          set -euo pipefail
+          cd engine/remotion
+          for attempt in 1 2 3; do
+            if npx --no-install remotion browser ensure; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Render exact native logical window
+        run: |
+          set -euo pipefail
+          mkdir -p native-chunk
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP003-coldspray/candidates/R03/render_native.py" --props "$GITHUB_WORKSPACE/ep003-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/native-chunk/$ID.mp4" </dev/null
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep003-r03-full-chunk-${{ matrix.id }}
+          path: native-chunk/
+          retention-days: 7
+          if-no-files-found: warn
+  assemble:
+    needs: [prepare,chunk]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify native video, exact audio and full temporal evidence
+        run: |
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep003-r03-full-input --dir ep003-input
+          python3 episodes/EP003-coldspray/render-support/r03-full/verify_full.py
+          (cd ep003-input && sha256sum -c voice.sha256 && sha256sum -c assets.sha256)
+          for ID in $(python3 -c 'import json; print(" ".join(x["id"] for x in json.load(open("ep003-input/full-matrix.json"))["include"]))'); do
+            gh run download "$GITHUB_RUN_ID" --name "madeverse-ep003-r03-full-chunk-$ID" --dir "part-$ID"
+          done
+          python3 -m venv .qa-venv
+          .qa-venv/bin/pip install 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88'
+          .qa-venv/bin/python episodes/EP003-coldspray/render-support/r03-full/assemble_native.py
+          .qa-venv/bin/python episodes/EP003-coldspray/render-support/r03-full/scan_local.py
+          cp ep003-input/{props.json,timeline.json,analytic-report.json,full-matrix.json,asset-audit.json,voice-recovery-audit.json,voice.sha256,assets.sha256} native-candidate/
+          cp episodes/EP003-coldspray/preproduction/v1/{script.json,director.md,director-plan.json,sources.json} native-candidate/
+          cp episodes/EP003-coldspray/render-support/r03-full/source-lock.json native-candidate/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep003-r03-full-candidate
+          path: native-candidate/
+          retention-days: 7
+          if-no-files-found: warn

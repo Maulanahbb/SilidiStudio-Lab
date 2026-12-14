@@ -37,3 +37,6 @@ EP002 R12 joint gate masih gagal; jangan anggap final. EP003 Cold Spray masuk pr
 
 ## Episode 03 R03 production
 Candidate adapter and native proof workflow prepared from director v1. Check `episodes/EP003-coldspray/episode.json` and the R03 workflow before claiming measured voice, assets, or rendered MP4. Minimal header implemented in candidate; official logo and visual QA pending. EP002 remains a separate unresolved candidate.
+
+## Episode 03 R03 full candidate
+Recovery run 49316596646 all six motion proofs passed and sampled video independently verified. Full 3828-frame / 63.8s candidate requested from exact proof source and inputs, 32 chunks. See manifest, full workflow and proof-review.json; editorial review and official logo verification remain open.
