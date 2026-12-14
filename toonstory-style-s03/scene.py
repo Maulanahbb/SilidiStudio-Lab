@@ -6,7 +6,7 @@ from bpy_extras.object_utils import world_to_camera_view
 from pathlib import Path
 from math import sin, cos, pi, sqrt
 P=argparse.ArgumentParser()
-P.add_argument("--task",choices=["master","frames","proofs","check"],required=True)
+P.add_argument("--task",choices=["master","frames","proofs","check","episode-proof","episode-frames"],required=True)
 P.add_argument("--start",type=int,default=1)
 P.add_argument("--end",type=int,default=180)
 P.add_argument("--out",required=True)
@@ -522,137 +522,141 @@ def paving_detail():
         x=1.2+i*1.4
         box("Storefront lower panel",(x,2.72,.49),(1.18,.10,.58),"wood",bevel=.013)
 
-C=camera()
-light("Strong angled sun","SUN",(-6,-6,8),2.9,(1,.96,.86),target=(0,0,0))
-light("Cool sky fill","AREA",(5,-5,7),220,(.69,.81,1),size=8)
-light("Gentle bounce","AREA",(-5,2,5),95,(1,.79,.65),size=5)
-B=actor_graphic("Budi graphic S03")
-if A.task=="master":
-    box("Neutral stage",(0,0,-.09),(100,100,.16),"studio")
-    pose_graphic(B,(0,0,0),0,0,"neutral")
-    for az in (0,45,90,135,180,225,270,315):
-        rad=math.radians(az); aim(C,(5.3*sin(rad),-5.3*cos(rad),2.1),(0,0,1.25),48)
-        render(OUT/f"character_{az:03d}.png",540,960,12)
-    for mood in ("neutral","smug","worried","shock"):
-        pose_graphic(B,(0,0,0),0,0,mood)
-        aim(C,(.15,-2.65,2.22),(0,0,2.10),50)
-        render(OUT/f"expression_{mood}.png",540,960,12)
-    geometry_report(B)
+if A.task in ("episode-proof","episode-frames"):
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name("episode_e01.py")),init_globals=globals())
 else:
-    street(); paving_detail()
-    g,card,ok,late,red=terminal()
-    records=[]
-    def direct(f, insert_camera=None):
-        t=(f-1)/30; S.frame_set(f)
-        # Continuous object contact through all editorial cuts.
-        down=ease((t-.24)/1.80); card.location=(-.45,.32,2.02-.19*down)
-        fired=t>=2.38; ok.hide_render=fired; late.hide_render=not fired; red.hide_render=not fired
-        hand_target=card.location+Vector((-.015,.045,.106))
-        react=ease((t-3.78)/.40)
-        hold=hand_target if t<3.78 else None
-        yaw=pi/2-.49*react
-        mood="smug" if t<1.33 else "worried" if t<3.78 else "shock"
-        error=pose_graphic(B,(-1.10,.32,0),yaw,t,mood,
-             lean=.11-.14*react,turn=-.56-.37*react,pitch=.10-.16*react,
-             hand_world=hand_target,react=react,contact_weight=1-react)
-        if f<73:
-            shot=1
-            aim(C,(.92-.20*ease(t/2.4),-3.20+.16*ease(t/2.4),2.32),
-                (-.82,.32,1.52),41)
-            focus={"head":B["head"].matrix_world.translation,"card":card.location}
-        elif f<115:
-            shot=2
-            # One fixed insert transform selected using the actual scene and sightlines.
-            loc,lens=insert_camera if insert_camera is not None else ((-.98,.20,1.25),24)
-            aim(C,loc,(-.685,.32,1.61),lens)
-            focus={"display":g.matrix_world@Vector((0,-.232,1.61))}
-        else:
-            shot=3; u=(t-3.8)/2.2
-            aim(C,(-.19,-2.34+.16*ease(u),2.30),(-1.10,.32,1.99),49)
-            focus={"head":B["head"].matrix_world.translation}
-        bpy.context.view_layer.update()
-        proj={n:list(world_to_camera_view(S,C,Vector(v))) for n,v in focus.items()}
-        hand=B["arms"][1][2].matrix_world.translation
-        visible=None; display_width=None; display_height=None; blockers=[]
-        if shot==2:
-            deps=bpy.context.evaluated_depsgraph_get()
-            origin=C.matrix_world.translation
-            clear=0; pixels=[]
-            # Nine rays to the front of the actual numeric display, plus image-plane checks.
-            for x in (-.13,0,.13):
-                for z in (1.57,1.61,1.65):
-                    dst=g.matrix_world@Vector((x,-.244,z))
-                    delta=dst-origin
-                    uv=world_to_camera_view(S,C,dst); pixels.append(uv)
-                    hit,_,_,_,obj,_=S.ray_cast(deps,origin,delta.normalized(),distance=max(0,delta.length-.002))
-                    clear+=int(not hit and .04<=uv.x<=.96 and .04<=uv.y<=.96 and uv.z>0)
-                    if hit: blockers.append(obj.name if obj else "unknown")
-            visible=clear/9
-            display_width=max(v.x for v in pixels)-min(v.x for v in pixels)
-            display_height=max(v.y for v in pixels)-min(v.y for v in pixels)
-        return dict(frame=f,shot=shot,rotation=list(C.rotation_euler.to_quaternion()),
-                    camera=list(C.location),lens=C.data.lens,focus=proj,ik_error=error,
-                    contact_m=(hand-hand_target).length if hold is not None else None,
-                    display_visible_fraction=visible,display_projected_width=display_width,
-                    display_projected_height=display_height,display_blockers=blockers)
-    def choose_insert_camera():
-        # Search only camera placement in this same scene. No per-frame camera jumps,
-        # hidden actor, alternative renderer or relaxed visibility threshold.
-        # Candidate lens choices retain a readable display and surrounding machine.
-        candidates=[]
-        for dist in (.34,.44,.54,.64):
-            for lateral in (-.28,-.14,0,.14,.28):
-                for z in (1.18,1.33,1.46):
-                    loc=(-.45-dist,.32+lateral,z)
-                    for lens in (20,25,30):
-                        cam=(loc,lens); r=direct(93,cam)
-                        w,h=r["display_projected_width"],r["display_projected_height"]
-                        if r["display_visible_fraction"]>=8/9 and .35<=w<=.90 and .055<=h<=.55:
-                            score=(r["display_visible_fraction"],min(w,.75)*min(h,.22),-abs(lateral),-abs(lens-25))
-                            candidates.append((score,cam))
-        candidates.sort(key=lambda x:x[0],reverse=True)
-        best=None
-        # Every selected camera must pass all 42 insert poses, not just a still.
-        for _,cam in candidates:
-            checks=[direct(f,cam) for f in range(73,115)]
-            v=min(r["display_visible_fraction"] for r in checks)
-            w=min(r["display_projected_width"] for r in checks)
-            h=min(r["display_projected_height"] for r in checks)
-            result=dict(location=list(cam[0]),lens=cam[1],frames=len(checks),
-                        min_visible_fraction=v,min_projected_width=w,min_projected_height=h,
-                        blockers=sorted({n for r in checks for n in r["display_blockers"]}),
-                        candidates_passing_midpoint=len(candidates))
-            if best is None or (v,w,h)>(best[0]["min_visible_fraction"],best[0]["min_projected_width"],best[0]["min_projected_height"]):
-                best=(result,cam)
-            if v>=8/9 and w>=.35 and h>=.055:
-                result["gate_pass"]=True
-                (OUT/"insert-camera.json").write_text(json.dumps(result,indent=2))
-                return cam
-        # Preserve real diagnostics if the creative staging still cannot pass.
-        if best is None:
-            cam= ((-.98,.20,1.25),24)
-            checks=[direct(f,cam) for f in range(73,115)]
-            best=(dict(location=list(cam[0]),lens=cam[1],frames=len(checks),
-                       min_visible_fraction=min(r["display_visible_fraction"] for r in checks),
-                       min_projected_width=min(r["display_projected_width"] for r in checks),
-                       min_projected_height=min(r["display_projected_height"] for r in checks),
-                       blockers=sorted({n for r in checks for n in r["display_blockers"]}),
-                       candidates_passing_midpoint=0),cam)
-        report,cam=best; report["gate_pass"]=False
-        (OUT/"insert-camera.json").write_text(json.dumps(report,indent=2))
-        return cam
-    if A.insert_config is not None:
-        frozen=json.loads(A.insert_config.read_text())
-        assert frozen["gate_pass"] and frozen["min_visible_fraction"]>=8/9
-        assert frozen["min_projected_width"]>=.35 and frozen["min_projected_height"]>=.055
-        insert=(tuple(frozen["location"]),frozen["lens"])
-        (OUT/"insert-camera.json").write_text(json.dumps(frozen,indent=2))
+    C=camera()
+    light("Strong angled sun","SUN",(-6,-6,8),2.9,(1,.96,.86),target=(0,0,0))
+    light("Cool sky fill","AREA",(5,-5,7),220,(.69,.81,1),size=8)
+    light("Gentle bounce","AREA",(-5,2,5),95,(1,.79,.65),size=5)
+    B=actor_graphic("Budi graphic S03")
+    if A.task=="master":
+        box("Neutral stage",(0,0,-.09),(100,100,.16),"studio")
+        pose_graphic(B,(0,0,0),0,0,"neutral")
+        for az in (0,45,90,135,180,225,270,315):
+            rad=math.radians(az); aim(C,(5.3*sin(rad),-5.3*cos(rad),2.1),(0,0,1.25),48)
+            render(OUT/f"character_{az:03d}.png",540,960,12)
+        for mood in ("neutral","smug","worried","shock"):
+            pose_graphic(B,(0,0,0),0,0,mood)
+            aim(C,(.15,-2.65,2.22),(0,0,2.10),50)
+            render(OUT/f"expression_{mood}.png",540,960,12)
+        geometry_report(B)
     else:
-        insert=choose_insert_camera()
-    proof_frames=(12,48,76,103,132,166)
-    frame_list=proof_frames if A.task=="proofs" else range(A.start,A.end+1)
-    for f in frame_list:
-        rec=direct(f,insert); records.append(rec)
-        if A.task=="frames": render(OUT/f"{f:04d}.png",540,960,8)
-        if A.task!="check" and f in proof_frames: render(OUT/f"proof_{f:04d}.png",720,1280,16)
-    (OUT/("motion-all.json" if A.task=="check" else "motion.json")).write_text(json.dumps(records,indent=2))
+        street(); paving_detail()
+        g,card,ok,late,red=terminal()
+        records=[]
+        def direct(f, insert_camera=None):
+            t=(f-1)/30; S.frame_set(f)
+            # Continuous object contact through all editorial cuts.
+            down=ease((t-.24)/1.80); card.location=(-.45,.32,2.02-.19*down)
+            fired=t>=2.38; ok.hide_render=fired; late.hide_render=not fired; red.hide_render=not fired
+            hand_target=card.location+Vector((-.015,.045,.106))
+            react=ease((t-3.78)/.40)
+            hold=hand_target if t<3.78 else None
+            yaw=pi/2-.49*react
+            mood="smug" if t<1.33 else "worried" if t<3.78 else "shock"
+            error=pose_graphic(B,(-1.10,.32,0),yaw,t,mood,
+                 lean=.11-.14*react,turn=-.56-.37*react,pitch=.10-.16*react,
+                 hand_world=hand_target,react=react,contact_weight=1-react)
+            if f<73:
+                shot=1
+                aim(C,(.92-.20*ease(t/2.4),-3.20+.16*ease(t/2.4),2.32),
+                    (-.82,.32,1.52),41)
+                focus={"head":B["head"].matrix_world.translation,"card":card.location}
+            elif f<115:
+                shot=2
+                # One fixed insert transform selected using the actual scene and sightlines.
+                loc,lens=insert_camera if insert_camera is not None else ((-.98,.20,1.25),24)
+                aim(C,loc,(-.685,.32,1.61),lens)
+                focus={"display":g.matrix_world@Vector((0,-.232,1.61))}
+            else:
+                shot=3; u=(t-3.8)/2.2
+                aim(C,(-.19,-2.34+.16*ease(u),2.30),(-1.10,.32,1.99),49)
+                focus={"head":B["head"].matrix_world.translation}
+            bpy.context.view_layer.update()
+            proj={n:list(world_to_camera_view(S,C,Vector(v))) for n,v in focus.items()}
+            hand=B["arms"][1][2].matrix_world.translation
+            visible=None; display_width=None; display_height=None; blockers=[]
+            if shot==2:
+                deps=bpy.context.evaluated_depsgraph_get()
+                origin=C.matrix_world.translation
+                clear=0; pixels=[]
+                # Nine rays to the front of the actual numeric display, plus image-plane checks.
+                for x in (-.13,0,.13):
+                    for z in (1.57,1.61,1.65):
+                        dst=g.matrix_world@Vector((x,-.244,z))
+                        delta=dst-origin
+                        uv=world_to_camera_view(S,C,dst); pixels.append(uv)
+                        hit,_,_,_,obj,_=S.ray_cast(deps,origin,delta.normalized(),distance=max(0,delta.length-.002))
+                        clear+=int(not hit and .04<=uv.x<=.96 and .04<=uv.y<=.96 and uv.z>0)
+                        if hit: blockers.append(obj.name if obj else "unknown")
+                visible=clear/9
+                display_width=max(v.x for v in pixels)-min(v.x for v in pixels)
+                display_height=max(v.y for v in pixels)-min(v.y for v in pixels)
+            return dict(frame=f,shot=shot,rotation=list(C.rotation_euler.to_quaternion()),
+                        camera=list(C.location),lens=C.data.lens,focus=proj,ik_error=error,
+                        contact_m=(hand-hand_target).length if hold is not None else None,
+                        display_visible_fraction=visible,display_projected_width=display_width,
+                        display_projected_height=display_height,display_blockers=blockers)
+        def choose_insert_camera():
+            # Search only camera placement in this same scene. No per-frame camera jumps,
+            # hidden actor, alternative renderer or relaxed visibility threshold.
+            # Candidate lens choices retain a readable display and surrounding machine.
+            candidates=[]
+            for dist in (.34,.44,.54,.64):
+                for lateral in (-.28,-.14,0,.14,.28):
+                    for z in (1.18,1.33,1.46):
+                        loc=(-.45-dist,.32+lateral,z)
+                        for lens in (20,25,30):
+                            cam=(loc,lens); r=direct(93,cam)
+                            w,h=r["display_projected_width"],r["display_projected_height"]
+                            if r["display_visible_fraction"]>=8/9 and .35<=w<=.90 and .055<=h<=.55:
+                                score=(r["display_visible_fraction"],min(w,.75)*min(h,.22),-abs(lateral),-abs(lens-25))
+                                candidates.append((score,cam))
+            candidates.sort(key=lambda x:x[0],reverse=True)
+            best=None
+            # Every selected camera must pass all 42 insert poses, not just a still.
+            for _,cam in candidates:
+                checks=[direct(f,cam) for f in range(73,115)]
+                v=min(r["display_visible_fraction"] for r in checks)
+                w=min(r["display_projected_width"] for r in checks)
+                h=min(r["display_projected_height"] for r in checks)
+                result=dict(location=list(cam[0]),lens=cam[1],frames=len(checks),
+                            min_visible_fraction=v,min_projected_width=w,min_projected_height=h,
+                            blockers=sorted({n for r in checks for n in r["display_blockers"]}),
+                            candidates_passing_midpoint=len(candidates))
+                if best is None or (v,w,h)>(best[0]["min_visible_fraction"],best[0]["min_projected_width"],best[0]["min_projected_height"]):
+                    best=(result,cam)
+                if v>=8/9 and w>=.35 and h>=.055:
+                    result["gate_pass"]=True
+                    (OUT/"insert-camera.json").write_text(json.dumps(result,indent=2))
+                    return cam
+            # Preserve real diagnostics if the creative staging still cannot pass.
+            if best is None:
+                cam= ((-.98,.20,1.25),24)
+                checks=[direct(f,cam) for f in range(73,115)]
+                best=(dict(location=list(cam[0]),lens=cam[1],frames=len(checks),
+                           min_visible_fraction=min(r["display_visible_fraction"] for r in checks),
+                           min_projected_width=min(r["display_projected_width"] for r in checks),
+                           min_projected_height=min(r["display_projected_height"] for r in checks),
+                           blockers=sorted({n for r in checks for n in r["display_blockers"]}),
+                           candidates_passing_midpoint=0),cam)
+            report,cam=best; report["gate_pass"]=False
+            (OUT/"insert-camera.json").write_text(json.dumps(report,indent=2))
+            return cam
+        if A.insert_config is not None:
+            frozen=json.loads(A.insert_config.read_text())
+            assert frozen["gate_pass"] and frozen["min_visible_fraction"]>=8/9
+            assert frozen["min_projected_width"]>=.35 and frozen["min_projected_height"]>=.055
+            insert=(tuple(frozen["location"]),frozen["lens"])
+            (OUT/"insert-camera.json").write_text(json.dumps(frozen,indent=2))
+        else:
+            insert=choose_insert_camera()
+        proof_frames=(12,48,76,103,132,166)
+        frame_list=proof_frames if A.task=="proofs" else range(A.start,A.end+1)
+        for f in frame_list:
+            rec=direct(f,insert); records.append(rec)
+            if A.task=="frames": render(OUT/f"{f:04d}.png",540,960,8)
+            if A.task!="check" and f in proof_frames: render(OUT/f"proof_{f:04d}.png",720,1280,16)
+        (OUT/("motion-all.json" if A.task=="check" else "motion.json")).write_text(json.dumps(records,indent=2))

@@ -1,0 +1,120 @@
+{
+  "title": "Kue Ulang Tahun yang Nyaris Gagal",
+  "duration": 48,
+  "fps": 30,
+  "fiction": true,
+  "shots": [
+    {
+      "shot": 1,
+      "f0": 1,
+      "f1": 90,
+      "vo": "Kue ulang tahun ini hampir terbang dari nampannya.",
+      "visual": "hook: near fall/catch"
+    },
+    {
+      "shot": 2,
+      "f0": 91,
+      "f1": 180,
+      "vo": "Pagi itu, Mira menitipkan kue kepada Budi.",
+      "visual": "bakery handoff"
+    },
+    {
+      "shot": 3,
+      "f0": 181,
+      "f1": 270,
+      "vo": "Pesanannya untuk anak kecil yang menyukai gunung.",
+      "visual": "mountain picture and child"
+    },
+    {
+      "shot": 4,
+      "f0": 271,
+      "f1": 360,
+      "vo": "Budi mengangkat kotak, lalu berangkat mengantarnya.",
+      "visual": "close box and pick up"
+    },
+    {
+      "shot": 5,
+      "f0": 361,
+      "f1": 450,
+      "vo": "Ia berjalan cepat menyusuri trotoar yang ramai.",
+      "visual": "tracking walk"
+    },
+    {
+      "shot": 6,
+      "f0": 451,
+      "f1": 540,
+      "vo": "Mendadak, troli buah meluncur ke arahnya.",
+      "visual": "trolley crosses"
+    },
+    {
+      "shot": 7,
+      "f0": 541,
+      "f1": 630,
+      "vo": "Budi menghindar, tetapi menginjak kulit pisang.",
+      "visual": "low shoe/peel insert"
+    },
+    {
+      "shot": 8,
+      "f0": 631,
+      "f1": 720,
+      "vo": "Kotaknya miring, untung tangannya berhasil menahan.",
+      "visual": "catch"
+    },
+    {
+      "shot": 9,
+      "f0": 721,
+      "f1": 810,
+      "vo": "Dengan cemas, Budi membuka kotaknya di bangku.",
+      "visual": "shelter inspection"
+    },
+    {
+      "shot": 10,
+      "f0": 811,
+      "f1": 900,
+      "vo": "Waduh! Lapisan atas kuenya sudah bergeser.",
+      "visual": "cake insert"
+    },
+    {
+      "shot": 11,
+      "f0": 901,
+      "f1": 990,
+      "vo": "Ia menambahkan bendera kecil di puncaknya.",
+      "visual": "place summit flag"
+    },
+    {
+      "shot": 12,
+      "f0": 991,
+      "f1": 1080,
+      "vo": "Sementara itu, anak kecil sudah menunggu.",
+      "visual": "party anticipation"
+    },
+    {
+      "shot": 13,
+      "f0": 1081,
+      "f1": 1170,
+      "vo": "Budi akhirnya datang dengan wajah penuh kecemasan.",
+      "visual": "arrival"
+    },
+    {
+      "shot": 14,
+      "f0": 1171,
+      "f1": 1260,
+      "vo": "Kotaknya dibuka, semua orang langsung terkejut.",
+      "visual": "cake reveal"
+    },
+    {
+      "shot": 15,
+      "f0": 1261,
+      "f1": 1350,
+      "vo": "Anak itu tertawa. Wah, kue gunung!",
+      "visual": "delighted reaction"
+    },
+    {
+      "shot": 16,
+      "f0": 1351,
+      "f1": 1440,
+      "vo": "Kue miring itu malah menjadi kejutan terbaik.",
+      "visual": "group celebration"
+    }
+  ]
+}
