@@ -32,3 +32,22 @@ Scores are prior editorial judgments, not view forecasts or directly comparable 
 
 ## Workflow
 Research gate -> source verification -> topic approval -> asset creation -> actual motion proof -> editorial approval. Keep the approved engine, EP001 and active EP002 untouched. Do not copy unlicensed reference images into the public repo. Source links are leads from the earlier briefings and require rechecking before scripting; missing UCL primary URL is explicit. Future radar entries should deduplicate by topic/event, append new milestone evidence and preserve existing records. No automatic publication/rendering.
+
+## Backfill — 14 Dec 2026
+Radar #004–005: 13 additional candidates, including 500 m rail (24/25), radial gate (23/25), FibreROLL (23/25), silicon vapor chamber (25/25), EAF (24/25), EV battery (23/25). Total: 29 ideas; 138 planned asset IDs. Radar #005 direct URLs were not available as literal URLs in the archived briefing; named source leads are retained and marked pending retrieval, not invented. All old and new leads require re-verification before scripting.
+
+- RADAR-rail-500m: Pemasangan rel baja 500 meter — Radar 4
+- RADAR-radial-flood-gate: Pintu air radial pengendali banjir — Radar 4
+- RADAR-fibreroll: Robot membentangkan serat karbon — Radar 4
+- RADAR-truck-transmission: Transmisi truk berat generasi baru — Radar 4
+- RADAR-optical-security-film: Film luminesen pembeda polarisasi — Radar 4
+- RADAR-self-rolling-electronics: Elektronik tipis menggulung sendiri — Radar 4
+- RADAR-silicon-vapor-chamber: Vapor chamber silikon 1 mm — Radar 5
+- RADAR-magnesium-lpbf: Mengendalikan panas pada 3D printing magnesium — Radar 5
+- RADAR-luan-rail-bridge: Penyambungan struktur jembatan kereta Lu'an — Radar 5
+- RADAR-electric-arc-furnace: Tungku busur listrik mengubah scrap menjadi baja — Radar 5
+- RADAR-boron-nitride: Boron nitrida keras dan lebih tangguh — Radar 5
+- RADAR-catib-battery: Pabrik baterai EV CATIB — Radar 5
+- RADAR-lrt-soil-investigation: Investigasi tanah sebelum membangun LRT — Radar 5
+
+See [Knowledge & Production Sync](../sync/README.md) for the cross-room handoff.

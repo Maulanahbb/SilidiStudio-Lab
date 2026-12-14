@@ -27,3 +27,7 @@
 ## Komunikasi
 
 Gunakan Indonesia santai gue–lo, panggil bro. Beri hasil nyata dan tautan yang terverifikasi. Ringkas status; jelaskan blocker konkret. Tidak ada kerja otomatis setelah turn berakhir kecuali job eksternal benar-benar berjalan dan disebutkan statusnya.
+
+## Shared R&D / production handoff (14 Dec 2026)
+- Before new production work, read [research/sync/README.md](research/sync/README.md), latest radar ideas/assets, production references and feedback from branch HEAD; pin knowledge commit and relevant IDs in the candidate plan. Recheck on next candidate, never mutate a running render.
+- R&D proposals are not engine or editorial approval. Follow existing candidate and QA process. Production records scoped observed defects and test outcomes in research/sync/feedback.json. R&D reads that file and proposes solutions; no automatic adoption.

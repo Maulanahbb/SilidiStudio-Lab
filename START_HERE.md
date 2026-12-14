@@ -5,6 +5,7 @@
 1. Baca [AGENTS.md](AGENTS.md), [ENGINE_LOCK.json](ENGINE_LOCK.json), dan [production/STATUS.json](production/STATUS.json).
 2. Baca [episodes/registry.json](episodes/registry.json) dan manifest episode yang sedang dikerjakan.
 3. Baca [docs/DECISIONS.md](docs/DECISIONS.md), lalu [docs/PRODUCTION.md](docs/PRODUCTION.md) untuk eksekusi.
+4. Sebelum kandidat produksi baru, baca [Knowledge & Production Sync](research/sync/README.md), bank ide/aset, referensi dan feedback di HEAD terbaru. Catat SHA referensi yang dipakai.
 
 **Lokasi kerja:** [studio/madeverse](https://github.com/Maulanahbb/SilidiStudio-Lab/tree/studio/madeverse). Periksa nama cabang sebelum mengedit. Checkout cabang ini di direktori terpisah dari pekerjaan channel lain.
 

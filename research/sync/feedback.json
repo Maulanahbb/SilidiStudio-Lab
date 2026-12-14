@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "EP002-R10-gasket-edge",
+      "episode": "MADEVERSE-002",
+      "candidate": "R10",
+      "status": "open_at_recorded_commit",
+      "source_path": "episodes/EP002-tunnel/episode.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "observation": "Fine transient stripe pattern at gasket edge in decoded sampled frames 2247–2249 and 2746–2748, especially 2248 and 2747. Manifest says cause not confirmed; R11 proof candidate exists.",
+      "research_question": "Which controlled depth/material/geometry tests isolate this temporal defect without changing frozen inputs?",
+      "linked_reference_ids": [
+        "qa-gasket",
+        "cam-orbit"
+      ],
+      "resolution": "pending production evidence; reread latest manifest before acting",
+      "owner": "production",
+      "auto_apply": false
+    }
+  ]
+}

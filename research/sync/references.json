@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "categories": [
+    "research",
+    "asset",
+    "editing",
+    "cinematography",
+    "visual-effects",
+    "audio",
+    "technology",
+    "quality"
+  ],
+  "references": [
+    {
+      "id": "edit-action-first",
+      "category": "editing",
+      "title": "Action-first opening and beat-driven sequence",
+      "concept": "Show object doing its signature action in the opening, then cut to cause and mechanism; reserve text for meaningful labels.",
+      "implementation": "Use measured F1 timeline; action beats first; deliberate cuts documented; no hard-coded durations for final.",
+      "validation": "Compare opening to narration and inspect actual motion, not stills.",
+      "source_path": "research/radar/ideas.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "edit-scale-reveal",
+      "category": "editing",
+      "title": "Continuous macro-scale reveal",
+      "concept": "Transition everyday object → cutaway → microscopic mechanism using matched focal anchor and explicit scale cues.",
+      "implementation": "Remotion + Three.js shot-local camera, distinct geometry scale spaces; deliberate transition if necessary.",
+      "validation": "No unexplained scale jump, clipping, or object disappearance; actual video review.",
+      "source_path": "research/radar/ideas.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "cam-orbit",
+      "category": "cinematography",
+      "title": "Controlled orbit and tracking",
+      "concept": "Use smooth target, position and FOV interpolation; hold mechanism readable during action.",
+      "implementation": "Use scoped camera audit, intentional cut boundaries and bounded speed/acceleration.",
+      "validation": "Check decoded motion, angular/FOV continuity and local temporal metrics.",
+      "source_path": "episodes/EP002-tunnel/episode.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "cam-industrial-light",
+      "category": "cinematography",
+      "title": "Industrial lighting and PBR",
+      "concept": "Readable yellow/teal hierarchy, neutral metallic/roughness material and contrasting environment.",
+      "implementation": "Candidate-only lighting/material tests; preserve baseline until accepted.",
+      "validation": "Compare actual decoded frames and motion; avoid blown highlights and hiding mechanism.",
+      "source_path": "ENGINE_LOCK.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "vfx-exploded",
+      "category": "visual-effects",
+      "title": "Exploded view and mechanical cutaway",
+      "concept": "Expose one causal assembly or flow path at a time; distinguish conceptual cross-section from verified geometry.",
+      "implementation": "Blender GLB or procedural Three.js components with stable visibility and transform tracks.",
+      "validation": "Verify component identity, assembly contacts and chronology; no unsupported engineering claims.",
+      "source_path": "research/radar/ideas.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "vfx-callout",
+      "category": "visual-effects",
+      "title": "Object-linked callout and helper system",
+      "concept": "Marker, continuous leader and dark teal explanatory card; vary local placement. Add arrows, brackets, scale indicators or flow particles only when explanatory.",
+      "implementation": "Use projected anchors, safe docks, semantic labels, time-aligned helper tracks.",
+      "validation": "Check anchor visibility, leader continuity, overlap and pixel stability.",
+      "source_path": "ENGINE_LOCK.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "audio-f1",
+      "category": "audio",
+      "title": "F1 measured narration and sound design",
+      "concept": "Maintain Indonesian F1 narration; use localized SFX and ambience to clarify mechanical actions.",
+      "implementation": "Use approved voice revision and measured timeline; separate audio track and evidence of packet integrity when replaying.",
+      "validation": "Check listening review, clipping, dead-air gaps and sync; never regenerate frozen EP001 audio.",
+      "source_path": "ENGINE_LOCK.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "tech-procedural",
+      "category": "technology",
+      "title": "Reusable procedural components",
+      "concept": "Use parameterized geometric primitives for rail, gears, flow, particles and microstructures; GLB for detailed hero assets.",
+      "implementation": "Keep candidates scoped; use deterministic seeds and record provenance/licensing.",
+      "validation": "Validate dimensions, reference links, rendering and reproducibility; planned assets not built.",
+      "source_path": "research/radar/assets.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "qa-gasket",
+      "category": "quality",
+      "title": "Investigate gasket-edge temporal instability",
+      "concept": "R10 sampled frame triplets show transient stripes; candidate cause depth/material/geometry overlap is unconfirmed.",
+      "implementation": "Investigate reproducible targeted windows with candidate-only depth separation, material, clipping and camera tests; compare control.",
+      "validation": "Actual frame triplets, full native decode, manual motion; no claim zero flicker.",
+      "source_path": "episodes/EP002-tunnel/episode.json",
+      "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    }
+  ]
+}

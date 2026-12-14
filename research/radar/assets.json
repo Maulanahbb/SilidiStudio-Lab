@@ -13,7 +13,8 @@
       "id": "battery-cell",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-battery-geometry"
+        "RADAR-battery-geometry",
+        "RADAR-catib-battery"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -29,7 +30,8 @@
       "id": "bored-pile",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-teupin-mane"
+        "RADAR-teupin-mane",
+        "RADAR-lrt-soil-investigation"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -101,7 +103,8 @@
       "id": "crack-bridging",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-carpet-concrete"
+        "RADAR-carpet-concrete",
+        "RADAR-boron-nitride"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -117,7 +120,8 @@
       "id": "crystal-lattice",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-plasma-crystal"
+        "RADAR-plasma-crystal",
+        "RADAR-boron-nitride"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -414,7 +418,8 @@
       "id": "riverbed",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-teupin-mane"
+        "RADAR-teupin-mane",
+        "RADAR-luan-rail-bridge"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -527,7 +532,8 @@
       "id": "thermal-expansion",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-tran-hung-dao"
+        "RADAR-tran-hung-dao",
+        "RADAR-rail-500m"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -544,6 +550,568 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-sanshandao-wind"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rail-profile",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-rail-500m",
+        "RADAR-luan-rail-bridge",
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rail-sleeper",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-rail-500m"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rail-fastener",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-rail-500m"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rail-transport-wagon",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-rail-500m"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "guide-roller",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-rail-500m"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rail-welding-machine",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-rail-500m"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "radial-gate",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-radial-flood-gate"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "trunnion",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-radial-flood-gate"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "radial-arm",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-radial-flood-gate"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "gate-actuator",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-radial-flood-gate"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "spillway",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-radial-flood-gate"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "procedural-water-flow",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-radial-flood-gate"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "gantry",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fibreroll"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "storage-roller",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fibreroll"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "pinch-roller",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fibreroll"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "flexible-carbon-fabric",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fibreroll"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "composite-mould",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fibreroll"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "gear-pair",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-truck-transmission"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "shaft",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-truck-transmission"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bearing",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-truck-transmission"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "clutch",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-truck-transmission"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "gearbox-housing",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-truck-transmission"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "torque-visualization",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-truck-transmission"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "luminescent-film",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-optical-security-film"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "optical-filter",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-optical-security-film"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "quarter-wave-plate",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-optical-security-film"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "polarizer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-optical-security-film"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "light-polarization",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-optical-security-film"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "thin-film-deposition",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-self-rolling-electronics"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "sputtering-chamber",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-self-rolling-electronics"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "layered-film",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-self-rolling-electronics"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "programmable-bending",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-self-rolling-electronics"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "smartphone-model",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "motherboard",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "chip",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "thermal-interface",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "vapor-chamber",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "micro-pillars",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "porous-copper",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "phase-change-flow",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-silicon-vapor-chamber"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "laser-scanner",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-magnesium-lpbf"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "powder-bed",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-magnesium-lpbf"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "recoater",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-magnesium-lpbf"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "melt-pool",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-magnesium-lpbf"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "heat-map",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-magnesium-lpbf"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "concrete-arch",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-luan-rail-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bridge-deck",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-luan-rail-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "temporary-support",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-luan-rail-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "force-path",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-luan-rail-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "electric-arc-furnace",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "graphite-electrode",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "scrap-metal",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "ladle",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "continuous-caster",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "rolling-mill",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "slag",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-electric-arc-furnace"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "cnc-tool",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-boron-nitride"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "high-pressure-apparatus",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-boron-nitride"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "phase-interface",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-boron-nitride"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "battery-mixer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "coating-roller",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "calendering-roller",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "separator",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "cell-stacking",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "battery-pack",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "formation-rack",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-catib-battery"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "soil-drill-rig",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-lrt-soil-investigation"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "soil-layers",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-lrt-soil-investigation"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "soil-sampler",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-lrt-soil-investigation"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "borehole",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-lrt-soil-investigation"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     }
