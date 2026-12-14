@@ -10,6 +10,7 @@ P.add_argument("--task",choices=["master","frames","proofs","check"],required=Tr
 P.add_argument("--start",type=int,default=1)
 P.add_argument("--end",type=int,default=180)
 P.add_argument("--out",required=True)
+P.add_argument("--insert-config",type=Path)
 A=P.parse_args(sys.argv[sys.argv.index("--")+1:])
 OUT=Path(A.out).resolve(); OUT.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -640,7 +641,14 @@ else:
         report,cam=best; report["gate_pass"]=False
         (OUT/"insert-camera.json").write_text(json.dumps(report,indent=2))
         return cam
-    insert=choose_insert_camera()
+    if A.insert_config is not None:
+        frozen=json.loads(A.insert_config.read_text())
+        assert frozen["gate_pass"] and frozen["min_visible_fraction"]>=8/9
+        assert frozen["min_projected_width"]>=.35 and frozen["min_projected_height"]>=.055
+        insert=(tuple(frozen["location"]),frozen["lens"])
+        (OUT/"insert-camera.json").write_text(json.dumps(frozen,indent=2))
+    else:
+        insert=choose_insert_camera()
     proof_frames=(12,48,76,103,132,166)
     frame_list=proof_frames if A.task=="proofs" else range(A.start,A.end+1)
     for f in frame_list:

@@ -1,4 +1,4 @@
-name: ToonStory | Graphic Style Proof S03
+name: ToonStory | Graphic Style S03 | Proof and Pilot
 on:
   push:
     branches: [experiment/toonstory-style-reset]
@@ -94,7 +94,7 @@ jobs:
       - name: Evaluate all 180 poses and display sightlines without rendering
         run: |
           set -o pipefail
-          "$BLENDER" -b --factory-startup --python toonstory-style-s03/scene.py -- --task check --out s03-out 2>&1 | tee pose-check.log
+          "$BLENDER" -b --factory-startup --python toonstory-style-s03/scene.py -- --task check --insert-config s03-out/insert-camera.json --out s03-out 2>&1 | tee pose-check.log
       - name: Verify proof set, topology, contact and display visibility
         run: python toonstory-style-s03/proof.py
       - uses: actions/upload-artifact@v4
@@ -106,5 +106,205 @@ jobs:
             character-master.log
             scene-proof.log
             pose-check.log
+          retention-days: 14
+          if-no-files-found: warn
+
+  audio:
+    needs: character-master
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-style-s03
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - name: Generate real narration and original sound cues
+        run: python toonstory-style-s03/pilot.py audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toonstory-s03-audio-${{ github.run_attempt }}
+          path: s03-out/
+          if-no-files-found: error
+          retention-days: 14
+
+  render:
+    needs: [character-master, audio]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {id: 1, start: 1, end: 60}
+          - {id: 2, start: 61, end: 120}
+          - {id: 3, start: 121, end: 180}
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-style-s03
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - name: Install official Blender CLI with bmesh
+        run: |
+          set -euo pipefail
+          version=4.3.2
+          filename="blender-${version}-linux-x64.tar.xz"
+          cd "$RUNNER_TEMP"
+          bases=(
+            https://mirror.blender.org/release/Blender4.3
+            https://download.blender.org/release/Blender4.3
+            https://mirror.nju.edu.cn/blender/release/Blender4.3
+          )
+          manifest_ok=0
+          for base in "${bases[@]:0:2}"; do
+            echo "Trying official release checksum: $base"
+            if curl --fail --show-error --silent --location --retry 1 --connect-timeout 20 --max-time 60 "$base/blender-$version.sha256" -o blender.sha256 &&
+               awk -v f="$filename" '$2 == f || $2 == "*" f {if(length($1)==64 && $1 !~ /[^0-9a-fA-F]/) {print $1 "  " f; n++}} END {if (n != 1) exit 1}' blender.sha256 > blender-linux.sha256; then
+              manifest_ok=1
+              break
+            fi
+          done
+          if [ "$manifest_ok" != 1 ]; then
+            echo "::error::Could not obtain official Blender release checksum"
+            exit 1
+          fi
+          binary_ok=0
+          for base in "${bases[@]}"; do
+            echo "Trying Blender archive: $base"
+            rm -f "$filename"
+            if curl --fail --show-error --silent --location --retry 1 --connect-timeout 20 --max-time 480 "$base/$filename" -o "$filename" &&
+               sha256sum -c blender-linux.sha256; then
+              binary_ok=1
+              break
+            fi
+          done
+          if [ "$binary_ok" != 1 ]; then
+            echo "::error::No Blender mirror provided a valid verified archive"
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/toonstory-blender"
+          tar -xJf "$filename" --strip-components=1 -C "$RUNNER_TEMP/toonstory-blender"
+          rm "$filename"
+          cat > "$RUNNER_TEMP/toonstory-blender/blender-ci" <<'SH'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          exec "$(dirname "$0")/blender" --python-exit-code 1 "$@"
+          SH
+          chmod +x "$RUNNER_TEMP/toonstory-blender/blender-ci"
+          echo "BLENDER=$RUNNER_TEMP/toonstory-blender/blender-ci" >> "$GITHUB_ENV"
+          "$RUNNER_TEMP/toonstory-blender/blender-ci" -b --factory-startup --python-expr "import bpy, bmesh, mathutils; bm=bmesh.new(); bmesh.ops.create_cube(bm, size=1); assert len(bm.verts)==8; bm.free(); print('FULL BLENDER GEOMETRY PREFLIGHT OK', bpy.app.version_string)"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: toonstory-s03-style-proof-${{ github.run_attempt }}
+          path: s03-proof/
+      - name: Render creative pilot shard
+        env:
+          FIRST: ${{ matrix.start }}
+          LAST: ${{ matrix.end }}
+        run: |
+          set -o pipefail
+          "$BLENDER" -b --factory-startup --python toonstory-style-s03/scene.py -- --task frames --start "$FIRST" --end "$LAST" --insert-config s03-proof/s03-out/insert-camera.json --out s03-shard 2>&1 | tee pilot-shard.log
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: toonstory-s03-shard-${{ matrix.id }}-${{ github.run_attempt }}
+          path: s03-shard/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toonstory-s03-log-${{ matrix.id }}-${{ github.run_attempt }}
+          path: pilot-shard.log
+          retention-days: 7
+          if-no-files-found: warn
+
+  assemble:
+    needs: [character-master, render, audio]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONUNBUFFERED: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile source and install verified dependencies
+        run: |
+          python -m compileall -q toonstory-style-s03
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libgl1 libegl1 libx11-6 libxi6 libxrender1 libsm6 libxxf86vm1 libxfixes3 libxrandr2 libxcursor1 libxinerama1 libxkbcommon0 libgomp1
+          python -m pip install --disable-pip-version-check -r toonstory-ci/requirements.txt
+          python -c "import PIL,numpy,edge_tts; print('Pilot dependencies OK')"
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: toonstory-s03-audio-${{ github.run_attempt }}
+          path: s03-out/
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: toonstory-s03-shard-*-${{ github.run_attempt }}
+          path: s03-shards/
+      - uses: actions/download-artifact@v4
+        with:
+          name: toonstory-s03-style-proof-${{ github.run_attempt }}
+          path: s03-proof/
+      - name: Assemble and validate creative pilot
+        run: |
+          set -o pipefail
+          python toonstory-style-s03/pilot.py assemble 2>&1 | tee assembly.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: toonstory-s03-review-${{ github.run_attempt }}
+          path: |
+            s03-out/ToonStory-S03-Pilot.mp4
+            s03-out/pilot-contact-sheet.jpg
+            s03-out/proofs/
+            s03-out/qa.json
+            s03-out/proof-review.json
+            s03-out/insert-camera.json
+            s03-out/head-topology.json
+            s03-out/motion-report.json
+            s03-out/audio-timing.json
+            s03-out/captions.ass
+            s03-out/narration.wav
+            s03-out/mix.wav
+            assembly.log
           retention-days: 14
           if-no-files-found: warn
