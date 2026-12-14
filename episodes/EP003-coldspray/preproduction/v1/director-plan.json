@@ -1,0 +1,569 @@
+{
+  "schema_version": 1,
+  "episode_id": "MADEVERSE-003",
+  "version": "director-v1",
+  "knowledge": {
+    "knowledge_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+    "radar_id": "RADAR-cold-spray",
+    "reference_ids": [
+      "edit-action-first",
+      "edit-scale-reveal",
+      "cam-orbit",
+      "cam-industrial-light",
+      "vfx-exploded",
+      "vfx-callout",
+      "audio-f1",
+      "tech-procedural",
+      "qa-gasket"
+    ],
+    "feedback_applied": [
+      "EP002-R11-opening-alignment",
+      "EP002-R11-joint-regression",
+      "EP002-R10-gasket-edge"
+    ],
+    "reference_status": "selected_for_candidate_testing_not_engine_upgrade",
+    "preserve": [
+      "EP001 approved source/input/master",
+      "EP002 R10-R12",
+      "EP003 R02 proof source and output",
+      "R&D catalogs"
+    ],
+    "design_decisions": [
+      "Use existing EP003 Cold Spray rather than consume another episode slot.",
+      "User requests header only logo and MADEVERSE; no title, episode badge, progress bar or other labels in top header. Technical explanation belongs near mechanism or lower area.",
+      "Use existing geometric gold M as provisional candidate because official final logo cannot be verified; user may replace without touching render engine.",
+      "Do not finalize timeline before measured F1 per-beat/phrase alignment.",
+      "Single-particle lab result clearly separated from industrial method; no unverified engineering specifications."
+    ]
+  },
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "variant": "C Advanced Hybrid AO yellow/teal",
+    "internal_candidate_raster": [
+      1620,
+      2880
+    ],
+    "status": "candidate render profile, verify cost and temporal quality"
+  },
+  "nominal_duration": 55.5,
+  "nominal_frames": 3330,
+  "measured_frames": null,
+  "shots": [
+    {
+      "id": "S01",
+      "beat": "B01",
+      "start": 0,
+      "end": 2.3,
+      "space": "shop",
+      "hero": "hero-flange",
+      "action": "Action-first: nozzle bergerak di atas alur aus pada komponen aluminium berbentuk flange. Deposit tipis tumbuh di belakang jalur nozzle, tidak mendahului nozzle. Awal sudah bergerak.",
+      "camera": "Macro 3/4 rendah, orbit 18° mengitari bidang aus, FOV 42→38; target repair-band; jangan jadikan robot foreground sebagai penghalang.",
+      "transition": "Masuk langsung tanpa bumper. Pegang arah lintasan kiri→kanan.",
+      "overlay": "BAGIAN AUS; bracket mengikuti batas alur; callout hanya saat ruang tersedia.",
+      "sound": "Hiss gas pendek, servo lembut, bed industri langsung hidup.",
+      "sync": "VO 'aus ini' memicu bracket; deposisi tampak saat 'dibangun kembali'.",
+      "nominal_start_frame": 0,
+      "nominal_end_frame_exclusive": 138,
+      "duration_seconds": 2.3,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S02",
+      "beat": "B01",
+      "start": 2.3,
+      "end": 5.5,
+      "space": "shop",
+      "hero": "hero-flange",
+      "action": "Perlihatkan daerah awal dan daerah yang sudah tertutup deposit dalam satu komponen dengan tekstur berbeda. Tidak ada percikan api atau cairan logam.",
+      "camera": "Truck lateral + orbit 30° menuju permukaan; FOV 38; target perbatasan aus/deposit; pertahankan orientasi.",
+      "transition": "Match-on-action dari jalur nozzle; reveal perbandingan hasil sementara, bukan lompatan hasil sempurna.",
+      "overlay": "TANPA DILELEHKAN; icon partikel padat; lower title singkat.",
+      "sound": "Hiss mengikuti gerak nozzle; hit halus pada kata kunci, tidak menimpa VO.",
+      "sync": "Jangan gambarkan permukaan selesai sebelum proses berikutnya.",
+      "nominal_start_frame": 138,
+      "nominal_end_frame_exclusive": 330,
+      "duration_seconds": 3.2,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S03",
+      "beat": "B02",
+      "start": 5.5,
+      "end": 8.4,
+      "space": "shop",
+      "hero": "powder-feeder",
+      "action": "Pullback ke sel cold spray tertutup: robot, fixture, hopper serbuk, pipa gas dan kepala nozzle. Tunjukkan jalur gas dan serbuk terpisah sebelum bertemu.",
+      "camera": "Orbit 45° yang membuka siluet alat; FOV 42; target nozzle mount dan feed line. Pagar di belakang hero.",
+      "transition": "Cut editorial ke setup yang sama, nozzle tetap mengarah ke komponen.",
+      "overlay": "COLD SPRAY; dua leader berurutan GAS BERTEKANAN / SERBUK LOGAM; jangan muncul serentak.",
+      "sound": "Ambience ventilasi, motor/servo rendah.",
+      "sync": "Istilah metode muncul tepat pada penyebutannya; tidak ada angka tekanan fiktif.",
+      "nominal_start_frame": 330,
+      "nominal_end_frame_exclusive": 504,
+      "duration_seconds": 2.9,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S04",
+      "beat": "B02",
+      "start": 8.4,
+      "end": 12.5,
+      "space": "nozzle-cutaway",
+      "hero": "de-laval-nozzle",
+      "action": "Cutaway nosel: gas membawa butir padat melalui throat menyempit dan bagian melebar. Partikel bergerak makin cepat dengan arah keluar yang konsisten. Dinding asli dan bidang potong dibedakan warna.",
+      "camera": "Dolly sepanjang sumbu aliran dari inlet ke outlet, FOV 39→35; kamera di luar dinding; gunakan geometri irisan authored, bukan clipping mesh acak.",
+      "transition": "Match cut dari mulut nozzle S03 ke irisan nozzle. Perjelas ini skema pembesaran.",
+      "overlay": "ALIRAN GAS (panah cyan), PARTIKEL PADAT (titik perak), NOSEL sebagai satu label; pilih dua cue maksimum.",
+      "sound": "Air rush bertahap; whoosh kecil mengikuti transisi skala.",
+      "sync": "Kata 'mempercepat' = aliran berakselerasi; gas dapat dipanaskan, partikel tetap padat. Jangan tampilkan api.",
+      "nominal_start_frame": 504,
+      "nominal_end_frame_exclusive": 750,
+      "duration_seconds": 4.1,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S05",
+      "beat": "B03",
+      "start": 12.5,
+      "end": 15,
+      "space": "micro",
+      "hero": "particle-impact",
+      "action": "Pilih satu partikel aluminium dari aliran dan ikuti menuju substrate. Butir lain di belakang tidak mendominasi. Tunjukkan skala ilustrasi dan gerak diperlambat.",
+      "camera": "Match arah gerak dari outlet, tracking hero partikel dengan target contact point; FOV 38. Berhenti mengejar sebelum kontak agar bidang permukaan terbaca.",
+      "transition": "Cut skala terencana: transisi hero partikel sebagai anchor visual, bukan zoom tak terbatas di world yang sama.",
+      "overlay": "DETAIL MIKRO · GERAK DIPERLAMBAT di dekat visual; panah arah tumbukan muncul satu kali.",
+      "sound": "Whoosh menyempit lalu hentikan sejenak sebelum impact.",
+      "sync": "'menghantam' dibayar pada frame kontak pertama yang diukur dari VO.",
+      "nominal_start_frame": 750,
+      "nominal_end_frame_exclusive": 900,
+      "duration_seconds": 2.5,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S06",
+      "beat": "B03",
+      "start": 15,
+      "end": 18,
+      "space": "micro",
+      "hero": "particle-impact",
+      "action": "Partikel menyentuh permukaan, kemudian memipih tanpa penetrasi terlihat. Lapisan oksida tipis merekah pada sebagian area kontak; beberapa fragmen tetap ada. Bentuk akhir bertahan dan tidak memantul pulih.",
+      "camera": "Oblique 3/4 dari sisi bidang target; orbit 15° lambat, FOV 36; contact point terkunci. Dekat tapi seluruh bentuk partikel dan tepi kontak terlihat.",
+      "transition": "Continuous camera dengan S05 apabila aman; jika ganti skala, cut dicatat. Hold sebelum dan sesudah tumbukan.",
+      "overlay": "DEFORMASI PLASTIS; marker→leader→bar; ring dampak ilustratif satu fade masuk/keluar, bukan ledakan atau heatmap kuantitatif.",
+      "sound": "Satu impact rendah yang presisi; tidak ada dentuman bom.",
+      "sync": "Kontak harus terjadi sebelum deformasi; pertahankan volume proxy sampai deformasi akhir, tidak ada morph saat terlepas.",
+      "nominal_start_frame": 900,
+      "nominal_end_frame_exclusive": 1080,
+      "duration_seconds": 3,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S07",
+      "beat": "B03",
+      "start": 18,
+      "end": 20.5,
+      "space": "micro-interface",
+      "hero": "oxide-layer",
+      "action": "Perbesar antarmuka dengan irisan partikel/substrate: area logam terbuka bersentuhan dan fragmen oksida tersisa sebagai struktur terpisah. Tampilkan satu partikel samping yang tidak melekat sebagai variasi ilustratif hanya bila mudah dibaca.",
+      "camera": "Macro dolly ringan, target area kontak; FOV 34–38; permukaan antarmuka tidak tertutup callout; bidang potong tetap.",
+      "transition": "Match cut pada contact point dan orientasi normal permukaan.",
+      "overlay": "KONTAK LOGAM; bracket zona kontak; legenda oksida amber matte, logam perak/teal.",
+      "sound": "Bed mikro tipis, tanpa bunyi 'atom' yang dibuat seolah data nyata.",
+      "sync": "Ikatan divisualisasikan konseptual; tidak menyatakan semua partikel pasti melekat.",
+      "nominal_start_frame": 1080,
+      "nominal_end_frame_exclusive": 1230,
+      "duration_seconds": 2.5,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S08",
+      "beat": "B04",
+      "start": 20.5,
+      "end": 24.5,
+      "space": "micro",
+      "hero": "metal-deposit",
+      "action": "Perlihatkan 3–4 kelompok partikel datang bergantian dan menambah deposit; butir tertahan berubah bentuk; tinggi lapisan naik per lintasan. Jumlah dan bentuk butir adalah ilustratif.",
+      "camera": "Pullback dari satu partikel ke kumpulan; FOV 38→42; dolly mengikuti arah lapisan, hero deposit tetap di tengah.",
+      "transition": "Match-on-shape dari kontak ke permukaan berlapis, skala baru diberi label.",
+      "overlay": "LAPISAN BARU; panah buildup satu arah, bracket pertumbuhan; tanpa persen palsu.",
+      "sound": "Ritme beberapa impact lembut yang mengikuti event, bukan loop acak.",
+      "sync": "Tumbuh dari bawah ke atas secara kausal; tidak ada material muncul sebelum tumbukan.",
+      "nominal_start_frame": 1230,
+      "nominal_end_frame_exclusive": 1470,
+      "duration_seconds": 4,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S09",
+      "beat": "B04",
+      "start": 24.5,
+      "end": 28,
+      "space": "shop",
+      "hero": "hero-flange",
+      "action": "Kembali ke robot dan flange yang sama. Nozzle sweep mengisi alur dari state deposit awal ke lebih penuh; alat finishing konseptual merapikan ke profil nominal, tanpa mengklaim kelayakan komponen.",
+      "camera": "Orbit 45° mengungkap profil samping; akhir frontal oblique jelas; FOV 38; track repair-band, robot di luar jalur pandang.",
+      "transition": "Match cut bentuk permukaan mikro ke flange. Cut kecil antara deposisi dan finishing, bertanda tahap berikutnya.",
+      "overlay": "PENAMBAHAN MATERIAL → FINISHING; mini skema penampang before/after di bawah; tanpa klaim sertifikasi.",
+      "sound": "Servo, hiss menurun, bunyi machining halus hanya pada aksi finishing.",
+      "sync": "Gunakan state komponen yang sama dengan hook; tampilkan finishing sebagai langkah terpisah, bukan nozzle memotong.",
+      "nominal_start_frame": 1470,
+      "nominal_end_frame_exclusive": 1680,
+      "duration_seconds": 3.5,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S10",
+      "beat": "B05",
+      "start": 28,
+      "end": 31.7,
+      "space": "micro-interface",
+      "hero": "oxide-layer",
+      "action": "Twist: matched close-up ke antarmuka deposit. Fragmen oksida amber tertahan di tengah bidang kontak. Logam perak, oksida amber; bukan retakan makroskopis yang dilebih-lebihkan.",
+      "camera": "Slow orbit 12° dan push-in pendek; FOV 36; hold pada fragmen hero; jarak kamera cukup untuk tepi utuh.",
+      "transition": "Cut pembesaran terencana. Background netral menurunkan noise visual.",
+      "overlay": "OKSIDA TERPERANGKAP; marker menempel ke fragmen; detail skema diperbesar.",
+      "sound": "Bed musik turun; satu accent low.",
+      "sync": "Fragmen tidak menghilang mendadak. Jangan mengklaim semua oksida selalu melemahkan semua material.",
+      "nominal_start_frame": 1680,
+      "nominal_end_frame_exclusive": 1902,
+      "duration_seconds": 3.7,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S11",
+      "beat": "B05",
+      "start": 31.7,
+      "end": 35,
+      "space": "micro-interface",
+      "hero": "oxide-layer",
+      "action": "Bandingkan dua irisan kontak setara: area logam terbuka vs area dengan fragmen. Indikasikan zona ikatan yang dapat lebih lemah, tanpa simulasi retak atau angka hasil uji buatan.",
+      "camera": "Static oblique + truck sedikit; dua panel di skala yang sama, FOV tetap. Fokus pada perbandingan.",
+      "transition": "Split compare yang tenang, bukan flash/pulse.",
+      "overlay": "KONTAK TERHALANG; dua label ringkas yang tidak menutup zona kontak.",
+      "sound": "Bed tetap menyambung, nada penjelasan.",
+      "sync": "Caveat 'bisa' dipertahankan; visual merupakan skema konsep.",
+      "nominal_start_frame": 1902,
+      "nominal_end_frame_exclusive": 2100,
+      "duration_seconds": 3.3,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S12",
+      "beat": "B06",
+      "start": 35,
+      "end": 38.5,
+      "space": "lab",
+      "hero": "lab-aluminum-coupon",
+      "action": "Masuk ke konteks eksperimen aluminium: kupon dan satu partikel pada fixture laboratorium generik, lalu chamber perlakuan panas simbolik. Bukan rekontruksi alat Cornell yang persis.",
+      "camera": "Dolly dari kupon ke chamber melalui ruang lab generik, FOV 40; target coupon. Tidak menggunakan footage/logo universitas tanpa izin.",
+      "transition": "Hard cut bertanda EKSPERIMEN ALUMINIUM; pisahkan industri dan studi.",
+      "overlay": "RISET CORNELL · 2026; PERLAKUAN PANAS TERKONTROL; tidak menulis parameter resep.",
+      "sound": "Ambience lab tipis; transition sweep halus.",
+      "sync": "Saat VO 'eksperimen Cornell', label muncul. Tidak mengklaim perlakuan panas bagian wajib setiap cold spray.",
+      "nominal_start_frame": 2100,
+      "nominal_end_frame_exclusive": 2310,
+      "duration_seconds": 3.5,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S13",
+      "beat": "B06",
+      "start": 38.5,
+      "end": 42.5,
+      "space": "nano",
+      "hero": "oxide-layer",
+      "action": "Skema struktur oksida tak teratur → lebih teratur/kristalin. Warna dan jumlah penanda konseptual tetap, transformasi gradual; bukan model atomistik yang tervalidasi.",
+      "camera": "Kamera relatif stabil, macro arc kecil 10°, FOV 36; pusat domain oksida selalu terlihat.",
+      "transition": "Match dissolve terbatas antarrepresentasi abstrak, bukan antar komponen fisik.",
+      "overlay": "AMORF → KRISTALIN; badge SKEMA NANOSKALA; arrow transisi satu arah.",
+      "sound": "Soft rising texture, tanpa 'suara kristal' faktual.",
+      "sync": "Trigger transformasi saat frasa 'menjadi kristalin'; simbol struktur bukan data TEM asli.",
+      "nominal_start_frame": 2310,
+      "nominal_end_frame_exclusive": 2550,
+      "duration_seconds": 4,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S14",
+      "beat": "B06",
+      "start": 42.5,
+      "end": 47.5,
+      "space": "lab-compare",
+      "hero": "lab-aluminum-coupon",
+      "action": "Dua diagram uji tarik antarmuka dengan indikator kontrol sebagai acuan 1× pada kegagalan; kondisi perlakuan mencapai paling sedikit 4× tegangan acuan. Batas bawah ditandai ≥, jangan buat kurva tegangan-regangan palsu.",
+      "camera": "Locked graphic-in-scene, FOV tetap; framing dua sampel seimbang; lower info bar tidak menutupi penanda.",
+      "transition": "Match cut dari skema antarmuka ke perbandingan mekanis. Tanpa gerak kamera saat angka dibaca.",
+      "overlay": "≥4× TEGANGAN SAAT KONTROL GAGAL; sublabel 'uji antarmuka aluminium'; tahan angka ≥2 detik setelah pengucapan.",
+      "sound": "SFX reveal singkat, VO tetap terdepan.",
+      "sync": "Jangan tulis 'logam 4× lebih kuat' atau 'cold spray 4× lebih kuat'. Ini batas bawah untuk kondisi eksperimen.",
+      "nominal_start_frame": 2550,
+      "nominal_end_frame_exclusive": 2850,
+      "duration_seconds": 5,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S15",
+      "beat": "B07",
+      "start": 47.5,
+      "end": 50.5,
+      "space": "lab-compare",
+      "hero": "lab-aluminum-coupon",
+      "action": "Hold hasil dan tambahkan batas interpretasi di bawah, lalu match cut ke produk ilustratif.",
+      "camera": "Camera locked, tidak zoom pada teks; exit lembut.",
+      "transition": "Cut pada pergantian kalimat setelah caveat terbaca.",
+      "overlay": "HASIL UJI KHUSUS · BUKAN JAMINAN SEMUA KOMPONEN; tidak perlu angka baru.",
+      "sound": "SFX tenang; tidak ada musik dramatis yang menyiratkan klaim universal.",
+      "sync": "Batasan eksperimen wajib terdengar dan terbaca, bukan hanya disclaimer kecil.",
+      "nominal_start_frame": 2850,
+      "nominal_end_frame_exclusive": 3030,
+      "duration_seconds": 3,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    },
+    {
+      "id": "S16",
+      "beat": "B07",
+      "start": 50.5,
+      "end": 55.5,
+      "space": "shop",
+      "hero": "hero-flange",
+      "action": "Beauty reveal: flange yang sama setelah deposit/finishing konseptual, orbit dari sisi aus awal ke hasil. Inset atau wipe tipis memperlihatkan before/after posisi repair-band yang sama. Akhir kembali pada komposisi awal untuk loop opsional.",
+      "camera": "Orbit 50° dengan eased ramp, FOV 40→38, target repair-band; sisakan ruang baca dan pastikan tidak ada blocking arm.",
+      "transition": "Continuous reveal; akhir match anchor S01, bukan hard reset tersembunyi.",
+      "overlay": "SATU TUMBUKAN DEMI SATU TUMBUKAN; marker terakhir fade keluar; tidak menambahkan CTA overlay berlebihan.",
+      "sound": "Ambience industri kembali, resolve lembut; tail untuk VO terakhir.",
+      "sync": "Payoff menjawab hook; tidak menyatakan komponen siap terbang/operasi atau kualitas teruji.",
+      "nominal_start_frame": 3030,
+      "nominal_end_frame_exclusive": 3330,
+      "duration_seconds": 5,
+      "timing_status": "estimate_retime_to_measured_phrase"
+    }
+  ],
+  "assets": [
+    {
+      "id": "hero-flange",
+      "role": "Original Blender GLB hero aluminum flange/annular repair band; one continuous coordinate system, separate base, missing volume, deposit and finishing mask.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Consistent before/after mesh IDs; deposit begins at contact path, only removed by explicit finishing; no coplanar visible duplicate faces."
+    },
+    {
+      "id": "spray-cell",
+      "role": "Industrial enclosure, ventilation grille, floor, hose routes, fixture, machine stand, guardrail placed behind action.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Original illustrative booth; depth layers, rough steel and matte yellow safety accents; avoid rail through hero."
+    },
+    {
+      "id": "robot-nozzle-rig",
+      "role": "Original industrial arm and mounted nozzle with deterministic articulated pose tracks.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Check reach, fixture clearance, no teleport, same outlet local axis on every shot; illustrative not certified robotics."
+    },
+    {
+      "id": "powder-feeder",
+      "radar_id": "powder-feeder",
+      "role": "Hopper/feed line with visible powder path and gas inlet; simplified cutaway.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "No copied OEM model; explanatory flow only."
+    },
+    {
+      "id": "de-laval-nozzle",
+      "radar_id": "de-laval-nozzle",
+      "role": "Procedural lathe/extruded authored cutaway of converging-diverging channel; solid exterior and separate cutaway reveal.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "Separate inner/outer wall and cut edges; positive clearance; camera never crosses wall."
+    },
+    {
+      "id": "particle-impact",
+      "radar_id": "particle-impact",
+      "role": "R02 analytic ellipsoid/contact prototype adapted to richer asymmetric illustrative profile; one hero particle and seeded surrounding cohort.",
+      "priority": "P0",
+      "status": "prototype_R02_only",
+      "contract": "Contact before deformation, nonnegative signed gap, approximate volume preservation, no post-impact reset. Preserve R02 for regression."
+    },
+    {
+      "id": "oxide-layer",
+      "radar_id": "oxide-layer",
+      "role": "Procedural discrete thin fragments, contact region and abstract disordered/ordered representations.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "No surface fighting; visually distinguish sketched scale; not actual atomic structure or microscopy data."
+    },
+    {
+      "id": "metal-deposit",
+      "radar_id": "metal-deposit",
+      "role": "Progressive build-up mesh with fixed-seed particle layers and stable material/LOD.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "Monotonic occupancy during deposition, no visible full-layer pop or interpenetrating skins."
+    },
+    {
+      "id": "lab-aluminum-coupon",
+      "role": "Generic lab coupon/fixture/chamber and matched schematic test comparison.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Separate lab space; no copied Cornell equipment design; lower-bound ratio, not fabricated stress curve."
+    },
+    {
+      "id": "brand-mark",
+      "role": "Candidate 96×96 derivative of existing geometric gold M logo; static screen-space header",
+      "priority": "P0",
+      "status": "candidate_asset_saved",
+      "contract": "Replace with verified official logo if different; no new identity approval inferred."
+    }
+  ],
+  "header": {
+    "only": [
+      "logo",
+      "MADEVERSE"
+    ],
+    "component": "brand/candidates/header-v1/BrandHeader.tsx",
+    "asset": "brand/candidates/header-v1/mark.webp",
+    "status": "provisional logo candidate; layout approved by user; integration proof pending"
+  },
+  "world_contract": {
+    "coordinate_convention": "Y up, x along nozzle/repair path in shop; define explicit local axes for nozzle/micro/lab. Each space has own units and camera near/far; not physical scale continuity.",
+    "state_model": "immutable time function at measured frame; event anchors contact, deform, deposit increments, finishing, oxide reveal, experiment treatment, test reveal; each state carried between adjacent same-world shots",
+    "scale_spaces": [
+      "shop",
+      "nozzle-cutaway",
+      "micro",
+      "micro-interface",
+      "lab",
+      "nano",
+      "lab-compare"
+    ],
+    "physics": "Visual proxy only; no CFD, atomistic, robot load/safety or engineering validation",
+    "palette": {
+      "background": "muted teal/gray, not oversaturated",
+      "structure": "industrial gold",
+      "metal": "neutral aluminum, matte stable specular",
+      "gas": "cyan schematic",
+      "oxide": "warm amber with separate footprint",
+      "cards": "dark teal and readable off-white"
+    },
+    "seed": "per-shot fixed seeds stored in future renderer manifest",
+    "lighting": "soft directional key, stable fill/HDR, fixed exposure per shot, no animated specular noise; AO candidate tested at real motion",
+    "safe_zones": {
+      "header": [
+        58,
+        64,
+        954,
+        64
+      ],
+      "action": [
+        54,
+        200,
+        972,
+        1270
+      ],
+      "critical_text": [
+        60,
+        1450,
+        870,
+        340
+      ],
+      "right_ui_margin": 126,
+      "bottom_ui_margin": 115
+    },
+    "overlay_rules": [
+      "Only logo and wordmark in top header; move scale and experiment labels near mechanism or lower info region.",
+      "One headline and at most one active connected callout plus one causal cue at a time, except deliberate compare.",
+      "Arrow direction follows mechanism, fixed route per shot, no collision with hero or card; cue opacity preplanned not frame-dependent toggle.",
+      "Text/box fixed in screen coordinates per shot, no layout jitter; allow position choice between shots.",
+      "Do not add logos to equipment or external source imagery."
+    ]
+  },
+  "audio_plan": {
+    "stems": [
+      "F1 narration",
+      "industrial ambience",
+      "mechanism SFX",
+      "optional licensed music"
+    ],
+    "assets_status": "not_generated_or_licensed_yet",
+    "rules": [
+      "Measure actual generated F1 beat files; use word or phrase alignment and manual listening before locking shot boundaries.",
+      "SFX keyed to actual contact/servo/cut events; no sound gaps at shot boundaries; no random loudness jumps.",
+      "Music/ambience below narration, avoid excessive impact, verify no clipping, intelligibility and audio packets after freeze.",
+      "No invented actual factory recordings; use licensed or synthesized sound with provenance."
+    ]
+  },
+  "implementation_order": [
+    "Validate logo identity or test provisional mark; stage candidate header only.",
+    "Generate F1 by beat, listen for pronunciation; align phrase timestamps; freeze measured timeline and hash.",
+    "Build P0 shop hero, cutaway nozzle, macro impact, oxide, deposit, lab comparison in isolated EP003 adapter.",
+    "Implement timeline and state function; make geometry/position/visibility deterministic; derive camera/overlay from same event table.",
+    "Render representative actual motion proofs (opening/action, nozzle scale transition, single impact, deposit, oxide/experiment comparison); verify R02 comparison and existing EP002 lessons.",
+    "After proof, run full 1080x1920/60 native candidate, full decode/hash/audio/temporal QA and manual review; no automatic engine promotion or publishing."
+  ],
+  "qa": {
+    "preflight": [
+      "Each beat and shot contiguous; every VO claim has source ID; scene states and cut list explicit.",
+      "Camera check position, direction, FOV, speed, acceleration across non-cut frames; reuse scoped R10 camera audit thresholds only after confirming units and intended framing.",
+      "Critical action projected safe box + occlusion proxy + actual video inspection; no hero blocking.",
+      "Analytic gap/volume proxy for particle; check contact→deform order; deposit monotonic before finishing.",
+      "Prevent mesh coplanarity, thin-edge shimmer, visibility pops, nonuniform opacity; compare actual local triplets with matching logical windows.",
+      "Fixed header/logo/callout pixel placement; readability at 360×640; no top labels other than logo/name.",
+      "Check screen text and VO event match, source limits, no claim fourfold component strength."
+    ],
+    "proof_windows": [
+      {
+        "id": "opening",
+        "shots": [
+          "S01",
+          "S02"
+        ],
+        "scope": "real action and top header, full first logical frames"
+      },
+      {
+        "id": "nozzle-scale",
+        "shots": [
+          "S04",
+          "S05"
+        ],
+        "scope": "actual transition, flow direction, no clipping"
+      },
+      {
+        "id": "impact",
+        "shots": [
+          "S05",
+          "S06",
+          "S07"
+        ],
+        "scope": "contact and deformation native motion; compare R02 geometry and style, only compare pixel metrics on equivalent logical views"
+      },
+      {
+        "id": "build-up",
+        "shots": [
+          "S08",
+          "S09"
+        ],
+        "scope": "monotonic deposition, no blocking"
+      },
+      {
+        "id": "oxide-lab",
+        "shots": [
+          "S10",
+          "S11",
+          "S12",
+          "S13",
+          "S14",
+          "S15"
+        ],
+        "scope": "native edge stability, distinct scale, claim readability and audio sync"
+      }
+    ],
+    "final": [
+      "Verify 1080×1920/60, actual measured frame count and AAC hash; FFmpeg full decode with -nostdin.",
+      "Screen whole video and local reversal around thin edges/HUD; inspect flagged triplets and real motion, no blanket zero-flicker certification.",
+      "Verify no unplanned blank frame, opacity interruptions, extra duplicate/missing frames or chunk seams.",
+      "Compare story and visual quality with EP001 and R02; manual AV review and Maul approval; publication separate."
+    ]
+  }
+}

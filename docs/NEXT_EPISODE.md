@@ -13,3 +13,6 @@
 ## Peningkatan engine
 
 Beri versi kandidat, catat perubahan dan dampak waktu render. Bandingkan dengan baseline Episode01. Perubahan yang lolos teknis masih perlu diterima Maul sebelum mengganti baseline visual. Jangan menunda produksi hanya untuk mengejar framework generik yang belum dibutuhkan.
+
+## 14 Desember 2026 — slot 03
+EP003 Cold Spray dipilih untuk preproduction; lihat manifest dan director v1. EP002 tetap belum lulus. Slot berikutnya yang belum dipilih adalah 04. Prioritaskan measured F1 phrase alignment dan actual motion proofs sebelum kandidat penuh.

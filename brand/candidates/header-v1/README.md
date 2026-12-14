@@ -1,0 +1,2 @@
+# Header candidate v1
+User-directed layout only: fixed logo and MADEVERSE at top-left. No episode number, title, progress or technical badges in header. Technical labels stay with their object or lower information panel. Source component and 96px mark prepared, NOT compiled/rendered/integrated yet. Geometric gold M is a provisional choice from existing Library images; exact official mark not verified. No shared engine or approved master edits. Stage and test on next isolated candidate; use official mark if different.

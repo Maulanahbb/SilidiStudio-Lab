@@ -14,7 +14,7 @@
         "qa-gasket",
         "cam-orbit"
       ],
-      "resolution": "Open: R11 geometry/infographic proof reviewed; joint temporal regression, pressure within tolerance. R12 controlled guide-mesh experiment requested; see EP002-R11-joint-regression. Cause still unconfirmed.",
+      "resolution": "R12 controlled guide omission is insufficient to clear joint gate; cause remains open. See EP002-R11-joint-regression.",
       "owner": "production",
       "auto_apply": false,
       "latest_evidence": {
@@ -27,7 +27,7 @@
       "id": "EP002-R11-joint-regression",
       "episode": "MADEVERSE-002",
       "candidate": "R11",
-      "status": "open_candidate_test_requested",
+      "status": "open_after_controlled_test",
       "source_path": "episodes/EP002-tunnel/episode.json",
       "source_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
       "observation": "Worst R11 local triplet 2263-2265 (center 2264) lies around marker/card and adjacent seal; sampled R10 hotspot 2247-2249 shows thin transient stripe near seal; R11 changes geometry and graphic styling together. Root cause not isolated.",
@@ -49,9 +49,40 @@
         "tech-procedural",
         "cam-orbit"
       ],
-      "resolution": "R12 controlled omission of decorative guide mesh, compare exact R10 and R11 windows; other tests deferred until evidence.",
+      "resolution": "R12 tested omission of decorative guide; joint p95 improves 12.26% vs R11 but still 19.42% higher than R10, over 15% tolerance. Mean +14.71% vs R10; pump-wide passed. Continue isolate overlay and contact/depth; no gate relaxation.",
       "owner": "production",
-      "auto_apply": false
+      "auto_apply": false,
+      "latest_evidence": {
+        "run_id": 49271987086,
+        "source_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+        "status": "one_of_two_proof_jobs_passed",
+        "prepare": "success",
+        "rendered_frames": 128,
+        "passed_frames": 48,
+        "joint": {
+          "artifact_id": 16744495490,
+          "start": 2216,
+          "frames": 80,
+          "sha256": "2c008e82afac0bda7137222d91344385b55eb78e3001f6a515135e20116c7a7f",
+          "first_frame_gate": true,
+          "p95_ratio_to_r10": 1.1942303686731928,
+          "mean_ratio_to_r10": 1.1471262610822384,
+          "p95_ratio_to_r11": 0.8773527161438411,
+          "mean_ratio_to_r11": 0.9895174050632914,
+          "gate": "failed R10 p95 >1.15"
+        },
+        "pump_wide": {
+          "artifact_id": 16743364012,
+          "start": 2417,
+          "frames": 48,
+          "sha256": "e9eaa069d3bfe1f9603182b63ac06bc1124445e764556347cfbf8fe821e7255a",
+          "first_frame_gate": true,
+          "p95_ratio_to_r10": 0.9176829268292683,
+          "mean_ratio_to_r10": 0.9470774091627171,
+          "gate": "pass"
+        },
+        "evidence_scope": "GitHub job and log reports; new R12 MP4 not independently decoded/reviewed in this turn. Guide removal improves measured joint p95 versus R11 but remains above R10 tolerance; root cause not isolated."
+      }
     },
     {
       "id": "EP002-R11-pressure-tail",
@@ -101,6 +132,34 @@
         "edit-scale-reveal"
       ],
       "resolution": "Defer timing edit until measured phrase alignment; retain R11 editorial candidate.",
+      "owner": "production",
+      "auto_apply": false
+    },
+    {
+      "id": "EP003-R02-visual-depth",
+      "episode": "MADEVERSE-003",
+      "candidate": "R02",
+      "status": "open_preproduction_design",
+      "source_path": "episodes/EP003-coldspray/candidates/R02/README.md",
+      "source_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+      "observation": "Existing 4s micro proof independently verified, but sampled frames depict simplified sphere/flat substrate and old episode badge. New director needs industrial context, macro scale continuity, richer material/contact detail, measured VO and minimal header.",
+      "evidence": {
+        "run_id": 48475260601,
+        "artifact_id": 16372841742,
+        "sha256": "86386efa40cb14d2055e3e99ec0586db423a8733c80302a7598ad3e323adb176",
+        "frames": 240
+      },
+      "research_question": "How can original geometry, scale-anchored cutaways, deterministic impact/deposit and stable material/overlay improve visual depth while avoiding unsupported material simulation?",
+      "linked_reference_ids": [
+        "edit-action-first",
+        "edit-scale-reveal",
+        "cam-industrial-light",
+        "vfx-exploded",
+        "vfx-callout",
+        "tech-procedural",
+        "audio-f1"
+      ],
+      "resolution": "Preproduction v1 written; assets, measured VO and representative real-motion proofs pending.",
       "owner": "production",
       "auto_apply": false
     }

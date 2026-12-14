@@ -8,13 +8,13 @@
   "migration_status": "validated",
   "skill_name": "madeverse-production",
   "skill_installation": "installed_and_verified",
-  "next_episode_number": 3,
+  "next_episode_number": 4,
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Verify R12 matched native windows and original gate; record measured outcome in feedback.json",
-    "If joint issue remains, isolate overlay/contact depth; word-align opening against original narration before full render",
-    "No engine promotion or publication without Maul approval"
+    "EP003 generate and listen to F1 by beat; measure phrase timeline; build episode-specific asset and motion adapter from director v1; integrate minimal header in candidate.",
+    "EP002 R12 joint remains failed; preserve R10 and all proofs. Investigate overlay/contact depth separately; review R12 actual video and record evidence before another full render.",
+    "No automatic promotion or publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -516,7 +516,7 @@
     }
   },
   "ep002_r12": {
-    "status": "candidate_source_pending_ci",
+    "status": "proof_rendered_joint_gate_failed",
     "path": "episodes/EP002-tunnel/candidates/R12/",
     "knowledge_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
     "reference_ids": [
@@ -528,7 +528,38 @@
     "proof_frames": 128,
     "scope": "Remove only separate guide mesh from Seal; preserve primary rubber ring, compression, endwall, all R11 infographic/guidance, camera, audio, GLB and measured timeline.",
     "gate": "Keep original R11 tests and existing <=1.15 relative mean/p95 criterion versus matched R10. Also report R11-relative joint metrics without treating proxy as editorial approval. Inspect actual native triplets and readability; if regression persists test overlay and contact/depth separately.",
-    "approval": "not approved"
+    "approval": "not approved",
+    "proof": {
+      "run_id": 49271987086,
+      "source_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+      "status": "one_of_two_proof_jobs_passed",
+      "prepare": "success",
+      "rendered_frames": 128,
+      "passed_frames": 48,
+      "joint": {
+        "artifact_id": 16744495490,
+        "start": 2216,
+        "frames": 80,
+        "sha256": "2c008e82afac0bda7137222d91344385b55eb78e3001f6a515135e20116c7a7f",
+        "first_frame_gate": true,
+        "p95_ratio_to_r10": 1.1942303686731928,
+        "mean_ratio_to_r10": 1.1471262610822384,
+        "p95_ratio_to_r11": 0.8773527161438411,
+        "mean_ratio_to_r11": 0.9895174050632914,
+        "gate": "failed R10 p95 >1.15"
+      },
+      "pump_wide": {
+        "artifact_id": 16743364012,
+        "start": 2417,
+        "frames": 48,
+        "sha256": "e9eaa069d3bfe1f9603182b63ac06bc1124445e764556347cfbf8fe821e7255a",
+        "first_frame_gate": true,
+        "p95_ratio_to_r10": 0.9176829268292683,
+        "mean_ratio_to_r10": 0.9470774091627171,
+        "gate": "pass"
+      },
+      "evidence_scope": "GitHub job and log reports; new R12 MP4 not independently decoded/reviewed in this turn. Guide removal improves measured joint p95 versus R11 but remains above R10 tolerance; root cause not isolated."
+    }
   },
   "knowledge_sync": {
     "status": "active_documented_verified",
@@ -544,5 +575,39 @@
     "ep001_input_blobs_unchanged": 80,
     "protocol": "research/sync/README.md",
     "note": "Shared Git data, not automatic room invocation."
-  }
+  },
+  "ep003_preproduction": {
+    "status": "preproduction_director_v1_ready_pending_measured_vo_and_assets",
+    "path": "episodes/EP003-coldspray/episode.json",
+    "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
+    "knowledge_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+    "director": "episodes/EP003-coldspray/preproduction/v1/director.md",
+    "existing_proof": {
+      "run_id": 48475260601,
+      "artifact_id": 16372841742,
+      "source_commit": "851494e5fc61c2a880cb6b80fce573faad0d415d",
+      "path": "episodes/EP003-coldspray/candidates/R02/",
+      "frames": 240,
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "duration": 4,
+      "sha256": "86386efa40cb14d2055e3e99ec0586db423a8733c80302a7598ad3e323adb176",
+      "status": "verified_existing_silent_micro_motion_proof",
+      "independent_checks": "SHA matched render-report; ffprobe dimensions/count/60fps and FFmpeg full decode pass; sampled contact sheet inspected. Geometry remains simple ellipsoid proxy and old header present. No full-motion/audio approval."
+    },
+    "nominal_duration_seconds": 55.5,
+    "measured_frames": null
+  },
+  "brand_header_policy": {
+    "status": "user_layout_decision_candidate_source_ready",
+    "path": "brand/candidates/header-v1/manifest.json",
+    "only": [
+      "logo",
+      "MADEVERSE"
+    ],
+    "official_logo_verified": false,
+    "applies_to": "next episode and later EP002 derivative; no old master mutation"
+  },
+  "parallel_preproduction_episode": "MADEVERSE-003"
 }

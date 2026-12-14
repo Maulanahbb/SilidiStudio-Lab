@@ -1,0 +1,15 @@
+{
+  "status": "candidate_source_not_integrated_or_rendered",
+  "layout_decision": "Maul requested only channel name and logo in top bar 2026-12-14",
+  "source_asset": "Existing Library image: Logo M Geometrik Emas Industrial.png",
+  "source_sha256": "bdbc8cc0cce6906474c5be6c43b4fbf0aa978919daaa8e4919a46fc373f80cca",
+  "derivative": {
+    "path": "mark.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "3a55a1a234d677328e84845bbcc44eef4212e8df364a617cb3a8b5dc14a40226",
+    "method": "Lanczos resize from original square; no visual redesign; WebP quality 88"
+  },
+  "official_logo_verified": false,
+  "usage": "Copy candidate mark to public/madeverse-brand/mark.webp in isolated stage; import BrandHeader into next EP003 adapter and next EP002 header derivative, not R12 history. Remove old header, progress, title and top technical badges. Keep lower explanatory graphics. Test actual render and readability; verify official asset before permanent promotion."
+}

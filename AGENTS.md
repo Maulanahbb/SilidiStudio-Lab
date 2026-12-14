@@ -31,3 +31,6 @@ Gunakan Indonesia santai gue–lo, panggil bro. Beri hasil nyata dan tautan yang
 ## Shared R&D / production handoff (14 Dec 2026)
 - Before new production work, read [research/sync/README.md](research/sync/README.md), latest radar ideas/assets, production references and feedback from branch HEAD; pin knowledge commit and relevant IDs in the candidate plan. Recheck on next candidate, never mutate a running render.
 - R&D proposals are not engine or editorial approval. Follow existing candidate and QA process. Production records scoped observed defects and test outcomes in research/sync/feedback.json. R&D reads that file and proposes solutions; no automatic adoption.
+
+## Header direction (Maul, 14 Dec 2026)
+- In new MADEVERSE candidates, top header contains only channel logo and MADEVERSE wordmark. No episode number, topic, progress strip or technical badge in top header. Technical labels and helpers belong at action or lower information area. Use candidate header component and confirm official logo before permanent promotion. Preserve historical masters and running jobs.

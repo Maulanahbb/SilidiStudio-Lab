@@ -1,0 +1,103 @@
+{
+  "sources": [
+    {
+      "id": "S-TWI",
+      "title": "Cold Spraying - Cold Spray Coating Deposition",
+      "publisher": "TWI",
+      "url": "https://www.twi-global.com/what-we-do/research-and-technology/technologies/coating-and-surface-engineering/cold-spraying",
+      "scope": "Technical institution process explanation; gas accelerates powder below melting point, impact deformation and oxide disruption, coating/repair/additive use.",
+      "checked": "2026-12-14",
+      "level": "technical institution"
+    },
+    {
+      "id": "S-REVIEW",
+      "title": "Cold Spray: Over 30 Years of Development Toward a Hot Future",
+      "authors": "D. Guo et al.",
+      "publisher": "Journal of Thermal Spray Technology",
+      "date": "2022-05-02",
+      "url": "https://doi.org/10.1007/s11666-022-01366-4",
+      "scope": "Peer-reviewed review: solid-state deposition, converging-diverging nozzle, material-dependent deposition window, adhesion/cohesion, applications.",
+      "checked": "2026-12-14",
+      "level": "peer-reviewed review"
+    },
+    {
+      "id": "S-CORNELL",
+      "title": "Oxide fragments that weaken impact-bonded metal can also strengthen it",
+      "publisher": "Cornell Chronicle",
+      "date": "2026-12-09",
+      "url": "https://news.cornell.edu/stories/2026/12/oxide-fragments-weaken-impact-bonded-metal-can-also-strengthen-it",
+      "scope": "Institutional report on single-particle aluminum experiment, heat treatment, trapped oxide and measured stress. Do not conflate with industrial nozzle conditions.",
+      "checked": "2026-12-14",
+      "level": "institutional report"
+    },
+    {
+      "id": "S-PAPER",
+      "title": "Trapped oxide phase transformation strengthens impact-induced metallic interfaces",
+      "authors": "Qi Tang, Yuan Yao, Yuji Ichikawa, Mostafa Hassani",
+      "publisher": "Materials Today",
+      "issue": "January 2027; Cornell report says published 9 Dec 2026",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1369702126004244",
+      "doi": "10.1016/j.mattod.2026.103578",
+      "scope": "Research article abstract verified: local transformation of amorphous interfacial alumina to crystalline gamma-alumina by controlled annealing; at least four times the tensile stress at untreated interface failure. Full experimental methods not verified.",
+      "checked": "2026-12-14",
+      "level": "primary paper abstract"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C01",
+      "source_ids": [
+        "S-TWI",
+        "S-REVIEW"
+      ],
+      "fact": "Cold spray deposits solid particles through impact; feedstock need not be melted. Gas may be heated.",
+      "limit": "Do not say no heat, no temperature rise, or room-temperature-only."
+    },
+    {
+      "id": "C02",
+      "source_ids": [
+        "S-TWI",
+        "S-REVIEW"
+      ],
+      "fact": "A carrier gas accelerates powder through nozzle; sufficiently fast impact can deform particles and enable deposition.",
+      "limit": "Not all particles stick; no universal speed or pressure or recipe."
+    },
+    {
+      "id": "C03",
+      "source_ids": [
+        "S-TWI",
+        "S-REVIEW",
+        "S-CORNELL"
+      ],
+      "fact": "Deformation can disrupt native surface oxide, allow exposed metal contact, and form bonds; trapped oxide can weaken interfaces.",
+      "limit": "Mechanism simplified; no atomistic/CFD/stress simulation or universal mechanism claim."
+    },
+    {
+      "id": "C04",
+      "source_ids": [
+        "S-TWI",
+        "S-REVIEW"
+      ],
+      "fact": "Repeated deposition builds a coating or bulk deposit; cold spray is used for repairs and dimensional restoration, with machining/finishing possible as appropriate.",
+      "limit": "Generic illustrative flange, not a certified real repair or proof of operational safety."
+    },
+    {
+      "id": "C05",
+      "source_ids": [
+        "S-CORNELL",
+        "S-PAPER"
+      ],
+      "fact": "In a specific aluminum impact-bonding experiment, controlled heat treatment transformed trapped amorphous alumina locally to crystalline gamma-alumina.",
+      "limit": "Lab single-particle study distinct from industrial cold spray; no universal treatment prescription."
+    },
+    {
+      "id": "C06",
+      "source_ids": [
+        "S-PAPER",
+        "S-CORNELL"
+      ],
+      "fact": "The treated interfacial region sustained at least four times the tensile stress at which the as-bonded interface failed.",
+      "limit": "Lower-bound stress comparison in this test, not a fourfold strength claim for every component or a generalized process improvement."
+    }
+  ]
+}

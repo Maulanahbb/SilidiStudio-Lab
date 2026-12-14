@@ -9,7 +9,7 @@
   "video_id": null,
   "lab_id": "SHORTS",
   "content_format": "SHORTS",
-  "status": "r12_candidate_source_pending_ci",
+  "status": "r12_joint_gate_failed_review_required",
   "topic": "immersed tube tunnel, generic",
   "engine_id": "madeverse-remotion-hybrid",
   "engine_version": "1.0.0",
@@ -537,7 +537,7 @@
       "independent_checks": "3 downloaded MP4, 256 frames, report SHA matched, full decode passed; inspected native crop triplets; not full playback/audio review"
     },
     "r12": {
-      "status": "candidate_source_pending_ci",
+      "status": "proof_rendered_joint_gate_failed",
       "path": "episodes/EP002-tunnel/candidates/R12/",
       "knowledge_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
       "reference_ids": [
@@ -549,7 +549,38 @@
       "proof_frames": 128,
       "scope": "Remove only separate guide mesh from Seal; preserve primary rubber ring, compression, endwall, all R11 infographic/guidance, camera, audio, GLB and measured timeline.",
       "gate": "Keep original R11 tests and existing <=1.15 relative mean/p95 criterion versus matched R10. Also report R11-relative joint metrics without treating proxy as editorial approval. Inspect actual native triplets and readability; if regression persists test overlay and contact/depth separately.",
-      "approval": "not approved"
+      "approval": "not approved",
+      "proof": {
+        "run_id": 49271987086,
+        "source_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+        "status": "one_of_two_proof_jobs_passed",
+        "prepare": "success",
+        "rendered_frames": 128,
+        "passed_frames": 48,
+        "joint": {
+          "artifact_id": 16744495490,
+          "start": 2216,
+          "frames": 80,
+          "sha256": "2c008e82afac0bda7137222d91344385b55eb78e3001f6a515135e20116c7a7f",
+          "first_frame_gate": true,
+          "p95_ratio_to_r10": 1.1942303686731928,
+          "mean_ratio_to_r10": 1.1471262610822384,
+          "p95_ratio_to_r11": 0.8773527161438411,
+          "mean_ratio_to_r11": 0.9895174050632914,
+          "gate": "failed R10 p95 >1.15"
+        },
+        "pump_wide": {
+          "artifact_id": 16743364012,
+          "start": 2417,
+          "frames": 48,
+          "sha256": "e9eaa069d3bfe1f9603182b63ac06bc1124445e764556347cfbf8fe821e7255a",
+          "first_frame_gate": true,
+          "p95_ratio_to_r10": 0.9176829268292683,
+          "mean_ratio_to_r10": 0.9470774091627171,
+          "gate": "pass"
+        },
+        "evidence_scope": "GitHub job and log reports; new R12 MP4 not independently decoded/reviewed in this turn. Guide removal improves measured joint p95 versus R11 but remains above R10 tolerance; root cause not isolated."
+      }
     }
   }
 }

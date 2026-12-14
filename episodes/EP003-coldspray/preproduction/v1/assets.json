@@ -1,0 +1,79 @@
+{
+  "assets": [
+    {
+      "id": "hero-flange",
+      "role": "Original Blender GLB hero aluminum flange/annular repair band; one continuous coordinate system, separate base, missing volume, deposit and finishing mask.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Consistent before/after mesh IDs; deposit begins at contact path, only removed by explicit finishing; no coplanar visible duplicate faces."
+    },
+    {
+      "id": "spray-cell",
+      "role": "Industrial enclosure, ventilation grille, floor, hose routes, fixture, machine stand, guardrail placed behind action.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Original illustrative booth; depth layers, rough steel and matte yellow safety accents; avoid rail through hero."
+    },
+    {
+      "id": "robot-nozzle-rig",
+      "role": "Original industrial arm and mounted nozzle with deterministic articulated pose tracks.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Check reach, fixture clearance, no teleport, same outlet local axis on every shot; illustrative not certified robotics."
+    },
+    {
+      "id": "powder-feeder",
+      "radar_id": "powder-feeder",
+      "role": "Hopper/feed line with visible powder path and gas inlet; simplified cutaway.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "No copied OEM model; explanatory flow only."
+    },
+    {
+      "id": "de-laval-nozzle",
+      "radar_id": "de-laval-nozzle",
+      "role": "Procedural lathe/extruded authored cutaway of converging-diverging channel; solid exterior and separate cutaway reveal.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "Separate inner/outer wall and cut edges; positive clearance; camera never crosses wall."
+    },
+    {
+      "id": "particle-impact",
+      "radar_id": "particle-impact",
+      "role": "R02 analytic ellipsoid/contact prototype adapted to richer asymmetric illustrative profile; one hero particle and seeded surrounding cohort.",
+      "priority": "P0",
+      "status": "prototype_R02_only",
+      "contract": "Contact before deformation, nonnegative signed gap, approximate volume preservation, no post-impact reset. Preserve R02 for regression."
+    },
+    {
+      "id": "oxide-layer",
+      "radar_id": "oxide-layer",
+      "role": "Procedural discrete thin fragments, contact region and abstract disordered/ordered representations.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "No surface fighting; visually distinguish sketched scale; not actual atomic structure or microscopy data."
+    },
+    {
+      "id": "metal-deposit",
+      "radar_id": "metal-deposit",
+      "role": "Progressive build-up mesh with fixed-seed particle layers and stable material/LOD.",
+      "priority": "P0",
+      "status": "planned",
+      "contract": "Monotonic occupancy during deposition, no visible full-layer pop or interpenetrating skins."
+    },
+    {
+      "id": "lab-aluminum-coupon",
+      "role": "Generic lab coupon/fixture/chamber and matched schematic test comparison.",
+      "priority": "P0",
+      "status": "to_build",
+      "contract": "Separate lab space; no copied Cornell equipment design; lower-bound ratio, not fabricated stress curve."
+    },
+    {
+      "id": "brand-mark",
+      "role": "Candidate 96×96 derivative of existing geometric gold M logo; static screen-space header",
+      "priority": "P0",
+      "status": "candidate_asset_saved",
+      "contract": "Replace with verified official logo if different; no new identity approval inferred."
+    }
+  ]
+}

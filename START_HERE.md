@@ -31,3 +31,6 @@ npx --no-install remotion bundle src/crane-index.tsx --out-dir=dist
 ```
 
 Lihat PRODUCTION.md untuk preview dan render. Selalu gunakan props hasil prepare; default hardcoded renderer memiliki 3360 frame, sedangkan Episode 01 memakai **3380** frame hasil pengukuran suara.
+
+## 14 Desember — berikutnya
+EP002 R12 joint gate masih gagal; jangan anggap final. EP003 Cold Spray masuk preproduction, baca `episodes/EP003-coldspray/episode.json` dan `preproduction/v1/director.md`. Untuk kandidat baru gunakan header minimal (logo + MADEVERSE saja), lihat `brand/candidates/header-v1/manifest.json`. Tidak ada perubahan master historis atau engine. Baca registry untuk nomor slot berikutnya.

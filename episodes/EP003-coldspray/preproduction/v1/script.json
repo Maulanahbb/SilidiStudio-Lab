@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "episode_id": "MADEVERSE-003",
+  "production_id": "EP003-coldspray",
+  "version": "preproduction-v1",
+  "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
+  "hook_alternatives": [
+    "Logam bisa diperbaiki tanpa harus dilelehkan. Caranya?",
+    "Kenapa serbuk logam yang ditembakkan justru bisa menempel dan membentuk lapisan baru?"
+  ],
+  "selected_hook": "B01",
+  "language": "id-ID",
+  "voice": {
+    "model": "Supertonic",
+    "id": "F1",
+    "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+    "atempo": 1,
+    "sample_rate": 44100,
+    "channels": 1,
+    "status": "not_generated",
+    "pronunciation": {
+      "cold spray": "kold sprei",
+      "Cornell": "kor-nel",
+      "oksida": "ok-si-da",
+      "kristalin": "kris-ta-lin"
+    }
+  },
+  "nominal_duration_seconds": 55.5,
+  "nominal_fps": 60,
+  "nominal_frames": 3330,
+  "timing_status": "editorial_estimate_not_measured",
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0,
+      "end": 5.5,
+      "vo": "Logam yang aus ini bisa dibangun kembali dengan semprotan serbuk logam, tanpa meleburkannya.",
+      "claim_ids": [
+        "C01",
+        "C04"
+      ],
+      "goal": "Payoff visual dahulu: material padat menambah permukaan yang aus.",
+      "delivery": "Penasaran, tegas pada 'tanpa meleburkannya'."
+    },
+    {
+      "id": "B02",
+      "start": 5.5,
+      "end": 12.5,
+      "vo": "Namanya cold spray. Gas bertekanan mempercepat serbuk melalui nosel. Gasnya bisa dipanaskan, tetapi partikelnya tetap padat.",
+      "claim_ids": [
+        "C01",
+        "C02"
+      ],
+      "goal": "Tunjukkan sumber serbuk, jalur gas, percepatan dan tidak ada kolam cair.",
+      "delivery": "Natural, jelas mengucapkan cold spray; jeda mikro sesudah nama metode."
+    },
+    {
+      "id": "B03",
+      "start": 12.5,
+      "end": 20.5,
+      "vo": "Saat menghantam permukaan, partikel memipih. Lapisan oksidanya pecah, sehingga bagian logam yang terbuka dapat membentuk ikatan dengan permukaan.",
+      "claim_ids": [
+        "C02",
+        "C03"
+      ],
+      "goal": "Sebab tumbukan → deformasi → kontak logam terbuka; satu partikel hero yang mudah diikuti.",
+      "delivery": "Naikkan energi pada 'menghantam', tenang dan jelas pada sebab-akibat."
+    },
+    {
+      "id": "B04",
+      "start": 20.5,
+      "end": 28,
+      "vo": "Lintasan nosel berikutnya menambah lapisan baru. Material yang hilang perlahan terisi, lalu permukaannya dapat dirapikan kembali.",
+      "claim_ids": [
+        "C04"
+      ],
+      "goal": "Partikel menjadi deposit, deposit mengisi bagian aus secara bertahap, sebelum/sesudah berkesinambungan.",
+      "delivery": "Ritmis, beri ruang pada reveal."
+    },
+    {
+      "id": "B05",
+      "start": 28,
+      "end": 35,
+      "vo": "Masalahnya, sisa oksida bisa terperangkap di sambungan antarpartikel dan melemahkan ikatan.",
+      "claim_ids": [
+        "C03",
+        "C05"
+      ],
+      "goal": "Twist: kembali ke antarmuka mikro, fragment oksida yang tersisa terlihat tanpa hilang mendadak.",
+      "delivery": "Turunkan musik, tekan 'masalahnya' dan 'terperangkap'."
+    },
+    {
+      "id": "B06",
+      "start": 35,
+      "end": 47.5,
+      "vo": "Dalam eksperimen Cornell pada aluminium, perlakuan panas terkontrol mengubah oksida terperangkap menjadi kristalin. Antarmuka yang diuji menahan setidaknya empat kali tegangan saat antarmuka tanpa perlakuan itu gagal.",
+      "claim_ids": [
+        "C05",
+        "C06"
+      ],
+      "goal": "Pisahkan eksperimen laboratorium dari proses industri; tunjukkan perubahan struktur dan hasil uji dengan batasannya.",
+      "delivery": "Nada discovery, tidak hiperbolis. Ucapkan 'setidaknya empat kali' dengan penekanan moderat."
+    },
+    {
+      "id": "B07",
+      "start": 47.5,
+      "end": 55.5,
+      "vo": "Hasil itu khusus kondisi eksperimen tersebut, bukan berarti semua komponen empat kali lebih kuat. Logam bisa dibangun kembali, satu tumbukan demi satu tumbukan.",
+      "claim_ids": [
+        "C04",
+        "C06"
+      ],
+      "goal": "Caveat jelas, lalu kembali ke komponen asli dan payoff; frame akhir menggemakan frame awal.",
+      "delivery": "Mantap, tutup hangat tanpa CTA verbal tambahan."
+    }
+  ],
+  "full_vo": "Logam yang aus ini bisa dibangun kembali dengan semprotan serbuk logam, tanpa meleburkannya.\n\nNamanya cold spray. Gas bertekanan mempercepat serbuk melalui nosel. Gasnya bisa dipanaskan, tetapi partikelnya tetap padat.\n\nSaat menghantam permukaan, partikel memipih. Lapisan oksidanya pecah, sehingga bagian logam yang terbuka dapat membentuk ikatan dengan permukaan.\n\nLintasan nosel berikutnya menambah lapisan baru. Material yang hilang perlahan terisi, lalu permukaannya dapat dirapikan kembali.\n\nMasalahnya, sisa oksida bisa terperangkap di sambungan antarpartikel dan melemahkan ikatan.\n\nDalam eksperimen Cornell pada aluminium, perlakuan panas terkontrol mengubah oksida terperangkap menjadi kristalin. Antarmuka yang diuji menahan setidaknya empat kali tegangan saat antarmuka tanpa perlakuan itu gagal.\n\nHasil itu khusus kondisi eksperimen tersebut, bukan berarti semua komponen empat kali lebih kuat. Logam bisa dibangun kembali, satu tumbukan demi satu tumbukan.",
+  "cover": "LOGAM TANPA DILELEHKAN?",
+  "caption": "Cold spray memanfaatkan tumbukan partikel padat untuk menambah lapisan logam. Di skala mikro, oksida yang tertinggal bisa memengaruhi ikatan. Riset Cornell menemukan perubahan struktur oksida dapat memperkuat antarmuka dalam kondisi uji aluminium tertentu. Teknologi apa lagi yang pengin kamu lihat sampai ke skala mikron? #MADEVERSE #ColdSpray #Engineering #Teknologi #Manufaktur",
+  "no_publication_permission": true
+}

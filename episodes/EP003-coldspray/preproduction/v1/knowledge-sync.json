@@ -1,0 +1,34 @@
+{
+  "knowledge_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
+  "radar_id": "RADAR-cold-spray",
+  "reference_ids": [
+    "edit-action-first",
+    "edit-scale-reveal",
+    "cam-orbit",
+    "cam-industrial-light",
+    "vfx-exploded",
+    "vfx-callout",
+    "audio-f1",
+    "tech-procedural",
+    "qa-gasket"
+  ],
+  "feedback_applied": [
+    "EP002-R11-opening-alignment",
+    "EP002-R11-joint-regression",
+    "EP002-R10-gasket-edge"
+  ],
+  "reference_status": "selected_for_candidate_testing_not_engine_upgrade",
+  "preserve": [
+    "EP001 approved source/input/master",
+    "EP002 R10-R12",
+    "EP003 R02 proof source and output",
+    "R&D catalogs"
+  ],
+  "design_decisions": [
+    "Use existing EP003 Cold Spray rather than consume another episode slot.",
+    "User requests header only logo and MADEVERSE; no title, episode badge, progress bar or other labels in top header. Technical explanation belongs near mechanism or lower area.",
+    "Use existing geometric gold M as provisional candidate because official final logo cannot be verified; user may replace without touching render engine.",
+    "Do not finalize timeline before measured F1 per-beat/phrase alignment.",
+    "Single-particle lab result clearly separated from industrial method; no unverified engineering specifications."
+  ]
+}
