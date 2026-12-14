@@ -2,11 +2,11 @@
 """Fail if native WebGL pose/frames/camera differ from the screened candidate."""
 import json, math, pathlib, re, sys
 p=pathlib.Path(sys.argv[1]);motion=sys.argv[2] if len(sys.argv)>2 else 'walk'
-if motion not in ('walk','squat','bend','gesture','head','blink','expression','gaze'):raise ValueError('unknown motion')
+if motion not in ('walk','squat','bend','gesture','head','blink','expression','gaze','turn'):raise ValueError('unknown motion')
 pre=json.loads((p/(motion+'-QA.json')).read_text())
 refs={r['f']:r for r in map(json.loads,(p/(motion+'-rows.ndjson')).read_text().splitlines())}
-expected=2*pre['frames'];rows={};errors=[];camera={};tag={'walk':'INK360_WALK3A ','squat':'INK360_SQUAT3B ','bend':'INK360_BEND3B ','gesture':'INK360_GESTURE3C ','head':'INK360_HEAD3D ','blink':'INK360_BLINK3D ','expression':'INK360_EXPRESSION3D ','gaze':'INK360_GAZE3D '}[motion]
-landmarks=4 if motion=='walk' else 11 if motion in ('head','blink','expression','gaze') else 10 if motion=='gesture' else 8
+expected=2*pre['frames'];rows={};errors=[];camera={};tag={'walk':'INK360_WALK3A ','squat':'INK360_SQUAT3B ','bend':'INK360_BEND3B ','gesture':'INK360_GESTURE3C ','head':'INK360_HEAD3D ','blink':'INK360_BLINK3D ','expression':'INK360_EXPRESSION3D ','gaze':'INK360_GAZE3D ','turn':'INK360_TURN3E '}[motion]
+landmarks=4 if motion=='walk' else 11 if motion in ('head','blink','expression','gaze') else 10 if motion in ('gesture','turn') else 8
 def foreground_good(a):
  if not isinstance(a,dict) or a.get('checked')!=5 or a.get('covered')!=5 or a.get('lowerRows')!=48:return False
  y=a.get('nearMinY');s=a.get('skyFraction')
@@ -48,6 +48,11 @@ for l in (p/'render.log').read_text(errors='replace').splitlines():
    for key,n in [('headQuaternion',4),('headForward',3)]:
     x,y=a[key],b[key]
     if len(x)!=n or len(y)!=n or not all(math.isfinite(t) for t in x+y) or math.dist(x,y)>1e-6:raise ValueError('head pose '+key)
+  if motion=='turn':
+   for key,n in [('rootWorld',3),('footYaw',2)]:
+    x,y=a[key],b[key]
+    if len(x)!=n or len(y)!=n or not all(math.isfinite(t) for t in x+y) or math.dist(x,y)>1e-7:raise ValueError('turn orientation '+key)
+   if type(a.get('rootYaw')) not in (float,int) or not math.isfinite(a['rootYaw']) or abs(a['rootYaw']-b['rootYaw'])>1e-7:raise ValueError('root yaw')
   if motion=='blink':
    if not isinstance(a.get('blink'),(int,float)) or not math.isfinite(a['blink']) or abs(a['blink']-b['blink'])>1e-8:raise ValueError('blink scalar')
    ink=r.get('eyeInk')
