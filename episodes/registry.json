@@ -28,7 +28,7 @@
       "production_id": "EP003-coldspray",
       "episode_number": 3,
       "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
-      "status": "r03_candidate_source_workflow_requested",
+      "status": "voice_and_asset_recovered_motion_proofs_requested",
       "manifest": "episodes/EP003-coldspray/episode.json",
       "publication_status": "not_published"
     }

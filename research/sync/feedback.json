@@ -167,6 +167,49 @@
         "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
         "workflow": ".github/workflows/madeverse-ep003-r03-proof.yml"
       }
+    },
+    {
+      "id": "EP003-R03-ASR-word-boundary",
+      "episode": "MADEVERSE-003",
+      "candidate": "R03",
+      "status": "open_recovery_test_requested",
+      "source_path": "episodes/EP003-coldspray/candidates/R03/voice.py",
+      "source_commit": "741e0419f01c4b9b66213175422b1d0e607a4004",
+      "observation": "Raw WER gate stopped native proof because B05 ASR merged two word boundaries. B06 split antarmuka twice. All original WAVs/mix/timeline and GLB exist and hashes verified. Exact character-preserving spacing normalization passes unchanged numeric thresholds. Human audio/alignment review remains required.",
+      "evidence": {
+        "run_id": 49279188058,
+        "voice_job_id": 151617239533,
+        "voice_job": "failed_raw_asr_gate",
+        "assets_job_id": 151617239977,
+        "assets_job": "success",
+        "prepare": "skipped",
+        "render_proofs": "skipped",
+        "voice_artifact": 16747137625,
+        "asset_artifact": 16746582872,
+        "asset_sha256": "fda6125c4f3fba421003ff27f5ab397f4e7eba92b8bb374a30f371981ef8a811",
+        "voice_packet_sha256": "d2c04f72408065e515765d47059dfff1385ed87c03a1c818761d831151b8bb6d",
+        "frames": 3828,
+        "duration_seconds": 63.8,
+        "original_mean_wer": 0.08997715247715247,
+        "original_B05_wer": 0.36363636363636365,
+        "original_B06_wer": 0.14814814814814814,
+        "normalized_mean_wer": 0.016865079365079364,
+        "normalized_max_wer": 0.0625,
+        "normalizations": [
+          "sisaoksida → sisa oksida",
+          "disambungan → di sambungan",
+          "antar muka → antarmuka"
+        ],
+        "scope": "Both artifacts downloaded independently, all listed hashes matched, AAC full decode and packet hash matched. Local re-evaluation changes only word boundaries in transcript; voice unchanged. No human listening; original two interpolated phrase boundaries remain provisional. No new R03 MP4 exists in original run."
+      },
+      "research_question": "Improve Indonesian ASR segmentation and forced alignment without relaxing lexical error limits or modifying original narration. Distinguish word-boundary error from actual missing words; validate two interpolated boundaries and editorial duration.",
+      "linked_reference_ids": [
+        "audio-f1",
+        "edit-action-first"
+      ],
+      "resolution": "Recovery workflow reuses existing audio/GLB and unchanged renderer, records both raw and normalized WER; no full episode or approval until actual motion/audio review.",
+      "owner": "production",
+      "auto_apply": false
     }
   ]
 }

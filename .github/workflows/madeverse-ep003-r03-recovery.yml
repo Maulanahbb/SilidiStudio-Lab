@@ -1,0 +1,117 @@
+name: MADEVERSE - EP003 R03 recover measured inputs and motion proofs
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP003-coldspray/render-support/r03-recovery/**'
+      - '.github/workflows/madeverse-ep003-r03-recovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep003-r03-recovery-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  prepare:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore hashed measured narration and original assets
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download 49279188058 --name madeverse-ep003-r03-voice --dir ep003-input
+          gh run download 49279188058 --name madeverse-ep003-r03-assets --dir ep003-input
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python3 episodes/EP003-coldspray/render-support/r03-recovery/verify_voice.py ep003-input
+          bash episodes/EP003-coldspray/candidates/R03/stage.sh
+      - id: matrix
+        run: echo "matrix=$(cat ep003-input/proof-matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep003-r03-recovery-input
+          path: ep003-input/
+          retention-days: 7
+          if-no-files-found: warn
+  proof:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Restore measured inputs and build
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep003-r03-recovery-input --dir ep003-input
+          bash episodes/EP003-coldspray/candidates/R03/stage.sh
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - name: Ensure pinned browser with bounded retry
+        run: |
+          set -euo pipefail
+          cd engine/remotion
+          for attempt in 1 2 3; do
+            if npx --no-install remotion browser ensure; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Render real 1080p60 motion from measured logical window
+        run: |
+          set -euo pipefail
+          mkdir -p ep003-proof
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP003-coldspray/candidates/R03/render_native.py" --props "$GITHUB_WORKSPACE/ep003-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/ep003-proof/$ID.mp4" </dev/null
+      - name: Local temporal screen and narration excerpt for review
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f "ep003-proof/$ID.mp4"
+          python -m pip install 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88'
+          python episodes/EP003-coldspray/candidates/R03/temporal_scan.py "ep003-proof/$ID.mp4" --out "ep003-proof/$ID-temporal.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          p=Path("ep003-proof");i=os.environ["ID"];a=int(os.environ["START"]);n=int(os.environ["COUNT"])
+          v=p/(i+".mp4");review=p/(i+"-review.mp4")
+          def run(c):subprocess.run(c,check=True,stdin=subprocess.DEVNULL)
+          run(["ffmpeg","-nostdin","-v","error","-y","-i",str(v),"-i","ep003-input/voice-mix.m4a","-map","0:v:0","-map","1:a:0","-af",f"atrim=start_sample={a*735}:end_sample={(a+n)*735},asetpts=PTS-STARTPTS","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",str(review)])
+          run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(review),"-map","0:v:0","-map","0:a:0","-f","null","-"])
+          report=json.loads((p/(i+"-temporal.json")).read_text())
+          for f in sorted(set(k for w in report["candidate"]["worst"][:3] for k in (w["frame"]-1,w["frame"],w["frame"]+1))):
+              run(["ffmpeg","-nostdin","-v","error","-y","-i",str(v),"-vf",f"select=eq(n\\,{f})","-frames:v","1",str(p/f"local-{f:03}.png")])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep003-r03-recovery-proof-${{ matrix.id }}
+          path: ep003-proof/
+          retention-days: 7
+          if-no-files-found: warn
