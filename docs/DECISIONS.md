@@ -92,3 +92,5 @@ Maul requests action-matched SFX and familiar audience-facing topics. Record edi
 
 ## 2026-12-15 — Ternyata gini signature
 Maul explicitly requests upper-left `Ternyata gini` replacing MADEVERSE, and spoken `Ternyata gini...` after curiosity hook before explanation. Retain logo and internal identifiers; no external account rename. Shared writer brief and editorial policy recorded for R&D/scriptwriters. EP004 preproduction v2 revises only B01/B02 and brand. Plan isolated R02, measured F1, frozen B03–B12, retimed SFX; actual render pending. Source lock 31 and EP001 inputs 80 checked before commit. No engine/master changes or publication. Shared Git files do not directly message another chat.
+
+R02 implementation: source copied from R01 except new voice, stage, sound design and knowledge/README. Voice verifies frozen input hashes, generates only B01/B02 and restores exact B03–B12 PCM; original tower preserved. Five focused AV proofs use new event-aligned Foley. Workflow requested; no claim of render success until artifacts verified.

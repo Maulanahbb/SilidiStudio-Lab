@@ -1,0 +1,31 @@
+{
+  "knowledge_commit": "006c21f4d4231b6ceee5f72de9bde5cad547e57a",
+  "source_candidate": "R01",
+  "writer_contract": "docs/SCRIPTWRITER_BRIEF.md",
+  "header": "brand/candidates/header-v2/manifest.json",
+  "reference_ids": [
+    "edit-action-first",
+    "edit-scale-reveal",
+    "cam-orbit",
+    "cam-industrial-light",
+    "vfx-exploded",
+    "vfx-callout",
+    "audio-f1",
+    "tech-procedural",
+    "audio-phrase-align-frozen-f1",
+    "qa-joint-depth-overlay-isolation",
+    "qa-particle-flow-vs-flicker"
+  ],
+  "changes": [
+    "header text",
+    "first two spoken beats",
+    "remeasured opening and recomputed event Foley"
+  ],
+  "unchanged": [
+    "R01 visual adapter",
+    "B03-B12 WAV/PCM",
+    "Blender tower",
+    "historical candidates and masters"
+  ],
+  "scope": "candidate_only"
+}

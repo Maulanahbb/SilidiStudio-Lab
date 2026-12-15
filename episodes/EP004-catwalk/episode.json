@@ -11,7 +11,7 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
-  "status": "signature_preproduction_ready",
+  "status": "signature_source_implemented_proofs_requested",
   "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
   "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
   "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
@@ -91,12 +91,12 @@
   "measured_duration_seconds": 57.166666666666664,
   "r02": {
     "id": "R02",
-    "status": "signature_preproduction_ready",
+    "status": "signature_source_implemented_proofs_requested",
     "base_commit": "c1b4802ed03017e1bca6ccf2e33b4bc55137509e",
     "script": "episodes/EP004-catwalk/preproduction/v2/script.json",
     "director": "episodes/EP004-catwalk/preproduction/v2/director-plan.json",
     "header": "Ternyata gini + unchanged provisional mark",
-    "voice": "plan: regenerate B01/B02 only; preserve B03-B12 original WAV/PCM",
+    "voice": "new B01/B02; exact original B03-B12 WAV and PCM reuse enforced",
     "frozen_input": {
       "run_id": 49444794956,
       "artifact_id": 16833859196
@@ -104,6 +104,16 @@
     "sfx": "retime SFX1 on measured timeline",
     "measured_frames": null,
     "full_render": "not_requested",
-    "approval": "not approved"
+    "approval": "not approved",
+    "source_commit_parent": "006c21f4d4231b6ceee5f72de9bde5cad547e57a",
+    "path": "episodes/EP004-catwalk/candidates/R02/",
+    "workflow": ".github/workflows/madeverse-ep004-r02-proof.yml",
+    "proof_windows": [
+      "hook",
+      "signature",
+      "panel-seat",
+      "haul",
+      "deck-arrival"
+    ]
   }
 }

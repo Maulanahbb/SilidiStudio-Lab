@@ -1,0 +1,2 @@
+# EP004 R02 — Ternyata gini
+R01 visual adapter copied byte-identically. Header-v2 text only, same mark. Regenerate B01/B02, verify and reuse exact original B03–B12 WAV/PCM, preserve all original files. Original tower GLB and measured downstream beat durations retained. Recompute SFX1 from new timeline; new audio packet hash. Five actual AV proofs: full hook/signature, panel seat, haul and deck arrival. Full episode/approval pending. R&D sync through writer brief, editorial policy and feedback.
