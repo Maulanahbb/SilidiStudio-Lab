@@ -1,0 +1,24 @@
+{
+  "asset_id": "radial-gate",
+  "version": "v001",
+  "status": "candidate_awaiting_editorial_and_adapter_review",
+  "original_procedural_geometry": true,
+  "knowledge_commit": "c1b4802ed03017e1bca6ccf2e33b4bc55137509e",
+  "idea_ids": [
+    "RADAR-radial-flood-gate"
+  ],
+  "sources": [
+    {
+      "url": "https://www.usbr.gov/damsafety/risk/BestPractices/Chapters/G3-SeismicFailureOfSpillwayRadial-Tainter-Gates.pdf",
+      "date": "2019-07",
+      "checked": "2026-12-15",
+      "scope": "G-3.1.1\u2013G-3.1.2 generic curved leaf, girders, radial arms and trunnion pivot; not project dimensions"
+    }
+  ],
+  "generator": "asset-factory/build.py",
+  "blender_version": "4.0.2",
+  "units": "metres illustrative not project dimensions",
+  "engine_baseline": "MADEVERSE Hybrid 1.0.0 unchanged",
+  "not_engineering_simulation": true,
+  "not_approved": true
+}

@@ -1,0 +1,32 @@
+{
+  "status": "technical_candidate_pass",
+  "asset_id": "radial-gate",
+  "glb_sha256": "143a5ca0a562f3303162bc68d1a6f69ba3fcb5f008bcaf188585b46803a60d44",
+  "preview_sha256": "ae7bc9885939be522674fc5d10510e2a7feff9f7cd7f846b7237eb5611815078",
+  "geometry": {
+    "mesh_objects": 28,
+    "source_triangles": 5264,
+    "invalid_meshes": [],
+    "closed_edge_z_blender_m": 0.16000008583068848,
+    "open_edge_z_blender_m": 1.8953661918640137,
+    "lift_m": 1.7353661060333252,
+    "fixed_pivot_pass": true,
+    "blender_glb_reimport_pass": true,
+    "reimport_mesh_objects": 28,
+    "anchor_parents_verified": true
+  },
+  "preview": {
+    "width": 360,
+    "height": 640,
+    "fps": 60,
+    "decoded_frames": 72,
+    "silent": true,
+    "full_video_decode": true
+  },
+  "glb_node_count": 35,
+  "glb_bytes": 268268,
+  "editorial_review": "pending",
+  "threejs_adapter_review": "pending",
+  "temporal_review": "pending",
+  "limitations": "No structural, collision, water/actuator or engineering safety validation."
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "glTF Y up, metres; node-relative",
+  "anchors": {
+    "lower_edge": {
+      "node": "ANCHOR_lower_edge",
+      "parent": "GATE_PIVOT",
+      "local_gltf_m": [
+        -2.34571950582332,
+        -3.2399999999999998,
+        0
+      ]
+    },
+    "skin": {
+      "node": "ANCHOR_skin",
+      "parent": "GATE_PIVOT",
+      "local_gltf_m": [
+        -3.841918549615072,
+        -1.1134010320291705,
+        1.288
+      ]
+    },
+    "radial_arm": {
+      "node": "ANCHOR_radial_arm",
+      "parent": "GATE_PIVOT",
+      "local_gltf_m": [
+        -1.8452264415566801,
+        0.5306028452430984,
+        2.57
+      ]
+    },
+    "trunnion": {
+      "node": "ANCHOR_trunnion",
+      "parent": "RADIAL_GATE_ROOT",
+      "local_gltf_m": [
+        0,
+        3.4,
+        3.02
+      ]
+    },
+    "girder": {
+      "node": "ANCHOR_girder",
+      "parent": "GATE_PIVOT",
+      "local_gltf_m": [
+        -3.4961458801497156,
+        -1.0131949391465451,
+        0
+      ]
+    }
+  }
+}

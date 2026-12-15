@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "node": "GATE_PIVOT",
+  "axis_gltf": [
+    0,
+    0,
+    -1
+  ],
+  "pivot_gltf_m": [
+    0,
+    3.4,
+    0
+  ],
+  "closed_degrees": 0,
+  "open_degrees": 32,
+  "semantics": "positive rotation about -Z raises leaf; generic illustrative travel; no actuator/flow/collision certification"
+}

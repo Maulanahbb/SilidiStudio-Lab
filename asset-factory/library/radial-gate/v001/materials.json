@@ -1,0 +1,38 @@
+{
+  "MV industrial yellow": {
+    "base_color_linear": [
+      0.69,
+      0.43,
+      0.075
+    ],
+    "metallic": 0.3,
+    "roughness": 0.58
+  },
+  "MV dark teal steel": {
+    "base_color_linear": [
+      0.075,
+      0.19,
+      0.21
+    ],
+    "metallic": 0.45,
+    "roughness": 0.58
+  },
+  "MV pin steel": {
+    "base_color_linear": [
+      0.48,
+      0.55,
+      0.56
+    ],
+    "metallic": 0.7,
+    "roughness": 0.45
+  },
+  "MV concrete": {
+    "base_color_linear": [
+      0.42,
+      0.46,
+      0.46
+    ],
+    "metallic": 0.02,
+    "roughness": 0.84
+  }
+}

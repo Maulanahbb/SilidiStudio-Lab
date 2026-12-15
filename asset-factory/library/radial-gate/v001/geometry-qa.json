@@ -1,0 +1,12 @@
+{
+  "mesh_objects": 28,
+  "source_triangles": 5264,
+  "invalid_meshes": [],
+  "closed_edge_z_blender_m": 0.16000008583068848,
+  "open_edge_z_blender_m": 1.8953661918640137,
+  "lift_m": 1.7353661060333252,
+  "fixed_pivot_pass": true,
+  "blender_glb_reimport_pass": true,
+  "reimport_mesh_objects": 28,
+  "anchor_parents_verified": true
+}
