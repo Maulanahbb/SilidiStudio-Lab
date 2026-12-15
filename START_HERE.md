@@ -46,3 +46,6 @@ EP003 R03 full candidate technical pass, actual review pending. EP004 catwalk R0
 
 ## 15 Desember — arahan topik dan SFX
 Utamakan topik umum yang mudah dikenali; baca `docs/EDITORIAL_DIRECTION.json` dan shortlist `docs/MAINSTREAM_TOPIC_QUEUE.json`. EP004 tujuh motion proof lulus; kandidat audio terukur SFX1 siap review, lihat `episodes/EP004-catwalk/audio-candidates/SFX1/sound-review.json`. Full video belum dibuat.
+
+## 15 Desember — Ternyata gini
+Maul replaces upper-left text with Ternyata gini, retains logo; hook -> spoken Ternyata gini... -> explanation. Read `docs/SCRIPTWRITER_BRIEF.md`, `docs/EDITORIAL_DIRECTION.json` and `brand/candidates/header-v2/manifest.json`. EP004 R02 revised script/director at preproduction/v2; actual VO/AV proof pending. Historic render and internal IDs unchanged.

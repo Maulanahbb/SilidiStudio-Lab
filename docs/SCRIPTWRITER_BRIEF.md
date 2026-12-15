@@ -1,0 +1,22 @@
+# Naskah — Ternyata gini
+
+Arahan Maul, 15 Desember 2026. Berlaku untuk naskah baru dan revisi kandidat MADEVERSE. Nama internal proyek, branch dan ID episode tidak berubah.
+
+## Formula pembuka wajib
+1. Hook yang membangkitkan rasa penasaran tentang objek familiar. Visual langsung menunjukkan pertanyaan sejak frame pertama. Jangan dahului hook dengan salam, branding lisan, bumper atau istilah teknis.
+2. Setelah hook, ucapkan persis **Ternyata gini...** satu kali. Jeda alami singkat, langsung masuk penjelasan. Bukan sebelum hook, bukan filler dan bukan pengganti jawaban.
+3. Bayar hook dengan mekanisme sebab-akibat yang dapat dilihat. Jelaskan objek, gerak dan fungsi berdasarkan fakta terverifikasi. Istilah teknis masuk setelah konteks dipahami.
+
+## Contoh formula
+**Hook:** Kok anak tangga eskalator nggak pernah habis?
+
+**Signature:** Ternyata gini...
+
+**Payoff:** Di balik lantainya, anak tangga bergerak memutar dalam satu jalur tertutup.
+
+Contoh formula, bukan naskah final EP005. Verifikasi sumber sebelum penulisan lengkap.
+
+## Handoff ke director dan VO
+Sertakan hook, signature, payoff, beat, cue visual dan SFX sesuai aksi. Ukur durasi F1 nyata sebelum mengunci timeline. Transisi lembut opsional, jangan menutupi kata khas. Header logo + tulisan **Ternyata gini**, tanpa nomor episode atau progress bar. Periksa keterbacaan, sinkronisasi dan kenyamanan audio. Fakta, originalitas, 1080x1920/60 dan SFX event-driven tetap berlaku.
+
+R&D: gunakan aturan ini untuk usulan hook dan angle riset. Pembuat naskah wajib membaca file ini dan docs/EDITORIAL_DIRECTION.json dari HEAD terbaru sebelum draft. Sinkronisasi via repository, bukan pengiriman pesan otomatis antar-room.

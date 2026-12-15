@@ -17,5 +17,26 @@
   ],
   "reject_or_reframe": "Do not lead with obscure paper names, nanoscale material labels, unfamiliar projects or novel niche devices. Reframe through a familiar payoff if justified, otherwise retain only in R&D backlog. Recent news is optional.",
   "priority": "Everyday recognizability before novelty. Suggested next candidate: escalator loop; no episode slot reserved until research and selection. No claim of validated audience demand or predicted views.",
-  "sound": "Event-driven Foley tied to actual animation state. Plan ambience, movement, contact and interface cues per shot; keep stems separate, voice intelligible, exact frame-to-sample map, licensed or original synthesized sound, manual AV review. Do not invent unseen impacts or present synthesis as actual recordings."
+  "sound": "Event-driven Foley tied to actual animation state. Plan ambience, movement, contact and interface cues per shot; keep stems separate, voice intelligible, exact frame-to-sample map, licensed or original synthesized sound, manual AV review. Do not invent unseen impacts or present synthesis as actual recordings.",
+  "visible_brand": {
+    "text": "Ternyata gini",
+    "position": "top-left",
+    "logo": "retain current provisional mark; text-only change",
+    "internal_project": "MADEVERSE; repo, branch and episode IDs unchanged",
+    "external_channel_rename": "not requested or performed",
+    "scope": "new/revised candidates only; preserve historical masters",
+    "candidate": "brand/candidates/header-v2/"
+  },
+  "signature_opening": {
+    "status": "locked_by_maul",
+    "sequence": [
+      "curiosity hook first",
+      "Ternyata gini...",
+      "immediate explanatory sentence and visual payoff"
+    ],
+    "spoken_exact": "Ternyata gini",
+    "delivery": "natural short pause; no intro jingle delaying hook; once near start",
+    "writer_contract": "docs/SCRIPTWRITER_BRIEF.md",
+    "validation": "measured F1 and actual AV proof; no assumed audience lift"
+  }
 }

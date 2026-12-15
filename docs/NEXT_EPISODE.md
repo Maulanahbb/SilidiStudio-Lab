@@ -22,3 +22,6 @@ EP004 Catwalk selected from RADAR-shiziyang-catwalk. Candidate source and motion
 
 ## 15 Desember — arah topik selanjutnya
 Maul meminta topik umum dan menarik. Gunakan editorial direction dan shortlist di docs/. Rekomendasi pertama eskalator (mekanisme anak tangga yang kembali di bawah lantai), belum assign slot 05. EP004 SFX1 kandidat audio siap review.
+
+## 15 Desember — signature opening
+All new script drafts follow docs/SCRIPTWRITER_BRIEF.md. Exact visible text Ternyata gini; hook first, then spoken signature, then payoff. Escalator remains recommended next candidate, not yet assigned. EP004 R02 tests new opening; R01 frozen.

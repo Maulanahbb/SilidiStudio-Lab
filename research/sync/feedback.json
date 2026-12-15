@@ -289,6 +289,24 @@
       "resolution": "SFX1 source/audio proof ready; no promotion or full MP4 yet. Next recommended escalator, not yet assigned.",
       "owner": "production",
       "auto_apply": false
+    },
+    {
+      "id": "EP004-R02-signature-opening",
+      "episode": "MADEVERSE-004",
+      "candidate": "R02",
+      "status": "user_direction_locked_preproduction_ready",
+      "source_path": "docs/SCRIPTWRITER_BRIEF.md",
+      "source_commit": "c1b4802ed03017e1bca6ccf2e33b4bc55137509e",
+      "observation": "Maul requests upper-left Ternyata gini and recognizable spoken transition after curiosity hook. Existing logo/internal identifiers unchanged. R02 script changes B01/B02; preserve downstream VO and visual adapter.",
+      "research_question": "Use familiar-topic hook and signature contract for future research/story proposals; suggest visual payoff and restrained audio without delaying hook.",
+      "linked_reference_ids": [
+        "edit-action-first",
+        "audio-f1",
+        "audio-phrase-align-frozen-f1"
+      ],
+      "resolution": "Shared writer brief, header candidate and revised EP004 script/director ready. Actual AV proof pending.",
+      "owner": "production",
+      "auto_apply": false
     }
   ]
 }

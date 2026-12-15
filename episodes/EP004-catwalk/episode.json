@@ -11,7 +11,7 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
-  "status": "seven_motion_proofs_passed_audio_candidate_verified",
+  "status": "signature_preproduction_ready",
   "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
   "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
   "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
@@ -88,5 +88,22 @@
   "approval": "not approved",
   "publication_status": "not_published",
   "measured_frames": 3430,
-  "measured_duration_seconds": 57.166666666666664
+  "measured_duration_seconds": 57.166666666666664,
+  "r02": {
+    "id": "R02",
+    "status": "signature_preproduction_ready",
+    "base_commit": "c1b4802ed03017e1bca6ccf2e33b4bc55137509e",
+    "script": "episodes/EP004-catwalk/preproduction/v2/script.json",
+    "director": "episodes/EP004-catwalk/preproduction/v2/director-plan.json",
+    "header": "Ternyata gini + unchanged provisional mark",
+    "voice": "plan: regenerate B01/B02 only; preserve B03-B12 original WAV/PCM",
+    "frozen_input": {
+      "run_id": 49444794956,
+      "artifact_id": 16833859196
+    },
+    "sfx": "retime SFX1 on measured timeline",
+    "measured_frames": null,
+    "full_render": "not_requested",
+    "approval": "not approved"
+  }
 }

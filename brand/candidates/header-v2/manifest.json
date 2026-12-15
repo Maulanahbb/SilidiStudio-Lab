@@ -1,0 +1,17 @@
+{
+  "status": "text_only_candidate_source_ready_render_pending",
+  "layout_decision": "Maul 15 Dec 2026: replace upper-left MADEVERSE text with Ternyata gini; retain logo and minimal layout.",
+  "source_asset": "Existing Library image: Logo M Geometrik Emas Industrial.png",
+  "source_sha256": "bdbc8cc0cce6906474c5be6c43b4fbf0aa978919daaa8e4919a46fc373f80cca",
+  "derivative": {
+    "path": "mark.webp",
+    "width": 96,
+    "height": 96,
+    "sha256": "3a55a1a234d677328e84845bbcc44eef4212e8df364a617cb3a8b5dc14a40226",
+    "method": "Lanczos resize from original square; no visual redesign; WebP quality 88"
+  },
+  "official_logo_verified": false,
+  "usage": "Stage header-v2/BrandHeader.tsx and identical mark.webp for new/revised candidates. Historical masters and header-v1 source remain intact. Internal identifiers unchanged; official external account/logo not verified.",
+  "supersedes_for_new_candidates": "brand/candidates/header-v1/",
+  "wordmark": "Ternyata gini"
+}

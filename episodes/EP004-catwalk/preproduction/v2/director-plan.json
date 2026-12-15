@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "knowledge_commit": "c1b4802ed03017e1bca6ccf2e33b4bc55137509e",
+  "radar_id": "RADAR-shiziyang-catwalk",
+  "reference_ids": [
+    "edit-action-first",
+    "edit-scale-reveal",
+    "cam-orbit",
+    "cam-industrial-light",
+    "vfx-exploded",
+    "vfx-callout",
+    "audio-f1",
+    "tech-procedural",
+    "audio-phrase-align-frozen-f1",
+    "qa-joint-depth-overlay-isolation",
+    "qa-particle-flow-vs-flicker"
+  ],
+  "reference_status": "candidate-only; do not promote engine",
+  "design": "High-angle water environment, action-first, continuous orbit for opening, matched cable axis on macro cut, distinct present/earlier/future labels. Original illustrative geometry, no copied project photographs.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "internal_raster": [
+      1620,
+      2880
+    ],
+    "voice": "F1"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "beat": "B01",
+      "headline": "JALAN DI UDARA",
+      "subline": "Catwalk, bukan jalan kendaraan",
+      "stage": "current",
+      "camera": "FPV diagonal di atas air, lalu orbit mengikuti jalur gantung. Mulai dengan aksi dan kedalaman, tidak ada bumper.",
+      "action": "Lihat dua jalur kerja, sungai di bawah, menara di kejauhan. Dek utama kosong.",
+      "anchor": "catwalk",
+      "sound": "continuous wind and industrial bed",
+      "timing": "New measured hook VO; action-first, no bumper"
+    },
+    {
+      "id": "S02",
+      "beat": "B02",
+      "headline": "LEBAR 6,26 METER",
+      "subline": "Satu jalur kerja • laporan proyek",
+      "stage": "current",
+      "camera": "Orbit berkelanjutan dari shot 01; bracket melintang pada jalur, bukan angka tinggi fiktif.",
+      "action": "Tunjukkan panel dan pagar samping, teks lebar pada satu catwalk. Proporsi model ilustratif.",
+      "anchor": "catwalk",
+      "sound": "continuous wind/water; restrained bracket cue, do not mask signature",
+      "timing": "Begin with signature Ternyata gini... then immediate payoff; continuous camera from S01; ASR and listening review"
+    },
+    {
+      "id": "S03",
+      "beat": "B03",
+      "headline": "CATWALK SEMENTARA",
+      "subline": "Selesai dipasang 13 Desember 2026",
+      "stage": "current",
+      "camera": "Pullback udara dengan dua menara dan dua jalur terlihat. Kamera tidak melewati kaki menara.",
+      "action": "Reveal bentang utama tanpa dek; teks tanggal jelas.",
+      "anchor": "catwalk",
+      "sound": "continuous wind and industrial bed",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S04",
+      "beat": "B04",
+      "headline": "KABEL PENOPANG",
+      "subline": "Skema tahap awal",
+      "stage": "generic-earlier",
+      "camera": "Side orbit rendah pada kabel dan menara; lintasan dari jangkar dapat diikuti.",
+      "action": "Rekonstruksi konseptual kabel penopang; bukan spesifikasi atau metode pemasangan persis.",
+      "anchor": "support",
+      "sound": "continuous wind and industrial bed",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S05",
+      "beat": "B05",
+      "headline": "PANEL JARING",
+      "subline": "Lantai kerja sementara",
+      "stage": "generic-earlier",
+      "camera": "Macro crane-like orbit pada satu panel yang turun ke posisi; jangan tertutup pagar.",
+      "action": "Satu panel diturunkan pada area kosong; kabel penopang tetap. Jaring asli berupa geometri.",
+      "anchor": "panel",
+      "sound": "metal seating accent",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S06",
+      "beat": "B06",
+      "headline": "PENARIKAN BUNDEL",
+      "subline": "Ilustrasi tahap berikutnya",
+      "stage": "future",
+      "camera": "Track carrier dari belakang samping; arah sama dengan kabel yang bertambah.",
+      "action": "Carrier dan ujung strand bergerak bersama; jalur haul konseptual, bukan mesin persis.",
+      "anchor": "strand",
+      "sound": "winch/rope texture",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S07",
+      "beat": "B07",
+      "headline": "127 KAWAT BAJA",
+      "subline": "Dalam satu bundel menurut laporan proyek",
+      "stage": "macro",
+      "camera": "Match arah kabel ke penampang tiga dimensi; orbit kecil pada ujung kawat.",
+      "action": "127 batang pada kisi heksagonal skematik; hitung tepat, bukan rekonstruksi ukuran fisik.",
+      "anchor": "wire",
+      "sound": "soft scale transition",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S08",
+      "beat": "B08",
+      "headline": "374 BUNDEL",
+      "subline": "Diameter rencana sekitar 1,5 m",
+      "stage": "macro",
+      "camera": "Orbit macro ke penampang agregat, rapatkan jarak secara halus dan tetap terlihat.",
+      "action": "374 unit strand ilustratif, tidak ada kawat teleport; angka bersumber, kompaksi bukan simulasi.",
+      "anchor": "bundle",
+      "sound": "soft scale transition",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S09",
+      "beat": "B09",
+      "headline": "BLOK JANGKAR",
+      "subline": "Menahan tarikan kabel utama",
+      "stage": "future",
+      "camera": "Cutaway konseptual jangkar dari samping, garis kabel utuh sampai terminal.",
+      "action": "Tampilkan blok dan socket konseptual, bukan detail rancangan proyek.",
+      "anchor": "anchor",
+      "sound": "continuous wind and industrial bed",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S10",
+      "beat": "B10",
+      "headline": "DEK DIANGKAT",
+      "subline": "Ilustrasi tahap berikutnya",
+      "stage": "future",
+      "camera": "Orbit dekat modul dek yang terangkat dari tongkang, target mengikuti modul.",
+      "action": "Dua garis angkat terhubung; modul menuju ketinggian dek; hanger menahan setelah sampai.",
+      "anchor": "deck",
+      "sound": "low lift accent",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S11",
+      "beat": "B11",
+      "headline": "JALUR BEBAN",
+      "subline": "Arah transfer konseptual",
+      "stage": "future",
+      "camera": "Hold diagram dalam dunia 3D lalu truck halus untuk memperlihatkan hubungan.",
+      "action": "Panah vertikal pada hanger dan arah sepanjang kabel; tidak mengklaim magnitudo gaya.",
+      "anchor": "load",
+      "sound": "continuous wind and industrial bed",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    },
+    {
+      "id": "S12",
+      "beat": "B12",
+      "headline": "DARI CATWALK KE JEMBATAN",
+      "subline": "Ilustrasi hasil masa depan",
+      "stage": "future",
+      "camera": "Wide beauty orbit; dek dua tingkat skematik, catwalk tidak ada, akhiri komposisi utuh.",
+      "action": "Payoff jalan permanen. Bukan footage proyek selesai atau tanggal operasional.",
+      "anchor": "future",
+      "sound": "continuous wind and industrial bed",
+      "timing": "measured whole-beat; mark any unaligned action onset explicitly"
+    }
+  ],
+  "assets": [
+    {
+      "id": "suspension-tower",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "bridge-anchorage",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "temporary-catwalk",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "catwalk-mesh",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "cable-strand-bundle",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "main-suspension-cable",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "bridge-deck",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    },
+    {
+      "id": "crane-rig",
+      "status": "new candidate geometry",
+      "provenance": "original procedural / Blender tower; no verified exact CAD"
+    }
+  ],
+  "qa": [
+    "No real completed deck in present shots; chronological labels fixed.",
+    "127 wire cylinders and 374 strand cylinders in macro diagrams; no physical force or stress values.",
+    "Anchor and cable paths stay connected; no floor unsupported except explicit lifting lines; no coplanar decorative surfaces.",
+    "Measure F1 per shot, retain raw/normalized WER; no lexical substitutions or silent timing claims.",
+    "Camera velocity/FOV gate with declared cuts, fixed header/logo and card per shot, projected markers and actual motion.",
+    "All frame counts and SHA verified; native actual motion proofs, local temporal screen and manual audio/visual review before full render.",
+    "Confirm exact opening order and spoken signature; header Ternyata gini with unchanged logo; remeasure B01/B02, preserve downstream VO, recompute event SFX."
+  ],
+  "feedback_used": [
+    "EP002-R11-joint-regression",
+    "EP003-R03-ASR-word-boundary",
+    "EP003-R03-buildup-local-reversal"
+  ],
+  "approval": "not approved",
+  "brand_header": "brand/candidates/header-v2/",
+  "writer_contract": "docs/SCRIPTWRITER_BRIEF.md",
+  "opening": {
+    "hook_beat": "B01",
+    "signature_beat": "B02",
+    "signature": "Ternyata gini...",
+    "payoff": "Di Jembatan Shiziyang, pekerja punya jalur sementara selebar lebih dari enam meter.",
+    "visual": "First frame recognizable suspended walkway; continue orbit and width bracket in S02."
+  }
+}
