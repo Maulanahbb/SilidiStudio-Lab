@@ -22,13 +22,20 @@
         "water-droplets"
       ],
       "research_gate": "Cari paper Advanced Science, verifikasi komposisi, uji 28 hari dan kekuatan sobek; URL primer belum tersimpan.",
-      "source_leads": [],
+      "source_leads": [
+        "https://www.ucl.ac.uk/news/2026/dec/new-plastic-free-paper-bottle-could-transform-future-packaging"
+      ],
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar1": 92
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Rilis universitas 9 Des; konfirmasi prototipe, paper/metode detail masih perlu dibaca.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-accessible-cutterhead",
@@ -737,14 +744,21 @@
         "phase-change-flow"
       ],
       "research_gate": "Verifikasi paper, 672 W/cm2 pada heater 4 mm2 dengan etanol; bukan seluruh chip/produk komersial.",
-      "source_leads": [],
+      "source_leads": [
+        "https://www.nature.com/articles/s44172-026-00845-8"
+      ],
       "source_notes": "Communications Engineering 13 Des, Peking University; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 25
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Paper 13 Des; CHF 672 W/cm² pada heater 4 mm², etanol 20 µL dan wick 3 µm. Bukan seluruh chip.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-magnesium-lpbf",
@@ -768,14 +782,21 @@
         "heat-map"
       ],
       "research_gate": "Cek hubungan geometri nonlinier dan parameter; bukan sertifikasi penerbangan.",
-      "source_leads": [],
+      "source_leads": [
+        "https://www.nature.com/articles/s44334-026-00124-6"
+      ],
       "source_notes": "npj Advanced Manufacturing 13 Des, TU Delft/NLR; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 22
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Paper 13 Des; konfirmasi topik overheating LPBF magnesium; parameter perlu ditinjau.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-luan-rail-bridge",
@@ -800,14 +821,21 @@
         "rail-profile"
       ],
       "research_gate": "Verifikasi geometri, bentang, metode cor; Phoenix mengulang Xinhua.",
-      "source_leads": [],
+      "source_leads": [
+        "https://www.xinhuanet.com/photo/20261213/413ae25038284751818fa11ff7cc9542/c.html"
+      ],
       "source_notes": "Xinhua 13 Des; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 20
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Xinhua 13 Des: penutupan beton struktur utama, pekerjaan dek/rel berikutnya.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-electric-arc-furnace",
@@ -834,14 +862,21 @@
         "rail-profile"
       ],
       "research_gate": "Cek konfigurasi aktual; 1,1 juta ton kapasitas desain; klaim emisi belum diaudit.",
-      "source_leads": [],
+      "source_leads": [
+        "https://europe.arcelormittal.com/newsandmedia/europenews/new-EAF-in-Gijon"
+      ],
       "source_notes": "ArcelorMittal dan RTPA 10 Des; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 24
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Perusahaan 10 Des: first heat; 1,1 juta ton kapasitas desain, ramp-up belum selesai.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-boron-nitride",
@@ -865,14 +900,21 @@
         "phase-interface"
       ],
       "research_gate": "Cek 75,2 GPa dan 11,2 MPa m^0.5 beserta metode; bukan simulasi atomistik.",
-      "source_leads": [],
+      "source_leads": [
+        "https://www.nature.com/articles/s44334-026-00127-3"
+      ],
       "source_notes": "npj Advanced Manufacturing 11 Des; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 21
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Paper 11 Des; topik cBN/wBN terkonfirmasi, cek angka uji lengkap.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-catib-battery",
@@ -899,14 +941,21 @@
         "formation-rack"
       ],
       "research_gate": "Verifikasi jenis sel, layout, utilisasi aktual; HPAL baru groundbreaking.",
-      "source_leads": [],
+      "source_leads": [
+        "https://www.esdm.go.id/id/media-center/arsip-berita/resmikan-pabrik-baterai-di-karawang-presiden-prabowo-pabrik-sudah-berdiri-produk-sudah-ada"
+      ],
       "source_notes": "Kementerian ESDM dan ANTARA 9 Des; Fraunhofer dokumentasi proses; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 23
       },
       "status": "research_candidate",
-      "production_approval": false
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "ESDM 9 Des; peresmian dan baterai perdana, HPAL baru groundbreaking.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
     },
     {
       "id": "RADAR-lrt-soil-investigation",
@@ -930,11 +979,285 @@
         "bored-pile"
       ],
       "research_gate": "Cek log aktual dan metode uji; jadwal 10 titik bukan bukti selesai.",
-      "source_leads": [],
+      "source_leads": [
+        "https://news.detik.com/berita/d-8790641/catat-ada-rekayasa-lalin-saat-uji-tanah-proyek-lrt-manggarai-dukuh-atas"
+      ],
       "source_notes": "Detik 9 Des; Surabaya Inside 13 Des; FHWA; URL belum dipulihkan",
       "source_status": "archived_from_briefing_not_reverified",
       "editorial_scores": {
         "radar5": 22
+      },
+      "status": "research_candidate",
+      "production_approval": false,
+      "source_recovery": {
+        "date": "2026-12-15",
+        "note": "Detik 9 Des mengutip Dishub: jadwal 12 Des–20 Jan; bukan bukti penyelesaian bor.",
+        "scope": "source URL recovered; not all archived claims independently verified"
+      }
+    },
+    {
+      "id": "RADAR-shiziyang-catwalk",
+      "title": "Jalur kerja gantung sebelum kabel utama Jembatan Shiziyang",
+      "category": "Konstruksi / jembatan",
+      "event_date": "13 Des 2026 selesai pemasangan; laporan 13–14 Des",
+      "location": "Guangdong, Tiongkok",
+      "maturity": "Konstruksi; catwalk selesai, kabel utama belum selesai",
+      "mechanism": "Kabel sementara menahan platform jaring dan rangka lintas; pekerja dan peralatan menggunakannya untuk pemasangan strand kabel utama, yang selanjutnya membentuk kabel pembawa dek.",
+      "why_it_matters": "Menjelaskan bagaimana insinyur membangun akses di udara sebelum jembatan memiliki lantai permanen.",
+      "hook": "Sebelum jembatan ini punya lantai, pekerjanya sudah punya jalan selebar enam meter di udara!",
+      "animation_beats": "0–5 aerial reveal catwalk; 5–15 menara/anker; 15–26 kabel sementara dan panel; 26–39 strand; 39–49 penampang bundle; 49–57 reveal dek masa depan (ilustrasi).",
+      "camera_callouts": "FPV sepanjang platform, orbit menara, macro penampang strand; marker→leader→bar untuk catwalk sementara, kabel penopang, strand utama.",
+      "asset_ids": [
+        "steel-arch",
+        "crane-rig",
+        "suspension-tower",
+        "bridge-anchorage",
+        "temporary-catwalk",
+        "catwalk-mesh",
+        "cable-strand-bundle",
+        "main-suspension-cable",
+        "bridge-deck"
+      ],
+      "research_gate": "Verifikasi urutan pemasangan aktual, jenis strand dan metode erection melalui kontraktor; lebar per catwalk 6,26 m, sekitar 1.900 ton menurut laporan, 374 strand per kabel; jangan mengklaim dek telah terpasang atau analisis kekuatan.",
+      "source_leads": [
+        "https://www.sz.gov.cn/en_szgov/news/latest/content/post_13110607.html",
+        "https://gd.people.com.cn/n2/2026/1214/c123932-41778272.html"
+      ],
+      "radars": [
+        6
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-15",
+      "editorial_scores": {
+        "radar6": 24
+      },
+      "editorial_score_breakdown": {
+        "wow": 5,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 5,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-light-soft-oscillator",
+      "title": "Perahu robot mengepak dengan cahaya",
+      "category": "Manufaktur / robot lunak",
+      "event_date": "13 Des 2026 publikasi paper; eksperimen sebelumnya, tanggal tidak dinyatakan",
+      "location": "Tampere, Finlandia (kolaborasi AS dan Tiongkok)",
+      "maturity": "Demonstrasi laboratorium",
+      "mechanism": "Cahaya menggerakkan aktuator elastomer; umpan balik negatif bawaan mempertahankan osilasi resonan; stimulus periodik lebih lambat dapat mengendalikan gerakan yang lebih cepat; sayap menggerakkan perahu.",
+      "why_it_matters": "Menjelaskan bagaimana resonansi dan umpan balik memungkinkan aktuator lunak bekerja lebih cepat dari frekuensi masukan.",
+      "hook": "Cahaya berkedip pelan, tapi robot ini mengepak lebih cepat. Kok bisa?",
+      "animation_beats": "0–6 perahu bergerak; 6–17 pulsa cahaya; 17–29 loop umpan balik; 29–41 plot input vs output; 41–50 dua sayap; 50–57 hasil uji.",
+      "camera_callouts": "Tracking permukaan air, macro elastomer, inset grafik frekuensi; label input cahaya, umpan balik dan frekuensi output.",
+      "asset_ids": [
+        "soft-robot",
+        "programmable-bending",
+        "procedural-water-flow",
+        "light-driven-elastomer",
+        "flapping-wing",
+        "mini-robot-boat",
+        "frequency-graph",
+        "feedback-loop-diagram"
+      ],
+      "research_gate": "Baca metode dan video suplemen untuk geometri serta mekanisme fotorespons; 14 Hz output dengan 1–13 Hz input dan hasil 4x kecepatan/sekitar setengah biaya energi transport hanya perbandingan prototipe pada studi. Hindari menyebut energi gratis.",
+      "source_leads": [
+        "https://www.nature.com/articles/s41467-026-80127-1"
+      ],
+      "radars": [
+        6
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-15",
+      "editorial_scores": {
+        "radar6": 24
+      },
+      "editorial_score_breakdown": {
+        "wow": 5,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 5,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-sns-nanopillar-memory",
+      "title": "Memori chip dengan pilar timah sulfida di bawah 10 nanometer",
+      "category": "Material / fabrikasi semikonduktor",
+      "event_date": "14 Des 2026 publikasi; diterima 26 Okt 2026",
+      "location": "KAIST Daejeon, Korea Selatan; kolaborasi Tiongkok dan Taiwan",
+      "maturity": "Riset laboratorium, array 10×10; demonstrasi komputasi berbasis simulasi terkalibrasi",
+      "mechanism": "S pada proses CVD bereaksi dengan Sn melalui matriks Al2O3; pertumbuhan dibatasi oksida sehingga membentuk kanal SnS vertikal; pulsa tegangan mengubah konduktansi dan menyimpan beberapa level.",
+      "why_it_matters": "Menjelaskan fabrikasi memori berukuran nanometer dan penyimpanan berbasis tingkat konduktansi.",
+      "hook": "Di dalam chip ini, pilar yang lebarnya kurang dari 10 nanometer bisa menyimpan lebih dari dua keadaan.",
+      "animation_beats": "0–5 chip; 5–14 zoom wafer; 14–28 lapis Sn/oksida dan CVD; 28–38 pertumbuhan pilar; 38–49 pulsa dan level konduktansi; 49–57 array.",
+      "camera_callouts": "Match cut skala wafer ke nano; penampang 3D dan grafik 16 level; label Al2O3, SnS, pulsa program.",
+      "asset_ids": [
+        "chip",
+        "layered-film",
+        "thin-film-deposition",
+        "micro-pillars",
+        "crystal-lattice",
+        "cvd-chamber",
+        "memory-crossbar",
+        "conductance-level-chart"
+      ],
+      "research_gate": "Verifikasi figur proses, distribusi diameter dan kondisi 250°C; 16 level dibedakan pada eksperimen, retensi biner >10^4 s tidak membuktikan semua level bertahan sama lama. Bukan memori komersial.",
+      "source_leads": [
+        "https://www.nature.com/articles/s41565-026-02347-2"
+      ],
+      "radars": [
+        6
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-15",
+      "editorial_scores": {
+        "radar6": 22
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 5,
+        "feasibility": 3
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-fuling-tower-crossbeam",
+      "title": "Balok silang menara jembatan jalan dan kereta Fuling",
+      "category": "Konstruksi / jembatan cable-stayed",
+      "event_date": "13 Des 2026 pengecoran selesai; 14 Des 2026 laporan",
+      "location": "Fuling, Chongqing, Tiongkok",
+      "maturity": "Konstruksi; balok bawah menara 19 selesai dicor",
+      "mechanism": "Ilustrasi generik: bekisting dan penopang menahan beton segar; tulangan mengikat balok silang ke kaki menara; beton mengeras sebelum tahapan kolom berikutnya; balok membantu kerja rangka menara.",
+      "why_it_matters": "Menjelaskan mengapa menara jembatan tinggi memiliki pengikat melintang sebelum dek dan kabel selesai.",
+      "hook": "Kenapa dua kaki menara jembatan setinggi gedung pencakar langit harus diikat dengan balok raksasa?",
+      "animation_beats": "0–6 aerial menara; 6–17 bekisting; 17–28 tulangan; 28–39 pengecoran; 39–49 jalur gaya konseptual; 49–56 reveal desain.",
+      "camera_callouts": "Crane-up, cutaway tulangan, isometric konseptual gaya; label balok silang, kaki menara, bekisting.",
+      "asset_ids": [
+        "rebar-cage",
+        "temporary-support",
+        "force-path",
+        "concrete-mixer",
+        "bridge-deck",
+        "cable-stayed-pylon",
+        "tower-crossbeam",
+        "concrete-formwork",
+        "concrete-pump"
+      ],
+      "research_gate": "Cocokkan metode bekisting/penopang aktual; sumber mencatat bentang 736 m, menara 292 m dan dek lebar 55,6 m sebagai desain. Jangan klaim jembatan operasional atau rekor tanpa konteks kategori.",
+      "source_leads": [
+        "https://www.cqnews.net/web/content_1581918263229091840.html"
+      ],
+      "radars": [
+        6
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-15",
+      "editorial_scores": {
+        "radar6": 21
+      },
+      "editorial_score_breakdown": {
+        "wow": 5,
+        "curiosity": 4,
+        "explanation": 4,
+        "evidence": 4,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-bioi-wafer-crystal-alignment",
+      "title": "Kristal semikonduktor BiOI tumbuh sejajar lewat kimia berbasis air",
+      "category": "Material / manufaktur semikonduktor",
+      "event_date": "9 Des 2026 rilis RMIT; 14 Des laporan lanjutan; eksperimen sebelumnya",
+      "location": "Melbourne, Australia (RMIT)",
+      "maturity": "Riset; film pada wafer 10 cm",
+      "mechanism": "Kondisi kimia halida mengarahkan pertumbuhan dan penumpukan kristal berlapis BiOI; lembaran lebih sejajar dengan permukaan wafer dibanding pertumbuhan acak; orientasi memengaruhi jalur transport dan permukaan aktif.",
+      "why_it_matters": "Menunjukkan orientasi kristal dapat direkayasa dengan proses larutan, membuka peluang fabrikasi material fungsional.",
+      "hook": "Kalau jutaan kristal di dalam semikonduktor tumbuh miring, bagaimana cara merapikannya tanpa mesin vakum mahal?",
+      "animation_beats": "0–6 wafer; 6–16 kristal acak; 16–29 larutan dan pertumbuhan; 29–40 compare sejajar; 40–49 konsep arah arus; 49–56 wafer 10 cm.",
+      "camera_callouts": "Top-down wafer, macro cutaway lembaran kristal, split comparison; label orientasi, larutan, wafer.",
+      "asset_ids": [
+        "crystal-lattice",
+        "layered-film",
+        "thin-film-deposition",
+        "ion-distribution",
+        "semiconductor-wafer",
+        "aqueous-growth-bath",
+        "oriented-crystal-platelets"
+      ],
+      "research_gate": "Cek paper Advanced Materials DOI 10.1002/adma.74729 dan kondisi kimia aktual; skalabilitas pada wafer 10 cm bukan bukti produksi massal atau performa perangkat final.",
+      "source_leads": [
+        "https://www.rmit.edu.au/news/all-news/2026/dec/aligning-crystals",
+        "https://solarquarter.com/2026/12/14/rmit-scientists-develop-scalable-method-to-improve-crystal-alignment-in-advanced-semiconductors/"
+      ],
+      "radars": [
+        6
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-15",
+      "editorial_scores": {
+        "radar6": 21
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 4,
+        "explanation": 4,
+        "evidence": 5,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-terahertz-coating-inspection",
+      "title": "Pemindaian terahertz untuk melihat cacat tersembunyi pada lapisan",
+      "category": "Manufaktur / inspeksi non-destruktif",
+      "event_date": "14 Des 2026 publikasi studi kasus industri; tanggal pengujian dan peluncuran tidak disebutkan",
+      "location": "Denmark (AMI), lokasi uji tidak disebutkan",
+      "maturity": "Instrumen industri tersedia; kasus aplikasi yang baru diberitakan, bukan penemuan terahertz baru",
+      "mechanism": "Sensor memancarkan pulsa terahertz; batas material memantulkan sebagian gelombang; selisih waktu echo dan kecepatan rambat digunakan menaksir tebal; pemindaian membentuk peta void/delaminasi.",
+      "why_it_matters": "Memeriksa lapisan dan komposit tanpa harus memotong sampel.",
+      "hook": "Gimana pabrik bisa tahu ada rongga di balik cat, tanpa mengupas catnya?",
+      "animation_beats": "0–6 panel utuh; 6–17 sensor scanning; 17–29 penampang echo; 29–40 beda waktu; 40–49 peta cacat; 49–56 compare mikroskop.",
+      "camera_callouts": "Macro sensor, cross-section dan top-down heatmap; label batas lapisan, pantulan, rongga.",
+      "asset_ids": [
+        "layered-film",
+        "micro-porosity",
+        "heat-map",
+        "terahertz-sensor",
+        "coated-steel-panel",
+        "glass-fibre-laminate",
+        "echo-trace",
+        "xy-scan-stage"
+      ],
+      "research_gate": "Artikel BINDT memuat klaim vendor, bukan validasi independen; verifikasi batas resolusi dan material. Angka selisih 2 µm hanya contoh tie-coat dibanding tiga penampang, bukan akurasi universal.",
+      "source_leads": [
+        "https://www.bindt.org/News/december-2026/non-contact-inspection-of-coatings-and-glass-fibre-with-AMIs-terahertz-technology/"
+      ],
+      "radars": [
+        6
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-15",
+      "editorial_scores": {
+        "radar6": 23
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 4,
+        "feasibility": 5
       },
       "status": "research_candidate",
       "production_approval": false

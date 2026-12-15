@@ -79,7 +79,8 @@
       "id": "concrete-mixer",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-carpet-concrete"
+        "RADAR-carpet-concrete",
+        "RADAR-fuling-tower-crossbeam"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -112,7 +113,8 @@
       "id": "crane-rig",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-tran-hung-dao"
+        "RADAR-tran-hung-dao",
+        "RADAR-shiziyang-catwalk"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -121,7 +123,9 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-plasma-crystal",
-        "RADAR-boron-nitride"
+        "RADAR-boron-nitride",
+        "RADAR-sns-nanopillar-memory",
+        "RADAR-bioi-wafer-crystal-alignment"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -249,7 +253,8 @@
       "id": "ion-distribution",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-battery-geometry"
+        "RADAR-battery-geometry",
+        "RADAR-bioi-wafer-crystal-alignment"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -305,7 +310,8 @@
       "id": "micro-porosity",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-paper-bottle"
+        "RADAR-paper-bottle",
+        "RADAR-terahertz-coating-inspection"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -410,7 +416,8 @@
       "id": "rebar-cage",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-teupin-mane"
+        "RADAR-teupin-mane",
+        "RADAR-fuling-tower-crossbeam"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -483,7 +490,8 @@
       "id": "soft-robot",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-soft-robot-circuit"
+        "RADAR-soft-robot-circuit",
+        "RADAR-light-soft-oscillator"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -491,7 +499,8 @@
       "id": "steel-arch",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-tran-hung-dao"
+        "RADAR-tran-hung-dao",
+        "RADAR-shiziyang-catwalk"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -647,7 +656,8 @@
       "id": "procedural-water-flow",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-radial-flood-gate"
+        "RADAR-radial-flood-gate",
+        "RADAR-light-soft-oscillator"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -783,7 +793,9 @@
       "id": "thin-film-deposition",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-self-rolling-electronics"
+        "RADAR-self-rolling-electronics",
+        "RADAR-sns-nanopillar-memory",
+        "RADAR-bioi-wafer-crystal-alignment"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -799,7 +811,10 @@
       "id": "layered-film",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-self-rolling-electronics"
+        "RADAR-self-rolling-electronics",
+        "RADAR-sns-nanopillar-memory",
+        "RADAR-bioi-wafer-crystal-alignment",
+        "RADAR-terahertz-coating-inspection"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -807,7 +822,8 @@
       "id": "programmable-bending",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-self-rolling-electronics"
+        "RADAR-self-rolling-electronics",
+        "RADAR-light-soft-oscillator"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -831,7 +847,8 @@
       "id": "chip",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-silicon-vapor-chamber"
+        "RADAR-silicon-vapor-chamber",
+        "RADAR-sns-nanopillar-memory"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -855,7 +872,8 @@
       "id": "micro-pillars",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-silicon-vapor-chamber"
+        "RADAR-silicon-vapor-chamber",
+        "RADAR-sns-nanopillar-memory"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -911,7 +929,8 @@
       "id": "heat-map",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-magnesium-lpbf"
+        "RADAR-magnesium-lpbf",
+        "RADAR-terahertz-coating-inspection"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -927,7 +946,9 @@
       "id": "bridge-deck",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-luan-rail-bridge"
+        "RADAR-luan-rail-bridge",
+        "RADAR-shiziyang-catwalk",
+        "RADAR-fuling-tower-crossbeam"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -935,7 +956,8 @@
       "id": "temporary-support",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-luan-rail-bridge"
+        "RADAR-luan-rail-bridge",
+        "RADAR-fuling-tower-crossbeam"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -943,7 +965,8 @@
       "id": "force-path",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-luan-rail-bridge"
+        "RADAR-luan-rail-bridge",
+        "RADAR-fuling-tower-crossbeam"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1112,6 +1135,214 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-lrt-soil-investigation"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "suspension-tower",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-shiziyang-catwalk"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bridge-anchorage",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-shiziyang-catwalk"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "temporary-catwalk",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-shiziyang-catwalk"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "catwalk-mesh",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-shiziyang-catwalk"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "cable-strand-bundle",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-shiziyang-catwalk"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "main-suspension-cable",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-shiziyang-catwalk"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "light-driven-elastomer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-light-soft-oscillator"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "flapping-wing",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-light-soft-oscillator"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "mini-robot-boat",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-light-soft-oscillator"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "frequency-graph",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-light-soft-oscillator"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "feedback-loop-diagram",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-light-soft-oscillator"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "cvd-chamber",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sns-nanopillar-memory"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "memory-crossbar",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sns-nanopillar-memory"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "conductance-level-chart",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-sns-nanopillar-memory"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "cable-stayed-pylon",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fuling-tower-crossbeam"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "tower-crossbeam",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fuling-tower-crossbeam"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "concrete-formwork",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fuling-tower-crossbeam"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "concrete-pump",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-fuling-tower-crossbeam"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "semiconductor-wafer",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-bioi-wafer-crystal-alignment"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "aqueous-growth-bath",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-bioi-wafer-crystal-alignment"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "oriented-crystal-platelets",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-bioi-wafer-crystal-alignment"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "terahertz-sensor",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-terahertz-coating-inspection"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "coated-steel-panel",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-terahertz-coating-inspection"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "glass-fibre-laminate",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-terahertz-coating-inspection"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "echo-trace",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-terahertz-coating-inspection"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "xy-scan-stage",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-terahertz-coating-inspection"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     }

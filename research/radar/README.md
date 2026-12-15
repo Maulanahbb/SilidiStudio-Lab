@@ -51,3 +51,13 @@ Radar #004–005: 13 additional candidates, including 500 m rail (24/25), radial
 - RADAR-lrt-soil-investigation: Investigasi tanah sebelum membangun LRT — Radar 5
 
 See [Knowledge & Production Sync](../sync/README.md) for the cross-room handoff.
+
+## Radar #006 — 15 Desember 2026
+6 new candidates (five engineering/research milestones and one dated industrial application report with unknown test date), 8 recovered source URLs in older records, 3 production reference proposals. Totals: 35 ideas, 164 planned asset IDs, 12 production references. Ranking: Shiziyang catwalk 24/25; light-driven soft oscillator 24/25; terahertz inspection 23/25 (vendor case study; no new launch claim). Tie-break favors confirmed construction milestone and visible action. Scores are editorial estimates, not view forecasts. No approval or engine changes. Source recovery is not full fact clearance.
+
+- RADAR-shiziyang-catwalk: Jalur kerja gantung sebelum kabel utama Jembatan Shiziyang (24/25)
+- RADAR-light-soft-oscillator: Perahu robot mengepak dengan cahaya (24/25)
+- RADAR-sns-nanopillar-memory: Memori chip dengan pilar timah sulfida di bawah 10 nanometer (22/25)
+- RADAR-fuling-tower-crossbeam: Balok silang menara jembatan jalan dan kereta Fuling (21/25)
+- RADAR-bioi-wafer-crystal-alignment: Kristal semikonduktor BiOI tumbuh sejajar lewat kimia berbasis air (21/25)
+- RADAR-terahertz-coating-inspection: Pemindaian terahertz untuk melihat cacat tersembunyi pada lapisan (23/25)

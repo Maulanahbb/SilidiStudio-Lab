@@ -118,6 +118,71 @@
       "source_commit": "f2ef15d82709a34c6f8539312a356af77ccac6af",
       "status": "research_proposal_not_implemented",
       "approval_required": true
+    },
+    {
+      "id": "qa-joint-depth-overlay-isolation",
+      "category": "quality",
+      "title": "EP002: uji kedalaman dan overlay satu variabel",
+      "concept": "Three.js camera manual menjelaskan kehilangan presisi depth dapat memicu z-fighting; Material docs menjelaskan polygonOffset untuk decal dan depthWrite pada overlay. Penyebab gasket belum terbukti.",
+      "implementation": "Pada candidate copy R12, render control dan A: hanya sembunyikan marker/leader/card (diagnostik, bukan desain final); B: hanya sempitkan near/far sesuai seluruh frustum yang terlihat; C: hanya offset decal/face overlap yang terkonfirmasi (jangan mengubah rubber geometry kecuali tes terpisah). Pertahankan transform, seed, pencahayaan, VO, resolusi. Jangan aktifkan logarithmicDepthBuffer global; cek dukungan dan biaya jika benar-benar diperlukan.",
+      "validation": "Joint 2216–2295 dan pressure 2714–2793; fokus 2247–2249,2263–2265,2746–2748. Pertahankan mean/p95 <=1.15× R10 dan head gate; R12 p95 1.1942 masih gagal. Inspeksi crop dan playback native 60fps; overlay off hanya diagnostik, final wajib callout tersambung. Uji biaya render dan clipping. Tidak ada klaim root cause.",
+      "source_path": "research/sync/feedback.json",
+      "source_leads": [
+        "https://threejs.org/manual/pages/cameras.html",
+        "https://threejs.org/docs/pages/Material.html",
+        "https://threejs.org/docs/pages/WebGLRenderer"
+      ],
+      "linked_feedback_ids": [
+        "EP002-R10-gasket-edge",
+        "EP002-R11-joint-regression",
+        "EP002-R11-pressure-tail"
+      ],
+      "source_commit": "ca965f6589f254ae2cb68a06452965a5cf74f863",
+      "source_checked_date": "2026-12-15",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "audio-phrase-align-frozen-f1",
+      "category": "audio",
+      "title": "Alignment frasa F1 tanpa regenerasi VO",
+      "concept": "WhisperX memakai alignment fonem untuk timestamp kata; issue #1220 (diskusi 2025–2026) melaporkan ketidakakuratan versi tertentu. Timestamp otomatis bukan kebenaran final.",
+      "implementation": "Gunakan WAV asli dan naskah F1; pin model alignment bahasa Indonesia yang benar-benar tersedia dan lisensinya, versi tool dan hash audio; bandingkan timestamp ASR/alignment dengan waveform serta listening; tandai kata tak teralign, jangan interpolasi diam-diam. Buat cue sheet onset frasa dan frame round(t×60), tanpa re-encode frozen audio. Uji boundary pembuka frame 250 EP002 dan dua boundary provisional EP003.",
+      "validation": "Manual listening A/V untuk onset tindakan sesuai kata, usulan toleransi awal ±3 frame (50 ms) untuk cue tegas, bukan standar lama; cue lain dinilai semantik. Laporkan drift/outlier dan raw vs normalized WER terpisah. SHA/packet hash tetap, gate lama tidak dilonggarkan.",
+      "source_path": "research/sync/feedback.json",
+      "source_leads": [
+        "https://github.com/m-bain/whisperX",
+        "https://github.com/m-bain/whisperX/issues/1220"
+      ],
+      "linked_feedback_ids": [
+        "EP002-R11-opening-alignment",
+        "EP003-R03-ASR-word-boundary"
+      ],
+      "source_commit": "ca965f6589f254ae2cb68a06452965a5cf74f863",
+      "source_checked_date": "2026-12-15",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "qa-particle-flow-vs-flicker",
+      "category": "quality",
+      "title": "EP003: bedakan partikel melintas dari flicker material",
+      "concept": "Optical flow mengasumsikan perubahan intensitas terbatas dan gerak lokal yang koheren; occlusion, specular highlight dan gerak cepat melanggar asumsi. Peak reversal bukan bukti flicker.",
+      "implementation": "Untuk R03 buildup gunakan logical 1490–1609 dan triplet 1551–1553. Dari candidate copy buat diagnostic object-ID/particle-track pass dengan seed sama; proyeksikan posisi partikel tiap frame dan pisahkan ROI partikel dari seal/flange statis. Uji satu variabel pada material flange (roughness atau normal smoothing, bukan keduanya) hanya bila playback menegaskan shimmer. Bandingkan hasil full source yang sama, bukan mengganti master.",
+      "validation": "Laporkan metrik raw dan ROI terpisah, jangan buang hotspot dari gate. Identifikasi lintasan, occlusion dan perubahan material; periksa playback native 60fps dan crop; frame count, kamera, audio packet dan callout tetap. QA reviewer menilai apakah perlu revisi; belum diuji.",
+      "source_path": "episodes/EP003-coldspray/episode.json",
+      "source_leads": [
+        "https://visionbook.mit.edu/optical_flow.html",
+        "https://docs.opencv.org/4.x/d4/dee/tutorial_optical_flow.html"
+      ],
+      "linked_feedback_ids": [
+        "EP003-R03-buildup-local-reversal",
+        "EP003-R02-visual-depth"
+      ],
+      "source_commit": "ca965f6589f254ae2cb68a06452965a5cf74f863",
+      "source_checked_date": "2026-12-15",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
     }
   ]
 }
