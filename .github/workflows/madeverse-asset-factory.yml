@@ -1,0 +1,117 @@
+name: MADEVERSE - Asset Factory V0.1
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'asset-factory/request.json'
+      - 'asset-factory/build.py'
+      - 'asset-factory/validate_request.py'
+      - 'asset-factory/verify_output.py'
+      - '.github/workflows/madeverse-asset-factory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: madeverse-asset-factory
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      candidate: ${{ steps.request.outputs.candidate }}
+      persist: ${{ steps.request.outputs.persist }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: request
+        name: Validate baseline and exact catalog request
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          python3 asset-factory/validate_request.py
+          python3 - <<'PY'
+          import os,json
+          r=json.load(open("asset-factory/request.json"))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              print("candidate="+r["asset_id"]+"/"+r["version"],file=f)
+              print("persist="+str(r["persist_candidate"]).lower(),file=f)
+          PY
+      - name: Build original Blender candidate and real motion proof
+        env:
+          CANDIDATE: ${{ steps.request.outputs.candidate }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender python3-numpy ffmpeg
+          export PYTHONPATH=/usr/lib/python3/dist-packages
+          OUT="$GITHUB_WORKSPACE/asset-factory-out/$CANDIDATE"
+          blender --background --factory-startup --python-use-system-env --python-exit-code 1 --python asset-factory/build.py -- "$GITHUB_WORKSPACE/asset-factory/request.json" "$OUT" </dev/null
+          ffmpeg -nostdin -v error -framerate 60 -start_number 1 -i "$OUT/frames/frame-%04d.png" -c:v libx264 -pix_fmt yuv420p -crf 19 -movflags +faststart "$OUT/preview.mp4"
+          python3 asset-factory/verify_output.py "$OUT"
+          rm -rf "$OUT/frames"
+          (cd "$OUT" && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-asset-factory-candidate
+          path: asset-factory-out/
+          retention-days: 7
+          if-no-files-found: warn
+  persist:
+    needs: build
+    if: needs.build.result == 'success' && needs.build.outputs.persist == 'true' && github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CANDIDATE: ${{ needs.build.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+      - name: Preserve technically verified candidate without promoting it
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE" =~ ^[a-z0-9][a-z0-9-]{0,63}/v[0-9]{3}$ ]]
+          gh run download "$GITHUB_RUN_ID" --name madeverse-asset-factory-candidate --dir candidate-download
+          SRC="candidate-download/$CANDIDATE"
+          DEST="asset-factory/library/$CANDIDATE"
+          (cd "$SRC" && sha256sum -c SHA256SUMS)
+          python3 - "$SRC" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          assert json.loads((p/"qa.json").read_text())["status"]=="technical_candidate_pass"
+          assert (p/"request.json").read_bytes()==Path("asset-factory/request.json").read_bytes()
+          PY
+          git fetch origin studio/madeverse
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "Concurrent HEAD changed; preserve artifact, archive pending." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -e "$DEST" ]; then
+            echo "Immutable candidate already exists; no overwrite." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          mkdir -p "$DEST"
+          for f in model.glb source.blend request.json metadata.json rig.json anchors.json materials.json geometry-qa.json qa.json SHA256SUMS; do
+            cp "$SRC/$f" "$DEST/$f"
+          done
+          git add -- "$DEST"
+          git diff --cached --name-only | while IFS= read -r path; do [[ "$path" == "$DEST/"* ]] || exit 1; done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "MADEVERSE asset candidate: $CANDIDATE (technical QA, not approved)"
+          if git push origin HEAD:refs/heads/studio/madeverse; then
+            echo "Durable candidate commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Non-force push rejected; archive pending, artifact retained." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -20,3 +20,6 @@ Before a new production candidate or revision, resolve latest branch HEAD and re
 - [Production references](references.json)
 - [Production feedback](feedback.json)
 Categories: research, asset, editing, cinematography, visual-effects, audio, technology, quality. The eight logical banks need not be eight separate physical files; categories and IDs keep the data maintainable.
+
+## Opt-in Asset Factory (15 Dec 2026)
+Manual asset-building requests authorized by Maul use [asset-factory/README.md](../../asset-factory/README.md) and the isolated madeverse-asset-factory workflow. Radar schedule retains its existing four-file write scope and must not trigger builds. The factory consumes stable catalog IDs and pins knowledge SHA; outputs are candidate-only, with GLB, reproducible Blender source, anchors, rig, QA and actual preview evidence. Read durable candidate directory and QA before reuse. Do not mark planned radar records as built from a request alone. No automatic use in episode/engine, no changes to approved masters, no publication. Production remains owner of episode and feedback status.

@@ -1,0 +1,16 @@
+# MADEVERSE Asset Factory — V0.1 candidate (15 Dec 2026)
+
+Separate, opt-in asset build lane on studio/madeverse. It does not run when Radar updates and never modifies an episode, engine lock, audio, render request or publication status. Original generic models only; no external media downloads or paid APIs. Maul authorized setup on 15 Dec 2026.
+
+## Prompt → build
+In either chat, resolve fresh HEAD, read the knowledge/production handoff and asset catalog, select an existing stable asset ID, verify its factual mechanism and provenance, then write a validated request to asset-factory/request.json. For a new mechanism, add a reviewed deterministic Blender template to build.py and extend the allowlist/parameter validation in validate_request.py. Do not execute arbitrary prompt text. Commit atomically with expected HEAD/non-force. The dedicated workflow starts on request or factory source changes; each run pins its commit. V0.1 supports the radial_gate template only. New template/asset is not automatically generated merely because a backlog entry appears.
+
+## Output / quality
+Each candidate uses asset-factory/library/<asset_id>/<version>/ for durable model.glb, source.blend, request.json, metadata.json, rig.json, anchors.json, materials.json, geometry-qa.json, qa.json and SHA256SUMS. Preview MP4 and two PNG stills remain in the run artifact (7 days); reproducible source remains in Git. Blender Z-up export converts to glTF Y-up (x,y,z -> x,z,-y); node names are stable, anchors are empty nodes parented to relevant components, and the rotation rig is specified separately. Native 60 fps low-resolution silent asset motion proof is NOT a 1080x1920 episode render.
+
+Workflow verifies protected baseline, catalog relationships and bounded inputs, Blender mesh validity, GLB reimport, rig travel, node names, artifact hashes and actual MP4 frame count/decode. Automated checks are limited (no collision/structural/flow analysis, no temporal or artistic approval). A separate opt-in persistence job verifies hashes and adds only a new candidate directory on exact unchanged HEAD; if concurrent changes or permissions block it, the run artifact is retained and a later chat may archive it after read-back. No force push, no overwrite, no automatic adoption. Each version is immutable; increment version for revisions.
+
+## Production handoff
+Radar remains a planned backlog; a candidate in this library is not a catalog-wide built/approved claim. Before using any candidate, read QA, preview actual motion, validate glTF load/scale/pivot/anchor projections in the scoped Three.js/Remotion episode adapter at 1080x1920 60 fps, verify mechanical facts against the episode source and obtain editorial approval where required. No global engine change. Do not modify existing candidate input bytes.
+
+Pilot AF-001: radial-gate, RADAR-radial-flood-gate, original generic geometry with illustrative dimensions. No actuator or fluid simulation. Status is determined by actual run/artifact and durable candidate read-back, not this README. Future templates: rollers, shafts, rebar, modular machinery; pending implementation.
