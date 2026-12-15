@@ -11,7 +11,7 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
-  "status": "signature_source_implemented_proofs_requested",
+  "status": "five_proofs_passed_opening_preview_verified",
   "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
   "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
   "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
@@ -91,7 +91,7 @@
   "measured_duration_seconds": 57.166666666666664,
   "r02": {
     "id": "R02",
-    "status": "signature_source_implemented_proofs_requested",
+    "status": "five_proofs_passed_opening_preview_verified",
     "base_commit": "c1b4802ed03017e1bca6ccf2e33b4bc55137509e",
     "script": "episodes/EP004-catwalk/preproduction/v2/script.json",
     "director": "episodes/EP004-catwalk/preproduction/v2/director-plan.json",
@@ -102,7 +102,7 @@
       "artifact_id": 16833859196
     },
     "sfx": "retime SFX1 on measured timeline",
-    "measured_frames": null,
+    "measured_frames": 3514,
     "full_render": "not_requested",
     "approval": "not approved",
     "source_commit_parent": "006c21f4d4231b6ceee5f72de9bde5cad547e57a",
@@ -114,6 +114,36 @@
       "panel-seat",
       "haul",
       "deck-arrival"
-    ]
+    ],
+    "measured_duration_seconds": 58.56666666666667,
+    "proof": {
+      "run_id": 49489225707,
+      "completed_at": "2026-12-15T08:07:34Z",
+      "source_commit": "1fa599c281ab8796d33ea799a5e7311c40d8ca00",
+      "status": "five_of_five_CI_proofs_passed",
+      "input_artifact": 16854627257,
+      "frames": 1038,
+      "artifacts": {
+        "hook": 16855894093,
+        "signature": 16855414992,
+        "panel_seat": 16855651800,
+        "haul": 16855633452,
+        "deck_arrival": 16855804180
+      },
+      "measured_frames": 3514,
+      "duration_seconds": 58.56666666666667,
+      "shot_count": 12,
+      "raw_mean_wer": 0.056457431457431456,
+      "spacing_mean_wer": 0.022787397787397787,
+      "signature_ASR": "Ternyata gini, di jembatan Shiziyang, pekerja punya jalur sementara selebar lebih dari 6 meter.",
+      "audio_packet_sha256": "9296980209268de299f71510b1fe4fc7750bcfdf03fbed5e6956864778a2ca55",
+      "independent_review": {
+        "input_manifests": "voice, assets and SFX hashes all pass",
+        "video": "hook and signature original video hashes matched; concatenated 678-frame 11.3s 1080x1920/60 opening with excerpt of new audio, full AV decode passed",
+        "opening_sha256": "a37f83585b3a525b483c1cead55c392b1a8daad5f51660d09de6c5520f5d7d9f",
+        "header": "Ternyata gini visible in 5 sampled decoded frames",
+        "limits": "Only opening independently inspected; remaining three clips passed CI but not independently inspected in this turn. ASR is not manual listening. Full episode not rendered; editorial approval pending."
+      }
+    }
   }
 }
