@@ -49,3 +49,6 @@ Utamakan topik umum yang mudah dikenali; baca `docs/EDITORIAL_DIRECTION.json` da
 
 ## 15 Desember — Ternyata gini
 Maul replaces upper-left text with Ternyata gini, retains logo; hook -> spoken Ternyata gini... -> explanation. Read `docs/SCRIPTWRITER_BRIEF.md`, `docs/EDITORIAL_DIRECTION.json` and `brand/candidates/header-v2/manifest.json`. EP004 R02 revised script/director at preproduction/v2; actual VO/AV proof pending. Historic render and internal IDs unchanged.
+
+## Prioritas topik 15 Desember — landmark/megaproject
+Baca `docs/EDITORIAL_DIRECTION.json`, `docs/MAINSTREAM_TOPIC_QUEUE.json` (44 kandidat) dan `docs/SCRIPTWRITER_BRIEF.md`. Palm Jumeirah dan Great Wall diprioritaskan sebagai rekomendasi; slot 05 belum assigned. Tidak memicu render baru.

@@ -20,3 +20,6 @@ Contoh formula, bukan naskah final EP005. Verifikasi sumber sebelum penulisan le
 Sertakan hook, signature, payoff, beat, cue visual dan SFX sesuai aksi. Ukur durasi F1 nyata sebelum mengunci timeline. Transisi lembut opsional, jangan menutupi kata khas. Header logo + tulisan **Ternyata gini**, tanpa nomor episode atau progress bar. Periksa keterbacaan, sinkronisasi dan kenyamanan audio. Fakta, originalitas, 1080x1920/60 dan SFX event-driven tetap berlaku.
 
 R&D: gunakan aturan ini untuk usulan hook dan angle riset. Pembuat naskah wajib membaca file ini dan docs/EDITORIAL_DIRECTION.json dari HEAD terbaru sebelum draft. Sinkronisasi via repository, bukan pengiriman pesan otomatis antar-room.
+
+## Prioritas rasa penasaran publik (15 Desember)
+Objek familiar juga berarti landmark, keajaiban kuno, pulau buatan, megastruktur dan proyek ekstrem yang terkenal. Utamakan pertanyaan penonton awam (misal Palm Jumeirah dan Tembok Besar China), satu mekanisme visual yang nyata, serta payoff segera setelah Ternyata gini... . Baca prioritas `docs/MAINSTREAM_TOPIC_QUEUE.json`. Jangan menyamaratakan teknik antar dinasti/segmen, memilih teori konstruksi kuno yang belum pasti sebagai fakta, atau menyajikan proyek rencana sebagai selesai. Verifikasi sumber sebelum naskah lengkap; topik populer bukan jaminan viral.

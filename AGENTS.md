@@ -42,3 +42,6 @@ Gunakan Indonesia santai gue–lo, panggil bro. Beri hasil nyata dan tautan yang
 ## Ternyata gini — signature direction (Maul, 15 Dec 2026)
 - New/revised candidates: exact upper-left text **Ternyata gini**, existing logo unchanged, no episode/progress badges. Use `brand/candidates/header-v2/`; never edit approved historical masters. Internal identifiers remain MADEVERSE.
 - Scriptwriters, R&D and Production must read `docs/SCRIPTWRITER_BRIEF.md` and latest `docs/EDITORIAL_DIRECTION.json`. Hook first, spoken **Ternyata gini...** immediately next, then concrete explanation. First frame shows action; signature once, no bumper. Measure F1, event Foley and actual AV review.
+
+## Familiar ≠ hanya sehari-hari (Maul, 15 Desember)
+- Prioritaskan keajaiban konstruksi terkenal, landmark dunia/Indonesia, teknologi ekstrem, pulau buatan dan mesin raksasa yang dapat memancing pertanyaan publik. Baca `docs/EDITORIAL_DIRECTION.json` dan `docs/MAINSTREAM_TOPIC_QUEUE.json`; jangan hanya mengejar paper teknis atau berita terbaru. Rekomendasi Palm Jumeirah, Great Wall, lalu kandidat landmark lain; eskalator tetap eligible. Mix kategori adalah hipotesis produksi, bukan persentase yang disetujui atau klaim views.

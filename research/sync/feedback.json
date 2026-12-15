@@ -288,7 +288,16 @@
       ],
       "resolution": "SFX1 source/audio proof ready; no promotion or full MP4 yet. Next recommended escalator, not yet assigned.",
       "owner": "production",
-      "auto_apply": false
+      "auto_apply": false,
+      "editorial_followup": {
+        "date": "2026-12-15",
+        "user_direction": "Familiar also includes renowned landmarks and spectacular civil engineering, e.g. Great Wall and Dubai artificial islands.",
+        "policy": "docs/EDITORIAL_DIRECTION.json",
+        "queue": "docs/MAINSTREAM_TOPIC_QUEUE.json",
+        "proposed_next": "palm-jumeirah",
+        "retained": "escalator",
+        "note": "R&D prioritize broad evergreen curiosity and verify actual mechanisms, and collect comparable public demand evidence without assuming views. No production approval from idea ranking."
+      }
     },
     {
       "id": "EP004-R02-signature-opening",

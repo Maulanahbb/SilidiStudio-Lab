@@ -2,7 +2,7 @@
   "status": "user_direction_locked",
   "date": "2026-12-15",
   "audience": "Indonesia general audience",
-  "principle": "Familiar object or recognizable problem first; surprising engineering mechanism second. Do not select a topic only because it is newly published or technically sophisticated.",
+  "principle": "Recognizable object, famous place or widely understood extraordinary feat first; surprising engineering or construction question second. Familiar includes world landmarks and megaprojects, not only everyday objects. Prefer timeless curiosity over novelty or technical research jargon.",
   "filter": [
     "Can a non-engineer immediately recognize the object or question from the first frame?",
     "Can the hook be stated naturally in Indonesian without specialist terminology?",
@@ -10,13 +10,14 @@
     "Are factual sources and original visual assets feasible?"
   ],
   "categories": [
-    "everyday objects and machines",
-    "transport familiar to the public",
-    "recognizable landmarks and large construction",
-    "manufacturing familiar products"
+    "iconic world landmarks and ancient construction",
+    "artificial islands, extreme megastructures and civil engineering",
+    "recognizable Indonesian landmarks and infrastructure",
+    "familiar giant vehicles and machines",
+    "everyday mechanisms and manufacturing"
   ],
   "reject_or_reframe": "Do not lead with obscure paper names, nanoscale material labels, unfamiliar projects or novel niche devices. Reframe through a familiar payoff if justified, otherwise retain only in R&D backlog. Recent news is optional.",
-  "priority": "Everyday recognizability before novelty. Suggested next candidate: escalator loop; no episode slot reserved until research and selection. No claim of validated audience demand or predicted views.",
+  "priority": "Prioritize famous landmarks and visually extraordinary engineering with a concrete audience question. Palm Jumeirah recommended next, then Great Wall of China; escalator remains an eligible everyday candidate. No episode number assigned until selection and full research. Virality is a hypothesis.",
   "sound": "Event-driven Foley tied to actual animation state. Plan ambience, movement, contact and interface cues per shot; keep stems separate, voice intelligible, exact frame-to-sample map, licensed or original synthesized sound, manual AV review. Do not invent unseen impacts or present synthesis as actual recordings.",
   "visible_brand": {
     "text": "Ternyata gini",
@@ -38,5 +39,38 @@
     "delivery": "natural short pause; no intro jingle delaying hook; once near start",
     "writer_contract": "docs/SCRIPTWRITER_BRIEF.md",
     "validation": "measured F1 and actual AV proof; no assumed audience lift"
+  },
+  "curiosity_strategy": {
+    "user_direction": "Maul requests broadly compelling topics such as the Great Wall of China and Dubai artificial islands; do not restrict familiar topics to everyday objects.",
+    "proposed_mix_percent": {
+      "iconic_landmarks_and_megaprojects": 50,
+      "extreme_infrastructure_and_transport": 30,
+      "everyday_and_manufacturing": 20
+    },
+    "mix_status": "production hypothesis, not locked allocation",
+    "gates": [
+      "First frame recognizable or visually extraordinary",
+      "One plain Indonesian curiosity question with a genuine payoff",
+      "A sequence of physical actions that can be animated clearly",
+      "Reliable factual evidence and feasible original assets"
+    ],
+    "avoid": [
+      "Unsupported ancient construction theories",
+      "Unverified superlatives or invented dimensions",
+      "Confusing planned infrastructure with completed projects",
+      "Copying competitor video or using deceptive danger claims"
+    ],
+    "evaluation": {
+      "status": "proposed; no channel performance baseline verified",
+      "window": "Compare first 10 eligible published Shorts, at 24h, 72h and 7d after each authorized publication; use 7-day cohorts for like-for-like age comparisons.",
+      "metrics": [
+        "viewed vs swiped away / stayed to watch where available",
+        "average percentage viewed and average view duration",
+        "engaged views",
+        "shares per 1,000 engaged views",
+        "subscribers gained per 1,000 engaged views"
+      ],
+      "rule": "Compare category medians and comparable duration bands, record packaging and topic differences; 10 uploads are exploratory, not causal proof. Do not claim proven virality from public examples or a single video."
+    }
   }
 }

@@ -13,7 +13,7 @@
   "publication_status": "not_published",
   "next_actions": [
     "Verify EP004 R02 measured opening, frozen downstream PCM, retimed SFX1 and actual five proof clips before full render.",
-    "Next new topic escalator: verify sources, use familiar hook and Ternyata gini signature.",
+    "Next episode candidate Palm Jumeirah: full source research and director; Great Wall follows as recommendation, escalator retained. Slot 05 unassigned.",
     "Keep approved master and prior candidates unchanged; no publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
@@ -906,10 +906,14 @@
     "status": "locked_by_maul",
     "path": "docs/EDITORIAL_DIRECTION.json",
     "proposed_topic_queue": "docs/MAINSTREAM_TOPIC_QUEUE.json",
-    "next_recommended": "escalator",
+    "next_recommended": "palm-jumeirah",
     "next_episode_number": 5,
     "writer_contract": "docs/SCRIPTWRITER_BRIEF.md",
-    "signature": "hook -> Ternyata gini... -> explanation"
+    "signature": "hook -> Ternyata gini... -> explanation",
+    "topic_priority": "iconic world landmarks and extraordinary engineering; familiar everyday remains eligible",
+    "queue_count": 44,
+    "prior_recommendation_retained": "escalator",
+    "strategy_test_status": "proposed, no audience metrics yet"
   },
   "ep004_r02": {
     "id": "R02",

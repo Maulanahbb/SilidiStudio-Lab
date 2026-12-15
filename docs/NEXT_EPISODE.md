@@ -25,3 +25,6 @@ Maul meminta topik umum dan menarik. Gunakan editorial direction dan shortlist d
 
 ## 15 Desember — signature opening
 All new script drafts follow docs/SCRIPTWRITER_BRIEF.md. Exact visible text Ternyata gini; hook first, then spoken signature, then payoff. Escalator remains recommended next candidate, not yet assigned. EP004 R02 tests new opening; R01 frozen.
+
+## 15 Desember — prioritas landmark dan megaproject
+Maul menegaskan potensi curiosity massal, contoh Tembok Besar China dan pulau Dubai. Rekomendasi Production untuk slot berikutnya kini Palm Jumeirah (belum assigned), lalu Great Wall. Eskalator tetap backlog. Gunakan queue 44 topik, prioritas terbaru, riset sumber lengkap dan signature Ternyata gini. Tidak mengubah EP004 R02 berjalan.
