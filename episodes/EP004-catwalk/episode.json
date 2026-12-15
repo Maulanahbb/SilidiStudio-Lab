@@ -11,7 +11,7 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
-  "status": "active_opening_voice_audition_source_ready_proof_requested",
+  "status": "r03_opening_rendered_technical_pass_editorial_review_required",
   "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
   "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
   "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
@@ -149,7 +149,7 @@
   },
   "r03": {
     "id": "R03",
-    "status": "active_opening_voice_audition_source_ready_proof_requested",
+    "status": "r03_opening_rendered_technical_pass_editorial_review_required",
     "base_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
     "knowledge_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
     "path": "episodes/EP004-catwalk/candidates/R03/",
@@ -158,7 +158,7 @@
     "workflow": ".github/workflows/madeverse-ep004-r03-proof.yml",
     "user_feedback": "R02 voice sounds odd; opening too static; restore active visual direction",
     "voice": {
-      "status": "auditions requested",
+      "status": "M2_and_M4_technical_pass_listening_review_pending",
       "candidates": [
         "M2",
         "M4"
@@ -177,8 +177,29 @@
       "signature-orbit",
       "aerial-reveal"
     ],
-    "measured_frames": null,
+    "measured_frames": 3330,
     "full_render": "not_requested_pending_opening_review",
-    "approval": "not approved"
+    "approval": "not approved",
+    "measured_duration_seconds": 55.5,
+    "proof": {
+      "run_id": 49501727634,
+      "source_commit": "f2b8f2f99ba8581b7fc7e03a721ae15d0dec6685",
+      "artifact_id": 16862132489,
+      "input_artifact": 16860660713,
+      "voice_artifact": 16860565719,
+      "status": "six_of_six_CI_jobs_passed",
+      "opening_frames": 750,
+      "opening_duration_seconds": 12.5,
+      "measured_episode_frames": 3330,
+      "measured_episode_duration_seconds": 55.5,
+      "selected_voice": "M2",
+      "voice_candidates_technical_pass": [
+        "M2",
+        "M4"
+      ],
+      "opening_sha256": "ce4e88acebb82d4e011f8ec9e3d18f3a92e8f8f922a7c050b6580d3e713e0270",
+      "independent_checks": "Downloaded original opening artifact; opening MP4 SHA, both WAV SHA, 1080x1920/60, 750 frames, complete AV decode pass; sampled decoded contact sheet reviewed. No independent listening or complete motion editorial approval.",
+      "approval": "not approved"
+    }
   }
 }
