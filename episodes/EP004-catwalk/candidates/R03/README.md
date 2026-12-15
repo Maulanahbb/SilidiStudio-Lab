@@ -1,0 +1,3 @@
+# EP004 R03 — active opening and voice audition
+
+New candidate, not approved. Two same-text male Supertonic 3 auditions (M2/M4) at pinned model revision, compare real generated audio; choose M2 first only if intelligibility gate passes, else M4. Whole R03 uses one voice, not splice speakers; original R02 immutable. Shorten hook and move signature early. Three new camera compositions, deterministic worker gait and moving boat; width cue based on measured word. SFX2 follows footsteps and existing event cues. Native 1080x1920/60 opening proof, three chunks, full AV decode and temporal evidence. Runway TTS gated on connected plan; no new subscription/purchase. Human narration and editorial review still required. No full episode/publishing/engine promotion.

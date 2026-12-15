@@ -52,3 +52,6 @@ Maul replaces upper-left text with Ternyata gini, retains logo; hook -> spoken T
 
 ## Prioritas topik 15 Desember — landmark/megaproject
 Baca `docs/EDITORIAL_DIRECTION.json`, `docs/MAINSTREAM_TOPIC_QUEUE.json` (44 kandidat) dan `docs/SCRIPTWRITER_BRIEF.md`. Palm Jumeirah dan Great Wall diprioritaskan sebagai rekomendasi; slot 05 belum assigned. Tidak memicu render baru.
+
+## 15 Desember — EP004 R03
+R02 ditolak editorial oleh Maul (VO aneh dan opening terlalu statis). R03 kandidat action-first, pendekkan hook, track pekerja berjalan, orbit lebar dan aerial reveal, SFX sesuai gerak. Audisi suara M2/M4; bukan approval voice. Workflow proof native, aktual audio/video belum terverifikasi. Lihat manifest dan feedback.

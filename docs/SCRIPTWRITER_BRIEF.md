@@ -23,3 +23,6 @@ R&D: gunakan aturan ini untuk usulan hook dan angle riset. Pembuat naskah wajib 
 
 ## Prioritas rasa penasaran publik (15 Desember)
 Objek familiar juga berarti landmark, keajaiban kuno, pulau buatan, megastruktur dan proyek ekstrem yang terkenal. Utamakan pertanyaan penonton awam (misal Palm Jumeirah dan Tembok Besar China), satu mekanisme visual yang nyata, serta payoff segera setelah Ternyata gini... . Baca prioritas `docs/MAINSTREAM_TOPIC_QUEUE.json`. Jangan menyamaratakan teknik antar dinasti/segmen, memilih teori konstruksi kuno yang belum pasti sebagai fakta, atau menyajikan proyek rencana sebagai selesai. Verifikasi sumber sebelum naskah lengkap; topik populer bukan jaminan viral.
+
+## Delivery dan opening yang hidup (feedback 15 Desember)
+Hindari suara pembaca teks yang kaku dan hook panjang. Targetkan pertanyaan singkat, intonasi Indonesia natural, Ternyata gini... lalu langsung visual payoff; ukur aktual VO, bukan hardcode durasi. Setiap kalimat pembuka harus membawa aksi/komposisi berbeda atau perubahan mekanisme yang terlihat. Kandidat suara baru diuji pada teks identik; raw/normalized WER bukan ukuran naturalness. Jangan ganti F1 master yang disetujui atau gunakan layanan berbayar baru tanpa izin. R03 EP004 adalah eksperimen, bukan voice lock baru.

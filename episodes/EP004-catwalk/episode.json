@@ -11,7 +11,7 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
-  "status": "five_proofs_passed_opening_preview_verified",
+  "status": "active_opening_voice_audition_source_ready_proof_requested",
   "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
   "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
   "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
@@ -144,6 +144,41 @@
         "header": "Ternyata gini visible in 5 sampled decoded frames",
         "limits": "Only opening independently inspected; remaining three clips passed CI but not independently inspected in this turn. ASR is not manual listening. Full episode not rendered; editorial approval pending."
       }
-    }
+    },
+    "editorial_review": "rejected by Maul: odd VO and static opening"
+  },
+  "r03": {
+    "id": "R03",
+    "status": "active_opening_voice_audition_source_ready_proof_requested",
+    "base_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
+    "knowledge_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
+    "path": "episodes/EP004-catwalk/candidates/R03/",
+    "script": "episodes/EP004-catwalk/preproduction/v3/script.json",
+    "director": "episodes/EP004-catwalk/preproduction/v3/director-plan.json",
+    "workflow": ".github/workflows/madeverse-ep004-r03-proof.yml",
+    "user_feedback": "R02 voice sounds odd; opening too static; restore active visual direction",
+    "voice": {
+      "status": "auditions requested",
+      "candidates": [
+        "M2",
+        "M4"
+      ],
+      "model": "Supertonic 3 pinned baseline model; candidate voice only",
+      "preferred": "M2 if technical pass, otherwise M4; editorial approval pending",
+      "paid_provider": "Runway authenticated, all connected speech models require plan upgrade; Angga and Andi catalogued but not generated; no purchase or plan change"
+    },
+    "visual": {
+      "scope": "shorter B01/B02, three distinct opening perspectives; articulated walking worker, moving boat, projected width cue and actual movement Foley; existing remaining mechanical scenes preserved",
+      "header": "Ternyata gini + existing provisional logo",
+      "resolution": "1080x1920/60"
+    },
+    "proof_windows": [
+      "hook-track",
+      "signature-orbit",
+      "aerial-reveal"
+    ],
+    "measured_frames": null,
+    "full_render": "not_requested_pending_opening_review",
+    "approval": "not approved"
   }
 }

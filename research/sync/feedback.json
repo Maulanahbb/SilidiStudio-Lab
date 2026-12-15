@@ -345,6 +345,34 @@
           "limits": "Only opening independently inspected; remaining three clips passed CI but not independently inspected in this turn. ASR is not manual listening. Full episode not rendered; editorial approval pending."
         }
       }
+    },
+    {
+      "id": "EP004-R02-editorial-voice-static-opening",
+      "episode": "MADEVERSE-004",
+      "candidate": "R03",
+      "status": "candidate_source_ready_proof_requested",
+      "source_path": "episodes/EP004-catwalk/candidates/R03/README.md",
+      "source_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
+      "observation": "Maul rejects R02 voice as odd and opening as too still. R02 passed technical checks, but two opening beats last 11.3s, share a single shallow orbit with static workers and ships. Actual opening contact sheet inspected. R03 shortens first two beats, uses distinct moving worker tracking, orbit, aerial reveal, width cue and action-aligned footstep sound. Audition two male voices; no claim naturalness from ASR.",
+      "evidence": {
+        "rejected_run": 49489225707,
+        "opening_sha256": "a37f83585b3a525b483c1cead55c392b1a8daad5f51660d09de6c5520f5d7d9f",
+        "opening_frames": 678,
+        "opening_seconds": 11.3,
+        "voice_provider_gate": "Runway connected speech models require plan upgrade; no paid service purchase"
+      },
+      "research_question": "Find a consistently natural Indonesian explainer voice with documented commercial-use rights and controllable delivery, without hidden cost. Compare two matched-script samples and user listening preference. Improve action density and visual payoff per phrase, not merely camera speed.",
+      "linked_reference_ids": [
+        "edit-action-first",
+        "edit-scale-reveal",
+        "cam-orbit",
+        "audio-f1",
+        "audio-phrase-align-frozen-f1",
+        "vfx-callout"
+      ],
+      "resolution": "R03 source and opening proof workflow requested; actual auditions, timings and MP4 pending. Preserve R02 and original F1 for approved historical master.",
+      "owner": "production",
+      "auto_apply": false
     }
   ]
 }

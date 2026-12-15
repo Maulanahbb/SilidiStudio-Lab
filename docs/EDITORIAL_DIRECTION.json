@@ -72,5 +72,15 @@
       ],
       "rule": "Compare category medians and comparable duration bands, record packaging and topic differences; 10 uploads are exploratory, not causal proof. Do not claim proven virality from public examples or a single video."
     }
+  },
+  "narration_and_opening": {
+    "status": "user_direction_locked_quality_target; implementation candidate only",
+    "direction": "Natural, commercial-style Indonesian storyteller; concise curiosity hook, Ternyata gini, action/payoff. Real motion in frame one; change perspective with narrative, avoid prolonged static visual. Use event-based sound, no filler.",
+    "voice_candidates": [
+      "M2",
+      "M4"
+    ],
+    "paid_candidate_status": "Angga/Andi via Runway catalog only; connected speech models plan-gated, no purchase",
+    "validation": "Matched-script audition, human listening approval, measured timing and actual native AV proof. No permanent voice/engine replacement without approval."
   }
 }

@@ -12,9 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review R02 opening preview and remaining three motion proofs, manual listening and visual QA; full episode render remains not requested.",
-    "Next episode candidate Palm Jumeirah: full source research and director; Great Wall follows as recommendation, escalator retained. Slot 05 unassigned.",
-    "Keep approved master and prior candidates unchanged; no publication."
+    "Verify R03 M2/M4 generated auditions and opening native video artifact; compare actual listening and motion against rejected R02. Do not promote on WER alone.",
+    "Next new topic Palm Jumeirah after source research; no episode 05 render yet.",
+    "Preserve engine, previous episodes and approved master; no purchase or publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -970,6 +970,41 @@
         "header": "Ternyata gini visible in 5 sampled decoded frames",
         "limits": "Only opening independently inspected; remaining three clips passed CI but not independently inspected in this turn. ASR is not manual listening. Full episode not rendered; editorial approval pending."
       }
-    }
+    },
+    "editorial_review": "rejected by Maul: odd VO and static opening"
+  },
+  "ep004_r03": {
+    "id": "R03",
+    "status": "active_opening_voice_audition_source_ready_proof_requested",
+    "base_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
+    "knowledge_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
+    "path": "episodes/EP004-catwalk/candidates/R03/",
+    "script": "episodes/EP004-catwalk/preproduction/v3/script.json",
+    "director": "episodes/EP004-catwalk/preproduction/v3/director-plan.json",
+    "workflow": ".github/workflows/madeverse-ep004-r03-proof.yml",
+    "user_feedback": "R02 voice sounds odd; opening too static; restore active visual direction",
+    "voice": {
+      "status": "auditions requested",
+      "candidates": [
+        "M2",
+        "M4"
+      ],
+      "model": "Supertonic 3 pinned baseline model; candidate voice only",
+      "preferred": "M2 if technical pass, otherwise M4; editorial approval pending",
+      "paid_provider": "Runway authenticated, all connected speech models require plan upgrade; Angga and Andi catalogued but not generated; no purchase or plan change"
+    },
+    "visual": {
+      "scope": "shorter B01/B02, three distinct opening perspectives; articulated walking worker, moving boat, projected width cue and actual movement Foley; existing remaining mechanical scenes preserved",
+      "header": "Ternyata gini + existing provisional logo",
+      "resolution": "1080x1920/60"
+    },
+    "proof_windows": [
+      "hook-track",
+      "signature-orbit",
+      "aerial-reveal"
+    ],
+    "measured_frames": null,
+    "full_render": "not_requested_pending_opening_review",
+    "approval": "not approved"
   }
 }
