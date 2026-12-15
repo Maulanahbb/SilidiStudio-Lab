@@ -12,7 +12,7 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Verify R03 M2/M4 generated auditions and opening native video artifact; compare actual listening and motion against rejected R02. Do not promote on WER alone.",
+    "Review recovered native R03 opening and M2/M4 actual listening; full episode pending editorial direction.",
     "Next new topic Palm Jumeirah after source research; no episode 05 render yet.",
     "Preserve engine, previous episodes and approved master; no purchase or publication."
   ],
@@ -975,7 +975,7 @@
   },
   "ep004_r03": {
     "id": "R03",
-    "status": "active_opening_voice_audition_source_ready_proof_requested",
+    "status": "r03_opening_rendered_technical_pass_editorial_review_required",
     "base_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
     "knowledge_commit": "5aa7378aa752a2bbe45f45ec88b39321d901cb81",
     "path": "episodes/EP004-catwalk/candidates/R03/",
@@ -984,7 +984,7 @@
     "workflow": ".github/workflows/madeverse-ep004-r03-proof.yml",
     "user_feedback": "R02 voice sounds odd; opening too static; restore active visual direction",
     "voice": {
-      "status": "auditions requested",
+      "status": "M2_and_M4_technical_pass_listening_review_pending",
       "candidates": [
         "M2",
         "M4"
@@ -1003,8 +1003,37 @@
       "signature-orbit",
       "aerial-reveal"
     ],
-    "measured_frames": null,
+    "measured_frames": 3330,
     "full_render": "not_requested_pending_opening_review",
-    "approval": "not approved"
+    "approval": "not approved",
+    "measured_duration_seconds": 55.5,
+    "proof": {
+      "run_id": 49501727634,
+      "source_commit": "f2b8f2f99ba8581b7fc7e03a721ae15d0dec6685",
+      "artifact_id": 16862132489,
+      "input_artifact": 16860660713,
+      "voice_artifact": 16860565719,
+      "status": "six_of_six_CI_jobs_passed",
+      "opening_frames": 750,
+      "opening_duration_seconds": 12.5,
+      "measured_episode_frames": 3330,
+      "measured_episode_duration_seconds": 55.5,
+      "selected_voice": "M2",
+      "voice_candidates_technical_pass": [
+        "M2",
+        "M4"
+      ],
+      "opening_sha256": "ce4e88acebb82d4e011f8ec9e3d18f3a92e8f8f922a7c050b6580d3e713e0270",
+      "independent_checks": "Downloaded original opening artifact; opening MP4 SHA, both WAV SHA, 1080x1920/60, 750 frames, complete AV decode pass; sampled decoded contact sheet reviewed. No independent listening or complete motion editorial approval.",
+      "approval": "not approved"
+    }
+  },
+  "asset_factory_v01": {
+    "status": "first_run_failed_denoiser_compatibility_fix_prepared",
+    "run_id": 49553420253,
+    "source_commit": "570da122ada5f3d15c3f3377ec931d4e02ee5030",
+    "failed_job_id": 152573516475,
+    "failed_gate": "Ubuntu Blender build lacks OpenImageDenoiser; GLB exported, preview incomplete, persistence skipped",
+    "fix_scope": "Asset Factory preview only; CPU Cycles non-denoised sampling; main episode engine unchanged; new run requested by source push; technical candidate not approved."
   }
 }
