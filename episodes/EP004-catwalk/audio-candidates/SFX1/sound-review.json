@@ -1,0 +1,104 @@
+{
+  "candidate": "EP004 R01-SFX1",
+  "status": "audio_candidate_built_preview_verified_editorial_pending",
+  "source_commit": "e8bccd60551d79bf4921e96f9b739b1608426866",
+  "source_run": 49444794956,
+  "input_artifact": 16833859196,
+  "source_script_git_blob": "4d4531127cb354d122ef370eb4f25e8521a46767",
+  "source_script_sha256": "67e3a97305315ffa65a6a9113f54b371a3efed6cc0c1fba57dace7aad6c45081",
+  "source_inputs": {
+    "props": "d7df2796cedb35560ec5952004d25b79965e0f378be2eb041efae4d4eeb76790",
+    "timeline": "7924a47de34a50b5df8d4d717840d9b1f1f4d8fe5d563958a212a652e3dbb6b1",
+    "dry": "8fe6e6c85778b71f017db17511ccfd06e0354e6f9cea10805b17bcfa98dbaac1",
+    "music": "6f64aa99c753226dacc14becaf9a3c64950e3c8e047621ba2826bcbea726e78d"
+  },
+  "duration_seconds": 57.166666666666664,
+  "frames": 3430,
+  "pcm_samples": 2521050,
+  "sample_rate": 44100,
+  "shot_frames": [
+    300,
+    294,
+    278,
+    324,
+    280,
+    257,
+    220,
+    292,
+    220,
+    315,
+    284,
+    366
+  ],
+  "raw_mean_wer": 0.0726010101010101,
+  "normalized_mean_wer": 0.02377946127946128,
+  "original_voice_unchanged": true,
+  "visual_source_unchanged": true,
+  "original_aac_packet_sha256": "13d4f1d6fa51854918b9e48411bcf06865da9e08d769d8cdb51f6dd3dc8da9eb",
+  "candidate_audio_packet_sha256": "cf1c9d1b4e235454027ee665f5bf4966f3d40cea96ea58d6b1b84b4d0e2d242b",
+  "candidate_m4a_sha256": "310d2b384b21c1c0ffd1fb219a67d8735f3bc82f502c2015ebf79d82119f30f9",
+  "integrated_lufs": -14.7,
+  "true_peak_dbfs": -1.9,
+  "full_audio_decode": "pass",
+  "environment": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0"
+  },
+  "cues": [
+    {
+      "effect": "panel hoist",
+      "start": 1297,
+      "end": 1434
+    },
+    {
+      "effect": "panel seating",
+      "frame": 1434
+    },
+    {
+      "effect": "strand winch",
+      "start": 1590,
+      "end": 1698
+    },
+    {
+      "effect": "bundle compaction stylized mechanical texture",
+      "start": 1995,
+      "end": 2191
+    },
+    {
+      "effect": "deck hoist",
+      "start": 2656,
+      "end": 2748
+    },
+    {
+      "effect": "deck arrival accent",
+      "frame": 2748
+    }
+  ],
+  "preview": {
+    "filename": "MADEVERSE_EP04_SFX1_Review_1080p60.mp4",
+    "frames": 840,
+    "duration_seconds": 14,
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "sha256": "ac25ed24bd78477f8a8663db36b2d434b3e7ec8c511356df34957aeec6f91d28",
+    "bytes": 8344332,
+    "full_av_decode": "pass",
+    "clips": [
+      "aerial-catwalk",
+      "panel",
+      "haul",
+      "strand-macro",
+      "bundle-macro",
+      "deck-lift",
+      "future-reveal"
+    ],
+    "note": "seven discontiguous motion proof windows; seating accents outside sampled panel/deck windows, full-length audio contains them; no full episode video yet"
+  },
+  "limitations": [
+    "Original synthesized sound effects, not recorded on site.",
+    "All seven proof files matched hashes and decoded; sampled 12 frames across four motion proofs inspected. Full listening review not performed.",
+    "Haul carrier initially partly outside frame; full visual review/possible camera follow adjustment remains open.",
+    "No permanent engine promotion, full MP4 or publication."
+  ]
+}

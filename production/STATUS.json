@@ -12,9 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "EP004 verify measured F1, Blender tower, scoped analytic/typecheck and seven native motion proofs; actual review before full episode.",
-    "EP003 complete R03 candidate delivered; technical pass, review reflective flange and particle ROI as separate tests, exact audio retained.",
-    "EP002 joint/depth/overlay investigation remains open; no engine promotion or publication."
+    "Review SFX1 actual montage and full sound track; assess offscreen haul carrier, target camera improvement if needed before full EP004 render.",
+    "Prioritize mainstream topic leads from new user direction; next recommendation escalator, full source research and director before assigning slot 05.",
+    "R&D read latest feedback; no engine/master changes or publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -834,7 +834,7 @@
   "parallel_production_episode": "MADEVERSE-004",
   "ep004_r01": {
     "id": "R01",
-    "status": "candidate_source_implemented_proofs_requested",
+    "status": "seven_motion_proofs_passed_audio_candidate_verified",
     "base_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
     "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
     "path": "episodes/EP004-catwalk/candidates/R01/",
@@ -856,8 +856,8 @@
     ],
     "shots": 12,
     "nominal_duration_seconds": 58,
-    "measured_duration_seconds": null,
-    "measured_frames": null,
+    "measured_duration_seconds": 57.166666666666664,
+    "measured_frames": 3430,
     "voice": "F1 Indonesian; actual generation requested",
     "asset": "Original Blender tower GLB generation requested; deterministic procedural catwalk, ropes, wire/strand, anchor, deck, illustrative world",
     "proof_windows": [
@@ -882,6 +882,30 @@
     "full_render": "not_requested_pending_actual_proofs",
     "status_note": "Source created, CI tests pending; no exact CAD, physical simulation, render or approval claimed",
     "approval": "not approved",
-    "publication": "not published"
+    "publication": "not published",
+    "proof": {
+      "run_id": 49444794956,
+      "input_artifact": 16833859196,
+      "status": "7/7 jobs passed",
+      "frames": 840,
+      "independent_decode": "all seven video proof SHA checks and full AV decode pass",
+      "editorial_review": "pending full listening/visual review"
+    },
+    "audio_candidate": {
+      "id": "SFX1",
+      "status": "audio_candidate_built_preview_verified_editorial_pending",
+      "path": "episodes/EP004-catwalk/audio-candidates/SFX1/sound-review.json",
+      "frames": 3430,
+      "preview_frames": 840,
+      "packet_sha256": "cf1c9d1b4e235454027ee665f5bf4966f3d40cea96ea58d6b1b84b4d0e2d242b",
+      "full_video_status": "not rendered"
+    }
+  },
+  "editorial_direction": {
+    "status": "locked_by_maul",
+    "path": "docs/EDITORIAL_DIRECTION.json",
+    "proposed_topic_queue": "docs/MAINSTREAM_TOPIC_QUEUE.json",
+    "next_recommended": "escalator",
+    "next_episode_number": 5
   }
 }

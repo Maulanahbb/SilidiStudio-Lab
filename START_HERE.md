@@ -43,3 +43,6 @@ Recovery run 49316596646 all six motion proofs passed and sampled video independ
 
 ## 15 Desember — EP004
 EP003 R03 full candidate technical pass, actual review pending. EP004 catwalk R01 candidate from Radar 006, knowledge SHA be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7. Read `episodes/EP004-catwalk/episode.json`, director and proof workflow. No claims full MP4 until actual render and QA verified.
+
+## 15 Desember — arahan topik dan SFX
+Utamakan topik umum yang mudah dikenali; baca `docs/EDITORIAL_DIRECTION.json` dan shortlist `docs/MAINSTREAM_TOPIC_QUEUE.json`. EP004 tujuh motion proof lulus; kandidat audio terukur SFX1 siap review, lihat `episodes/EP004-catwalk/audio-candidates/SFX1/sound-review.json`. Full video belum dibuat.

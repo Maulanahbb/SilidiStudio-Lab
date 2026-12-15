@@ -261,6 +261,34 @@
         "local_screened_triplets": 3802,
         "scope": "independent SHA, AV decode and sampled contact sheet; full editorial/audio review open"
       }
+    },
+    {
+      "id": "EP004-R01-SFX1-mainstream-direction",
+      "episode": "MADEVERSE-004",
+      "candidate": "R01-SFX1",
+      "status": "open_editorial_review",
+      "source_path": "episodes/EP004-catwalk/audio-candidates/SFX1/sound-review.json",
+      "source_commit": "e8bccd60551d79bf4921e96f9b739b1608426866",
+      "observation": "Maul explicitly requests SFX corresponding to visual action and more familiar, interesting topics. R01 seven proof jobs pass. Existing mix used four simple tone cues; SFX1 now follows model action velocity and terminal positions. Sampled haul carrier initially partly out of frame. New 57.1667s mix and 14s actual proof montage independently decoded. Listening and full visuals remain open.",
+      "evidence": {
+        "run_id": 49444794956,
+        "frames": 3430,
+        "preview_frames": 840,
+        "preview_sha256": "ac25ed24bd78477f8a8663db36b2d434b3e7ec8c511356df34957aeec6f91d28",
+        "packet_sha256": "cf1c9d1b4e235454027ee665f5bf4966f3d40cea96ea58d6b1b84b4d0e2d242b",
+        "integrated_lufs": -14.7,
+        "true_peak_dbfs": -1.9
+      },
+      "research_question": "Prioritize everyday recognizable topics with clear visual mechanisms; propose licensed/original action-specific Foley references and reusable event-driven sound techniques. Read docs/EDITORIAL_DIRECTION.json and shortlist. Check sound prominence without masking narration; avoid unseen action sound.",
+      "linked_reference_ids": [
+        "audio-f1",
+        "audio-phrase-align-frozen-f1",
+        "edit-action-first",
+        "cam-orbit"
+      ],
+      "resolution": "SFX1 source/audio proof ready; no promotion or full MP4 yet. Next recommended escalator, not yet assigned.",
+      "owner": "production",
+      "auto_apply": false
     }
   ]
 }

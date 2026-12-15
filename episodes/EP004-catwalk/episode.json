@@ -11,14 +11,14 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
-  "status": "candidate_source_implemented_proofs_requested",
+  "status": "seven_motion_proofs_passed_audio_candidate_verified",
   "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
   "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
   "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
   "plan": "episodes/EP004-catwalk/preproduction/v1/director-plan.json",
   "r01": {
     "id": "R01",
-    "status": "candidate_source_implemented_proofs_requested",
+    "status": "seven_motion_proofs_passed_audio_candidate_verified",
     "base_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
     "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
     "path": "episodes/EP004-catwalk/candidates/R01/",
@@ -40,8 +40,8 @@
     ],
     "shots": 12,
     "nominal_duration_seconds": 58,
-    "measured_duration_seconds": null,
-    "measured_frames": null,
+    "measured_duration_seconds": 57.166666666666664,
+    "measured_frames": 3430,
     "voice": "F1 Indonesian; actual generation requested",
     "asset": "Original Blender tower GLB generation requested; deterministic procedural catwalk, ropes, wire/strand, anchor, deck, illustrative world",
     "proof_windows": [
@@ -66,8 +66,27 @@
     "full_render": "not_requested_pending_actual_proofs",
     "status_note": "Source created, CI tests pending; no exact CAD, physical simulation, render or approval claimed",
     "approval": "not approved",
-    "publication": "not published"
+    "publication": "not published",
+    "proof": {
+      "run_id": 49444794956,
+      "input_artifact": 16833859196,
+      "status": "7/7 jobs passed",
+      "frames": 840,
+      "independent_decode": "all seven video proof SHA checks and full AV decode pass",
+      "editorial_review": "pending full listening/visual review"
+    },
+    "audio_candidate": {
+      "id": "SFX1",
+      "status": "audio_candidate_built_preview_verified_editorial_pending",
+      "path": "episodes/EP004-catwalk/audio-candidates/SFX1/sound-review.json",
+      "frames": 3430,
+      "preview_frames": 840,
+      "packet_sha256": "cf1c9d1b4e235454027ee665f5bf4966f3d40cea96ea58d6b1b84b4d0e2d242b",
+      "full_video_status": "not rendered"
+    }
   },
   "approval": "not approved",
-  "publication_status": "not_published"
+  "publication_status": "not_published",
+  "measured_frames": 3430,
+  "measured_duration_seconds": 57.166666666666664
 }

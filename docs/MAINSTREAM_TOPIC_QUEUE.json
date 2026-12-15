@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-15",
+  "policy": "docs/EDITORIAL_DIRECTION.json",
+  "status": "proposed production shortlist, not audience-demand validated or assigned episode numbers",
+  "topics": [
+    {
+      "id": "eskalator",
+      "title": "Ke Mana Anak Tangga Eskalator Pergi Setelah Masuk ke Lantai?",
+      "visual": "Mall/station cutaway, drive wheel, chain, track and closed return loop",
+      "priority": "recommended_next",
+      "source_lead": "https://www.kone.com/en-in/blog/what-is-an-escalator.html",
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "lift",
+      "title": "Bagaimana Lift Bisa Naik Turun Membawa Banyak Orang?",
+      "visual": "Cabin, counterweight, pulley, motor and guide rails",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "pesawat-roda",
+      "title": "Ke Mana Roda Pesawat Masuk Setelah Lepas Landas?",
+      "visual": "Landing gear, hinged doors and actuator; model-specific verification",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "kaleng-minuman",
+      "title": "Bagaimana Lembaran Aluminium Menjadi Kaleng Minuman?",
+      "visual": "Blank, cup drawing, wall ironing, necking, lid",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "ban-mobil",
+      "title": "Bagaimana Ban Mobil Dibuat dari Karet dan Lapisan Penguat?",
+      "visual": "Layer assembly, mold, tread and curing",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "kapal-baja",
+      "title": "Kenapa Kapal Baja Raksasa Bisa Mengapung?",
+      "visual": "Hull displacement, cutaway compartments and loading",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "kapal-kontainer",
+      "title": "Bagaimana Kapal Kontainer Raksasa Dibuat dan Diluncurkan?",
+      "visual": "Block construction, dock and launch",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "fondasi-gedung",
+      "title": "Apa yang Ada di Bawah Gedung Pencakar Langit?",
+      "visual": "Ground section, piles, foundation slab and vertical construction",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "pompa-beton",
+      "title": "Bagaimana Beton Bisa Dipompa Sampai Lantai Atas Gedung?",
+      "visual": "Hopper, pump pistons, pipes and placement; generic mechanism",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "mesin-bor-terowongan",
+      "title": "Bagaimana Mesin Raksasa Menggali Terowongan MRT?",
+      "visual": "TBM head, excavation, muck transport and lining",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "jalan-tol",
+      "title": "Bagaimana Jalan Tol Dibuat dari Tanah Kosong?",
+      "visual": "Earthworks, base layers, paving and roller compaction",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "bendungan",
+      "title": "Bagaimana Bendungan Mengendalikan Aliran Air?",
+      "visual": "Reservoir, spillway and gate; schematic flow",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "ac",
+      "title": "Bagaimana AC Membuat Ruangan Dingin?",
+      "visual": "Indoor evaporator, compressor, condenser and closed refrigerant loop",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "botol-kaca",
+      "title": "Bagaimana Botol Kaca Dibuat dalam Pabrik?",
+      "visual": "Molten glass, forming mold, annealing",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "rem-mobil",
+      "title": "Bagaimana Rem Mobil Menghentikan Roda yang Berputar?",
+      "visual": "Pedal, hydraulic pressure, rotor and pad; explanatory not repair guide",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "mesin-cuci",
+      "title": "Kenapa Mesin Cuci Bisa Memeras Air dari Pakaian?",
+      "visual": "Drum, motor, spin and drainage",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "kereta",
+      "title": "Bagaimana Kereta Bisa Berpindah Jalur di Rel?",
+      "visual": "Switch rails, actuator and wheel guidance",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "jembatan-laut",
+      "title": "Bagaimana Tiang Jembatan Dibangun di Tengah Laut?",
+      "visual": "Pile/pier sequence; verify project-specific methods",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "kaca-gedung",
+      "title": "Bagaimana Kaca Raksasa Dipasang di Gedung Tinggi?",
+      "visual": "Crane/vacuum lifting and facade installation; illustrative",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    },
+    {
+      "id": "minuman-kemasan",
+      "title": "Bagaimana Minuman Dikemas Ribuan Botol di Pabrik?",
+      "visual": "Conveyor, filling, capping, labeling and packing",
+      "priority": "backlog_candidate",
+      "source_lead": null,
+      "status": "editorial_idea_pending_full_source_research"
+    }
+  ]
+}

@@ -19,3 +19,6 @@ EP003 Cold Spray dipilih untuk preproduction; lihat manifest dan director v1. EP
 
 ## 15 Desember 2026 — slot 04
 EP004 Catwalk selected from RADAR-shiziyang-catwalk. Candidate source and motion-proof request; slot 05 next unused. EP003 complete technical pass but not editorially approved; EP002 open.
+
+## 15 Desember — arah topik selanjutnya
+Maul meminta topik umum dan menarik. Gunakan editorial direction dan shortlist di docs/. Rekomendasi pertama eskalator (mekanisme anak tangga yang kembali di bawah lantai), belum assign slot 05. EP004 SFX1 kandidat audio siap review.

@@ -1,0 +1,21 @@
+{
+  "status": "user_direction_locked",
+  "date": "2026-12-15",
+  "audience": "Indonesia general audience",
+  "principle": "Familiar object or recognizable problem first; surprising engineering mechanism second. Do not select a topic only because it is newly published or technically sophisticated.",
+  "filter": [
+    "Can a non-engineer immediately recognize the object or question from the first frame?",
+    "Can the hook be stated naturally in Indonesian without specialist terminology?",
+    "Can the animation reveal a clear physical cause and effect with distinct visual action?",
+    "Are factual sources and original visual assets feasible?"
+  ],
+  "categories": [
+    "everyday objects and machines",
+    "transport familiar to the public",
+    "recognizable landmarks and large construction",
+    "manufacturing familiar products"
+  ],
+  "reject_or_reframe": "Do not lead with obscure paper names, nanoscale material labels, unfamiliar projects or novel niche devices. Reframe through a familiar payoff if justified, otherwise retain only in R&D backlog. Recent news is optional.",
+  "priority": "Everyday recognizability before novelty. Suggested next candidate: escalator loop; no episode slot reserved until research and selection. No claim of validated audience demand or predicted views.",
+  "sound": "Event-driven Foley tied to actual animation state. Plan ambience, movement, contact and interface cues per shot; keep stems separate, voice intelligible, exact frame-to-sample map, licensed or original synthesized sound, manual AV review. Do not invent unseen impacts or present synthesis as actual recordings."
+}

@@ -34,3 +34,7 @@ Gunakan Indonesia santai gue–lo, panggil bro. Beri hasil nyata dan tautan yang
 
 ## Header direction (Maul, 14 Dec 2026)
 - In new MADEVERSE candidates, top header contains only channel logo and MADEVERSE wordmark. No episode number, topic, progress strip or technical badge in top header. Technical labels and helpers belong at action or lower information area. Use candidate header component and confirm official logo before permanent promotion. Preserve historical masters and running jobs.
+
+## Mainstream topic and sound direction (Maul, 15 Dec 2026)
+- Prefer recognizable objects, transport, familiar construction and everyday manufacturing over obscure specialist research. Lead with the audience's question, not a technical paper or unfamiliar project. R&D and Production must read `docs/EDITORIAL_DIRECTION.json` and may use `docs/MAINSTREAM_TOPIC_QUEUE.json` as proposed leads. Novel topics only with a clear familiar payoff. Do not claim demand without data.
+- Each new director plan includes visual-event sound cues, ambience, motor/flow/contact and restrained UI/transition sounds. Use actual measured motion timeline, separate stems, voice-first mix, original/licensed sounds, actual AV checks. Never overwrite approved masters; implementation remains candidate-tested.
