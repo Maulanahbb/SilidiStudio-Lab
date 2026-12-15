@@ -1,0 +1,37 @@
+{
+  "episode_id": "MADEVERSE-005",
+  "verified_date": "2026-12-16",
+  "sources": [
+    {
+      "id": "C1",
+      "publisher": "The View at The Palm (official construction exhibit)",
+      "url": "https://www.theviewpalm.ae/en/museum/shifting-sand-to-solid-earth",
+      "claim": "Seabed sand, hopper dredgers, phased placement from below sea level through waterline; reclamation and breakwater works overlap. No exact dimensions or volume spoken."
+    },
+    {
+      "id": "C2",
+      "publisher": "Van Oord (marine contractor)",
+      "url": "https://magazine.vanoord.com/about-marine-ingenuity-10/evolution-of-vessels",
+      "claim": "Rainbowing used extensively at Palm Jumeirah: soil-water mixture discharged from bow to reclaim shallow areas."
+    },
+    {
+      "id": "C3",
+      "publisher": "The View at The Palm",
+      "url": "https://www.theviewpalm.ae/en/museum/shifting-sand-to-solid-earth",
+      "claim": "DGPS and surveyors guided sand placement and perimeter measurements; no precision figure claimed."
+    },
+    {
+      "id": "C4",
+      "publisher": "The View at The Palm",
+      "url": "https://www.theviewpalm.ae/en/museum/breakwater-rocks-stones",
+      "claim": "Crescent breakwater, three layers, two openings for water exchange. Construction began in 2001, overlapped with reclamation."
+    },
+    {
+      "id": "C5",
+      "publisher": "The View at The Palm",
+      "url": "https://www.theviewpalm.ae/en/museum/vibro-compaction",
+      "claim": "Vibrating probe enters sand and compacts upward in stages; surface settlement, backfill and roller leveling before infrastructure."
+    }
+  ],
+  "limitations": "Original illustrative reconstruction; not survey geometry, vessel CAD, hydrodynamic model, compaction simulation or exact construction chronology. No environmental-impact or safety guarantee."
+}

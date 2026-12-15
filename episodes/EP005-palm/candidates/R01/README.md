@@ -1,0 +1,1 @@
+EP005 R01 candidate: original illustrative Palm Jumeirah, Blender GLB + procedural Three.js, Remotion, pinned F1, header-v2, 12 measured shots, 7 native proof windows. No new baseline or official approval. Verify real video and listening before full render. Source geometry is schematic, not CAD or hydrodynamics.

@@ -1,0 +1,165 @@
+name: MADEVERSE - EP005 R01 Palm Jumeirah native motion proofs
+on:
+  push:
+    branches: [studio/madeverse]
+    paths:
+      - 'episodes/EP005-palm/candidates/R01/**'
+      - '.github/workflows/madeverse-ep005-r01-proof.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: madeverse-ep005-r01-proof-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  voice:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify protected baseline, generate F1 and measure 12 shot durations
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+          python -m pip install 'supertonic==1.3.1' 'onnxruntime==1.32.0' 'huggingface_hub==2.4.0' 'soundfile==0.14.0' 'numpy==2.4.6' 'faster-whisper==1.2.1'
+          python episodes/EP005-palm/candidates/R01/voice.py ep005-voice
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep005-r01-voice
+          path: ep005-voice/
+          retention-days: 7
+          if-no-files-found: warn
+  assets:
+    if: github.repository == 'Maulanahbb/SilidiStudio-Lab' && github.ref == 'refs/heads/studio/madeverse'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build original Blender dredger and hash asset
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends blender python3-numpy
+          mkdir -p ep005-asset-build
+          export PYTHONPATH=/usr/lib/python3/dist-packages
+          blender --background --factory-startup --python-use-system-env --python-exit-code 1 --python episodes/EP005-palm/candidates/R01/build-assets.py -- "$GITHUB_WORKSPACE/ep005-asset-build"
+          (cd ep005-asset-build && sha256sum dredger.glb dredger.blend asset-audit.json > assets.sha256)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep005-r01-assets
+          path: ep005-asset-build/
+          retention-days: 7
+          if-no-files-found: warn
+  prepare:
+    needs: [voice,assets]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Restore hashed measured narration and original dredger assets
+        run: |
+          set -euo pipefail
+          python3 tools/verify_workspace.py
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep005-r01-voice --dir ep005-input
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep005-r01-assets --dir ep005-input
+          bash episodes/EP005-palm/candidates/R01/stage.sh
+      - id: matrix
+        run: echo "matrix=$(cat ep005-input/proof-matrix.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep005-r01-input
+          path: ep005-input/
+          retention-days: 7
+          if-no-files-found: warn
+  proof:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    env:
+      ID: ${{ matrix.id }}
+      START: ${{ matrix.start }}
+      COUNT: ${{ matrix.count }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Restore measured inputs and build
+        run: |
+          set -euo pipefail
+          gh run download "$GITHUB_RUN_ID" --name madeverse-ep005-r01-input --dir ep005-input
+          bash episodes/EP005-palm/candidates/R01/stage.sh
+          if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+      - name: Ensure pinned browser with bounded retry
+        run: |
+          set -euo pipefail
+          cd engine/remotion
+          for attempt in 1 2 3; do
+            if npx --no-install remotion browser ensure; then exit 0; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 5
+          done
+      - name: Render real 1080p60 motion from measured logical window
+        run: |
+          set -euo pipefail
+          mkdir -p ep005-proof
+          cd engine/remotion
+          python3 "$GITHUB_WORKSPACE/episodes/EP005-palm/candidates/R01/render_native.py" --props "$GITHUB_WORKSPACE/ep005-input/props.json" --start "$START" --count "$COUNT" --out "$GITHUB_WORKSPACE/ep005-proof/$ID.mp4" </dev/null
+      - name: Local temporal screen and narration excerpt for review
+        if: always()
+        run: |
+          set -euo pipefail
+          test -f "ep005-proof/$ID.mp4"
+          python -m pip install 'numpy==2.2.6' 'opencv-python-headless==4.12.0.88'
+          python episodes/EP005-palm/candidates/R01/temporal_scan.py "ep005-proof/$ID.mp4" --out "ep005-proof/$ID-temporal.json"
+          python3 - <<'PY'
+          import json,os,subprocess
+          from pathlib import Path
+          p=Path("ep005-proof");i=os.environ["ID"];a=int(os.environ["START"]);n=int(os.environ["COUNT"])
+          v=p/(i+".mp4");review=p/(i+"-review.mp4")
+          def run(c):subprocess.run(c,check=True,stdin=subprocess.DEVNULL)
+          run(["ffmpeg","-nostdin","-v","error","-y","-i",str(v),"-i","ep005-input/voice-mix.m4a","-map","0:v:0","-map","1:a:0","-af",f"atrim=start_sample={a*735}:end_sample={(a+n)*735},asetpts=PTS-STARTPTS","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",str(review)])
+          run(["ffmpeg","-nostdin","-v","error","-xerror","-i",str(review),"-map","0:v:0","-map","0:a:0","-f","null","-"])
+          report=json.loads((p/(i+"-temporal.json")).read_text())
+          for f in sorted(set(k for w in report["candidate"]["worst"][:3] for k in (w["frame"]-1,w["frame"],w["frame"]+1))):
+              run(["ffmpeg","-nostdin","-v","error","-y","-i",str(v),"-vf",f"select=eq(n\\,{f})","-frames:v","1",str(p/f"local-{f:03}.png")])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: madeverse-ep005-r01-proof-${{ matrix.id }}
+          path: ep005-proof/
+          retention-days: 7
+          if-no-files-found: warn

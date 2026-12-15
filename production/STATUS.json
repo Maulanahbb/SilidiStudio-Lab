@@ -8,12 +8,12 @@
   "migration_status": "validated",
   "skill_name": "madeverse-production",
   "skill_installation": "installed_and_verified",
-  "next_episode_number": 5,
+  "next_episode_number": 6,
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Review recovered native R03 opening and M2/M4 actual listening; full episode pending editorial direction.",
-    "Next new topic Palm Jumeirah after source research; no episode 05 render yet.",
+    "EP005 R01: measure narration, build original dredger and inspect actual native proofs before full candidate.",
+    "Review EP004 R03 opening and M2/M4 listening; EP002 unresolved separately.",
     "Preserve engine, previous episodes and approved master; no purchase or publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
@@ -1029,11 +1029,44 @@
     }
   },
   "asset_factory_v01": {
-    "status": "first_run_failed_denoiser_compatibility_fix_prepared",
+    "status": "technical_candidate_pass_durable_readback",
     "run_id": 49553420253,
     "source_commit": "570da122ada5f3d15c3f3377ec931d4e02ee5030",
     "failed_job_id": 152573516475,
     "failed_gate": "Ubuntu Blender build lacks OpenImageDenoiser; GLB exported, preview incomplete, persistence skipped",
-    "fix_scope": "Asset Factory preview only; CPU Cycles non-denoised sampling; main episode engine unchanged; new run requested by source push; technical candidate not approved."
+    "fix_scope": "Asset Factory preview only; CPU Cycles non-denoised sampling; main episode engine unchanged; new run requested by source push; technical candidate not approved.",
+    "recovery_run_id": 49557551069,
+    "artifact_id": 16887004565,
+    "durable_commit": "49ee1d0d41e95fddf296d08695dd60487b0bfca2",
+    "path": "asset-factory/library/radial-gate/v001",
+    "editorial_review": "pending",
+    "adapter_review": "pending"
+  },
+  "parallel_new_episode": "MADEVERSE-005",
+  "ep005_r01": {
+    "id": "R01",
+    "path": "episodes/EP005-palm/candidates/R01/",
+    "workflow": ".github/workflows/madeverse-ep005-r01-proof.yml",
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60
+    },
+    "measured_frames": null,
+    "voice": "pinned F1; measured narration and ASR requested, listening pending",
+    "assets": "original generic Blender hopper dredger and deterministic procedural palm/section geometry",
+    "proof_windows": [
+      "aerial-opening",
+      "suction",
+      "rainbow",
+      "emergence",
+      "breakwater",
+      "vibro",
+      "final-aerial"
+    ],
+    "full_render": "not_requested_pending_actual_proof_review",
+    "approval": "not approved",
+    "status": "r01_source_committed_native_motion_proof_requested",
+    "knowledge_commit": "49ee1d0d41e95fddf296d08695dd60487b0bfca2"
   }
 }

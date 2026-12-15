@@ -3,7 +3,7 @@
   "channel_id": null,
   "lab_id": "SHORTS",
   "content_format": "SHORTS",
-  "next_episode_number": 5,
+  "next_episode_number": 6,
   "episodes": [
     {
       "episode_id": "MADEVERSE-001",
@@ -39,6 +39,15 @@
       "title": "Kenapa Jembatan Punya Jalan di Udara Sebelum Dek Dibangun?",
       "status": "r03_opening_rendered_technical_pass_editorial_review_required",
       "manifest": "episodes/EP004-catwalk/episode.json",
+      "publication_status": "not_published"
+    },
+    {
+      "episode_id": "MADEVERSE-005",
+      "production_id": "EP005-palm",
+      "episode_number": 5,
+      "title": "Bagaimana Dubai Membuat Pulau Berbentuk Pohon Palem di Tengah Laut?",
+      "status": "r01_source_committed_native_motion_proof_requested",
+      "manifest": "episodes/EP005-palm/episode.json",
       "publication_status": "not_published"
     }
   ]

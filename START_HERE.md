@@ -55,3 +55,6 @@ Baca `docs/EDITORIAL_DIRECTION.json`, `docs/MAINSTREAM_TOPIC_QUEUE.json` (44 kan
 
 ## 15 Desember — EP004 R03
 R02 ditolak editorial oleh Maul (VO aneh dan opening terlalu statis). R03 kandidat action-first, pendekkan hook, track pekerja berjalan, orbit lebar dan aerial reveal, SFX sesuai gerak. Audisi suara M2/M4; bukan approval voice. Workflow proof native, aktual audio/video belum terverifikasi. Lihat manifest dan feedback.
+
+## 16 Desember — EP005 Palm Jumeirah
+Slot 05 assigned from latest editorial queue after Maul requests next content. Read `episodes/EP005-palm/episode.json`, preproduction/v1 and R01 proof workflow. Native proofs and measured F1 requested, actual video pending. No engine replacement or publication. Radial gate candidate archived separately.

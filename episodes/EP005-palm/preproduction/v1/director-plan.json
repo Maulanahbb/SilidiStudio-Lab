@@ -1,0 +1,115 @@
+{
+  "episode_id": "MADEVERSE-005",
+  "candidate": "R01",
+  "knowledge_commit": "49ee1d0d41e95fddf296d08695dd60487b0bfca2",
+  "topic_queue_id": "palm-jumeirah",
+  "reference_ids": [
+    "edit-action-first",
+    "edit-scale-reveal",
+    "cam-orbit",
+    "cam-industrial-light",
+    "vfx-exploded",
+    "vfx-callout",
+    "audio-f1",
+    "tech-procedural"
+  ],
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "internal_raster": [
+      1620,
+      2880
+    ]
+  },
+  "brand": "header-v2; Ternyata gini + existing provisional logo",
+  "cuts": "12 deliberate cuts, continuous motion per shot; first frame action and recognizable island silhouette",
+  "beats": [
+    {
+      "id": "S01",
+      "vo": "Kok Dubai bisa bikin pulau berbentuk pohon palem di tengah laut?",
+      "visual": "Aerial tracking; silhouette and moving dredger",
+      "label": "Palm Jumeirah",
+      "sfx": "Sea and engine"
+    },
+    {
+      "id": "S02",
+      "vo": "Ternyata gini... pulau ini dibentuk dari pasir yang diambil dari dasar laut.",
+      "visual": "Cut from aerial to dredger at work",
+      "label": "Reklamasi laut",
+      "sfx": "Engine and water"
+    },
+    {
+      "id": "S03",
+      "vo": "Kapal keruk menyedot pasir bersama air lewat pipa besar.",
+      "visual": "Underwater section, slurry rises through pipe",
+      "label": "Pipa pengisap",
+      "sfx": "Suction and pump"
+    },
+    {
+      "id": "S04",
+      "vo": "Pasir ditampung di kapal, lalu dibawa ke lokasi pembangunan.",
+      "visual": "Hopper fills and vessel moves",
+      "label": "Ruang penampung",
+      "sfx": "Low engine and granular flow"
+    },
+    {
+      "id": "S05",
+      "vo": "Di lokasi dangkal, campuran pasir dan air disemprotkan membentuk lengkungan pelangi.",
+      "visual": "Side tracking of moving rainbow jet",
+      "label": "Rainbowing",
+      "sfx": "Continuous water jet"
+    },
+    {
+      "id": "S06",
+      "vo": "Pasir menumpuk dari dasar laut hingga akhirnya muncul di atas air.",
+      "visual": "Section rises through waterline",
+      "label": "Timbunan pasir",
+      "sfx": "Sediment and water"
+    },
+    {
+      "id": "S07",
+      "vo": "Posisi timbunan dipandu satelit dan diperiksa surveyor, supaya garis pantainya mengikuti desain.",
+      "visual": "Aerial frond and surveyed control points",
+      "label": "Panduan posisi DGPS",
+      "sfx": "Subtle survey ping"
+    },
+    {
+      "id": "S08",
+      "vo": "Sambil reklamasi berjalan, batu disusun berlapis membentuk pelindung berbentuk bulan sabit.",
+      "visual": "Section of graded rock layers placed from barge",
+      "label": "Pemecah ombak",
+      "sfx": "Stone contact"
+    },
+    {
+      "id": "S09",
+      "vo": "Dua celah dibiarkan terbuka agar air laut tetap bisa bersirkulasi.",
+      "visual": "Aerial crescent and moving flow arrows",
+      "label": "Celah sirkulasi",
+      "sfx": "Water ambience"
+    },
+    {
+      "id": "S10",
+      "vo": "Pasir yang masih longgar dipadatkan dengan alat bergetar yang masuk ke dalam tanah.",
+      "visual": "Cutaway probe descends",
+      "label": "Pemadatan getar",
+      "sfx": "Vibrator ramp"
+    },
+    {
+      "id": "S11",
+      "vo": "Butir pasir tersusun lebih rapat, lalu permukaan diratakan untuk pembangunan infrastruktur.",
+      "visual": "Particle schematic settles; roller finishes surface",
+      "label": "Pasir lebih padat",
+      "sfx": "Vibration and roller"
+    },
+    {
+      "id": "S12",
+      "vo": "Dari laut terbuka, terbentuk Palm Jumeirah, pulau buatan yang bentuknya bisa terlihat dari udara.",
+      "visual": "High aerial orbit full island reveal",
+      "label": "Palm Jumeirah",
+      "sfx": "Sea and restrained finish"
+    }
+  ],
+  "sound": "Original synthetic separate dry/ambience/music/SFX stems; timed to measured event onset, manual listening pending.",
+  "review": "Native motion proofs for aerial, suction, rainbowing, buildup, breakwater, vibro and final; no automatic editorial approval."
+}
