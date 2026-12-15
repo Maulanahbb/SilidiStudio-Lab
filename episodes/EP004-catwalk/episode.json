@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "episode_id": "MADEVERSE-004",
+  "episode_number": 4,
+  "production_id": "EP004-catwalk",
+  "title": "Kenapa Jembatan Punya Jalan di Udara Sebelum Dek Dibangun?",
+  "topic_selection": "Production selected from latest R&D Radar 006 following Maul request; actual project catwalk milestone, later sequence generic illustrative",
+  "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
+  "radar_id": "RADAR-shiziyang-catwalk",
+  "lab_id": "SHORTS",
+  "content_format": "SHORTS",
+  "channel_id": null,
+  "engine": "MADEVERSE Hybrid 1.0.0 baseline unchanged",
+  "status": "candidate_source_implemented_proofs_requested",
+  "director": "episodes/EP004-catwalk/preproduction/v1/director.md",
+  "script": "episodes/EP004-catwalk/preproduction/v1/script.json",
+  "sources": "episodes/EP004-catwalk/preproduction/v1/sources.json",
+  "plan": "episodes/EP004-catwalk/preproduction/v1/director-plan.json",
+  "r01": {
+    "id": "R01",
+    "status": "candidate_source_implemented_proofs_requested",
+    "base_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
+    "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
+    "path": "episodes/EP004-catwalk/candidates/R01/",
+    "workflow": ".github/workflows/madeverse-ep004-r01-proof.yml",
+    "director": "episodes/EP004-catwalk/preproduction/v1/director-plan.json",
+    "radar_id": "RADAR-shiziyang-catwalk",
+    "reference_ids": [
+      "edit-action-first",
+      "edit-scale-reveal",
+      "cam-orbit",
+      "cam-industrial-light",
+      "vfx-exploded",
+      "vfx-callout",
+      "audio-f1",
+      "tech-procedural",
+      "audio-phrase-align-frozen-f1",
+      "qa-joint-depth-overlay-isolation",
+      "qa-particle-flow-vs-flicker"
+    ],
+    "shots": 12,
+    "nominal_duration_seconds": 58,
+    "measured_duration_seconds": null,
+    "measured_frames": null,
+    "voice": "F1 Indonesian; actual generation requested",
+    "asset": "Original Blender tower GLB generation requested; deterministic procedural catwalk, ropes, wire/strand, anchor, deck, illustrative world",
+    "proof_windows": [
+      "aerial-catwalk",
+      "panel",
+      "haul",
+      "strand-macro",
+      "bundle-macro",
+      "deck-lift",
+      "future-reveal"
+    ],
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ]
+    },
+    "header": "logo + MADEVERSE; same provisional mark",
+    "full_render": "not_requested_pending_actual_proofs",
+    "status_note": "Source created, CI tests pending; no exact CAD, physical simulation, render or approval claimed",
+    "approval": "not approved",
+    "publication": "not published"
+  },
+  "approval": "not approved",
+  "publication_status": "not_published"
+}

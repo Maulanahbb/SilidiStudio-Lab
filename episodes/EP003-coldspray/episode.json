@@ -4,7 +4,7 @@
   "production_id": "EP003-coldspray",
   "episode_number": 3,
   "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
-  "status": "native_proofs_verified_full_candidate_requested",
+  "status": "rendered_technical_pass_editorial_review_required",
   "selected_by": "Production selected existing Cold Spray candidate in response to Maul's next episode request 2026-12-14",
   "language": "id",
   "channel_id": null,
@@ -46,12 +46,12 @@
   "measured_frames": 3828,
   "voice_status": "generated_verified_bytes_asr_spacing_review_pending",
   "full_renderer_status": "candidate_source_proof_verified",
-  "render_status": "full_candidate_requested",
+  "render_status": "complete_technical_pass",
   "editorial_approval": "not approved",
   "publication_status": "not_published",
   "r03": {
     "id": "R03",
-    "status": "native_proofs_verified_full_candidate_requested",
+    "status": "rendered_technical_pass_editorial_review_required",
     "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
     "knowledge_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
     "path": "episodes/EP003-coldspray/candidates/R03/",
@@ -83,7 +83,7 @@
         2880
       ]
     },
-    "full_render_status": "requested",
+    "full_render_status": "complete_verified",
     "approval": "not approved",
     "header": {
       "only": [
@@ -236,7 +236,7 @@
       "decision": "Maul requests one full episode. Render exact proofed source as review candidate; no source edits/promotion or claim editorial pass."
     },
     "full_candidate": {
-      "status": "full_candidate_requested",
+      "status": "rendered_technical_pass_editorial_review_required",
       "source_commit": "f21966378095e1665145e55dd384ef7c54cb9206",
       "input_run": 49316596646,
       "input_artifact": 16766637698,
@@ -255,7 +255,19 @@
       "workflow": ".github/workflows/madeverse-ep003-r03-full.yml",
       "source_lock": "episodes/EP003-coldspray/render-support/r03-full/source-lock.json",
       "approval": "not approved",
-      "publication": "not published"
+      "publication": "not published",
+      "run_id": 49335215433,
+      "artifact_id": 16793244839,
+      "filename": "MADEVERSE_EP03_R03_Native_Candidate_1080p60.mp4",
+      "sha256": "e10bc5dbd73be2213ea9d0c4d809ba2ead31a2bea567be6cc55216005e17c3a4",
+      "bytes": 26485873,
+      "chunks": 32,
+      "audio_packet_match": true,
+      "independent_full_decode": "pass",
+      "blank_candidates": 0,
+      "unplanned_large_luma_transitions": 0,
+      "local_screened_triplets": 3802,
+      "review": "Actual decoded contact sheet reviewed; highly reflective/striped flange, discrete particle schematic. Full local screen flags scene 8 at frame 1552, peak .673177, p95 .1221. No confirmed flicker cause, no full listening/playback approval. Follow R&D qa-particle-flow-vs-flicker and audio-phrase-align-frozen-f1 in separate diagnostic candidate."
     }
   },
   "measured_duration_seconds": 63.8

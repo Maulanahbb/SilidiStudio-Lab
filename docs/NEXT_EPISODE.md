@@ -16,3 +16,6 @@ Beri versi kandidat, catat perubahan dan dampak waktu render. Bandingkan dengan 
 
 ## 14 Desember 2026 — slot 03
 EP003 Cold Spray dipilih untuk preproduction; lihat manifest dan director v1. EP002 tetap belum lulus. Slot berikutnya yang belum dipilih adalah 04. Prioritaskan measured F1 phrase alignment dan actual motion proofs sebelum kandidat penuh.
+
+## 15 Desember 2026 — slot 04
+EP004 Catwalk selected from RADAR-shiziyang-catwalk. Candidate source and motion-proof request; slot 05 next unused. EP003 complete technical pass but not editorially approved; EP002 open.

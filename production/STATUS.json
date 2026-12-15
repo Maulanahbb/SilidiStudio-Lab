@@ -1,5 +1,5 @@
 {
-  "updated_date": "2026-12-14",
+  "updated_date": "2026-12-15",
   "timezone": "Asia/Jakarta",
   "active_engine_version": "1.0.0",
   "current_episode": "MADEVERSE-002",
@@ -8,13 +8,13 @@
   "migration_status": "validated",
   "skill_name": "madeverse-production",
   "skill_installation": "installed_and_verified",
-  "next_episode_number": 4,
+  "next_episode_number": 5,
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "Verify 32 native chunks and full assembly, actual temporal candidates and exact audio",
-    "Review entire R03 video and narration, including buildup hotspots, flange material and two provisional phrase boundaries",
-    "EP002 remains separate; no promotion or publication"
+    "EP004 verify measured F1, Blender tower, scoped analytic/typecheck and seven native motion proofs; actual review before full episode.",
+    "EP003 complete R03 candidate delivered; technical pass, review reflective flange and particle ROI as separate tests, exact audio retained.",
+    "EP002 joint/depth/overlay investigation remains open; no engine promotion or publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -563,13 +563,13 @@
   },
   "knowledge_sync": {
     "status": "active_documented_verified",
-    "knowledge_commit": "5c2b3dc3578bc0e25d4fec12fc2943910fe15985",
+    "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
     "verified_catalog": {
-      "ideas": 29,
-      "planned_assets": 138,
-      "references": 9,
-      "feedback_before": 1,
-      "feedback_after": 4
+      "ideas": 35,
+      "planned_assets": 164,
+      "references": 12,
+      "feedback_before": 7,
+      "feedback_after": 7
     },
     "source_lock_verified": 31,
     "ep001_input_blobs_unchanged": 80,
@@ -577,7 +577,7 @@
     "note": "Shared Git data, not automatic room invocation."
   },
   "ep003_preproduction": {
-    "status": "native_proofs_verified_full_candidate_requested",
+    "status": "rendered_technical_pass_editorial_review_required",
     "path": "episodes/EP003-coldspray/episode.json",
     "title": "Bagaimana Logam Bisa Dibangun Kembali Tanpa Dilelehkan?",
     "knowledge_commit": "726a7cba90fdfc55465a44ba67efdc8af00f4eac",
@@ -612,7 +612,7 @@
   "parallel_preproduction_episode": "MADEVERSE-003",
   "ep003_r03": {
     "id": "R03",
-    "status": "native_proofs_verified_full_candidate_requested",
+    "status": "rendered_technical_pass_editorial_review_required",
     "base_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
     "knowledge_commit": "aa16b9ab766ac1aab32766d740f91badf9162a9a",
     "path": "episodes/EP003-coldspray/candidates/R03/",
@@ -644,7 +644,7 @@
         2880
       ]
     },
-    "full_render_status": "requested",
+    "full_render_status": "complete_verified",
     "approval": "not approved",
     "header": {
       "only": [
@@ -797,7 +797,7 @@
       "decision": "Maul requests one full episode. Render exact proofed source as review candidate; no source edits/promotion or claim editorial pass."
     },
     "full_candidate": {
-      "status": "full_candidate_requested",
+      "status": "rendered_technical_pass_editorial_review_required",
       "source_commit": "f21966378095e1665145e55dd384ef7c54cb9206",
       "input_run": 49316596646,
       "input_artifact": 16766637698,
@@ -816,8 +816,72 @@
       "workflow": ".github/workflows/madeverse-ep003-r03-full.yml",
       "source_lock": "episodes/EP003-coldspray/render-support/r03-full/source-lock.json",
       "approval": "not approved",
-      "publication": "not published"
+      "publication": "not published",
+      "run_id": 49335215433,
+      "artifact_id": 16793244839,
+      "filename": "MADEVERSE_EP03_R03_Native_Candidate_1080p60.mp4",
+      "sha256": "e10bc5dbd73be2213ea9d0c4d809ba2ead31a2bea567be6cc55216005e17c3a4",
+      "bytes": 26485873,
+      "chunks": 32,
+      "audio_packet_match": true,
+      "independent_full_decode": "pass",
+      "blank_candidates": 0,
+      "unplanned_large_luma_transitions": 0,
+      "local_screened_triplets": 3802,
+      "review": "Actual decoded contact sheet reviewed; highly reflective/striped flange, discrete particle schematic. Full local screen flags scene 8 at frame 1552, peak .673177, p95 .1221. No confirmed flicker cause, no full listening/playback approval. Follow R&D qa-particle-flow-vs-flicker and audio-phrase-align-frozen-f1 in separate diagnostic candidate."
     }
   },
-  "parallel_production_episode": "MADEVERSE-003"
+  "parallel_production_episode": "MADEVERSE-004",
+  "ep004_r01": {
+    "id": "R01",
+    "status": "candidate_source_implemented_proofs_requested",
+    "base_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
+    "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
+    "path": "episodes/EP004-catwalk/candidates/R01/",
+    "workflow": ".github/workflows/madeverse-ep004-r01-proof.yml",
+    "director": "episodes/EP004-catwalk/preproduction/v1/director-plan.json",
+    "radar_id": "RADAR-shiziyang-catwalk",
+    "reference_ids": [
+      "edit-action-first",
+      "edit-scale-reveal",
+      "cam-orbit",
+      "cam-industrial-light",
+      "vfx-exploded",
+      "vfx-callout",
+      "audio-f1",
+      "tech-procedural",
+      "audio-phrase-align-frozen-f1",
+      "qa-joint-depth-overlay-isolation",
+      "qa-particle-flow-vs-flicker"
+    ],
+    "shots": 12,
+    "nominal_duration_seconds": 58,
+    "measured_duration_seconds": null,
+    "measured_frames": null,
+    "voice": "F1 Indonesian; actual generation requested",
+    "asset": "Original Blender tower GLB generation requested; deterministic procedural catwalk, ropes, wire/strand, anchor, deck, illustrative world",
+    "proof_windows": [
+      "aerial-catwalk",
+      "panel",
+      "haul",
+      "strand-macro",
+      "bundle-macro",
+      "deck-lift",
+      "future-reveal"
+    ],
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60,
+      "internal_raster": [
+        1620,
+        2880
+      ]
+    },
+    "header": "logo + MADEVERSE; same provisional mark",
+    "full_render": "not_requested_pending_actual_proofs",
+    "status_note": "Source created, CI tests pending; no exact CAD, physical simulation, render or approval claimed",
+    "approval": "not approved",
+    "publication": "not published"
+  }
 }

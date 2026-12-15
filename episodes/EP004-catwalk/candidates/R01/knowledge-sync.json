@@ -1,0 +1,24 @@
+{
+  "knowledge_commit": "be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7",
+  "radar_id": "RADAR-shiziyang-catwalk",
+  "reference_ids": [
+    "edit-action-first",
+    "edit-scale-reveal",
+    "cam-orbit",
+    "cam-industrial-light",
+    "vfx-exploded",
+    "vfx-callout",
+    "audio-f1",
+    "tech-procedural",
+    "audio-phrase-align-frozen-f1",
+    "qa-joint-depth-overlay-isolation",
+    "qa-particle-flow-vs-flicker"
+  ],
+  "feedback_used": [
+    "EP002-R11-joint-regression",
+    "EP003-R03-ASR-word-boundary",
+    "EP003-R03-buildup-local-reversal"
+  ],
+  "scope": "EP004 isolated candidate; no R&D catalog edits or baseline change",
+  "deferred": "EP002 diagnostic experiments and EP003 particle ROI diagnostics remain separate; avoid importing their geometry into EP004."
+}

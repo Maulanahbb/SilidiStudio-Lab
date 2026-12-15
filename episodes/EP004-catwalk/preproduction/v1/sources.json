@@ -1,0 +1,68 @@
+{
+  "checked": "2026-12-15",
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://www.sz.gov.cn/en_szgov/news/latest/content/post_13110607.html",
+      "publisher": "Shenzhen Government Online, republished Global Times",
+      "date": "2026-12-14",
+      "scope": "Completion 2026-12-13; 6.26 m each catwalk, future 374 strands each main cable, ~1.5 m, double deck. Government-hosted report quoting project engineer; not contractor method statement."
+    },
+    {
+      "id": "S2",
+      "url": "https://news.dayoo.com/gzrbrmt/202612/13/170628_55033445.htm",
+      "publisher": "Guangzhou Daily / Dayoo, reporting Guangdong Transportation Group",
+      "date": "2026-12-13",
+      "scope": "6.26 m, 127 steel wires per strand, 374 strands per cable, main cable construction next. No claim finished bridge."
+    },
+    {
+      "id": "S3",
+      "url": "https://www.ihi.co.jp/iis/en/technology/airspining/index.html",
+      "publisher": "IHI Infra-square",
+      "scope": "General suspension bridge cable erection: catwalk, hauling, wires/strands and anchors. Does not establish exact Shiziyang method."
+    },
+    {
+      "id": "S4",
+      "url": "https://www.mdpi.com/2076-3417/13/5/3106",
+      "publisher": "Applied Sciences, Review of the Main Cable Shape Control of the Suspension Bridge",
+      "date": "2023",
+      "scope": "Generic AS vs PPWS, strand placement and compaction; schematic only."
+    },
+    {
+      "id": "S5",
+      "url": "https://thebridgeeng.com/learn/suspension-bridge-cable-erection",
+      "publisher": "TheBridgeEng",
+      "scope": "Generic erection sequence: temporary ropes and platform; strands; cable bands/hangers; deck segments. Secondary technical explainer, not specific project."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "fact": "Catwalk installation completed on 13 Dec 2026; main cable work to follow; main span deck is not shown as completed.",
+      "limit": "Do not infer completion of approaches or exact construction schedule."
+    },
+    {
+      "id": "C2",
+      "source_ids": [
+        "S1",
+        "S2"
+      ],
+      "fact": "Each catwalk is reported 6.26 m wide; each of two main cables planned to comprise 374 strands and diameter about 1.5 m; one strand reported 127 wires.",
+      "limit": "Source report, not verified drawings or simulation; geometry exaggerates width for readability."
+    },
+    {
+      "id": "C3",
+      "source_ids": [
+        "S3",
+        "S4",
+        "S5"
+      ],
+      "fact": "Catwalk provides working platform on temporary rope system, main cable erected in wires or strands and held by anchorage; bands/hangers carry deck after cable erection.",
+      "limit": "Generic illustrative sequence; no exact erection method, rig dimensions, material specifications, load values or construction guidance."
+    }
+  ]
+}

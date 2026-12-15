@@ -40,3 +40,6 @@ Candidate adapter and native proof workflow prepared from director v1. Check `ep
 
 ## Episode 03 R03 full candidate
 Recovery run 49316596646 all six motion proofs passed and sampled video independently verified. Full 3828-frame / 63.8s candidate requested from exact proof source and inputs, 32 chunks. See manifest, full workflow and proof-review.json; editorial review and official logo verification remain open.
+
+## 15 Desember — EP004
+EP003 R03 full candidate technical pass, actual review pending. EP004 catwalk R01 candidate from Radar 006, knowledge SHA be5a26ec4f3bb926d7d9f3d410f47da8fadcedf7. Read `episodes/EP004-catwalk/episode.json`, director and proof workflow. No claims full MP4 until actual render and QA verified.

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "episode_id": "MADEVERSE-004",
+  "title": "Kenapa Jembatan Punya Jalan di Udara Sebelum Dek Dibangun?",
+  "language": "id-ID",
+  "selected_hook": "Jalan ini menggantung di udara, padahal dek utama jembatannya belum dipasang.",
+  "alternatives": [
+    "Sebelum jalan raya jembatan dibangun, pekerja sudah membuat jalan sementara di udara.",
+    "Bagaimana pekerja memasang kabel jembatan ketika lantainya belum ada?"
+  ],
+  "nominal_duration": 58,
+  "measured_frames": null,
+  "timing_status": "estimate until F1 generated and measured",
+  "voice": {
+    "id": "F1",
+    "revision": "aafc6e32416a594460b32413efc49d7fe4ce6d46",
+    "atempo": 1,
+    "sample_rate": 44100
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "vo": "Jalan ini menggantung di udara, padahal dek utama jembatannya belum dipasang.",
+      "shot": "S01",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "B02",
+      "vo": "Di proyek Jembatan Shiziyang, jalur kerja ini lebarnya lebih dari enam meter.",
+      "shot": "S02",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "B03",
+      "vo": "Namanya catwalk. Di sinilah pekerja menyiapkan pemasangan kabel utama.",
+      "shot": "S03",
+      "claim_ids": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "B04",
+      "vo": "Sebelumnya, kabel penopang sementara dibentangkan dari jangkar, melewati puncak menara.",
+      "shot": "S04",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B05",
+      "vo": "Rangka dan panel jaring kemudian membentuk lantai kerja di atas kabel itu.",
+      "shot": "S05",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B06",
+      "vo": "Berikutnya, bundel kawat baja akan ditarik sepanjang jalur kerja ini.",
+      "shot": "S06",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B07",
+      "vo": "Satu bundel tersusun dari banyak kawat baja yang sangat kuat.",
+      "shot": "S07",
+      "claim_ids": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "B08",
+      "vo": "Ratusan bundel dirapatkan hingga membentuk satu kabel utama yang sangat besar.",
+      "shot": "S08",
+      "claim_ids": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "B09",
+      "vo": "Kedua ujung kabel utama ditahan oleh blok jangkar di darat.",
+      "shot": "S09",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B10",
+      "vo": "Setelah kabel utama siap, kabel vertikal dipasang untuk menggantungkan dek jembatan.",
+      "shot": "S10",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B11",
+      "vo": "Beban dek diteruskan melalui kabel gantung, kabel utama, menara dan jangkar.",
+      "shot": "S11",
+      "claim_ids": [
+        "C3"
+      ]
+    },
+    {
+      "id": "B12",
+      "vo": "Setelah tugasnya selesai, jalur sementara bisa dibongkar. Begitulah jalan permanen terbentuk.",
+      "shot": "S12",
+      "claim_ids": [
+        "C3"
+      ]
+    }
+  ],
+  "cover": "JALAN TANPA JEMBATAN?",
+  "caption": "Sebelum memasang kabel utama, pekerja Jembatan Shiziyang membutuhkan catwalk: jalur kerja gantung sementara. Pemasangannya dilaporkan selesai 13 Desember 2026. Video ini menjelaskan mekanisme secara ilustratif, termasuk tahapan berikutnya yang belum diklaim selesai. #MADEVERSE #Engineering #Jembatan #Konstruksi",
+  "publication": "not authorized"
+}
