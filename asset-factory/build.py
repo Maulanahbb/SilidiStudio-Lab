@@ -99,16 +99,18 @@ light("Key",(-5,-7,10),2400,7); light("Fill",(5,6,8),1800,6); light("Rim",(3,-2,
 scene.world=bpy.data.worlds.new("Studio"); scene.world.use_nodes=True; scene.world.node_tree.nodes["Background"].inputs[0].default_value=(.22,.28,.32,1); scene.world.node_tree.nodes["Background"].inputs[1].default_value=.65
 d=bpy.data.cameras.new("Preview_camera"); cam=bpy.data.objects.new("Preview_camera",d); scene.collection.objects.link(cam); scene.camera=cam; d.type="ORTHO"; d.ortho_scale=13.8
 cam.location=(10,-13,8.5); aim(cam,(-1.1,0,2.25))
-scene.render.engine="CYCLES"; scene.cycles.device="CPU"; scene.cycles.samples=8; scene.cycles.use_denoising=True
+# Ubuntu distro Blender lacks OpenImageDenoiser. Use CPU sampling for isolated asset previews.
+# No change to geometry, rig, or the MADEVERSE episode renderer.
+scene.render.engine="CYCLES"; scene.cycles.device="CPU"; scene.cycles.samples=16; scene.cycles.use_denoising=False
 scene.render.resolution_x=360; scene.render.resolution_y=640; scene.render.resolution_percentage=100; scene.render.fps=60; scene.render.fps_base=1
 scene.render.image_settings.file_format="PNG"; scene.frame_start=1; scene.frame_end=72
 for f,a in ((1,0),(10,0),(60,opening),(72,opening)):
     pivot.rotation_euler.y=a; pivot.keyframe_insert(data_path="rotation_euler",index=1,frame=f)
 scene.frame_set(1); bpy.ops.wm.save_as_mainfile(filepath=str(out/"source.blend"))
-scene.render.resolution_x=540; scene.render.resolution_y=960; scene.cycles.samples=20
+scene.render.resolution_x=540; scene.render.resolution_y=960; scene.cycles.samples=64
 scene.render.filepath=str(out/"preview-closed.png"); bpy.ops.render.render(write_still=True)
 scene.frame_set(72); cam.location=(-10,-13,8.5); aim(cam,(-1.1,0,2.25)); scene.render.filepath=str(out/"preview-open.png"); bpy.ops.render.render(write_still=True)
-cam.location=(10,-13,8.5); aim(cam,(-1.1,0,2.25)); scene.render.resolution_x=360; scene.render.resolution_y=640; scene.cycles.samples=4
+cam.location=(10,-13,8.5); aim(cam,(-1.1,0,2.25)); scene.render.resolution_x=360; scene.render.resolution_y=640; scene.cycles.samples=16
 frames=out/"frames"; frames.mkdir(); scene.render.filepath=str(frames/"frame-"); bpy.ops.render.render(animation=True)
 # Independent round trip of exported model (no scene dressing).
 bpy.ops.wm.read_factory_settings(use_empty=True)
