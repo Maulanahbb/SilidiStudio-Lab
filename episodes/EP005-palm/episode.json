@@ -10,7 +10,7 @@
   "content_format": "SHORTS",
   "channel_id": null,
   "engine": "MADEVERSE Hybrid 1.0.0 unchanged",
-  "status": "r01_native_motion_proofs_technical_pass_revision_review_required",
+  "status": "r02_full_candidate_requested",
   "script": "episodes/EP005-palm/preproduction/v1/script.json",
   "sources": "episodes/EP005-palm/preproduction/v1/sources.json",
   "director": "episodes/EP005-palm/preproduction/v1/director-plan.json",
@@ -65,5 +65,26 @@
       "editorial_review": "pending; palm frond count candidate 16 requires correction to 17; schematic visuals require editorial review; full episode not requested",
       "approval": "not approved"
     }
+  },
+  "r02": {
+    "id": "R02",
+    "status": "r02_full_candidate_requested",
+    "path": "episodes/EP005-palm/candidates/R02/",
+    "workflow": ".github/workflows/madeverse-ep005-r02-full.yml",
+    "source_lock": "episodes/EP005-palm/render-support/r02-full/source-lock.json",
+    "revision": "episodes/EP005-palm/candidates/R02/revision.json",
+    "base_proof_run": 49601614370,
+    "input_artifact": 16911195434,
+    "measured_frames": 3486,
+    "duration_seconds": 58.1,
+    "chunks": 28,
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60
+    },
+    "original_audio_packet_sha256": "4233bfb7e78bca8c4324db8ecfe87e74e12fdb9291b6e915c4b01cf78d59459a",
+    "approval": "not approved",
+    "publication": "not authorized"
   }
 }

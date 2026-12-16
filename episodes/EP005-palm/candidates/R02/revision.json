@@ -1,0 +1,32 @@
+{
+  "candidate": "R02",
+  "base_proof_commit": "6f5cae2bede322b84ba2c351532a7f5463028f0b",
+  "knowledge_commit": "a7eb62a348c50e22ad8d84d6dfb119b15c1022f5",
+  "user_direction": "full episode and free choice of logo design",
+  "changes": [
+    {
+      "type": "episode-local_brand",
+      "design": "original teal rounded square with golden question mark and cyan rays",
+      "wordmark": "Ternyata gini"
+    },
+    {
+      "type": "illustrative_geometry",
+      "description": "16 lateral fronds plus a central terminal frond",
+      "sources": [
+        "https://www.theviewpalm.ae/en/museum/shifting-sand-to-solid-earth",
+        "https://www.theviewpalm.ae/en/museum/the-island-takes-shape"
+      ],
+      "qualification": "Official moving-the-waters exhibit also refers to 16 fronds; no count spoken. Schematic 16 lateral plus terminal tip, not survey CAD."
+    }
+  ],
+  "unchanged": [
+    "script",
+    "measured narration",
+    "original GLB",
+    "timeline",
+    "engine",
+    "previous masters"
+  ],
+  "editorial_review": "pending",
+  "publication": "not authorized"
+}

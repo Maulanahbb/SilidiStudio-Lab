@@ -12,9 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "EP005 R01: review actual excerpts; correct 16-frond schematic to 17 and review narration/visuals before full candidate.",
-    "EP004 R03 opening editorial review; EP002 separately unresolved.",
-    "Preserve baseline and approved master. No publication."
+    "EP005 R02: full 28-chunk candidate with episode-local new logo and central terminal frond; verify and inspect actual full AV.",
+    "EP004 R03 editorial review; EP002 separately unresolved.",
+    "Preserve baseline and approved master; no publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -1094,5 +1094,26 @@
       "editorial_review": "pending; palm frond count candidate 16 requires correction to 17; schematic visuals require editorial review; full episode not requested",
       "approval": "not approved"
     }
+  },
+  "ep005_r02": {
+    "id": "R02",
+    "status": "r02_full_candidate_requested",
+    "path": "episodes/EP005-palm/candidates/R02/",
+    "workflow": ".github/workflows/madeverse-ep005-r02-full.yml",
+    "source_lock": "episodes/EP005-palm/render-support/r02-full/source-lock.json",
+    "revision": "episodes/EP005-palm/candidates/R02/revision.json",
+    "base_proof_run": 49601614370,
+    "input_artifact": 16911195434,
+    "measured_frames": 3486,
+    "duration_seconds": 58.1,
+    "chunks": 28,
+    "target": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 60
+    },
+    "original_audio_packet_sha256": "4233bfb7e78bca8c4324db8ecfe87e74e12fdb9291b6e915c4b01cf78d59459a",
+    "approval": "not approved",
+    "publication": "not authorized"
   }
 }

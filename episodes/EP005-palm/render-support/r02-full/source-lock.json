@@ -1,0 +1,53 @@
+{
+  "proof_source": "6f5cae2bede322b84ba2c351532a7f5463028f0b",
+  "proof_run": 49601614370,
+  "input_artifact": 16911195434,
+  "files": [
+    {
+      "path": "episodes/EP005-palm/candidates/R01/index.tsx",
+      "sha": "1a15553e25ded5b2bd203aa3628147e97d22f4b6"
+    },
+    {
+      "path": "episodes/EP005-palm/candidates/R01/model.ts",
+      "sha": "b94b1471b2fa99c3ea43d049d818d241dab3ada7"
+    },
+    {
+      "path": "episodes/EP005-palm/candidates/R01/qa.ts",
+      "sha": "c23dc4c8f15d7b8bd8b1a8c5e8bb97de915b2774"
+    },
+    {
+      "path": "episodes/EP005-palm/candidates/R01/render_native.py",
+      "sha": "bfd62d7d558c27b07d83b51fe77e0975283786bf"
+    },
+    {
+      "path": "episodes/EP005-palm/candidates/R01/stage.sh",
+      "sha": "d635238cc84bcd433d6ae2477ad61a1e2e40f853"
+    },
+    {
+      "path": "episodes/EP005-palm/candidates/R01/voice.py",
+      "sha": "95f67e6bc8f496277e4417a6cb71acebaacfd1c6"
+    },
+    {
+      "path": "episodes/EP005-palm/candidates/R01/build-assets.py",
+      "sha": "5198f35e5a581d68aa4e6c0e026f1d535b6a13b3"
+    },
+    {
+      "path": "ENGINE_LOCK.json",
+      "sha": "295e9bbaef0165a0ea9ec66e7e90b26c99557415"
+    },
+    {
+      "path": "episodes/EP005-palm/preproduction/v1/sources.json",
+      "sha": "b2915c79b68cdf09444e3a87713e12e1c8264c7e"
+    }
+  ],
+  "input_hashes": {
+    "props.json": "2079c18a05026e7246c1fdaef3d3208414e35b620805fc21bf0a0684922deff2",
+    "timeline.json": "f97597116b88edb51c5163548fd4c19ff6dbc9945905047db7f07dbf5b30798c",
+    "full-matrix.json": "ac130f61e14d6522bf6df720c2e62393a4e34165702c540d6e1541534be3680c",
+    "voice-mix.m4a": "90d3456db84be477d1fc56626be215a99aed90d00d5eebe3744c0a5dcd6c5254",
+    "dredger.glb": "8f42550565bfeff8040014d2201efb226acb6c0552265b7845dc0e26b965fd15",
+    "voice.sha256": "02f60f783a8370aad9c8f4f6fb427734267a8807512957ebb60a9310bb11a40f",
+    "assets.sha256": "839cd64657ca4996ee2b1e112b46e95cd58affe80aee49e698d375eb6ea07c2e"
+  },
+  "audio_packet_sha256": "4233bfb7e78bca8c4324db8ecfe87e74e12fdb9291b6e915c4b01cf78d59459a"
+}
