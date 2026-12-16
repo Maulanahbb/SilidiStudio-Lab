@@ -46,7 +46,7 @@
       "production_id": "EP005-palm",
       "episode_number": 5,
       "title": "Bagaimana Dubai Membuat Pulau Berbentuk Pohon Palem di Tengah Laut?",
-      "status": "r01_source_committed_native_motion_proof_requested",
+      "status": "r01_native_motion_proofs_technical_pass_revision_review_required",
       "manifest": "episodes/EP005-palm/episode.json",
       "publication_status": "not_published"
     }

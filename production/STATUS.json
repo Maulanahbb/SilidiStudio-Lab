@@ -12,9 +12,9 @@
   "next_topic": null,
   "publication_status": "not_published",
   "next_actions": [
-    "EP005 R01: measure narration, build original dredger and inspect actual native proofs before full candidate.",
-    "Review EP004 R03 opening and M2/M4 listening; EP002 unresolved separately.",
-    "Preserve engine, previous episodes and approved master; no purchase or publication."
+    "EP005 R01: review actual excerpts; correct 16-frond schematic to 17 and review narration/visuals before full candidate.",
+    "EP004 R03 opening editorial review; EP002 separately unresolved.",
+    "Preserve baseline and approved master. No publication."
   ],
   "durable_inputs": "preserved_in_git_and_verified",
   "skill_installation_verified_date": "2026-12-09",
@@ -1052,7 +1052,7 @@
       "height": 1920,
       "fps": 60
     },
-    "measured_frames": null,
+    "measured_frames": 3486,
     "voice": "pinned F1; measured narration and ASR requested, listening pending",
     "assets": "original generic Blender hopper dredger and deterministic procedural palm/section geometry",
     "proof_windows": [
@@ -1064,9 +1064,35 @@
       "vibro",
       "final-aerial"
     ],
-    "full_render": "not_requested_pending_actual_proof_review",
+    "full_render": "not_requested_pending_revision_and_editorial_review",
     "approval": "not approved",
-    "status": "r01_source_committed_native_motion_proof_requested",
-    "knowledge_commit": "49ee1d0d41e95fddf296d08695dd60487b0bfca2"
+    "status": "r01_native_motion_proofs_technical_pass_revision_review_required",
+    "knowledge_commit": "49ee1d0d41e95fddf296d08695dd60487b0bfca2",
+    "proof": {
+      "run_id": 49601614370,
+      "source_commit": "6f5cae2bede322b84ba2c351532a7f5463028f0b",
+      "ci_jobs_passed": 10,
+      "input_artifact": 16911195434,
+      "voice_artifact": 16908259454,
+      "assets_artifact": 16908134295,
+      "proof_artifacts": [
+        16910763810,
+        16910362271,
+        16909762980,
+        16911783249,
+        16911484780,
+        16911957832,
+        16911354029
+      ],
+      "measured_frames": 3486,
+      "measured_duration_seconds": 58.1,
+      "raw_mean_wer": 0.04621212121212121,
+      "normalized_mean_wer": 0.031060606060606063,
+      "proof_frames": 840,
+      "proof_duration_seconds": 14,
+      "checks": "Independently downloaded all seven motion proofs; silent source hashes match reports, first-frame gates pass, each review MP4 decoded and 120 frames at 1080x1920/60 confirmed. Sampled decoded midpoint contact sheet reviewed. Combined excerpt review MP4 840 video frames, 14.0s video, 14.043s container, SHA256 0baf3160a5eea0568e2a4586030d2924bfe5a76634dac11cb5ee870d16188704. Audio excerpts are discontinuous, not complete narration; no independent listening.",
+      "editorial_review": "pending; palm frond count candidate 16 requires correction to 17; schematic visuals require editorial review; full episode not requested",
+      "approval": "not approved"
+    }
   }
 }
