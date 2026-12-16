@@ -14,7 +14,8 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-battery-geometry",
-        "RADAR-catib-battery"
+        "RADAR-catib-battery",
+        "RADAR-pe-dry-electrode"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -141,7 +142,8 @@
       "id": "disc-cutter",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-accessible-cutterhead"
+        "RADAR-accessible-cutterhead",
+        "RADAR-genting-tunnel-ecrl"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -173,7 +175,8 @@
       "id": "electrode-particle",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-battery-geometry"
+        "RADAR-battery-geometry",
+        "RADAR-pe-dry-electrode"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -400,7 +403,8 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-accessible-cutterhead",
-        "RADAR-linghang-tbm"
+        "RADAR-linghang-tbm",
+        "RADAR-genting-tunnel-ecrl"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -417,7 +421,8 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-teupin-mane",
-        "RADAR-fuling-tower-crossbeam"
+        "RADAR-fuling-tower-crossbeam",
+        "RADAR-hechi-girder-live-traffic"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -508,7 +513,9 @@
       "id": "steel-truss",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-teupin-mane"
+        "RADAR-teupin-mane",
+        "RADAR-ezhou-four-cable-bridge",
+        "RADAR-hechi-girder-live-traffic"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -533,7 +540,8 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-accessible-cutterhead",
-        "RADAR-linghang-tbm"
+        "RADAR-linghang-tbm",
+        "RADAR-genting-tunnel-ecrl"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -568,7 +576,8 @@
       "used_by": [
         "RADAR-rail-500m",
         "RADAR-luan-rail-bridge",
-        "RADAR-electric-arc-furnace"
+        "RADAR-electric-arc-furnace",
+        "RADAR-genting-tunnel-ecrl"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -576,7 +585,8 @@
       "id": "rail-sleeper",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-rail-500m"
+        "RADAR-rail-500m",
+        "RADAR-genting-tunnel-ecrl"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -713,7 +723,8 @@
       "id": "shaft",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-truck-transmission"
+        "RADAR-truck-transmission",
+        "RADAR-uq-wear-resistant-alloys"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -721,7 +732,8 @@
       "id": "bearing",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-truck-transmission"
+        "RADAR-truck-transmission",
+        "RADAR-uq-wear-resistant-alloys"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -948,7 +960,9 @@
       "used_by": [
         "RADAR-luan-rail-bridge",
         "RADAR-shiziyang-catwalk",
-        "RADAR-fuling-tower-crossbeam"
+        "RADAR-fuling-tower-crossbeam",
+        "RADAR-ezhou-four-cable-bridge",
+        "RADAR-hechi-girder-live-traffic"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -957,7 +971,8 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-luan-rail-bridge",
-        "RADAR-fuling-tower-crossbeam"
+        "RADAR-fuling-tower-crossbeam",
+        "RADAR-hechi-girder-live-traffic"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -966,7 +981,8 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-luan-rail-bridge",
-        "RADAR-fuling-tower-crossbeam"
+        "RADAR-fuling-tower-crossbeam",
+        "RADAR-ezhou-four-cable-bridge"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -998,7 +1014,8 @@
       "id": "ladle",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-electric-arc-furnace"
+        "RADAR-electric-arc-furnace",
+        "RADAR-uq-wear-resistant-alloys"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1046,7 +1063,8 @@
       "id": "phase-interface",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-boron-nitride"
+        "RADAR-boron-nitride",
+        "RADAR-pe-dry-electrode"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1070,7 +1088,8 @@
       "id": "calendering-roller",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-catib-battery"
+        "RADAR-catib-battery",
+        "RADAR-pe-dry-electrode"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1118,7 +1137,8 @@
       "id": "soil-layers",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-lrt-soil-investigation"
+        "RADAR-lrt-soil-investigation",
+        "RADAR-genting-tunnel-ecrl"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1142,7 +1162,8 @@
       "id": "suspension-tower",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-shiziyang-catwalk"
+        "RADAR-shiziyang-catwalk",
+        "RADAR-ezhou-four-cable-bridge"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1150,7 +1171,8 @@
       "id": "bridge-anchorage",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-shiziyang-catwalk"
+        "RADAR-shiziyang-catwalk",
+        "RADAR-ezhou-four-cable-bridge"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1182,7 +1204,8 @@
       "id": "main-suspension-cable",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-shiziyang-catwalk"
+        "RADAR-shiziyang-catwalk",
+        "RADAR-ezhou-four-cable-bridge"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1270,7 +1293,8 @@
       "id": "concrete-formwork",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-fuling-tower-crossbeam"
+        "RADAR-fuling-tower-crossbeam",
+        "RADAR-hechi-girder-live-traffic"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1278,7 +1302,8 @@
       "id": "concrete-pump",
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
-        "RADAR-fuling-tower-crossbeam"
+        "RADAR-fuling-tower-crossbeam",
+        "RADAR-hechi-girder-live-traffic"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     },
@@ -1343,6 +1368,182 @@
       "status": "planned_not_built_or_inventory_verified",
       "used_by": [
         "RADAR-terahertz-coating-inspection"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "abrasion-particle-field",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-uq-wear-resistant-alloys"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "airport-clearance-envelope",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-ezhou-four-cable-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bailey-beam",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-hechi-girder-live-traffic"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "box-girder-section",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-hechi-girder-live-traffic"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "bridge-hanger",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-ezhou-four-cable-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "computerized-knitting-machine",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-myant-textile-computing"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "conductive-yarn",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-myant-textile-computing"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "double-deck-roadway",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-ezhou-four-cable-bridge"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "dry-electrode-sheet",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-pe-dry-electrode"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "foundry-mold",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-uq-wear-resistant-alloys"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "graphite-powder",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-pe-dry-electrode"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "hard-rock-tunnel-cutaway",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-genting-tunnel-ecrl"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "knitted-fabric-grid",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-myant-textile-computing"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "nanofiber-network",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-pe-dry-electrode"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "passenger-train",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-genting-tunnel-ecrl"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "polyethylene-binder",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-pe-dry-electrode"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "railway-tunnel-portal",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-genting-tunnel-ecrl"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "sensor-readout-module",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-myant-textile-computing"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "steel-shoring-post",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-hechi-girder-live-traffic"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "sugarcane-crusher",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-uq-wear-resistant-alloys"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "wear-test-coupon",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-uq-wear-resistant-alloys"
+      ],
+      "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
+    },
+    {
+      "id": "wearable-garment",
+      "status": "planned_not_built_or_inventory_verified",
+      "used_by": [
+        "RADAR-myant-textile-computing"
       ],
       "target": "Blender GLB or procedural Three.js, native MADEVERSE style; verify source/licensing and fit before reuse"
     }

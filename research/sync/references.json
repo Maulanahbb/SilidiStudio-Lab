@@ -183,6 +183,46 @@
       "source_checked_date": "2026-12-15",
       "status": "research_proposal_not_implemented",
       "approval_required": true
+    },
+    {
+      "id": "qa-asset-gltf-validator-roundtrip",
+      "category": "quality",
+      "title": "Asset Factory: spesifikasi GLB dan motion gate pada adapter",
+      "concept": "Khronos glTF Validator mengecek GLB 2.0, buffer, accessor, referensi dan masalah animasi; bukan penilai artistik/rig semantik. Pilot radial gate sudah punya QA Blender dan decode 72 frame, tetapi adapter Three.js dan temporal review masih pending.",
+      "implementation": "Pada kandidat radial-gate v001, pin versi validator open-source, jalankan pada bytes GLB asli dan simpan JSON serta SHA. Loader Three.js yang sama dengan produksi harus mengecek node GATE_PIVOT, parent anchor, konversi Y-up, transform posisi dan travel 0→32° berdasarkan rig.json; render 1080x1920 60 fps clip 120 frame dengan callout anchor dan kamera orbit, pembanding Blender. Jangan ubah master atau template otomatis.",
+      "validation": "Usulan gate: nol error validator, warning didokumentasi per kode; node/pivot dan anchor relatif cocok, lift mendekati 1.735366 m dalam toleransi numerik yang didefinisikan sebelum uji; frame count/decode, proyeksi anchor terlihat, leader tidak putus, review temporal/collision dan visual nyata. No claim fisika atau approved asset; jangan timpa v001.",
+      "source_path": "asset-factory/library/radial-gate/v001/qa.json",
+      "source_leads": [
+        "https://github.com/KhronosGroup/glTF-Validator",
+        "https://registry.khronos.org/glTF/"
+      ],
+      "source_notes": "Living documentation, tanggal publikasi tidak ditampilkan; diperiksa 16 Des 2026.",
+      "source_commit": "a81187c47a1634dc2b472b128a39f45a3087fa68",
+      "source_checked_date": "2026-12-16",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
+    },
+    {
+      "id": "edit-opening-engaged-view-cohort",
+      "category": "editing",
+      "title": "Opening action-first: audit visual per kalimat dan metrik engaged view",
+      "concept": "YouTube menjelaskan stayed to watch dan engaged views sebagai metrik setelah detik awal, berbeda dari hitungan view yang mulai saat playback. EP004 R02 gagal editorial walau teknis lulus; tidak ada bukti retensi kanal yang terverifikasi.",
+      "implementation": "Gunakan hook→Ternyata gini→payoff segera. Buat matched-script A/B internal (bukan upload) dengan F1 yang sama, track kamera/gerak objek/shot berubah secara bermakna per kalimat vs orbit lama; setelah durasi VO terukur, beri cue onset aksi dan event Foley. Untuk audisi M2/M4 pisahkan eksperimen suara dengan visual sama. Catat perubahan terisolasi. Setelah publikasi yang diizinkan, simpan cohort 24h/72h/7d per durasi/angle dan metrik engaged views, stayed to watch, APV; jangan menganggap view publik = retensi.",
+      "validation": "Actual native 1080x1920/60 opening, audit setiap kalimat: objek sudah bergerak frame pertama, signature sekali, payoff fisik muncul setelahnya, tidak ada delay bumper atau SFX menutupi VO. Blind listening terpisah untuk suara, WER bukan naturalness. Review perbedaan shot dan alasan gerak; cohort minimal 10 video eksploratif, bukan eksperimen kausal. Tidak ada upload dalam R&D.",
+      "source_path": "research/sync/feedback.json",
+      "source_leads": [
+        "https://support.google.com/youtube/answer/12220281?co=GENIE.Platform%3DAndroid&hl=en-ne",
+        "https://www.youtube.com/watch?v=2FBzExbYHxg"
+      ],
+      "source_notes": "YouTube Help living docs diperiksa 16 Des 2026; YouTube Insider video 17 Agu 2026.",
+      "linked_feedback_ids": [
+        "EP004-R02-editorial-voice-static-opening",
+        "EP004-R02-signature-opening"
+      ],
+      "source_commit": "a81187c47a1634dc2b472b128a39f45a3087fa68",
+      "source_checked_date": "2026-12-16",
+      "status": "research_proposal_not_implemented",
+      "approval_required": true
     }
   ]
 }

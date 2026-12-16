@@ -61,3 +61,13 @@ See [Knowledge & Production Sync](../sync/README.md) for the cross-room handoff.
 - RADAR-fuling-tower-crossbeam: Balok silang menara jembatan jalan dan kereta Fuling (21/25)
 - RADAR-bioi-wafer-crystal-alignment: Kristal semikonduktor BiOI tumbuh sejajar lewat kimia berbasis air (21/25)
 - RADAR-terahertz-coating-inspection: Pemindaian terahertz untuk melihat cacat tersembunyi pada lapisan (23/25)
+
+## Radar #007 — 16 Desember 2026
+6 new research candidates, 22 new planned asset IDs and 2 new production reference proposals. Totals: 41 ideas, 186 planned asset IDs, 14 references. Top picks: Ezhou four-cable double-deck bridge 24/25; Genting ECRL tunnel 23/25 (new operation, not new excavation); UQ wear-resistant alloys 22/25. Hechi casting milestone is secondary reporting only; primary verification required. Linamar/Myant is a manufacturing partnership, not a production-volume claim. No new old-source recovery needed/verified; no unverified URL invented. Berkeley PE (paper 13 Oct) and bee polyester (paper 2 Nov) excluded from fresh milestones despite recent media coverage. Teupin Mane 99.08% as of 13 Dec reported 15 Dec is progress, not completed/open; existing candidate retained pending stronger milestone. User direction: iconic megaprojects and familiar objects first; hook → Ternyata gini → visual payoff. No episode assignment, build, engine change or publication.
+
+- RADAR-ezhou-four-cable-bridge: Jembatan dua tingkat dengan empat kabel utama berbeda lengkung (24/25)
+- RADAR-genting-tunnel-ecrl: Kereta menembus pegunungan lewat terowongan Genting (23/25)
+- RADAR-uq-wear-resistant-alloys: Logam mesin penggiling tebu yang lebih tahan aus (22/25)
+- RADAR-myant-textile-computing: Baju dengan sensor yang dirajut langsung ke kain (21/25)
+- RADAR-pe-dry-electrode: Plastik polietilena menjadi pengikat elektroda baterai kering (21/25)
+- RADAR-hechi-girder-live-traffic: Mengecor jembatan beton di atas jalan yang tetap dilalui mobil (21/25)

@@ -1261,6 +1261,274 @@
       },
       "status": "research_candidate",
       "production_approval": false
+    },
+    {
+      "id": "RADAR-ezhou-four-cable-bridge",
+      "title": "Jembatan dua tingkat dengan empat kabel utama berbeda lengkung",
+      "category": "Konstruksi / megastruktur",
+      "event_date": "11 Des 2026 pembukaan dan laporan pemerintah; 15 Des laporan lanjutan korporat terindeks",
+      "location": "Ezhou–Huanggang, Hubei, Tiongkok",
+      "maturity": "Beroperasi",
+      "mechanism": "Batas tinggi dekat bandara dan kebutuhan bentang besar mendorong konfigurasi empat kabel; kabel dalam lebih landai, kabel luar lebih melengkung; sistem bekerja bersama menopang dek dua tingkat melalui penggantung. Ilustrasikan jalur beban tanpa angka gaya rekaan.",
+      "why_it_matters": "Bentang utama 1.860 m, dua tingkat jalan, menjawab kompromi ruang udara dan struktur.",
+      "hook": "Kenapa jembatan raksasa ini pakai empat kabel yang lengkungannya beda? Ternyata gini...",
+      "animation_beats": "0–5 kendaraan melaju di dua dek; 5–13 aerial bandara dan batas tinggi konseptual; 13–25 orbit dua pasang kabel; 25–40 cutaway penggantung dan dek; 40–55 zoom out bentang dan jalur beban ilustratif.",
+      "camera_callouts": "Dolly kendaraan, orbit samping untuk dua kurva, potongan melintang; marker→leader→card pada kabel dalam, kabel luar, penggantung; SFX lalu lintas dan angin.",
+      "asset_ids": [
+        "suspension-tower",
+        "bridge-anchorage",
+        "main-suspension-cable",
+        "bridge-deck",
+        "steel-truss",
+        "force-path",
+        "bridge-hanger",
+        "double-deck-roadway",
+        "airport-clearance-envelope"
+      ],
+      "research_gate": "Verifikasi geometri empat kabel dan hubungan penggantung dari diagram desain; jangan klaim batas tinggi numerik atau distribusi gaya yang tidak tersedia; bukan metode erection aktual.",
+      "source_leads": [
+        "https://www.ezhou.gov.cn/syts/zntj/202612/t20261211_799611.html",
+        "https://www.mot.gov.cn/xinwen/tupianxinwen/202612/t20261211_4229656.html",
+        "https://www.xinhuanet.com/20261211/9338a434a204427fbf1b6c3079900de4/c.html"
+      ],
+      "radars": [
+        7
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-16",
+      "editorial_scores": {
+        "radar7": 24
+      },
+      "editorial_score_breakdown": {
+        "wow": 5,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 5,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-genting-tunnel-ecrl",
+      "title": "Kereta menembus pegunungan lewat terowongan Genting",
+      "category": "Konstruksi / transportasi ASEAN",
+      "event_date": "12 Des 2026 peluncuran operasi ECRL fase 1 (laporan hari sama); 15 Des laporan teknik; breakthrough lama 12 Juli 2025",
+      "location": "Pahang–Selangor, Malaysia",
+      "maturity": "Operasi komersial fase 1 diumumkan",
+      "mechanism": "Jalur dua lubang di pegunungan; TBM batuan keras menggali segmen bundar; segmen lain memakai penggalian bor-ledak profesional (visual tingkat konsep tanpa langkah operasional); setelah penggalian, penyelesaian terowongan, rel dan sistem kereta. Metode hibrida dikonfirmasi sejak 2025.",
+      "why_it_matters": "Terowongan 16,39 km dan kereta regional memberi payoff yang familiar.",
+      "hook": "Kok kereta ini bisa menembus pegunungan sepanjang 16 kilometer? Ternyata gini...",
+      "animation_beats": "0–5 kereta masuk portal; 5–14 cutaway gunung; 14–29 TBM dan pengangkutan batu; 29–39 segmen penggalian konvensional ilustratif; 39–55 rel dan kereta keluar.",
+      "camera_callouts": "Tracking kereta, aerial cutaway, orbit cutterhead; callout dua lubang, TBM, rel; bunyi roda dan mesin sesuai shot.",
+      "asset_ids": [
+        "tbm-shield",
+        "disc-cutter",
+        "soil-layers",
+        "rail-profile",
+        "rail-sleeper",
+        "precast-lining",
+        "railway-tunnel-portal",
+        "hard-rock-tunnel-cutaway",
+        "passenger-train"
+      ],
+      "research_gate": "Periksa penampang dan penyanggaan aktual tiap segmen, jangan menyamaratakan lining TBM; pisahkan operasi fase 1 tahun 2026 dari breakthrough 2025, jangan klaim semua 665 km beroperasi.",
+      "source_leads": [
+        "https://www.bernama.com/en/news.php?id=2647189",
+        "https://news.goalfore.cn/topstories/detail/104318.html",
+        "https://bernama.com/en/news.php?id=2444682"
+      ],
+      "radars": [
+        7
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-16",
+      "editorial_scores": {
+        "radar7": 23
+      },
+      "editorial_score_breakdown": {
+        "wow": 5,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 4,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-uq-wear-resistant-alloys",
+      "title": "Logam mesin penggiling tebu yang lebih tahan aus",
+      "category": "Material / manufaktur",
+      "event_date": "16 Des 2026 rilis UQ; tanggal uji sebelumnya tidak disebutkan",
+      "location": "Queensland, Australia",
+      "maturity": "Lima paduan eksperimental melalui trial produksi; tiga direncanakan lanjut uji industri 12 bulan",
+      "mechanism": "Komponen bergesekan dengan tebu atau mineral dan kehilangan material; paduan diformulasikan dan diproses melalui pengecoran komersial, diuji ketahanan aus; tiga formulasi lanjut uji lapangan. Visual perbandingan keausan bersifat ilustrasi, bukan data laju aktual.",
+      "why_it_matters": "Komponen tahan lama dapat mengurangi pergantian, material dan downtime.",
+      "hook": "Kenapa mesin penggiling tebu bisa aus, padahal terbuat dari logam? Ternyata gini...",
+      "animation_beats": "0–6 roller menghancurkan tebu; 6–17 macro abrasi; 17–30 pengecoran konseptual; 30–45 dua permukaan aus dibandingkan; 45–55 komponen kembali bekerja.",
+      "camera_callouts": "Tracking roller, macro permukaan, orbit cetakan; callout abrasi, paduan, uji aus; Foley roller dan material.",
+      "asset_ids": [
+        "shaft",
+        "bearing",
+        "ladle",
+        "wear-test-coupon",
+        "sugarcane-crusher",
+        "abrasion-particle-field",
+        "foundry-mold"
+      ],
+      "research_gate": "Komposisi, angka peningkatan umur dan kondisi uji perlu sumber lanjutan; jangan klaim performa operasional atau CO2 terukur dari model proyeksi.",
+      "source_leads": [
+        "https://news.uq.edu.au/2026-12-new-alloys-could-cut-costs-emissions-mining-and-sugar-industries"
+      ],
+      "radars": [
+        7
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-16",
+      "editorial_scores": {
+        "radar7": 22
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 4,
+        "explanation": 5,
+        "evidence": 5,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-myant-textile-computing",
+      "title": "Baju dengan sensor yang dirajut langsung ke kain",
+      "category": "Manufaktur / wearable",
+      "event_date": "15 Des 2026 17:00 ET pengumuman kemitraan (16 Des 05:00 WIB); tanggal pemasangan mesin tidak diketahui",
+      "location": "Guelph, Ontario, Kanada",
+      "maturity": "Kemitraan manufaktur; sekitar 30 mesin rajut komputer telah dipasang menurut perusahaan",
+      "mechanism": "Benang dirajut dengan mesin terkomputerisasi; elemen sensor terintegrasi pada tekstil dan sinyal dikirim ke elektronik pembaca. Mekanisme pembacaan ini konsep umum, desain produk spesifik belum diungkap dalam rilis. Kemitraan bertujuan meningkatkan skala produksi.",
+      "why_it_matters": "Membawa fungsi sensor ke pakaian tanpa memperlakukan kain sebagai sekadar penutup.",
+      "hook": "Gimana caranya baju bisa jadi sensor tanpa menempelkan banyak kabel? Ternyata gini...",
+      "animation_beats": "0–5 kain meregang pada tubuh model; 5–17 mesin rajut; 17–30 macro benang sensor; 30–43 sinyal ilustratif ke modul; 43–55 garment reveal.",
+      "camera_callouts": "Macro rajutan, tracking benang, orbit produk; callout jalur sensor, rajutan, modul; SFX mesin rajut halus.",
+      "asset_ids": [
+        "computerized-knitting-machine",
+        "conductive-yarn",
+        "knitted-fabric-grid",
+        "wearable-garment",
+        "sensor-readout-module"
+      ],
+      "research_gate": "Verifikasi prinsip sensor, benang, metode rajut dan produk nyata dari dokumen Myant; jangan klaim akurasi medis, izin klinis atau kapasitas produksi global sudah tercapai.",
+      "source_leads": [
+        "https://rss.globenewswire.com/news-release/2026/12/15/3422202/0/en/linamar-accelerates-medtech-strategy-with-myant-investment-and-global-manufacturing-partnership.html"
+      ],
+      "radars": [
+        7
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-16",
+      "editorial_scores": {
+        "radar7": 21
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 5,
+        "explanation": 4,
+        "evidence": 4,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-pe-dry-electrode",
+      "title": "Plastik polietilena menjadi pengikat elektroda baterai kering",
+      "category": "Material / manufaktur baterai",
+      "event_date": "14 Des 2026 publikasi accepted manuscript; tanggal eksperimen tidak disebut",
+      "location": "Tsinghua dan kolaborator, Tiongkok/Jepang",
+      "maturity": "Riset peer-reviewed accepted manuscript, belum produksi massal",
+      "mechanism": "Campuran grafit dan PE diproses kering dengan roller sekitar titik leleh PE (130°C); perubahan fase menghasilkan serat sekitar 20 nm yang mengikat matriks grafit; peneliti melaporkan 2,5% berat PE cukup untuk elektroda percobaan dan peningkatan kestabilan siklus.",
+      "why_it_matters": "Potensi pengikat bebas fluor dan proses tanpa pelarut pada pembuatan elektroda.",
+      "hook": "Kok plastik biasa bisa jadi pengikat di dalam baterai? Ternyata gini...",
+      "animation_beats": "0–5 potong baterai; 5–16 grafit dan pengikat; 16–29 roller dan transisi skala; 29–43 serat menjalin partikel; 43–55 lembar elektroda dan sel.",
+      "camera_callouts": "Dolly roller, macro matched anchor, exploded sel; callout PE, grafit, serat; bunyi roller, tidak ada bunyi elektron.",
+      "asset_ids": [
+        "battery-cell",
+        "electrode-particle",
+        "calendering-roller",
+        "phase-interface",
+        "graphite-powder",
+        "polyethylene-binder",
+        "nanofiber-network",
+        "dry-electrode-sheet"
+      ],
+      "research_gate": "Periksa full methods, kontrol, kinerja sel dan batas skala; jangan klaim baterai dari sampah plastik, tanpa semua pelarut di seluruh pabrik, atau sudah diterapkan Tesla.",
+      "source_leads": [
+        "https://academic.oup.com/nsr/advance-article/doi/10.1093/nsr/nwag754/9238234"
+      ],
+      "radars": [
+        7
+      ],
+      "source_status": "dated_source_checked_abstract_or_report_not_full_method_review",
+      "source_checked_date": "2026-12-16",
+      "editorial_scores": {
+        "radar7": 21
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 4,
+        "explanation": 5,
+        "evidence": 5,
+        "feasibility": 3
+      },
+      "status": "research_candidate",
+      "production_approval": false
+    },
+    {
+      "id": "RADAR-hechi-girder-live-traffic",
+      "title": "Mengecor jembatan beton di atas jalan yang tetap dilalui mobil",
+      "category": "Konstruksi / infrastruktur kota",
+      "event_date": "11 Des 2026 pengecoran selesai; 15 Des laporan Wedoany",
+      "location": "Longteng Avenue, jalur Hefei–Chizhou (合池), Tiongkok; lokasi kota tepat perlu konfirmasi",
+      "maturity": "Milestone pengecoran dilaporkan oleh media industri",
+      "mechanism": "Susun sistem penyangga sementara berupa fondasi/tiang baja, balok Bailey dan scaffold; bentuk bekisting balok kotak dengan ruang jalan di bawah; cor beton, curing dan lepas penyangga hanya setelah persyaratan desain terpenuhi (tahap akhir konsep).",
+      "why_it_matters": "Menurut laporan, bentang total balok 113,1 m, jarak bawah 8,6 m, jalan empat lajur tetap terbuka.",
+      "hook": "Kok jembatan bisa dicor di atas jalan yang masih ramai kendaraan? Ternyata gini...",
+      "animation_beats": "0–5 mobil di bawah struktur; 5–16 cutaway tiang penyangga; 16–30 bekisting dan rongga kotak; 30–43 cor; 43–55 reveal setelah selesai secara ilustratif.",
+      "camera_callouts": "Tracking mobil, orbit penyangga, cutaway box girder; callout ruang bebas, penyangga sementara, balok kotak; bunyi lalu lintas dan pompa.",
+      "asset_ids": [
+        "temporary-support",
+        "concrete-formwork",
+        "concrete-pump",
+        "rebar-cage",
+        "bridge-deck",
+        "steel-truss",
+        "steel-shoring-post",
+        "bailey-beam",
+        "box-girder-section"
+      ],
+      "research_gate": "Sumber sekunder saja; konfirmasi nama proyek, geometri, urutan pengecoran dan lalu lintas dari China Railway Sixth Group sebelum produksi; jangan menganggap clearance sebagai standar keselamatan.",
+      "source_leads": [
+        "https://www.wedoany.com/shortnews/547013.html",
+        "https://en.wedoany.com/shortnews/547014.html"
+      ],
+      "radars": [
+        7
+      ],
+      "source_status": "dated_secondary_report_primary_pending",
+      "source_checked_date": "2026-12-16",
+      "editorial_scores": {
+        "radar7": 21
+      },
+      "editorial_score_breakdown": {
+        "wow": 4,
+        "curiosity": 5,
+        "explanation": 5,
+        "evidence": 3,
+        "feasibility": 4
+      },
+      "status": "research_candidate",
+      "production_approval": false
     }
   ]
 }
